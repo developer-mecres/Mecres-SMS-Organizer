@@ -435,4 +435,22 @@
     <string name="lock_pin">Pincode van telefoon gebruiken</string>
     <string name="reopen_body">De app is gesloten. Open hem opnieuw om hem in te stellen.</string>
     <string name="reopen_btn">App openen</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Zonder beperkingen op de achtergrond draaien</string>
+    <string name="perm_battery_why">Zorgt dat codes en herinneringen op tijd komen, ook als de app dicht is</string>
+    <string name="perm_battery_hint">Tik op Batterij en daarna op Onbeperkt</string>
+    <string name="perm_autostart">Automatisch starten</string>
+    <string name="perm_autostart_why">Zorgt dat de app na een herstart weer start op Xiaomi-, Redmi- en Poco-telefoons</string>
+    <string name="perm_shortcuts">Snelkoppelingen op het startscherm</string>
+    <string name="perm_shortcuts_why">Hiermee zet je snelkoppelingen naar Codes en Financiën op je startscherm</string>
+    <string name="perm_selfconf_title">Heb je %1$s aangezet?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi-, Redmi- en Poco-telefoons vertellen apps niet wat deze instelling is, dus bevestig het zelf. Bij Automatisch starten moet Mecres SMS Organizer aan staan.</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi-, Redmi- en Poco-telefoons vertellen apps niet wat deze instelling is, dus bevestig het zelf. Bij de machtigingen van de app moet \'Bureaubladsnelkoppelingen maken\' toegestaan zijn.</string>
+    <string name="perm_selfconf_yes">Ja, het staat aan</string>
+    <string name="perm_selfconf_not_yet">Nog niet</string>
+    <string name="perm_selfconf_open_again">Opnieuw openen</string>
+    <string name="perm_said_on">Volgens jou staat het aan</string>
+    <string name="perm_please_check">Controleer dit</string>
+    <string name="set_permissions">Machtigingen</string>
 </resources>

@@ -435,4 +435,22 @@
     <string name="lock_pin">Smartphone-PIN verwenden</string>
     <string name="reopen_body">Die App wurde geschlossen. Öffne sie noch mal, um sie einzurichten.</string>
     <string name="reopen_btn">App öffnen</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Ohne Einschränkungen im Hintergrund laufen</string>
+    <string name="perm_battery_why">Damit Codes und Erinnerungen pünktlich kommen, auch wenn die App geschlossen ist</string>
+    <string name="perm_battery_hint">Tippe auf Akku und dann auf Uneingeschränkt</string>
+    <string name="perm_autostart">Autostart</string>
+    <string name="perm_autostart_why">Damit die App auf Xiaomi-, Redmi- und Poco-Handys nach einem Neustart wieder startet</string>
+    <string name="perm_shortcuts">Verknüpfungen auf dem Startbildschirm</string>
+    <string name="perm_shortcuts_why">Damit du Verknüpfungen zu Codes und Finanzen auf den Startbildschirm legen kannst</string>
+    <string name="perm_selfconf_title">Hast du %1$s eingeschaltet?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi-, Redmi- und Poco-Handys verraten Apps diese Einstellung nicht, bitte bestätige es deshalb selbst. Unter Autostart sollte Mecres SMS Organizer eingeschaltet sein.</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi-, Redmi- und Poco-Handys verraten Apps diese Einstellung nicht, bitte bestätige es deshalb selbst. In den Berechtigungen der App sollte „Desktop-Verknüpfungen erstellen“ erlaubt sein.</string>
+    <string name="perm_selfconf_yes">Ja, ist eingeschaltet</string>
+    <string name="perm_selfconf_not_yet">Noch nicht</string>
+    <string name="perm_selfconf_open_again">Noch mal öffnen</string>
+    <string name="perm_said_on">Laut dir eingeschaltet</string>
+    <string name="perm_please_check">Bitte prüfen</string>
+    <string name="set_permissions">Berechtigungen</string>
 </resources>

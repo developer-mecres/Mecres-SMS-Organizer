@@ -435,4 +435,22 @@
     <string name="lock_pin">ఫోన్ PIN వాడు</string>
     <string name="reopen_body">యాప్ మూసివేయబడింది. సెటప్ చేయడానికి మళ్లీ తెరవండి.</string>
     <string name="reopen_btn">యాప్ తెరువు</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">బ్యాక్‌గ్రౌండ్‌లో పరిమితులు లేకుండా నడవనివ్వండి</string>
+    <string name="perm_battery_why">యాప్ మూసి ఉన్నా OTPలు, రిమైండర్‌లు సమయానికి రావడానికి</string>
+    <string name="perm_battery_hint">బ్యాటరీపై ట్యాప్ చేసి, తర్వాత Unrestricted‌పై ట్యాప్ చేయండి</string>
+    <string name="perm_autostart">ఆటోస్టార్ట్</string>
+    <string name="perm_autostart_why">Xiaomi, Redmi, Poco ఫోన్‌లలో రీస్టార్ట్ తర్వాత యాప్ మళ్లీ మొదలవడానికి</string>
+    <string name="perm_shortcuts">హోమ్ స్క్రీన్ షార్ట్‌కట్‌లు</string>
+    <string name="perm_shortcuts_why">OTP, ఫైనాన్స్ షార్ట్‌కట్‌లను హోమ్ స్క్రీన్‌కు జోడించడానికి</string>
+    <string name="perm_selfconf_title">మీరు %1$s ఆన్ చేశారా?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi, Poco ఫోన్‌లు ఈ సెట్టింగ్‌ను యాప్‌లకు చెప్పవు, కాబట్టి దయచేసి మీరే నిర్ధారించండి. ఆటోస్టార్ట్‌లో Mecres SMS Organizer ఆన్‌లో ఉండాలి.</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi, Poco ఫోన్‌లు ఈ సెట్టింగ్‌ను యాప్‌లకు చెప్పవు, కాబట్టి దయచేసి మీరే నిర్ధారించండి. యాప్ అనుమతులలో \"డెస్క్‌టాప్ షార్ట్‌కట్‌లు సృష్టించు\"కు అనుమతి ఉండాలి.</string>
+    <string name="perm_selfconf_yes">అవును, ఆన్‌లో ఉంది</string>
+    <string name="perm_selfconf_not_yet">ఇంకా లేదు</string>
+    <string name="perm_selfconf_open_again">మళ్లీ తెరవండి</string>
+    <string name="perm_said_on">మీరు చెప్పినట్లు ఆన్‌లో ఉంది</string>
+    <string name="perm_please_check">దయచేసి చెక్ చేయండి</string>
+    <string name="set_permissions">అనుమతులు</string>
 </resources>

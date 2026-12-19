@@ -434,4 +434,22 @@
     <string name="lock_pin">端末の PIN を使う</string>
     <string name="reopen_body">アプリを閉じました。設定するにはもう一度開いてください。</string>
     <string name="reopen_btn">アプリを開く</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">バックグラウンドで制限なく動かす</string>
+    <string name="perm_battery_why">アプリを閉じていても、OTP とリマインダーが時間どおりに届くようにします</string>
+    <string name="perm_battery_hint">［バッテリー］をタップして、［制限なし］を選んでください</string>
+    <string name="perm_autostart">自動起動</string>
+    <string name="perm_autostart_why">Xiaomi、Redmi、Poco の端末で、再起動後にアプリがまた動けるようにします</string>
+    <string name="perm_shortcuts">ホーム画面のショートカット</string>
+    <string name="perm_shortcuts_why">OTP と家計のショートカットをホーム画面に追加できます</string>
+    <string name="perm_selfconf_title">%1$s をオンにしましたか？</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi、Redmi、Poco の端末はこの設定をアプリに知らせないため、ご自身で確認してください。［自動起動］で Mecres SMS Organizer がオンになっている必要があります。</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi、Redmi、Poco の端末はこの設定をアプリに知らせないため、ご自身で確認してください。アプリの権限で「デスクトップショートカットの作成」が許可されている必要があります。</string>
+    <string name="perm_selfconf_yes">はい、オンです</string>
+    <string name="perm_selfconf_not_yet">まだ</string>
+    <string name="perm_selfconf_open_again">もう一度開く</string>
+    <string name="perm_said_on">オンにしたと確認済み</string>
+    <string name="perm_please_check">確認してください</string>
+    <string name="set_permissions">権限</string>
 </resources>

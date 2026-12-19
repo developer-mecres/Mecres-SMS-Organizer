@@ -436,4 +436,22 @@
     <string name="lock_pin">Folosește PIN-ul telefonului</string>
     <string name="reopen_body">Aplicația s-a închis. Deschide-o din nou ca s-o configurezi.</string>
     <string name="reopen_btn">Deschide aplicația</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Rulează în fundal fără limite</string>
+    <string name="perm_battery_why">Ca codurile și mementourile să vină la timp, chiar și cu aplicația închisă</string>
+    <string name="perm_battery_hint">Atinge Baterie, apoi Fără restricții</string>
+    <string name="perm_autostart">Pornire automată</string>
+    <string name="perm_autostart_why">Ca aplicația să pornească din nou după o repornire pe telefoanele Xiaomi, Redmi și Poco</string>
+    <string name="perm_shortcuts">Comenzi rapide pe ecranul de pornire</string>
+    <string name="perm_shortcuts_why">Poți adăuga comenzi rapide pentru Coduri și Finanțe pe ecranul de pornire</string>
+    <string name="perm_selfconf_title">Ai activat %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Telefoanele Xiaomi, Redmi și Poco nu le spun aplicațiilor cum e această setare, așa că te rugăm să confirmi tu. La Pornire automată, Mecres SMS Organizer trebuie să fie activată.</string>
+    <string name="perm_selfconf_body_shortcuts">Telefoanele Xiaomi, Redmi și Poco nu le spun aplicațiilor cum e această setare, așa că te rugăm să confirmi tu. În permisiunile aplicației, „Creează comenzi rapide pe desktop” trebuie să fie permis.</string>
+    <string name="perm_selfconf_yes">Da, e activată</string>
+    <string name="perm_selfconf_not_yet">Încă nu</string>
+    <string name="perm_selfconf_open_again">Deschide din nou</string>
+    <string name="perm_said_on">Ai spus că e activată</string>
+    <string name="perm_please_check">Verifică</string>
+    <string name="set_permissions">Permisiuni</string>
 </resources>

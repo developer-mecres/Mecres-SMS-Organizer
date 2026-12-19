@@ -436,4 +436,22 @@
     <string name="lock_pin">Usa il PIN del telefono</string>
     <string name="reopen_body">L\'app si è chiusa. Riaprila per configurarla.</string>
     <string name="reopen_btn">Apri l\'app</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Funzionare in background senza limiti</string>
+    <string name="perm_battery_why">Fa arrivare in orario codici e promemoria anche quando l\'app è chiusa</string>
+    <string name="perm_battery_hint">Tocca Batteria, poi Senza restrizioni</string>
+    <string name="perm_autostart">Avvio automatico</string>
+    <string name="perm_autostart_why">Permette all\'app di ripartire dopo un riavvio sui telefoni Xiaomi, Redmi e Poco</string>
+    <string name="perm_shortcuts">Scorciatoie nella schermata Home</string>
+    <string name="perm_shortcuts_why">Ti permette di aggiungere alla schermata Home le scorciatoie di Codici e Finanze</string>
+    <string name="perm_selfconf_title">Hai attivato %1$s?</string>
+    <string name="perm_selfconf_body_autostart">I telefoni Xiaomi, Redmi e Poco non comunicano questa impostazione alle app, quindi confermalo tu. In Avvio automatico, Mecres SMS Organizer deve essere attivo.</string>
+    <string name="perm_selfconf_body_shortcuts">I telefoni Xiaomi, Redmi e Poco non comunicano questa impostazione alle app, quindi confermalo tu. Nelle autorizzazioni dell\'app, \"Crea scorciatoie sul desktop\" deve essere consentito.</string>
+    <string name="perm_selfconf_yes">Sì, fatto</string>
+    <string name="perm_selfconf_not_yet">Non ancora</string>
+    <string name="perm_selfconf_open_again">Apri di nuovo</string>
+    <string name="perm_said_on">Confermato da te</string>
+    <string name="perm_please_check">Da controllare</string>
+    <string name="set_permissions">Autorizzazioni</string>
 </resources>

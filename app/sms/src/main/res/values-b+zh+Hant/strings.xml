@@ -434,4 +434,22 @@
     <string name="lock_pin">使用手機 PIN 碼</string>
     <string name="reopen_body">應用程式已關閉。重新開啟即可完成設定。</string>
     <string name="reopen_btn">開啟應用程式</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">在背景中不受限制地執行</string>
+    <string name="perm_battery_why">即使應用程式已關閉，驗證碼和提醒也能準時送達</string>
+    <string name="perm_battery_hint">輕觸「電池」，再選擇「不受限制」</string>
+    <string name="perm_autostart">自動啟動</string>
+    <string name="perm_autostart_why">讓應用程式在小米、紅米和 Poco 手機重新啟動後能再次執行</string>
+    <string name="perm_shortcuts">主畫面捷徑</string>
+    <string name="perm_shortcuts_why">可以把驗證碼和財務的捷徑加到主畫面</string>
+    <string name="perm_selfconf_title">你開啟%1$s了嗎？</string>
+    <string name="perm_selfconf_body_autostart">小米、紅米和 Poco 手機不會把這項設定告訴應用程式，所以請你自行確認。在「自動啟動」中，Mecres SMS Organizer 應該是開啟的。</string>
+    <string name="perm_selfconf_body_shortcuts">小米、紅米和 Poco 手機不會把這項設定告訴應用程式，所以請你自行確認。在應用程式權限中，「桌面捷徑」應該設為允許。</string>
+    <string name="perm_selfconf_yes">是，已開啟</string>
+    <string name="perm_selfconf_not_yet">還沒</string>
+    <string name="perm_selfconf_open_again">再次開啟</string>
+    <string name="perm_said_on">你已確認開啟</string>
+    <string name="perm_please_check">請檢查</string>
+    <string name="set_permissions">權限</string>
 </resources>

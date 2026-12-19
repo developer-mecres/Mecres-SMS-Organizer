@@ -435,4 +435,22 @@
     <string name="lock_pin">ફોનનો PIN વાપરો</string>
     <string name="reopen_body">ઍપ બંધ થઈ ગઈ. સેટ અપ કરવા ફરી ખોલો.</string>
     <string name="reopen_btn">ઍપ ખોલો</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">બેકગ્રાઉન્ડમાં કોઈ મર્યાદા વગર ચાલવા દો</string>
+    <string name="perm_battery_why">ઍપ બંધ હોય ત્યારે પણ OTP અને રિમાઇન્ડર સમયસર આવે તે માટે</string>
+    <string name="perm_battery_hint">બૅટરી પર ટૅપ કરો, પછી Unrestricted પર</string>
+    <string name="perm_autostart">ઑટોસ્ટાર્ટ</string>
+    <string name="perm_autostart_why">Xiaomi, Redmi અને Poco ફોન પર રીસ્ટાર્ટ પછી ઍપ ફરી ચાલુ થઈ શકે તે માટે</string>
+    <string name="perm_shortcuts">હોમ સ્ક્રીન શૉર્ટકટ</string>
+    <string name="perm_shortcuts_why">OTP અને ફાઇનાન્સના શૉર્ટકટ હોમ સ્ક્રીન પર મૂકી શકો તે માટે</string>
+    <string name="perm_selfconf_title">શું તમે %1$s ચાલુ કર્યું?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi અને Poco ફોન ઍપને આ સેટિંગ જણાવતા નથી, તેથી કૃપા કરીને જાતે ખાતરી કરો. ઑટોસ્ટાર્ટમાં Mecres SMS Organizer ચાલુ હોવી જોઈએ.</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi અને Poco ફોન ઍપને આ સેટિંગ જણાવતા નથી, તેથી કૃપા કરીને જાતે ખાતરી કરો. ઍપની મંજૂરીઓમાં \"ડેસ્કટૉપ શૉર્ટકટ બનાવો\"ની મંજૂરી હોવી જોઈએ.</string>
+    <string name="perm_selfconf_yes">હા, ચાલુ છે</string>
+    <string name="perm_selfconf_not_yet">હજી નહીં</string>
+    <string name="perm_selfconf_open_again">ફરી ખોલો</string>
+    <string name="perm_said_on">તમારા કહેવા મુજબ ચાલુ છે</string>
+    <string name="perm_please_check">કૃપા કરીને તપાસો</string>
+    <string name="set_permissions">મંજૂરીઓ</string>
 </resources>

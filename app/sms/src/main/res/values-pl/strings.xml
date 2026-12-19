@@ -437,4 +437,22 @@
     <string name="lock_pin">Użyj PIN-u telefonu</string>
     <string name="reopen_body">Aplikacja została zamknięta. Otwórz ją ponownie, żeby ją skonfigurować.</string>
     <string name="reopen_btn">Otwórz aplikację</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Działanie w tle bez ograniczeń</string>
+    <string name="perm_battery_why">Kody i przypomnienia przychodzą na czas, nawet gdy aplikacja jest zamknięta</string>
+    <string name="perm_battery_hint">Kliknij Bateria, a potem Bez ograniczeń</string>
+    <string name="perm_autostart">Autostart</string>
+    <string name="perm_autostart_why">Aplikacja uruchomi się ponownie po restarcie telefonu Xiaomi, Redmi lub Poco</string>
+    <string name="perm_shortcuts">Skróty na ekranie głównym</string>
+    <string name="perm_shortcuts_why">Możesz dodać skróty do Kodów i Finansów na ekranie głównym</string>
+    <string name="perm_selfconf_title">Czy włączono %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Telefony Xiaomi, Redmi i Poco nie informują aplikacji o tym ustawieniu, więc potwierdź to ręcznie. W Autostarcie aplikacja Mecres SMS Organizer powinna być włączona.</string>
+    <string name="perm_selfconf_body_shortcuts">Telefony Xiaomi, Redmi i Poco nie informują aplikacji o tym ustawieniu, więc potwierdź to ręcznie. W uprawnieniach aplikacji opcja „Tworzenie skrótów na pulpicie” powinna być dozwolona.</string>
+    <string name="perm_selfconf_yes">Tak, jest włączone</string>
+    <string name="perm_selfconf_not_yet">Jeszcze nie</string>
+    <string name="perm_selfconf_open_again">Otwórz ponownie</string>
+    <string name="perm_said_on">Oznaczone jako włączone</string>
+    <string name="perm_please_check">Sprawdź</string>
+    <string name="set_permissions">Uprawnienia</string>
 </resources>

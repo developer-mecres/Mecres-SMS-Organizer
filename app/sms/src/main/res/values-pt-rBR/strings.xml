@@ -436,4 +436,22 @@
     <string name="lock_pin">Usar PIN do celular</string>
     <string name="reopen_body">O app fechou. Abra de novo para configurar.</string>
     <string name="reopen_btn">Abrir o app</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Funcionar em segundo plano sem limites</string>
+    <string name="perm_battery_why">Mantém os códigos e lembretes na hora certa mesmo com o app fechado</string>
+    <string name="perm_battery_hint">Toque em Bateria e depois em Sem restrições</string>
+    <string name="perm_autostart">Início automático</string>
+    <string name="perm_autostart_why">Permite que o app volte a funcionar depois de reiniciar em celulares Xiaomi, Redmi e Poco</string>
+    <string name="perm_shortcuts">Atalhos na tela inicial</string>
+    <string name="perm_shortcuts_why">Permite adicionar atalhos de Códigos e Finanças à tela inicial</string>
+    <string name="perm_selfconf_title">Você ativou %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Celulares Xiaomi, Redmi e Poco não informam essa configuração aos apps, então confirme aqui. Em Início automático, o Mecres SMS Organizer precisa estar ativado.</string>
+    <string name="perm_selfconf_body_shortcuts">Celulares Xiaomi, Redmi e Poco não informam essa configuração aos apps, então confirme aqui. Nas permissões do app, \"Criar atalhos na área de trabalho\" precisa estar permitido.</string>
+    <string name="perm_selfconf_yes">Sim, está ativado</string>
+    <string name="perm_selfconf_not_yet">Ainda não</string>
+    <string name="perm_selfconf_open_again">Abrir de novo</string>
+    <string name="perm_said_on">Você disse que está ativado</string>
+    <string name="perm_please_check">Verifique</string>
+    <string name="set_permissions">Permissões</string>
 </resources>

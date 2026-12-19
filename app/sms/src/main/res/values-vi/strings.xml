@@ -434,4 +434,22 @@
     <string name="lock_pin">Dùng mã PIN điện thoại</string>
     <string name="reopen_body">Ứng dụng đã đóng. Mở lại để thiết lập.</string>
     <string name="reopen_btn">Mở ứng dụng</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Chạy nền không giới hạn</string>
+    <string name="perm_battery_why">Để mã OTP và lời nhắc đến đúng giờ kể cả khi ứng dụng đã đóng</string>
+    <string name="perm_battery_hint">Nhấn Pin, rồi chọn Không hạn chế</string>
+    <string name="perm_autostart">Tự khởi động</string>
+    <string name="perm_autostart_why">Để ứng dụng chạy lại sau khi khởi động lại trên điện thoại Xiaomi, Redmi và Poco</string>
+    <string name="perm_shortcuts">Lối tắt trên màn hình chính</string>
+    <string name="perm_shortcuts_why">Để bạn thêm lối tắt OTP và Tài chính vào màn hình chính</string>
+    <string name="perm_selfconf_title">Bạn đã bật %1$s chưa?</string>
+    <string name="perm_selfconf_body_autostart">Điện thoại Xiaomi, Redmi và Poco không cho ứng dụng biết cài đặt này, nên bạn vui lòng tự xác nhận. Trong Tự khởi động, Mecres SMS Organizer cần được bật.</string>
+    <string name="perm_selfconf_body_shortcuts">Điện thoại Xiaomi, Redmi và Poco không cho ứng dụng biết cài đặt này, nên bạn vui lòng tự xác nhận. Trong quyền của ứng dụng, mục \"Tạo lối tắt trên màn hình\" cần được cho phép.</string>
+    <string name="perm_selfconf_yes">Có, đã bật</string>
+    <string name="perm_selfconf_not_yet">Chưa</string>
+    <string name="perm_selfconf_open_again">Mở lại</string>
+    <string name="perm_said_on">Bạn cho biết đã bật</string>
+    <string name="perm_please_check">Vui lòng kiểm tra</string>
+    <string name="set_permissions">Quyền</string>
 </resources>

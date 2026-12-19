@@ -436,4 +436,22 @@
     <string name="lock_pin">שימוש בקוד PIN של הטלפון</string>
     <string name="reopen_body">האפליקציה נסגרה. פותחים אותה שוב כדי להגדיר.</string>
     <string name="reopen_btn">פתיחת האפליקציה</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">לפעול ברקע בלי הגבלות</string>
+    <string name="perm_battery_why">כדי שקודים ותזכורות יגיעו בזמן גם כשהאפליקציה סגורה</string>
+    <string name="perm_battery_hint">יש להקיש על סוללה ואז על ללא הגבלה</string>
+    <string name="perm_autostart">הפעלה אוטומטית</string>
+    <string name="perm_autostart_why">כדי שהאפליקציה תפעל שוב אחרי הפעלה מחדש בטלפונים של Xiaomi, Redmi ו-Poco</string>
+    <string name="perm_shortcuts">קיצורי דרך במסך הבית</string>
+    <string name="perm_shortcuts_why">כדי להוסיף למסך הבית קיצורי דרך לקודים ולכספים</string>
+    <string name="perm_selfconf_title">ההגדרה %1$s מופעלת?</string>
+    <string name="perm_selfconf_body_autostart">טלפונים של Xiaomi, Redmi ו-Poco לא מדווחים לאפליקציות על ההגדרה הזו, לכן צריך לאשר ידנית. בהפעלה אוטומטית, Mecres SMS Organizer צריכה להיות מופעלת.</string>
+    <string name="perm_selfconf_body_shortcuts">טלפונים של Xiaomi, Redmi ו-Poco לא מדווחים לאפליקציות על ההגדרה הזו, לכן צריך לאשר ידנית. בהרשאות של האפליקציה, צריך לאפשר את \"יצירת קיצורי דרך בשולחן העבודה\".</string>
+    <string name="perm_selfconf_yes">כן, זה מופעל</string>
+    <string name="perm_selfconf_not_yet">עדיין לא</string>
+    <string name="perm_selfconf_open_again">לפתוח שוב</string>
+    <string name="perm_said_on">סומן כמופעל</string>
+    <string name="perm_please_check">כדאי לבדוק</string>
+    <string name="set_permissions">הרשאות</string>
 </resources>

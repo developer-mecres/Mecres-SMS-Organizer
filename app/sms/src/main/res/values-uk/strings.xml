@@ -437,4 +437,22 @@
     <string name="lock_pin">Ввести PIN телефона</string>
     <string name="reopen_body">Застосунок закрився. Відкрийте його знову, щоб налаштувати.</string>
     <string name="reopen_btn">Відкрити застосунок</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Працювати у фоні без обмежень</string>
+    <string name="perm_battery_why">Щоб коди й нагадування приходили вчасно, навіть коли застосунок закритий</string>
+    <string name="perm_battery_hint">Натисніть «Акумулятор», потім «Без обмежень»</string>
+    <string name="perm_autostart">Автозапуск</string>
+    <string name="perm_autostart_why">Щоб застосунок знову запускався після перезавантаження на телефонах Xiaomi, Redmi і Poco</string>
+    <string name="perm_shortcuts">Ярлики на головному екрані</string>
+    <string name="perm_shortcuts_why">Щоб можна було додати ярлики «Коди» і «Фінанси» на головний екран</string>
+    <string name="perm_selfconf_title">Ви ввімкнули «%1$s»?</string>
+    <string name="perm_selfconf_body_autostart">Телефони Xiaomi, Redmi і Poco не повідомляють застосункам про це налаштування, тож підтвердьте самі. У розділі «Автозапуск» застосунок Mecres SMS Organizer має бути ввімкнений.</string>
+    <string name="perm_selfconf_body_shortcuts">Телефони Xiaomi, Redmi і Poco не повідомляють застосункам про це налаштування, тож підтвердьте самі. У дозволах застосунку має бути дозволено «Створювати ярлики на робочому столі».</string>
+    <string name="perm_selfconf_yes">Так, увімкнено</string>
+    <string name="perm_selfconf_not_yet">Ще ні</string>
+    <string name="perm_selfconf_open_again">Відкрити знову</string>
+    <string name="perm_said_on">Ви позначили, що ввімкнено</string>
+    <string name="perm_please_check">Перевірте</string>
+    <string name="set_permissions">Дозволи</string>
 </resources>

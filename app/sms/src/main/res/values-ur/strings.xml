@@ -435,4 +435,22 @@
     <string name="lock_pin">فون کا PIN استعمال کریں</string>
     <string name="reopen_body">ایپ بند ہو گئی۔ سیٹ اپ کے لیے دوبارہ کھولیں۔</string>
     <string name="reopen_btn">ایپ کھولیں</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">بیک گراؤنڈ میں بغیر پابندی کے چلائیں</string>
+    <string name="perm_battery_why">تاکہ ایپ بند ہونے پر بھی OTP اور یاد دہانیاں وقت پر آئیں</string>
+    <string name="perm_battery_hint">بیٹری پر ٹیپ کریں، پھر Unrestricted پر</string>
+    <string name="perm_autostart">آٹو اسٹارٹ</string>
+    <string name="perm_autostart_why">تاکہ Xiaomi، Redmi اور Poco فونز پر ری اسٹارٹ کے بعد ایپ دوبارہ چل سکے</string>
+    <string name="perm_shortcuts">ہوم اسکرین شارٹ کٹس</string>
+    <string name="perm_shortcuts_why">تاکہ آپ OTP اور فنانس کے شارٹ کٹس ہوم اسکرین پر لگا سکیں</string>
+    <string name="perm_selfconf_title">کیا آپ نے %1$s آن کیا؟</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi، Redmi اور Poco فونز ایپس کو یہ سیٹنگ نہیں بتاتے، اس لیے براہ کرم خود تصدیق کریں۔ آٹو اسٹارٹ میں Mecres SMS Organizer آن ہونا چاہیے۔</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi، Redmi اور Poco فونز ایپس کو یہ سیٹنگ نہیں بتاتے، اس لیے براہ کرم خود تصدیق کریں۔ ایپ کی اجازتوں میں \"ڈیسک ٹاپ شارٹ کٹس بنائیں\" کی اجازت ہونی چاہیے۔</string>
+    <string name="perm_selfconf_yes">ہاں، آن ہے</string>
+    <string name="perm_selfconf_not_yet">ابھی نہیں</string>
+    <string name="perm_selfconf_open_again">دوبارہ کھولیں</string>
+    <string name="perm_said_on">آپ کے مطابق آن ہے</string>
+    <string name="perm_please_check">براہ کرم چیک کریں</string>
+    <string name="set_permissions">اجازتیں</string>
 </resources>

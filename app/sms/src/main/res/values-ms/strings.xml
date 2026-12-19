@@ -434,4 +434,22 @@
     <string name="lock_pin">Guna PIN telefon</string>
     <string name="reopen_body">Aplikasi ditutup. Buka semula untuk menyediakan.</string>
     <string name="reopen_btn">Buka aplikasi</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Berjalan di latar belakang tanpa had</string>
+    <string name="perm_battery_why">Supaya OTP dan peringatan tiba tepat pada masanya walaupun aplikasi ditutup</string>
+    <string name="perm_battery_hint">Ketik Bateri, kemudian Tanpa had</string>
+    <string name="perm_autostart">Automula</string>
+    <string name="perm_autostart_why">Supaya aplikasi boleh berjalan semula selepas mula semula pada telefon Xiaomi, Redmi dan Poco</string>
+    <string name="perm_shortcuts">Pintasan skrin utama</string>
+    <string name="perm_shortcuts_why">Supaya anda boleh menambah pintasan OTP dan Kewangan pada skrin utama</string>
+    <string name="perm_selfconf_title">Sudahkah anda menghidupkan %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Telefon Xiaomi, Redmi dan Poco tidak memberitahu aplikasi tentang tetapan ini, jadi sila sahkan sendiri. Dalam Automula, Mecres SMS Organizer perlu dihidupkan.</string>
+    <string name="perm_selfconf_body_shortcuts">Telefon Xiaomi, Redmi dan Poco tidak memberitahu aplikasi tentang tetapan ini, jadi sila sahkan sendiri. Dalam kebenaran aplikasi, \"Buat pintasan desktop\" perlu dibenarkan.</string>
+    <string name="perm_selfconf_yes">Ya, sudah hidup</string>
+    <string name="perm_selfconf_not_yet">Belum lagi</string>
+    <string name="perm_selfconf_open_again">Buka semula</string>
+    <string name="perm_said_on">Menurut anda sudah hidup</string>
+    <string name="perm_please_check">Sila semak</string>
+    <string name="set_permissions">Kebenaran</string>
 </resources>

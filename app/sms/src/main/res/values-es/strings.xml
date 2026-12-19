@@ -436,4 +436,22 @@
     <string name="lock_pin">Usar el PIN del teléfono</string>
     <string name="reopen_body">La app se cerró. Ábrela de nuevo para configurarla.</string>
     <string name="reopen_btn">Abrir la app</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Funcionar en segundo plano sin límites</string>
+    <string name="perm_battery_why">Mantiene a tiempo los códigos y recordatorios aunque la app esté cerrada</string>
+    <string name="perm_battery_hint">Toca Batería y luego Sin restricciones</string>
+    <string name="perm_autostart">Inicio automático</string>
+    <string name="perm_autostart_why">Permite que la app vuelva a arrancar tras reiniciar en teléfonos Xiaomi, Redmi y Poco</string>
+    <string name="perm_shortcuts">Accesos directos en la pantalla de inicio</string>
+    <string name="perm_shortcuts_why">Te permite añadir accesos directos de Códigos y Finanzas a la pantalla de inicio</string>
+    <string name="perm_selfconf_title">¿Activaste %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Los teléfonos Xiaomi, Redmi y Poco no informan a las apps de este ajuste, así que confírmalo tú. En Inicio automático, Mecres SMS Organizer debe estar activado.</string>
+    <string name="perm_selfconf_body_shortcuts">Los teléfonos Xiaomi, Redmi y Poco no informan a las apps de este ajuste, así que confírmalo tú. En los permisos de la app, «Crear accesos directos en el escritorio» debe estar permitido.</string>
+    <string name="perm_selfconf_yes">Sí, está activado</string>
+    <string name="perm_selfconf_not_yet">Todavía no</string>
+    <string name="perm_selfconf_open_again">Abrir de nuevo</string>
+    <string name="perm_said_on">Dijiste que está activado</string>
+    <string name="perm_please_check">Revísalo</string>
+    <string name="set_permissions">Permisos</string>
 </resources>

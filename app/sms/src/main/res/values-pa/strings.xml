@@ -435,4 +435,22 @@
     <string name="lock_pin">ਫ਼ੋਨ ਦਾ PIN ਵਰਤੋ</string>
     <string name="reopen_body">ਐਪ ਬੰਦ ਹੋ ਗਈ। ਸੈੱਟ ਅੱਪ ਕਰਨ ਲਈ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
     <string name="reopen_btn">ਐਪ ਖੋਲ੍ਹੋ</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਬਿਨਾਂ ਪਾਬੰਦੀ ਦੇ ਚੱਲਣ ਦਿਓ</string>
+    <string name="perm_battery_why">ਤਾਂ ਜੋ ਐਪ ਬੰਦ ਹੋਣ ’ਤੇ ਵੀ OTP ਅਤੇ ਰਿਮਾਈਂਡਰ ਸਮੇਂ ਸਿਰ ਆਉਣ</string>
+    <string name="perm_battery_hint">ਬੈਟਰੀ ’ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ Unrestricted ’ਤੇ</string>
+    <string name="perm_autostart">ਆਟੋਸਟਾਰਟ</string>
+    <string name="perm_autostart_why">ਤਾਂ ਜੋ Xiaomi, Redmi ਅਤੇ Poco ਫ਼ੋਨਾਂ ’ਤੇ ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਐਪ ਫਿਰ ਚੱਲ ਸਕੇ</string>
+    <string name="perm_shortcuts">ਹੋਮ ਸਕ੍ਰੀਨ ਸ਼ਾਰਟਕੱਟ</string>
+    <string name="perm_shortcuts_why">ਤਾਂ ਜੋ ਤੁਸੀਂ OTP ਅਤੇ ਫ਼ਾਇਨੈਂਸ ਦੇ ਸ਼ਾਰਟਕੱਟ ਹੋਮ ਸਕ੍ਰੀਨ ’ਤੇ ਲਾ ਸਕੋ</string>
+    <string name="perm_selfconf_title">ਕੀ ਤੁਸੀਂ %1$s ਚਾਲੂ ਕੀਤਾ?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi ਅਤੇ Poco ਫ਼ੋਨ ਐਪਾਂ ਨੂੰ ਇਹ ਸੈਟਿੰਗ ਨਹੀਂ ਦੱਸਦੇ, ਇਸ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਖੁਦ ਪੱਕਾ ਕਰੋ। ਆਟੋਸਟਾਰਟ ਵਿੱਚ Mecres SMS Organizer ਚਾਲੂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi ਅਤੇ Poco ਫ਼ੋਨ ਐਪਾਂ ਨੂੰ ਇਹ ਸੈਟਿੰਗ ਨਹੀਂ ਦੱਸਦੇ, ਇਸ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਖੁਦ ਪੱਕਾ ਕਰੋ। ਐਪ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਵਿੱਚ \"ਡੈਸਕਟਾਪ ਸ਼ਾਰਟਕੱਟ ਬਣਾਓ\" ਦੀ ਇਜਾਜ਼ਤ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="perm_selfconf_yes">ਹਾਂ, ਚਾਲੂ ਹੈ</string>
+    <string name="perm_selfconf_not_yet">ਹਾਲੇ ਨਹੀਂ</string>
+    <string name="perm_selfconf_open_again">ਫਿਰ ਖੋਲ੍ਹੋ</string>
+    <string name="perm_said_on">ਤੁਹਾਡੇ ਮੁਤਾਬਕ ਚਾਲੂ ਹੈ</string>
+    <string name="perm_please_check">ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚੋ</string>
+    <string name="set_permissions">ਇਜਾਜ਼ਤਾਂ</string>
 </resources>

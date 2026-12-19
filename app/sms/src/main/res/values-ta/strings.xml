@@ -435,4 +435,22 @@
     <string name="lock_pin">ஃபோன் PIN பயன்படுத்து</string>
     <string name="reopen_body">ஆப் மூடப்பட்டது. அமைக்க மீண்டும் திறங்கள்.</string>
     <string name="reopen_btn">ஆப்பைத் திற</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">பின்னணியில் வரம்பில்லாமல் இயங்க விடு</string>
+    <string name="perm_battery_why">ஆப் மூடியிருந்தாலும் OTP-களும் நினைவூட்டல்களும் சரியான நேரத்தில் வர</string>
+    <string name="perm_battery_hint">பேட்டரியைத் தட்டி, பிறகு Unrestricted-ஐத் தட்டவும்</string>
+    <string name="perm_autostart">ஆட்டோஸ்டார்ட்</string>
+    <string name="perm_autostart_why">Xiaomi, Redmi, Poco ஃபோன்களில் ரீஸ்டார்ட் ஆன பிறகு ஆப் மீண்டும் இயங்க</string>
+    <string name="perm_shortcuts">முகப்புத் திரை ஷார்ட்கட்கள்</string>
+    <string name="perm_shortcuts_why">OTP, பணம் ஷார்ட்கட்களை முகப்புத் திரையில் சேர்க்க</string>
+    <string name="perm_selfconf_title">%1$s-ஐ இயக்கினீர்களா?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi, Poco ஃபோன்கள் இந்த அமைப்பை ஆப்களுக்குச் சொல்வதில்லை, எனவே நீங்களே உறுதிசெய்யவும். ஆட்டோஸ்டார்ட்டில் Mecres SMS Organizer இயக்கத்தில் இருக்க வேண்டும்.</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi, Poco ஃபோன்கள் இந்த அமைப்பை ஆப்களுக்குச் சொல்வதில்லை, எனவே நீங்களே உறுதிசெய்யவும். ஆப் அனுமதிகளில் \"டெஸ்க்டாப் ஷார்ட்கட்களை உருவாக்கு\" அனுமதிக்கப்பட்டிருக்க வேண்டும்.</string>
+    <string name="perm_selfconf_yes">ஆம், இயக்கத்தில் உள்ளது</string>
+    <string name="perm_selfconf_not_yet">இன்னும் இல்லை</string>
+    <string name="perm_selfconf_open_again">மீண்டும் திற</string>
+    <string name="perm_said_on">நீங்கள் சொன்னபடி இயக்கத்தில் உள்ளது</string>
+    <string name="perm_please_check">சரிபார்க்கவும்</string>
+    <string name="set_permissions">அனுமதிகள்</string>
 </resources>

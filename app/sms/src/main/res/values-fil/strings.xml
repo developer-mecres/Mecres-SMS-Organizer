@@ -435,4 +435,22 @@
     <string name="lock_pin">Gamitin ang PIN ng phone</string>
     <string name="reopen_body">Nagsara ang app. Buksan ulit para i-set up.</string>
     <string name="reopen_btn">Buksan ang app</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Patakbuhin sa background nang walang limitasyon</string>
+    <string name="perm_battery_why">Para dumating sa oras ang mga OTP at paalala kahit nakasara ang app</string>
+    <string name="perm_battery_hint">I-tap ang Battery, tapos ang Unrestricted</string>
+    <string name="perm_autostart">Autostart</string>
+    <string name="perm_autostart_why">Para tumakbo ulit ang app pagkatapos mag-restart sa mga phone na Xiaomi, Redmi at Poco</string>
+    <string name="perm_shortcuts">Mga shortcut sa home screen</string>
+    <string name="perm_shortcuts_why">Para makapagdagdag ka ng shortcut ng OTP at Pananalapi sa home screen</string>
+    <string name="perm_selfconf_title">Na-on mo na ba ang %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Hindi sinasabi ng mga phone na Xiaomi, Redmi at Poco sa mga app ang setting na ito, kaya pakikumpirma mo. Sa Autostart, dapat naka-on ang Mecres SMS Organizer.</string>
+    <string name="perm_selfconf_body_shortcuts">Hindi sinasabi ng mga phone na Xiaomi, Redmi at Poco sa mga app ang setting na ito, kaya pakikumpirma mo. Sa mga pahintulot ng app, dapat naka-allow ang \"Create desktop shortcuts\".</string>
+    <string name="perm_selfconf_yes">Oo, naka-on na</string>
+    <string name="perm_selfconf_not_yet">Hindi pa</string>
+    <string name="perm_selfconf_open_again">Buksan ulit</string>
+    <string name="perm_said_on">Sabi mo naka-on na</string>
+    <string name="perm_please_check">Pakitingnan</string>
+    <string name="set_permissions">Mga pahintulot</string>
 </resources>

@@ -435,4 +435,22 @@
     <string name="lock_pin">Tumia PIN ya simu</string>
     <string name="reopen_body">Programu imefungwa. Ifungue tena ili kuweka mipangilio.</string>
     <string name="reopen_btn">Fungua programu</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Endesha chinichini bila vikomo</string>
+    <string name="perm_battery_why">Ili OTP na vikumbusho vifike kwa wakati hata programu ikiwa imefungwa</string>
+    <string name="perm_battery_hint">Gusa Betri, kisha Bila vikwazo</string>
+    <string name="perm_autostart">Kuanza kiotomatiki</string>
+    <string name="perm_autostart_why">Ili programu ianze tena baada ya kuwasha upya simu za Xiaomi, Redmi na Poco</string>
+    <string name="perm_shortcuts">Njia za mkato kwenye skrini ya kwanza</string>
+    <string name="perm_shortcuts_why">Ili uweze kuweka njia za mkato za OTP na Fedha kwenye skrini ya kwanza</string>
+    <string name="perm_selfconf_title">Je, umewasha %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Simu za Xiaomi, Redmi na Poco haziziambii programu kuhusu mipangilio hii, kwa hiyo tafadhali thibitisha mwenyewe. Kwenye Kuanza kiotomatiki, Mecres SMS Organizer inapaswa kuwa imewashwa.</string>
+    <string name="perm_selfconf_body_shortcuts">Simu za Xiaomi, Redmi na Poco haziziambii programu kuhusu mipangilio hii, kwa hiyo tafadhali thibitisha mwenyewe. Kwenye ruhusa za programu, \"Unda njia za mkato kwenye eneo-kazi\" inapaswa kuruhusiwa.</string>
+    <string name="perm_selfconf_yes">Ndiyo, imewashwa</string>
+    <string name="perm_selfconf_not_yet">Bado</string>
+    <string name="perm_selfconf_open_again">Fungua tena</string>
+    <string name="perm_said_on">Umesema imewashwa</string>
+    <string name="perm_please_check">Tafadhali angalia</string>
+    <string name="set_permissions">Ruhusa</string>
 </resources>

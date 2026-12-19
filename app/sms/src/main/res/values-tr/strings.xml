@@ -435,4 +435,22 @@
     <string name="lock_pin">Telefon PIN\'ini kullan</string>
     <string name="reopen_body">Uygulama kapandı. Kurmak için tekrar aç.</string>
     <string name="reopen_btn">Uygulamayı aç</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Arka planda sınırsız çalış</string>
+    <string name="perm_battery_why">Uygulama kapalıyken de kodlar ve hatırlatıcılar zamanında gelsin</string>
+    <string name="perm_battery_hint">Pil\'e, ardından Kısıtlamasız\'a dokun</string>
+    <string name="perm_autostart">Otomatik başlatma</string>
+    <string name="perm_autostart_why">Xiaomi, Redmi ve Poco telefonlarda uygulama yeniden başlatmadan sonra tekrar açılabilsin</string>
+    <string name="perm_shortcuts">Ana ekran kısayolları</string>
+    <string name="perm_shortcuts_why">Kodlar ve Finans kısayollarını ana ekrana ekleyebilirsin</string>
+    <string name="perm_selfconf_title">%1$s ayarını açtın mı?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi ve Poco telefonlar bu ayarı uygulamalara bildirmiyor, o yüzden lütfen sen onayla. Otomatik başlatma bölümünde Mecres SMS Organizer açık olmalı.</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi ve Poco telefonlar bu ayarı uygulamalara bildirmiyor, o yüzden lütfen sen onayla. Uygulamanın izinlerinde \"Masaüstü kısayolları oluştur\" izni verilmiş olmalı.</string>
+    <string name="perm_selfconf_yes">Evet, açık</string>
+    <string name="perm_selfconf_not_yet">Henüz değil</string>
+    <string name="perm_selfconf_open_again">Tekrar aç</string>
+    <string name="perm_said_on">Açık olduğunu söyledin</string>
+    <string name="perm_please_check">Kontrol et</string>
+    <string name="set_permissions">İzinler</string>
 </resources>

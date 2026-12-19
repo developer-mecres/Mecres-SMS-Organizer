@@ -435,4 +435,22 @@
     <string name="lock_pin">استفاده از پین گوشی</string>
     <string name="reopen_body">برنامه بسته شد. برای راه‌اندازی دوباره بازش کنید.</string>
     <string name="reopen_btn">باز کردن برنامه</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">اجرا در پس‌زمینه بدون محدودیت</string>
+    <string name="perm_battery_why">تا کدها و یادآورها حتی وقتی برنامه بسته است به‌موقع برسند</string>
+    <string name="perm_battery_hint">روی باتری بزنید، بعد روی بدون محدودیت</string>
+    <string name="perm_autostart">شروع خودکار</string>
+    <string name="perm_autostart_why">تا برنامه در گوشی‌های Xiaomi، Redmi و Poco بعد از راه‌اندازی دوباره، باز هم اجرا شود</string>
+    <string name="perm_shortcuts">میان‌برهای صفحه اصلی</string>
+    <string name="perm_shortcuts_why">تا بتوانید میان‌برهای کدها و امور مالی را به صفحه اصلی اضافه کنید</string>
+    <string name="perm_selfconf_title">«%1$s» را روشن کردید؟</string>
+    <string name="perm_selfconf_body_autostart">گوشی‌های Xiaomi، Redmi و Poco این تنظیم را به برنامه‌ها نمی‌گویند، پس لطفاً خودتان تأیید کنید. در شروع خودکار، Mecres SMS Organizer باید روشن باشد.</string>
+    <string name="perm_selfconf_body_shortcuts">گوشی‌های Xiaomi، Redmi و Poco این تنظیم را به برنامه‌ها نمی‌گویند، پس لطفاً خودتان تأیید کنید. در مجوزهای برنامه، «ایجاد میان‌بر روی دسکتاپ» باید مجاز باشد.</string>
+    <string name="perm_selfconf_yes">بله، روشن است</string>
+    <string name="perm_selfconf_not_yet">هنوز نه</string>
+    <string name="perm_selfconf_open_again">باز کردن دوباره</string>
+    <string name="perm_said_on">گفتید روشن است</string>
+    <string name="perm_please_check">لطفاً بررسی کنید</string>
+    <string name="set_permissions">مجوزها</string>
 </resources>

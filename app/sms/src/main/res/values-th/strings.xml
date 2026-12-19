@@ -434,4 +434,22 @@
     <string name="lock_pin">ใช้ PIN โทรศัพท์</string>
     <string name="reopen_body">ปิดแอปแล้ว เปิดอีกครั้งเพื่อตั้งค่า</string>
     <string name="reopen_btn">เปิดแอป</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">ทำงานเบื้องหลังได้ไม่จำกัด</string>
+    <string name="perm_battery_why">เพื่อให้ OTP และการเตือนมาตรงเวลาแม้ปิดแอปอยู่</string>
+    <string name="perm_battery_hint">แตะแบตเตอรี่ แล้วแตะไม่จำกัด</string>
+    <string name="perm_autostart">เริ่มอัตโนมัติ</string>
+    <string name="perm_autostart_why">เพื่อให้แอปทำงานอีกครั้งหลังรีสตาร์ทบนโทรศัพท์ Xiaomi, Redmi และ Poco</string>
+    <string name="perm_shortcuts">ทางลัดบนหน้าจอหลัก</string>
+    <string name="perm_shortcuts_why">เพื่อให้คุณเพิ่มทางลัด OTP และการเงินลงในหน้าจอหลักได้</string>
+    <string name="perm_selfconf_title">คุณเปิด %1$s แล้วหรือยัง</string>
+    <string name="perm_selfconf_body_autostart">โทรศัพท์ Xiaomi, Redmi และ Poco ไม่บอกแอปเรื่องการตั้งค่านี้ จึงต้องรบกวนยืนยันเอง ในเริ่มอัตโนมัติ ต้องเปิด Mecres SMS Organizer ไว้</string>
+    <string name="perm_selfconf_body_shortcuts">โทรศัพท์ Xiaomi, Redmi และ Poco ไม่บอกแอปเรื่องการตั้งค่านี้ จึงต้องรบกวนยืนยันเอง ในสิทธิ์ของแอป ต้องอนุญาต \"สร้างทางลัดบนเดสก์ท็อป\"</string>
+    <string name="perm_selfconf_yes">ใช่ เปิดแล้ว</string>
+    <string name="perm_selfconf_not_yet">ยัง</string>
+    <string name="perm_selfconf_open_again">เปิดอีกครั้ง</string>
+    <string name="perm_said_on">คุณบอกว่าเปิดแล้ว</string>
+    <string name="perm_please_check">โปรดตรวจสอบ</string>
+    <string name="set_permissions">สิทธิ์</string>
 </resources>

@@ -435,4 +435,22 @@
     <string name="lock_pin">Χρήση PIN τηλεφώνου</string>
     <string name="reopen_body">Η εφαρμογή έκλεισε. Ανοίξτε την ξανά για να τη ρυθμίσετε.</string>
     <string name="reopen_btn">Άνοιγμα εφαρμογής</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Λειτουργία στο παρασκήνιο χωρίς όρια</string>
+    <string name="perm_battery_why">Για να έρχονται έγκαιρα οι κωδικοί και οι υπενθυμίσεις, ακόμη κι όταν η εφαρμογή είναι κλειστή</string>
+    <string name="perm_battery_hint">Πατήστε Μπαταρία και μετά Χωρίς περιορισμούς</string>
+    <string name="perm_autostart">Αυτόματη εκκίνηση</string>
+    <string name="perm_autostart_why">Για να ξεκινά ξανά η εφαρμογή μετά από επανεκκίνηση σε τηλέφωνα Xiaomi, Redmi και Poco</string>
+    <string name="perm_shortcuts">Συντομεύσεις στην αρχική οθόνη</string>
+    <string name="perm_shortcuts_why">Για να προσθέτετε συντομεύσεις Κωδικών και Οικονομικών στην αρχική οθόνη</string>
+    <string name="perm_selfconf_title">Ενεργοποιήσατε την επιλογή «%1$s»;</string>
+    <string name="perm_selfconf_body_autostart">Τα τηλέφωνα Xiaomi, Redmi και Poco δεν ενημερώνουν τις εφαρμογές για αυτή τη ρύθμιση, οπότε επιβεβαιώστε το εσείς. Στην Αυτόματη εκκίνηση, το Mecres SMS Organizer πρέπει να είναι ενεργό.</string>
+    <string name="perm_selfconf_body_shortcuts">Τα τηλέφωνα Xiaomi, Redmi και Poco δεν ενημερώνουν τις εφαρμογές για αυτή τη ρύθμιση, οπότε επιβεβαιώστε το εσείς. Στις άδειες της εφαρμογής, η επιλογή «Δημιουργία συντομεύσεων στην επιφάνεια εργασίας» πρέπει να επιτρέπεται.</string>
+    <string name="perm_selfconf_yes">Ναι, είναι ενεργό</string>
+    <string name="perm_selfconf_not_yet">Όχι ακόμη</string>
+    <string name="perm_selfconf_open_again">Άνοιγμα ξανά</string>
+    <string name="perm_said_on">Είπατε ότι είναι ενεργό</string>
+    <string name="perm_please_check">Ελέγξτε</string>
+    <string name="set_permissions">Άδειες</string>
 </resources>

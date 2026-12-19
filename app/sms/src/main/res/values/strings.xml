@@ -481,4 +481,31 @@
     <string name="lock_pin">Use phone PIN</string>
     <string name="reopen_body">The app closed. Open it again to set it up.</string>
     <string name="reopen_btn">Open the app</string>
+
+    <!-- sms_onboarding_background -->
+    <!-- Optional permission row (onboarding and Settings > Permissions). -->
+    <string name="perm_battery">Run in background without limits</string>
+    <string name="perm_battery_why">Keeps OTPs and reminders on time when the app is closed</string>
+    <!-- Hint shown when App info opens. "Battery" and "Unrestricted" are Android Settings labels: use the words the phone shows in this language. -->
+    <string name="perm_battery_hint">Tap Battery, then Unrestricted</string>
+    <!-- Xiaomi, Redmi and Poco only. "Autostart" is the MIUI/HyperOS setting name: use the word the phone shows. -->
+    <string name="perm_autostart">Autostart</string>
+    <string name="perm_autostart_why">Lets the app start again after a restart on Xiaomi, Redmi and Poco phones</string>
+    <string name="perm_shortcuts">Home screen shortcuts</string>
+    <string name="perm_shortcuts_why">Lets you add OTP and Finance shortcuts to your home screen</string>
+    <!-- Dialog title. %1$s = setting name, such as Autostart or Home screen shortcuts -->
+    <string name="perm_selfconf_title">Did you turn on %1$s?</string>
+    <!-- Mecres SMS Organizer is a brand name, never translate. -->
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi and Poco phones don\'t tell apps this setting, so please confirm. In Autostart, Mecres SMS Organizer should be switched on.</string>
+    <!-- "Create desktop shortcuts" is the MIUI/HyperOS permission name: use the words the phone shows. -->
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi and Poco phones don\'t tell apps this setting, so please confirm. In the app\'s permissions, \"Create desktop shortcuts\" should be allowed.</string>
+    <string name="perm_selfconf_yes">Yes, it\'s on</string>
+    <string name="perm_selfconf_not_yet">Not yet</string>
+    <string name="perm_selfconf_open_again">Open again</string>
+    <!-- Row status after the user confirmed a setting the app cannot read. -->
+    <string name="perm_said_on">You said it\'s on</string>
+    <!-- Row status while the app cannot read the setting. -->
+    <string name="perm_please_check">Please check</string>
+    <!-- Settings section title -->
+    <string name="set_permissions">Permissions</string>
 </resources>

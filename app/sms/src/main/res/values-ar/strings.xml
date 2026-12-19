@@ -439,4 +439,22 @@
     <string name="lock_pin">استخدام رمز PIN للهاتف</string>
     <string name="reopen_body">أُغلق التطبيق. افتحه مرة أخرى لإعداده.</string>
     <string name="reopen_btn">فتح التطبيق</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">التشغيل في الخلفية بلا قيود</string>
+    <string name="perm_battery_why">تصل الرموز والتذكيرات في وقتها حتى عندما يكون التطبيق مغلقًا</string>
+    <string name="perm_battery_hint">اضغط على البطارية، ثم غير مقيَّد</string>
+    <string name="perm_autostart">التشغيل التلقائي</string>
+    <string name="perm_autostart_why">يسمح للتطبيق بالعمل من جديد بعد إعادة التشغيل في هواتف Xiaomi وRedmi وPoco</string>
+    <string name="perm_shortcuts">اختصارات الشاشة الرئيسية</string>
+    <string name="perm_shortcuts_why">يتيح لك إضافة اختصارات الرموز والمالية إلى الشاشة الرئيسية</string>
+    <string name="perm_selfconf_title">هل شغّلت «%1$s»؟</string>
+    <string name="perm_selfconf_body_autostart">هواتف Xiaomi وRedmi وPoco لا تُخبر التطبيقات بهذا الإعداد، لذا يُرجى التأكيد بنفسك. في التشغيل التلقائي، يجب أن يكون Mecres SMS Organizer مفعّلًا.</string>
+    <string name="perm_selfconf_body_shortcuts">هواتف Xiaomi وRedmi وPoco لا تُخبر التطبيقات بهذا الإعداد، لذا يُرجى التأكيد بنفسك. في أذونات التطبيق، يجب السماح بـ«إنشاء اختصارات على سطح المكتب».</string>
+    <string name="perm_selfconf_yes">نعم، مفعّل</string>
+    <string name="perm_selfconf_not_yet">ليس بعد</string>
+    <string name="perm_selfconf_open_again">افتحه مرة أخرى</string>
+    <string name="perm_said_on">أكّدتَ أنه مفعّل</string>
+    <string name="perm_please_check">يُرجى التحقق</string>
+    <string name="set_permissions">الأذونات</string>
 </resources>

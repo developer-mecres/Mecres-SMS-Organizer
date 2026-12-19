@@ -434,4 +434,22 @@
     <string name="lock_pin">Pakai PIN ponsel</string>
     <string name="reopen_body">Aplikasi ditutup. Buka lagi untuk menyiapkan.</string>
     <string name="reopen_btn">Buka aplikasi</string>
+
+    <!-- sms_onboarding_background -->
+    <string name="perm_battery">Jalankan di latar belakang tanpa batas</string>
+    <string name="perm_battery_why">Agar OTP dan pengingat tetap tepat waktu meski aplikasi ditutup</string>
+    <string name="perm_battery_hint">Ketuk Baterai, lalu Tidak dibatasi</string>
+    <string name="perm_autostart">Mulai otomatis</string>
+    <string name="perm_autostart_why">Agar aplikasi bisa jalan lagi setelah ponsel Xiaomi, Redmi, dan Poco dinyalakan ulang</string>
+    <string name="perm_shortcuts">Pintasan layar utama</string>
+    <string name="perm_shortcuts_why">Agar kamu bisa menambahkan pintasan OTP dan Keuangan ke layar utama</string>
+    <string name="perm_selfconf_title">Sudah mengaktifkan %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Ponsel Xiaomi, Redmi, dan Poco tidak memberi tahu aplikasi soal setelan ini, jadi tolong pastikan sendiri. Di Mulai otomatis, Mecres SMS Organizer harus aktif.</string>
+    <string name="perm_selfconf_body_shortcuts">Ponsel Xiaomi, Redmi, dan Poco tidak memberi tahu aplikasi soal setelan ini, jadi tolong pastikan sendiri. Di izin aplikasi, \"Buat pintasan desktop\" harus diizinkan.</string>
+    <string name="perm_selfconf_yes">Ya, sudah aktif</string>
+    <string name="perm_selfconf_not_yet">Belum</string>
+    <string name="perm_selfconf_open_again">Buka lagi</string>
+    <string name="perm_said_on">Menurutmu sudah aktif</string>
+    <string name="perm_please_check">Tolong cek</string>
+    <string name="set_permissions">Izin</string>
 </resources>
