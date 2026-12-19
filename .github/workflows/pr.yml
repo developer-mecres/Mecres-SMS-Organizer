@@ -54,6 +54,11 @@ jobs:
       - name: Android unit, Robolectric and Compose tests (incl. the rendering matrix) + debug build
         # roborazzi.test.record writes the screenshots of every rendering check so they can be looked at.
         run: ./gradlew --continue testDebugUnitTest assembleDebug -Proborazzi.test.record=true
+      - name: List the app's test classes and counts
+        if: always()
+        run: |
+          for f in app/sms/build/test-results/testDebugUnitTest/*.xml; do grep -o '<testsuite name="[^"]*" tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f"; done || true
+          ls app/sms/build/test-results/testDebugUnitTest/ || true
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
