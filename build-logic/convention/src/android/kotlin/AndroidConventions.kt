@@ -40,11 +40,14 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("com.android.application")
         pluginManager.apply("mecres.versioning")
+        // Read on the project: inside configure {} "extensions" is the Android extension's own container.
+        val versionName = project.extensions.extraProperties["mecresVersionName"] as String
+        val versionCode = project.extensions.extraProperties["mecresVersionCode"] as Int
         extensions.configure<ApplicationExtension> {
             configureAndroidCommon(this)
             defaultConfig.targetSdk = Sdk.TARGET
-            defaultConfig.versionName = extensions.extraProperties["mecresVersionName"] as String
-            defaultConfig.versionCode = extensions.extraProperties["mecresVersionCode"] as Int
+            defaultConfig.versionName = versionName
+            defaultConfig.versionCode = versionCode
             buildTypes.getByName("release") {
                 isMinifyEnabled = true
                 isShrinkResources = true
