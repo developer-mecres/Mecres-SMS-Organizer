@@ -24,6 +24,18 @@ internal fun Project.configureAndroidCommon(ext: CommonExtension) {
     ext.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
     ext.compileOptions.targetCompatibility = JavaVersion.VERSION_17
     ext.testOptions.unitTests.isIncludeAndroidResources = true
+    // Print a one-line total per test task, so CI logs show that tests ran and how many (review 2026-12-19).
+    tasks.withType(org.gradle.api.tasks.testing.Test::class.java).configureEach {
+        val taskPath = path
+        addTestListener(object : org.gradle.api.tasks.testing.TestListener {
+            override fun beforeSuite(suite: org.gradle.api.tasks.testing.TestDescriptor) {}
+            override fun beforeTest(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor) {}
+            override fun afterTest(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {}
+            override fun afterSuite(suite: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult) {
+                if (suite.parent == null) println("TEST SUMMARY $taskPath: ${result.testCount} tests, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped")
+            }
+        })
+    }
     val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
     dependencies {
         add("testImplementation", libs.findLibrary("junit4").get())

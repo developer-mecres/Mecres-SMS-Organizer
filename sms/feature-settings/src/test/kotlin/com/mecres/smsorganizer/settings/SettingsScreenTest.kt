@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.mecres.smsorganizer.model.AppSettings
 import org.junit.Rule
 import org.junit.Test
@@ -49,23 +50,23 @@ class SettingsReviewTest {
 
     @Test fun fixedSimShowsItsSlot() {
         show(AppSettings(defaultSim = com.mecres.smsorganizer.model.DefaultSim.Fixed(7)), simSlots = mapOf(7 to 1))
-        compose.onNodeWithTag("settings_default_sim_value").assertTextEquals("set_sim_n:2")
+        compose.onNodeWithTag("settings_default_sim_value", useUnmergedTree = true).assertTextEquals("set_sim_n:2")
     }
 
     @Test fun removedFixedSimShowsAskEveryTime() {
         show(AppSettings(defaultSim = com.mecres.smsorganizer.model.DefaultSim.Fixed(7)), simSlots = emptyMap())
-        compose.onNodeWithTag("settings_default_sim_value").assertTextEquals("set_sim_ask")
+        compose.onNodeWithTag("settings_default_sim_value", useUnmergedTree = true).assertTextEquals("set_sim_ask")
     }
 
     @Test fun chosenLanguageShowsItsOwnName() {
         show(AppSettings(languageTag = "hi"))
-        compose.onNodeWithTag("settings_language_value").assertTextEquals("हिन्दी")
+        compose.onNodeWithTag("settings_language_value", useUnmergedTree = true).assertTextEquals("हिन्दी")
     }
 
     @Test fun tappingTheWholeRowTogglesTheSwitch() {
         var changed: AppSettings? = null
         show(AppSettings(appLock = false), onChange = { changed = it })
-        compose.onNodeWithTag("settings_app_lock").performClick()
+        compose.onNodeWithTag("settings_app_lock").performScrollTo().performClick()
         com.google.common.truth.Truth.assertThat(changed?.appLock).isTrue()
     }
 }
