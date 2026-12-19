@@ -1,6 +1,8 @@
 package com.mecres.core.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -38,7 +40,7 @@ fun AdaptiveScaffold(
             NavigationBar(Modifier.testTag("nav_bottom")) {
                 destinations.forEach { d -> NavigationBarItem(selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }
             }
-        }) { _ -> content(layout.panes) }
+        }) { padding -> Box(Modifier.padding(padding)) { content(layout.panes) } }
         NavigationKind.RAIL -> Row(Modifier.fillMaxSize()) {
             NavigationRail(Modifier.testTag("nav_rail")) {
                 destinations.forEach { d -> NavigationRailItem(selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }

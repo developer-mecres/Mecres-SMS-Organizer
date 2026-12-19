@@ -54,4 +54,4 @@ jobs:
       - name: Android unit, Robolectric and Compose tests + debug build
         run: ./gradlew --continue testDebugUnitTest assembleDebug
       - name: Lint (MissingTranslation, HardcodedText, RtlHardcoded as errors)
-        run: ./gradlew lintDebug
+        run: ./gradlew --continue lintDebug
