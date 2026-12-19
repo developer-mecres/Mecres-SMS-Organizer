@@ -17,7 +17,9 @@ class IngestPolicyTest {
     }
 
     @Test fun deltaSyncStartsAfterTheHighestKnownId() {
-        assertThat(DeltaSync.selection(lastMaxId = 120)).isEqualTo("_id > ?" to arrayOf("120"))
+        val (where, args) = DeltaSync.selection(lastMaxId = 120)
+        assertThat(where).isEqualTo("_id > ?")
+        assertThat(args).asList().containsExactly("120") // arrays compare by identity inside a Pair
     }
 
     @Test fun simChoiceAsksOnlyWhenSettingIsAskAndTwoSimsExist() {

@@ -30,5 +30,5 @@ fun HelpAndSupportScreen(versionName: String, onContactSupport: () -> Unit, onSe
 /** Body of the Contact support email: app, version, Android version and phone model; nothing else. */
 object SupportEmail {
     fun body(appName: String, versionName: String, androidRelease: String, model: String): String =
-        "\n\n---\nApp: $appName\nVersion: $versionName\nAndroid: $androidRelease\nPhone: $model\n"
+        "\n\nApp: $appName\nVersion: $versionName\nAndroid: $androidRelease\nPhone: $model\n"
 }

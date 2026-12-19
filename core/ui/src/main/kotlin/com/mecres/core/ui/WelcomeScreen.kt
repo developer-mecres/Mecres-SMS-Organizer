@@ -2,6 +2,7 @@ package com.mecres.core.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -36,27 +37,32 @@ fun WelcomeScreen(
     modifier: Modifier = Modifier,
     logo: @Composable () -> Unit = {},
 ) {
-    Column(
-        modifier.verticalScroll(rememberScrollState()).padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        AssistChip(onClick = onLanguage, label = { Text(str("common_change_language")) },
-            leadingIcon = { Icon(Icons.Filled.Language, contentDescription = null) }, modifier = Modifier.align(Alignment.End).testTag("language_pill"))
-        logo()
-        Text(appName, style = MaterialTheme.typography.headlineMedium)
-        Text(tagline, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        AssistChip(onClick = {}, label = { Text(str("common_ad_free_badge")) })
-        cards.forEachIndexed { i, c ->
-            Card(Modifier.fillMaxWidth().testTag("welcome_card_$i")) {
-                Column(Modifier.padding(16.dp)) {
-                    Text(c.title, style = MaterialTheme.typography.titleMedium)
-                    Text(c.body, style = MaterialTheme.typography.bodyMedium)
+    // The cards scroll; the privacy link and Get started stay pinned at the bottom so they are always reachable.
+    Column(modifier.fillMaxSize()) {
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            AssistChip(onClick = onLanguage, label = { Text(str("common_change_language")) },
+                leadingIcon = { Icon(Icons.Filled.Language, contentDescription = null) }, modifier = Modifier.align(Alignment.End).testTag("language_pill"))
+            logo()
+            Text(appName, style = MaterialTheme.typography.headlineMedium)
+            Text(tagline, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            AssistChip(onClick = {}, label = { Text(str("common_ad_free_badge")) })
+            cards.forEachIndexed { i, c ->
+                Card(Modifier.fillMaxWidth().testTag("welcome_card_$i")) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(c.title, style = MaterialTheme.typography.titleMedium)
+                        Text(c.body, style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
+            Text(adFreeNote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Text(adFreeNote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        TextButton(onClick = onPrivacyPolicy, modifier = Modifier.testTag("privacy_link")) { Text(str("common_privacy_policy")) }
-        Button(onClick = onGetStarted, modifier = Modifier.fillMaxWidth().testTag("get_started")) { Text(str("common_get_started")) }
+        Column(Modifier.fillMaxWidth().padding(20.dp, 0.dp, 20.dp, 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            TextButton(onClick = onPrivacyPolicy, modifier = Modifier.testTag("privacy_link")) { Text(str("common_privacy_policy")) }
+            Button(onClick = onGetStarted, modifier = Modifier.fillMaxWidth().testTag("get_started")) { Text(str("common_get_started")) }
+        }
     }
 }
