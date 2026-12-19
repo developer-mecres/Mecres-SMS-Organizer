@@ -1,0 +1,174 @@
+{
+ "country": "GB",
+ "version": 1,
+ "currency": "GBP",
+ "rules": [
+  {
+   "id": "gb.faster.sent",
+   "kind": "FASTER_PAYMENT",
+   "type": "DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\byou sent £(?<amount>[\\d,]+(?:\\.\\d{2})?) to (?<merchant>.+?) by faster payment",
+   "examples": [
+    {
+     "text": "You sent £25.00 to Alex Brown by Faster Payment.",
+     "expect": {
+      "amount": "25.00",
+      "merchant": "Alex Brown"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gb.faster.received",
+   "kind": "FASTER_PAYMENT",
+   "type": "CREDIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\byou(?:'ve| have)? received £(?<amount>[\\d,]+(?:\\.\\d{2})?) by faster payment(?: into account ending (?<last4>\\d{4}))?",
+   "examples": [
+    {
+     "text": "Barclays: You've received £1,850.00 by Faster Payment into account ending 4410.",
+     "expect": {
+      "amount": "1850.00",
+      "account_last4": "4410"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gb.direct.debit",
+   "kind": "DIRECT_DEBIT",
+   "type": "DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bdirect debit of £(?<amount>[\\d,]+(?:\\.\\d{2})?) to (?<merchant>.+?) will be taken from account ending (?<last4>\\d{4})",
+   "examples": [
+    {
+     "text": "HSBC: A Direct Debit of £42.50 to OCTOPUS ENERGY will be taken from account ending 7781 on 02/01/2027.",
+     "expect": {
+      "amount": "42.50",
+      "merchant": "OCTOPUS ENERGY",
+      "account_last4": "7781"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gb.card.spend",
+   "kind": "CARD_SPEND",
+   "type": "CARD_SPEND",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bcard ending (?<last4>\\d{4}) used for £(?<amount>[\\d,]+(?:\\.\\d{2})?) at (?<merchant>[^.]+)",
+   "examples": [
+    {
+     "text": "NatWest: Card ending 9921 used for £12.99 at TESCO STORES.",
+     "expect": {
+      "amount": "12.99",
+      "account_last4": "9921",
+      "merchant": "TESCO STORES"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gb.balance",
+   "kind": "BALANCE",
+   "type": "BALANCE",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bbalance for account ending (?<last4>\\d{4}) is £(?<amount>[\\d,]+(?:\\.\\d{2})?)",
+   "examples": [
+    {
+     "text": "Lloyds: Your balance for account ending 3301 is £2,304.18.",
+     "expect": {
+      "amount": "2304.18",
+      "account_last4": "3301"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gb.bill.due",
+   "kind": "BILL_DUE",
+   "type": "BILL_DUE",
+   "category": "SERVICES",
+   "pattern": "(?i)\\bbill of £(?<amount>[\\d,]+(?:\\.\\d{2})?) will be collected on (?<due>\\d{2}/\\d{2}/\\d{4})",
+   "examples": [
+    {
+     "text": "EE: Your bill of £34.00 will be collected on 05/01/2027.",
+     "expect": {
+      "amount": "34.00",
+      "due_date": "2027-01-05"
+     }
+    }
+   ],
+   "dateFormats": [
+    "dd/MM/yyyy"
+   ]
+  },
+  {
+   "id": "gb.booking.flight",
+   "kind": "BOOKING_FLIGHT",
+   "type": "BOOKING_FLIGHT",
+   "category": "SERVICES",
+   "pattern": "(?i)\\bbooking reference (?<pnr>[a-z0-9]{6}) confirmed\\b.*?\\bon (?<travel>\\d{1,2} [a-z]{3} \\d{4})",
+   "examples": [
+    {
+     "text": "British Airways: Booking reference XY12ZQ confirmed, BA0117 LHR-JFK on 14 Jan 2027.",
+     "expect": {
+      "pnr": "XY12ZQ",
+      "travel_date": "2027-01-14"
+     }
+    }
+   ],
+   "dateFormats": [
+    "d MMM yyyy"
+   ]
+  },
+  {
+   "id": "gb.delivery",
+   "kind": "DELIVERY",
+   "type": "DELIVERY",
+   "category": "SERVICES",
+   "pattern": "(?i)\\b(?:parcel|package|order|shipment)\\b.*?\\b(?:out for delivery|delivered|dispatched)\\b",
+   "examples": [
+    {
+     "text": "Royal Mail: Your parcel AB123456789GB will be delivered today between 10:00 and 12:00.",
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "gb.government",
+   "kind": "GOVERNMENT",
+   "type": "GOVERNMENT",
+   "category": "GOVERNMENT",
+   "pattern": "(?i)\\b(?:hmrc|dvla|gov\\.uk|nhs|council tax)\\b",
+   "examples": [
+    {
+     "text": "HMRC: Your Self Assessment tax return has been received.",
+     "expect": {}
+    },
+    {
+     "text": "DVLA: Your vehicle tax reminder for AB12 CDE.",
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "gb.promotion",
+   "kind": "PROMOTION",
+   "type": "PROMOTION",
+   "category": "PROMOTIONS",
+   "pattern": "(?i)(?:\\b\\d+% off\\b|\\b\\d+ for \\d+\\b|\\bshop now\\b|\\bsale\\b|\\btext stop\\b|\\breply stop\\b|\\bopt out\\b|\\bfree delivery\\b|\\bt&cs? apply\\b|\\bunsubscribe\\b)",
+   "examples": [
+    {
+     "text": "Treat yourself: 3 for 2 on gifts this week. Shop now. Text STOP to opt out",
+     "expect": {}
+    },
+    {
+     "text": "Free delivery on your next order this weekend! Use code FREEDEL. T&Cs apply",
+     "expect": {}
+    }
+   ]
+  }
+ ]
+}

@@ -15,12 +15,13 @@ class HelpAndSupportScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun showsContactFeedbackDividerVersionAndCopyright() {
-        compose.setContent { HelpAndSupportScreen(versionName = "2026.12.19", onContactSupport = {}, onSendFeedback = {}) }
+        compose.setContent { HelpAndSupportScreen(versionName = "2026.12.19", onContactSupport = {}, onSendFeedback = {}, copyrightYear = 2026) }
         compose.onNodeWithTag("contact_support").assertExists()
         compose.onNodeWithTag("send_feedback").assertExists()
         compose.onNodeWithTag("divider").assertExists()
         compose.onNodeWithText("Version 2026.12.19").assertExists()
-        compose.onNodeWithText("© Mecres").assertExists()
+        // Approved wording from the supplied strings: "© %1$s Mecres".
+        compose.onNodeWithText("© 2026 Mecres").assertExists()
     }
 
     @Test fun buttonsCallBack() {

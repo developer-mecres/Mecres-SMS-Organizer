@@ -12,7 +12,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
 /** Plain Kotlin module (no Android). Domain logic lives in these so tests run anywhere. */
 class JvmLibraryConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.jvm")
         val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
         extensions.configure<JavaPluginExtension> {

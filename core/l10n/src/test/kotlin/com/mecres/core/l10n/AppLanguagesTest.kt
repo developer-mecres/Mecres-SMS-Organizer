@@ -28,14 +28,15 @@ class AppLanguagesTest {
         assertThat(AppLanguages.byTag("ja")!!.nativeName).isEqualTo("日本語")
     }
 
-    @Test fun resourceQualifiersUseBcp47Form() {
+    /** Folder names of the supplied translations (D-008: legacy iw/in, as the translation README explains). */
+    @Test fun resourceQualifiersMatchTheSuppliedFolders() {
         assertThat(AppLanguages.byTag("en")!!.resourceQualifier).isEqualTo("") // default values/
         assertThat(AppLanguages.byTag("zh-Hans")!!.resourceQualifier).isEqualTo("b+zh+Hans")
         assertThat(AppLanguages.byTag("zh-Hant")!!.resourceQualifier).isEqualTo("b+zh+Hant")
-        assertThat(AppLanguages.byTag("pt-BR")!!.resourceQualifier).isEqualTo("b+pt+BR")
-        assertThat(AppLanguages.byTag("fil")!!.resourceQualifier).isEqualTo("b+fil")
-        assertThat(AppLanguages.byTag("he")!!.resourceQualifier).isEqualTo("b+he")
-        assertThat(AppLanguages.byTag("id")!!.resourceQualifier).isEqualTo("b+id")
+        assertThat(AppLanguages.byTag("pt-BR")!!.resourceQualifier).isEqualTo("pt-rBR")
+        assertThat(AppLanguages.byTag("fil")!!.resourceQualifier).isEqualTo("fil")
+        assertThat(AppLanguages.byTag("he")!!.resourceQualifier).isEqualTo("iw")
+        assertThat(AppLanguages.byTag("id")!!.resourceQualifier).isEqualTo("in")
         assertThat(AppLanguages.byTag("hi")!!.resourceQualifier).isEqualTo("hi")
     }
 
@@ -59,5 +60,13 @@ class AppLanguagesTest {
             .first { File(it, "settings.gradle.kts").exists() && File(it, "app").exists() }
         val committed = File(root, "app/sms/src/main/res/xml/locales_config.xml").readText()
         assertThat(committed.trim()).isEqualTo(AppLanguages.localesConfigXml().trim())
+    }
+
+    @Test fun everyNonEnglishLanguageHasItsTranslationFolder() {
+        val root = generateSequence(File("").absoluteFile) { it.parentFile }
+            .first { File(it, "settings.gradle.kts").exists() && File(it, "app").exists() }
+        for (l in AppLanguages.all.filter { it.tag != "en" }) {
+            assertThat(File(root, "app/sms/src/main/res/values-${l.resourceQualifier}/strings.xml").exists()).isTrue()
+        }
     }
 }

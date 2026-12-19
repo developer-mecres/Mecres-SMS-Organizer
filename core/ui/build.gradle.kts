@@ -8,4 +8,5 @@ dependencies {
     api(project(":core:common"))
     implementation(project(":core:l10n"))
     implementation(libs.androidx.compose.material3.adaptive)
+    implementation(libs.androidx.compose.material.icons)
 }

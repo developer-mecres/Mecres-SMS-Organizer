@@ -1,0 +1,33 @@
+# Decisions and build-time checks
+
+The architecture is in the handoff document (Claude Doc "Mecres SMS Organizer: architecture and handoff").
+This file records choices made while building, and the results of **CHECK AT BUILD** items.
+
+| # | Decision | Why |
+|---|---|---|
+| D-001 | All domain logic lives in plain Kotlin (JVM) modules: `core:common`, `core:l10n`, `core:telemetry`, `core:config`, `sms:model`, `sms:parse`, `sms:otp`, `sms:scam`, `sms:finance`, `sms:reminders`, `sms:household`, `sms:backup`. Android modules hold platform code and UI only. `./gradlew -Pmecres.jvmOnly=true jvmTests` builds and tests the JVM modules without the Android SDK. | Most of the suite runs in seconds anywhere, including machines without the Android SDK. Android pieces of `sms/otp` (overlay service), `sms/send`, `sms/mms` go into `sms:telephony` or their own Android modules when built. |
+| D-002 | Library versions in `gradle/libs.versions.toml` come from a current public Android reference project (AGP 9.3.2, Compose BOM 2025.09.01, Room 2.8.3, Hilt 2.59). **CHECK AT BUILD**: bump to the latest stable. | The machine that wrote this PR could not reach Google's Maven to look them up. |
+| D-003 | `applicationId = com.mecres.smsorganizer` is **provisional**. | Arif has not decided; it can never change after the first Play upload. Match Mecres Battery Doctor's package root. |
+| D-004 | Chip categories: Personal, Transactions, Promotions, OTP, Services, Government (+ Unknown internally). Bills, bookings and deliveries are Services; Starred, Groups and Scam are flags, not categories. The classifier's labels map onto these. | One category per message keeps chips and the learn-once question simple. |
+| D-005 | Extraction schema adds `limit_remaining` (card texts: "Avl Limit"). | Needed for "total remaining credit" in Finance Overview. |
+| D-006 | Compact density keeps 48 dp minimum touch targets (mockup `--tap` is 44 px). | Android accessibility checks fail under 48 dp (handoff S6.2). |
+| D-007 | Argon2id via BouncyCastle (`bcprov-jdk18on`) instead of lazysodium-android. **CHECK AT BUILD**: parameters (default 64 MiB, 3 passes) take about 1 s on a low-end phone. | Pure Java, same code on phone and in JVM tests. |
+| D-008 | Translation folders follow the supplied files: `values-iw` (Hebrew), `values-in` (Indonesian), `values-fil`, `values-pt-rBR`, `values-b+zh+Hans/Hant`. `locales_config.xml` uses modern tags (`he`, `id`). | The translator's README: Android resolves the legacy codes most reliably. Handoff S5 said BCP-47 folders; `AppLanguagesTest` was updated to the supplied names. **CHECK AT BUILD** on API 29 to 36 devices. |
+| D-009 | Library modules ask for text by the supplied key names (`str("perm_finish")`); the app resolves them from its resources (`ResourceStrings`). `res/raw/keep.xml` keeps strings from shrinking. `StringFilesTest.everyKeyUsedInCodeExists` checks every key exists. | The supplied translations are one res folder per app; library modules cannot see the app's `R`. |
+| D-010 | Household join: the QR's pairing secret derives a join token; the Worker stores only SHA-256 of it and lets one partner join within 10 minutes. Phone A verifies phone B's HMAC end to end. Play Integrity verification on the Worker is **deny by default** until the Google service account is set (`PLAY_INTEGRITY_MODE`). | The Worker must not hold the pairing secret; an unconfigured Worker must not accept registrations. |
+| D-011 | The golden corpus in `sms/parse/src/test/resources/corpus/` is **synthetic** (written for this scaffold, no real messages). The release gate only means something once scrubbed real samples replace it (handoff 13). | No real samples were available. |
+| D-012 | Tests changed after the tests-first commit, each to match supplied material: Help and support copyright is "© 2026 Mecres" (supplied wording `© %1$s Mecres`); folder qualifiers (D-008); `StringFilesTest` now checks every module, not one file. | Supplied strings arrived after the tests were written. |
+| D-013 | Kotlin 2.4.21 (the reference project used 2.3.0). | Gradle 9.7.1's `kotlin-dsl` already brings Kotlin 2.4. |
+| D-014 | SMS app quiet hours: left out. | Not decided by Arif. |
+
+## Open questions for Arif
+
+- **Package ID** (D-003).
+- **Support email address** for Contact support (handoff S8).
+- **Licence**: the repository was created with GPL-3.0. GPL lets anyone who gets the app ask for the source and redistribute it. If Mecres wants to keep the code private, change the licence before the first release.
+- **New message button**: three mockups to approve before it is built (handoff M1). The Messages screen deliberately has no button yet.
+- **Theme names** "Midnight Plum" and "Lavender Day" are translated as names in the supplied files; keep or switch to English.
+
+## CHECK AT BUILD results
+
+None measured yet (no Android SDK on the machine that wrote this PR). Record each result here with the date.

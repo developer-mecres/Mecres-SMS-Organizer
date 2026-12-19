@@ -1,0 +1,53 @@
+package com.mecres.smsorganizer
+
+import android.content.Context
+import com.mecres.core.telemetry.ConsentChoice
+import com.mecres.core.telemetry.ConsentRegion
+import com.mecres.core.telemetry.PiiScrubber
+import com.mecres.core.telemetry.TelemetryGate
+import io.sentry.android.core.SentryAndroid
+
+/**
+ * Sentry + PostHog behind TelemetryGate (handoff S9). Nothing starts before consent is known; the switch off closes both.
+ * CHECK AT BUILD: Sentry DSN and PostHog key (public by design), PostHog EU host, "Discard client IP data" on.
+ */
+object TelemetryInit {
+    private const val PREFS = "telemetry"
+
+    fun gate(context: Context): TelemetryGate {
+        val tm = context.getSystemService(android.telephony.TelephonyManager::class.java)
+        val region = ConsentRegion.resolve(tm?.simCountryIso, context.resources.configuration.locales[0].country)
+        val choice = ConsentChoice.valueOf(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("choice", ConsentChoice.NOT_ASKED.name)!!)
+        return TelemetryGate(region, choice)
+    }
+
+    fun setChoice(context: Context, choice: ConsentChoice) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("choice", choice.name).apply()
+        applyCurrentConsent(context)
+    }
+
+    fun applyCurrentConsent(context: Context) {
+        if (!gate(context).canSend) { io.sentry.Sentry.close(); return }
+        if (BuildConfig.SENTRY_DSN.isBlank()) return
+        SentryAndroid.init(context) { o ->
+            o.dsn = BuildConfig.SENTRY_DSN
+            o.isSendDefaultPii = false
+            o.isAttachScreenshot = false
+            o.isAttachViewHierarchy = false
+            o.tracesSampleRate = 0.1
+            o.setBeforeSend { event, _ ->
+                event.message?.let { m -> m.formatted = m.formatted?.let(PiiScrubber::scrub); m.message = m.message?.let(PiiScrubber::scrub) }
+                event.exceptions?.forEach { ex -> ex.value = ex.value?.let(PiiScrubber::scrub) }
+                event
+            }
+            o.setBeforeBreadcrumb { b, _ ->
+                b.message = b.message?.let(PiiScrubber::scrub)
+                val kept = PiiScrubber.scrubData(b.data.mapValues { it.value.toString() })
+                b.data.clear(); b.data.putAll(kept)
+                b
+            }
+        }
+        // TODO(M0): PostHog init here with personProfiles = identified_only, no identify(), no autocapture of text,
+        // and only TelemetryEvents.build(...) events. CHECK AT BUILD: posthog-android API version.
+    }
+}

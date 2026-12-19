@@ -11,7 +11,7 @@ import java.time.ZoneOffset
  * Exposes `mecresVersionName` and `mecresVersionCode` as extra properties for the app module.
  */
 class VersioningConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         val file = rootProject.file("version.properties")
         val today = LocalDate.now(ZoneOffset.UTC)
         val state = VersionState.parse(if (file.exists()) file.readText() else "") ?: VersionState(today, 1)

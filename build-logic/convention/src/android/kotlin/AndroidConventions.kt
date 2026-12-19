@@ -37,7 +37,7 @@ internal fun Project.configureAndroidCommon(ext: CommonExtension) {
 }
 
 class AndroidApplicationConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("com.android.application")
         pluginManager.apply("mecres.versioning")
         extensions.configure<ApplicationExtension> {
@@ -56,14 +56,14 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
 }
 
 class AndroidLibraryConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("com.android.library")
         extensions.configure<LibraryExtension> { configureAndroidCommon(this) }
     }
 }
 
 class AndroidComposeConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
         val ext = extensions.getByType(CommonExtension::class.java)
@@ -84,7 +84,7 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
 }
 
 class HiltConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("com.google.devtools.ksp")
         pluginManager.apply("com.google.dagger.hilt.android")
         val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")

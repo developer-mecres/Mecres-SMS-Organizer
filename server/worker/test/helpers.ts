@@ -56,4 +56,4 @@ export async function register(t: ReturnType<typeof setup>, dev: Device) {
   return res;
 }
 
-export async function sha256hex(s: Uint8Array) { return hex(await c.subtle.digest('SHA-256', s)); }
+export async function sha256hex(s: Uint8Array<ArrayBuffer>) { return hex(await c.subtle.digest('SHA-256', s)); }

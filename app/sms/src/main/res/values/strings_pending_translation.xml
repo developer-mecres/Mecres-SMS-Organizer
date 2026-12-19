@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English strings that are NOT in the supplied translation files yet (the optional background rows were added to
+  the mockup after the strings were collected). Wording copied from the approved mockup. Do not machine-translate:
+  send these keys back to the translator, then move them into strings.xml and every values-*/strings.xml.
+  Until then every language shows English for these rows. Tracked in docs/translations-todo.md.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="perm_battery">Run in background without limits</string>
+    <string name="perm_battery_why">Keeps OTPs and reminders on time when the app is closed</string>
+    <string name="perm_battery_hint">Tap Battery, then Unrestricted</string>
+    <string name="perm_autostart">Autostart</string>
+    <string name="perm_autostart_why">Lets the app start again after a restart on Xiaomi, Redmi and Poco phones</string>
+    <string name="perm_shortcuts">Home screen shortcuts</string>
+    <string name="perm_shortcuts_why">Lets you add OTP and Finance shortcuts to your home screen</string>
+    <string name="perm_selfconf_title">Did you turn on %1$s?</string>
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi and Poco phones don\'t tell apps this setting, so please confirm. In Autostart, Mecres SMS Organizer should be switched on.</string>
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi and Poco phones don\'t tell apps this setting, so please confirm. In the app\'s permissions, \"Create desktop shortcuts\" should be allowed.</string>
+    <string name="perm_selfconf_yes">Yes, it\'s on</string>
+    <string name="perm_selfconf_not_yet">Not yet</string>
+    <string name="perm_selfconf_open_again">Open again</string>
+    <string name="perm_said_on">You said it\'s on</string>
+    <string name="perm_please_check">Please check</string>
+    <string name="set_permissions">Permissions</string>
+</resources>

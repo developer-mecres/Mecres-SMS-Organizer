@@ -1,0 +1,189 @@
+{
+ "country": "US",
+ "version": 1,
+ "currency": "USD",
+ "rules": [
+  {
+   "id": "us.zelle.sent",
+   "kind": "ZELLE",
+   "type": "DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\byou sent \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) to (?<merchant>.+?) with zelle",
+   "examples": [
+    {
+     "text": "Chase: You sent $45.10 to Bob Smith with Zelle on Dec 14.",
+     "expect": {
+      "amount": "45.10",
+      "merchant": "Bob Smith"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.zelle.received",
+   "kind": "ZELLE",
+   "type": "CREDIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\byou received \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) from (?<merchant>.+?) with zelle",
+   "examples": [
+    {
+     "text": "Bank of America: You received $120.00 from Jane Doe with Zelle.",
+     "expect": {
+      "amount": "120.00",
+      "merchant": "Jane Doe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.card.transaction",
+   "kind": "CARD_SPEND",
+   "type": "CARD_SPEND",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\ba \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) transaction was made on your card ending(?: in)? (?<last4>\\d{4}) at (?<merchant>[^.]+)",
+   "examples": [
+    {
+     "text": "Chase: A $62.37 transaction was made on your card ending in 4421 at TARGET.",
+     "expect": {
+      "amount": "62.37",
+      "account_last4": "4421",
+      "merchant": "TARGET"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.card.purchase",
+   "kind": "CARD_SPEND",
+   "type": "CARD_SPEND",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bpurchase of \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) on card ending(?: in)? (?<last4>\\d{4}) at (?<merchant>.+?)\\.?\\s*$",
+   "examples": [
+    {
+     "text": "Wells Fargo: Purchase of $8.99 on card ending 1188 at NETFLIX.COM.",
+     "expect": {
+      "amount": "8.99",
+      "account_last4": "1188",
+      "merchant": "NETFLIX.COM"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.ach.deposit",
+   "kind": "ACH",
+   "type": "CREDIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bdirect deposit of \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) posted to account ending(?: in)? (?<last4>\\d{4})",
+   "examples": [
+    {
+     "text": "Chase: Direct deposit of $2,450.00 posted to account ending 7712 via ACH.",
+     "expect": {
+      "amount": "2450.00",
+      "account_last4": "7712"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.balance",
+   "kind": "BALANCE",
+   "type": "BALANCE",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bavailable balance in account ending(?: in)? (?<last4>\\d{4}) is \\$(?<amount>[\\d,]+(?:\\.\\d{2})?)",
+   "examples": [
+    {
+     "text": "BofA: Your available balance in account ending 3390 is $1,204.55.",
+     "expect": {
+      "amount": "1204.55",
+      "account_last4": "3390"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.bill.due",
+   "kind": "BILL_DUE",
+   "type": "BILL_DUE",
+   "category": "SERVICES",
+   "pattern": "(?i)\\b(?:bill|payment) of \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) is due (?:on )?(?<due>\\d{2}/\\d{2}/\\d{4})",
+   "examples": [
+    {
+     "text": "Verizon: Your bill of $85.40 is due on 01/05/2027.",
+     "expect": {
+      "amount": "85.40",
+      "due_date": "2027-01-05"
+     }
+    },
+    {
+     "text": "Comcast: Payment of $79.99 is due 01/08/2027 for account ending 5521.",
+     "expect": {
+      "amount": "79.99",
+      "due_date": "2027-01-08"
+     }
+    }
+   ],
+   "dateFormats": [
+    "MM/dd/yyyy"
+   ]
+  },
+  {
+   "id": "us.booking.flight",
+   "kind": "BOOKING_FLIGHT",
+   "type": "BOOKING_FLIGHT",
+   "category": "SERVICES",
+   "pattern": "(?i)\\byour flight .+? is confirmed\\. confirmation (?<pnr>[a-z0-9]{6})\\b",
+   "examples": [
+    {
+     "text": "Delta: Your flight DL 1234 ATL-BOS on Jan 12 is confirmed. Confirmation GHT7KL.",
+     "expect": {
+      "pnr": "GHT7KL"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.delivery",
+   "kind": "DELIVERY",
+   "type": "DELIVERY",
+   "category": "SERVICES",
+   "pattern": "(?i)\\b(?:shipment|parcel|package|order)\\b.*?\\b(?:out for delivery|delivered|shipped)\\b",
+   "examples": [
+    {
+     "text": "USPS: Your package 9400111899223344556677 was delivered at 2:15 pm.",
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "us.government",
+   "kind": "GOVERNMENT",
+   "type": "GOVERNMENT",
+   "category": "GOVERNMENT",
+   "pattern": "(?i)\\b(?:irs|social security|uscis|dmv|medicare)\\b",
+   "examples": [
+    {
+     "text": "IRS: Your tax refund has been approved and will be issued.",
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "us.promotion",
+   "kind": "PROMOTION",
+   "type": "PROMOTION",
+   "category": "PROMOTIONS",
+   "pattern": "(?i)(?:\\b\\d+% off\\b|\\bshop now\\b|\\bsale\\b|\\breply stop\\b|\\btext stop\\b|\\bopt out\\b|\\bunsubscribe\\b|\\bfree delivery\\b|\\bcoupon\\b)",
+   "examples": [
+    {
+     "text": "BIG SALE: 40% off everything this weekend only! Shop now at https://shop.example/sale Reply STOP to opt out",
+     "expect": {}
+    },
+    {
+     "text": "Get a free burger with any order today. Reply STOP to unsubscribe",
+     "expect": {}
+    }
+   ]
+  }
+ ]
+}
