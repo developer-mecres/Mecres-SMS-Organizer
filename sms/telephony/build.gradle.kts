@@ -1,0 +1,15 @@
+plugins {
+    id("mecres.android.library")
+    id("mecres.hilt")
+}
+android { namespace = "com.mecres.smsorganizer.telephony" }
+dependencies {
+    api(project(":sms:model"))
+    implementation(project(":sms:parse"))
+    implementation(project(":sms:otp"))
+    implementation(project(":sms:scam"))
+    implementation(project(":sms:data"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.work.ktx)
+    implementation(libs.hilt.work)
+}

@@ -1,0 +1,36 @@
+package com.mecres.smsorganizer.telephony
+
+import com.google.common.truth.Truth.assertThat
+import org.junit.Test
+
+class IngestPolicyTest {
+    @Test fun blockedSendersAreDroppedBeforeWriting() {
+        assertThat(IngestPolicy.decide(holdsRole = true, senderBlocked = true)).isEqualTo(IngestDecision.DROP)
+    }
+
+    @Test fun withoutTheRoleNothingIsWritten() {
+        assertThat(IngestPolicy.decide(holdsRole = false, senderBlocked = false)).isEqualTo(IngestDecision.IGNORE_NOT_DEFAULT)
+    }
+
+    @Test fun otherwiseStoreAndProcess() {
+        assertThat(IngestPolicy.decide(true, false)).isEqualTo(IngestDecision.STORE)
+    }
+
+    @Test fun deltaSyncStartsAfterTheHighestKnownId() {
+        assertThat(DeltaSync.selection(lastMaxId = 120)).isEqualTo("_id > ?" to arrayOf("120"))
+    }
+
+    @Test fun simChoiceAsksOnlyWhenSettingIsAskAndTwoSimsExist() {
+        assertThat(SimChooser.choose(activeSubIds = listOf(1, 2), defaultSim = null)).isEqualTo(SimChoice.Ask)
+        assertThat(SimChooser.choose(listOf(1, 2), defaultSim = 2)).isEqualTo(SimChoice.Use(2))
+        assertThat(SimChooser.choose(listOf(1), null)).isEqualTo(SimChoice.Use(1))
+        assertThat(SimChooser.choose(emptyList(), null)).isEqualTo(SimChoice.SystemDefault)
+        assertThat(SimChooser.choose(listOf(1, 2), defaultSim = 9)).isEqualTo(SimChoice.Ask) // removed SIM
+    }
+
+    @Test fun sendRetriesThreeTimesWithBackoff() {
+        assertThat(SendRetry.shouldRetry(attempts = 1)).isTrue()
+        assertThat(SendRetry.shouldRetry(attempts = 3)).isFalse()
+        assertThat(SendRetry.backoffMillis(1)).isLessThan(SendRetry.backoffMillis(2))
+    }
+}

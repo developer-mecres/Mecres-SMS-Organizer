@@ -1,0 +1,25 @@
+{"sender":"VM-HDFCBK","body":"Rs.1,250.00 debited from A/c XX1234 on 12-12-26 to VPA swiggy@icici. Avl Bal Rs.10,000.00. Not you? Call 18002586161 -HDFC Bank","category":"TRANSACTIONS","amount":"1250.00"}
+{"sender":"AD-SBIUPI-T","body":"Dear UPI user A/C X4521 debited by 340.0 on date 14Dec26 trf to RAMESH KIRANA Refno 634512987654. If not u? call 1800111109. -SBI","category":"TRANSACTIONS","amount":"340.00"}
+{"sender":"JM-ICICIB-S","body":"INR 5,000.00 credited to Acct XX7788 on 15-Dec-26 by NEFT from ACME PVT LTD. Avl Bal INR 62,410.50","category":"TRANSACTIONS","amount":"5000.00"}
+{"sender":"VK-AXISBK-T","body":"Spent INR 799.00 on Axis Bank Card no. XX9012 at AMAZON on 16-12-26. Avl Limit: INR 1,12,300.00","category":"TRANSACTIONS","amount":"799.00"}
+{"sender":"BZ-KOTAKB-S","body":"Rs 2,100.00 sent from Kotak Bank AC X3344 to bigbasket@ybl on 17-12-26. UPI Ref 635512349876","category":"TRANSACTIONS","amount":"2100.00"}
+{"sender":"VM-HDFCBK-S","body":"Available balance in A/c XX1234 is Rs.18,450.25 as on 18-12-26","category":"TRANSACTIONS","amount":"18450.25"}
+{"sender":"AX-EPFOHO-G","body":"Dear Member, your EPF balance is Rs 3,45,678 as on 01-12-2026. UAN 1009XXXX4321","category":"TRANSACTIONS","amount":"345678.00"}
+{"sender":"JD-AIRTEL-S","body":"Your Airtel bill of Rs.599.00 for 98XXXXXX10 is due on 05-01-2027. Pay now to avoid late fee.","category":"SERVICES","amount":"599.00"}
+{"sender":"VM-HDFCCC-S","body":"Credit Card XX9876 statement: Total due Rs.12,340.00, minimum due Rs.620.00, due date 08-01-2027.","category":"SERVICES","amount":"12340.00"}
+{"sender":"AD-BESCOM-S","body":"BESCOM: Electricity bill Rs.1,480.00 for RR No 1234567 due by 10-01-2027.","category":"SERVICES","amount":"1480.00"}
+{"sender":"VM-IRCTCI-S","body":"PNR:4521367890,TRN:12628,DOJ:12-01-27,SL,SBC-NDLS,Dep:20:00,ARIF,S5 34","category":"SERVICES"}
+{"sender":"AX-INDIGO-S","body":"Your IndiGo booking is confirmed. PNR AB3XYZ, 6E 2131 BLR-BHO on 15 Jan 2027 06:10.","category":"SERVICES"}
+{"sender":"JD-DELHVY-S","body":"Your shipment AWB 1234567890 from Flipkart is out for delivery today.","category":"SERVICES"}
+{"sender":"VK-UIDAI-G","body":"Your Aadhaar update request URN 1234/56789/01234 has been received.","category":"GOVERNMENT"}
+{"sender":"AD-DIGILK-G","body":"Your driving licence has been issued to your DigiLocker account.","category":"GOVERNMENT"}
+{"sender":"AX-HDFCBK-S","body":"482910 is your OTP for login. Do not share it with anyone. -HDFC Bank","category":"OTP"}
+{"sender":"VM-AMAZON-S","body":"123456 is your Amazon OTP. Do not share it with anyone.","category":"OTP"}
+{"sender":"JD-PAYTMB-S","body":"Use OTP 7781 to verify your mobile number on Paytm. Valid for 10 minutes.","category":"OTP"}
+{"sender":"AD-SWIGGY-S","body":"आपका स्विगी ओटीपी 5521 है। इसे किसी के साथ साझा न करें।","category":"OTP"}
+{"sender":"JD-MYNTRA-P","body":"FLAT 60% OFF on winter wear! Shop now at https://myntr.it/abc T&C","category":"PROMOTIONS"}
+{"sender":"VM-DOMINO-P","body":"Buy 1 Get 1 free on medium pizzas this weekend. Order now!","category":"PROMOTIONS"}
+{"sender":"BP-JIOINF-P","body":"Get 2GB extra data with the Rs.299 plan. Recharge today!","category":"PROMOTIONS"}
+{"sender":"+919812345678","body":"Reached home, will call you later","category":"PERSONAL"}
+{"sender":"+919876512345","body":"Can you pick up milk on the way? Order no. 12345 is ready at the shop","category":"PERSONAL"}
+{"sender":"9876543210","body":"Happy birthday! Have a great year ahead","category":"PERSONAL"}

@@ -33,3 +33,9 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Worker
+server/worker/node_modules/
+server/worker/.wrangler/
+# Screenshot test output
+**/screenshots/

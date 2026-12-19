@@ -1,0 +1,12 @@
+{
+  "note": "Test-only key. Shared by the Kotlin and Worker tests so both sides agree on the signed request format.",
+  "public_key_b64": "/ZHPE678do9oNlZeUELef8iVKiUqZK/rNvEm+XOqDNA=",
+  "private_seed_b64": "fi7vA00K3Dgf3U2vbVQsn6jJiiLR4J8HCizrU73mjZQ=",
+  "method": "POST",
+  "path": "/v1/household/h_123/items",
+  "timestamp_ms": 1766163420000,
+  "body": "{\"items\":[\"AAEC\"]}",
+  "body_sha256_hex": "da37f5d1dc04b7fec683fea63e3fd3b4a772f38975d79bcdd40d03e8b1bdfe76",
+  "canonical": "POST\n/v1/household/h_123/items\n1766163420000\nda37f5d1dc04b7fec683fea63e3fd3b4a772f38975d79bcdd40d03e8b1bdfe76",
+  "signature_b64": "xJvWFjziwbsfctXOZZxrz9umZw9e+KfJtFOe1gH+UCDZC9z6qlR99iHgxZ5KB8RGvJKtW6DqzK88J2M+HhiNBA=="
+}
