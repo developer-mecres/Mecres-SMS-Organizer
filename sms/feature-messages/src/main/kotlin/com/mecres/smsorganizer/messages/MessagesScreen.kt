@@ -26,6 +26,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -64,7 +66,7 @@ fun MessagesScreen(
     val density = LocalMecresDensity.current
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(str("nav_messages"), fontSize = density.titleSize, style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
+            Text(str("nav_messages"), fontSize = density.titleSize, style = MaterialTheme.typography.headlineLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("title"))
             IconButton(onClick = onSearch, modifier = Modifier.testTag("search")) { Icon(Icons.Filled.Search, contentDescription = str("common_search")) }
             IconButton(onClick = onMenu, modifier = Modifier.testTag("overflow")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
         }
@@ -89,15 +91,15 @@ fun MessagesScreen(
                 }
             }
         }
-        val visible = state.items.filter { state.filter.matches(it) }
+        val visible = remember(state.items, state.filter) { state.items.filter { state.filter.matches(it) } }
         if (visible.isEmpty()) {
             Text(str("msg_empty_filter", str(state.filter.labelKey)), modifier = Modifier.padding(24.dp).testTag("empty"))
         } else {
             LazyColumn(Modifier.fillMaxSize()) {
                 items(visible, key = { "${it.id.kind}:${it.id.providerId}" }) { m ->
                     ListItem(
-                        headlineContent = { Text(state.senderNames[m.address] ?: m.address) },
-                        supportingContent = { Text(m.snippet, maxLines = 2) },
+                        headlineContent = { Text(state.senderNames[m.address] ?: m.address, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = { Text(m.snippet, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                         modifier = Modifier.clickable(role = Role.Button) { onOpen(m) }.testTag("message_${m.id.providerId}"),
                     )
                 }

@@ -14,10 +14,12 @@ object IngestPipelineEntry {
     @Volatile var onStored: (context: Context, providerId: Long, address: String, body: String, otpCode: String?) -> Unit = { _, _, _, _, _ -> }
 
     fun ingest(context: Context, address: String, body: String, sentAtMillis: Long, subId: Int?) {
+        val now = System.currentTimeMillis()
+        if (DuplicateDelivery.isDuplicate(address, body, sentAtMillis, now, recentInbox(context, now))) return
         val values = ContentValues().apply {
             put(Telephony.Sms.ADDRESS, address)
             put(Telephony.Sms.BODY, body)
-            put(Telephony.Sms.DATE, System.currentTimeMillis())
+            put(Telephony.Sms.DATE, now)
             put(Telephony.Sms.DATE_SENT, sentAtMillis)
             put(Telephony.Sms.READ, 0)
             put(Telephony.Sms.SEEN, 0)
@@ -28,4 +30,14 @@ object IngestPipelineEntry {
         val id = uri.lastPathSegment?.toLongOrNull() ?: return
         onStored(context, id, address, body, OtpDetector.detect(body)?.code)
     }
+
+    private fun recentInbox(context: Context, now: Long): List<DuplicateDelivery.Recent> = runCatching {
+        context.contentResolver.query(
+            Telephony.Sms.Inbox.CONTENT_URI,
+            arrayOf(Telephony.Sms.ADDRESS, Telephony.Sms.BODY, Telephony.Sms.DATE_SENT, Telephony.Sms.DATE),
+            "${Telephony.Sms.DATE} >= ?", arrayOf((now - DuplicateDelivery.WINDOW_MILLIS).toString()), null,
+        )?.use { c ->
+            buildList { while (c.moveToNext()) add(DuplicateDelivery.Recent(c.getString(0) ?: "", c.getString(1) ?: "", c.getLong(2), c.getLong(3))) }
+        }.orEmpty()
+    }.getOrDefault(emptyList())
 }

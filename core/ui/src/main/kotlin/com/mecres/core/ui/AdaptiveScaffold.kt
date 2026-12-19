@@ -2,6 +2,11 @@ package com.mecres.core.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
@@ -25,7 +30,11 @@ import com.mecres.core.common.WindowLayout
 
 data class NavDestination(val key: String, val label: String, val icon: ImageVector)
 
-/** Bottom bar < 600dp, rail 600-1199dp (two panes from 700dp), permanent drawer >= 1200dp (handoff S4). */
+/**
+ * Bottom bar < 600dp, rail 600-1199dp (two panes from 700dp), permanent drawer >= 1200dp (handoff S4).
+ * The app draws edge to edge, so the rail and drawer layouts pad the content for the status bar, the
+ * navigation bar and display cutouts (the bottom-bar Scaffold does this itself).
+ */
 @Composable
 fun AdaptiveScaffold(
     destinations: List<NavDestination>,
@@ -40,17 +49,23 @@ fun AdaptiveScaffold(
             NavigationBar(Modifier.testTag("nav_bottom")) {
                 destinations.forEach { d -> NavigationBarItem(selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }
             }
-        }) { padding -> Box(Modifier.padding(padding)) { content(layout.panes) } }
+        }) { padding -> Box(Modifier.padding(padding).testTag("content")) { content(layout.panes) } }
         NavigationKind.RAIL -> Row(Modifier.fillMaxSize()) {
             NavigationRail(Modifier.testTag("nav_rail")) {
                 destinations.forEach { d -> NavigationRailItem(selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }
             }
-            content(layout.panes)
+            Box(Modifier.weight(1f).fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)).testTag("content")) {
+                content(layout.panes)
+            }
         }
         NavigationKind.DRAWER -> PermanentNavigationDrawer(drawerContent = {
-            PermanentDrawerSheet(Modifier.testTag("nav_drawer")) {
+            PermanentDrawerSheet(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)).testTag("nav_drawer")) {
                 destinations.forEach { d -> NavigationDrawerItem(label = { Text(d.label) }, selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }) }
             }
-        }) { content(layout.panes) }
+        }) {
+            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)).testTag("content")) {
+                content(layout.panes)
+            }
+        }
     }
 }

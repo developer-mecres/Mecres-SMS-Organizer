@@ -13,6 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import com.mecres.core.l10n.AppLanguages
+import com.mecres.smsorganizer.model.DefaultSim
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.AppSettings
 import com.mecres.smsorganizer.model.Density
@@ -31,17 +35,29 @@ enum class SettingsTarget {
  * (handoff 4); the two Xiaomi rows only on Xiaomi, Redmi and Poco phones.
  */
 @Composable
-fun SettingsScreen(settings: AppSettings, isXiaomiFamily: Boolean, onChange: (AppSettings) -> Unit, onOpen: (SettingsTarget) -> Unit, shareUsage: Boolean = true, onShareUsage: (Boolean) -> Unit = {}) {
+fun SettingsScreen(
+    settings: AppSettings,
+    isXiaomiFamily: Boolean,
+    onChange: (AppSettings) -> Unit,
+    onOpen: (SettingsTarget) -> Unit,
+    shareUsage: Boolean = true,
+    onShareUsage: (Boolean) -> Unit = {},
+    /** Active SIMs: subscription id -> slot index (0-based), from SubscriptionManager. */
+    simSlots: Map<Int, Int> = emptyMap(),
+) {
     // A plain scrolling Column (not lazy) so every row exists for tests and accessibility scanners.
     Column(Modifier.verticalScroll(rememberScrollState())) {
         section("set_appearance")
         row("theme", "set_theme", themeKey(settings.theme)) { onOpen(SettingsTarget.THEME) }
         row("density", "set_display_size", if (settings.density == Density.COMFORTABLE) "set_comfortable" else "set_compact") { onOpen(SettingsTarget.DENSITY) }
-        row("language", "set_language", if (settings.languageTag == null) "set_lang_follow" else null) { onOpen(SettingsTarget.LANGUAGE) }
+        val lang = settings.languageTag?.let { AppLanguages.byTag(it) }
+        rowText("language", "set_language", lang?.nativeName ?: str("set_lang_follow")) { onOpen(SettingsTarget.LANGUAGE) }
 
         section("set_messages")
         row("default_filter", "set_default_filter", "chip_" + settings.defaultFilter.analyticsName) { onOpen(SettingsTarget.DEFAULT_FILTER) }
-        row("default_sim", "set_sim_sending", "set_sim_ask") { onOpen(SettingsTarget.DEFAULT_SIM) }
+        // A fixed SIM that is no longer in the phone falls back to asking (SimChooser), so the row says so too.
+        val slot = (settings.defaultSim as? DefaultSim.Fixed)?.let { simSlots[it.subscriptionId] }
+        rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
         row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
 
         section("set_otp")
@@ -82,10 +98,13 @@ private fun section(key: String) {
 }
 
 @Composable
-private fun row(tag: String, title: String, sub: String?, onClick: () -> Unit) {
+private fun row(tag: String, title: String, sub: String?, onClick: () -> Unit) = rowText(tag, title, sub?.let { str(it) }, onClick)
+
+@Composable
+private fun rowText(tag: String, title: String, subText: String?, onClick: () -> Unit) {
     ListItem(
         headlineContent = { Text(str(title)) },
-        supportingContent = sub?.let { { Text(str(it)) } },
+        supportingContent = subText?.let { { Text(it, modifier = Modifier.testTag("settings_${tag}_value")) } },
         modifier = Modifier.testTag("settings_$tag").clickable(onClick = onClick),
     )
 }
@@ -95,7 +114,8 @@ private fun toggle(tag: String, title: String, sub: String, checked: Boolean, on
     ListItem(
         headlineContent = { Text(str(title)) },
         supportingContent = { Text(str(sub)) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = onChecked) },
-        modifier = Modifier.testTag("settings_$tag"),
+        // The whole row toggles (bigger target, one TalkBack item announced as a switch).
+        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
+        modifier = Modifier.testTag("settings_$tag").toggleable(value = checked, role = Role.Switch, onValueChange = onChecked),
     )
 }

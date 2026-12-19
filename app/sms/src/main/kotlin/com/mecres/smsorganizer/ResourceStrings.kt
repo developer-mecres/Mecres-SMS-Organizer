@@ -16,6 +16,9 @@ class ResourceStrings(private val context: Context) : StringLookup {
     override fun get(key: String, vararg args: Any): String {
         val id = ids.getOrPut(key) { context.resources.getIdentifier(key, "string", context.packageName) }
         if (id == 0) return key
-        return if (args.isEmpty()) context.getString(id) else context.getString(id, *args)
+        if (args.isEmpty()) return context.getString(id)
+        // A translation with a broken placeholder must not crash the screen: show the text unformatted
+        // (PlaceholderConsistencyTest stops such files at build time).
+        return try { context.getString(id, *args) } catch (e: java.util.IllegalFormatException) { context.getString(id) }
     }
 }

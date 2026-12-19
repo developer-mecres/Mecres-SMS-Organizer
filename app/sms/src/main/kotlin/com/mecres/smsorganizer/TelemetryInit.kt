@@ -17,9 +17,11 @@ object TelemetryInit {
     fun gate(context: Context): TelemetryGate {
         val tm = context.getSystemService(android.telephony.TelephonyManager::class.java)
         val region = ConsentRegion.resolve(tm?.simCountryIso, context.resources.configuration.locales[0].country)
-        val choice = ConsentChoice.valueOf(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("choice", ConsentChoice.NOT_ASKED.name)!!)
-        return TelemetryGate(region, choice)
+        return TelemetryGate(region, readChoice(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("choice", null)))
     }
+
+    /** A damaged or unknown stored value means "not asked": it must never crash Application.onCreate. */
+    fun readChoice(stored: String?): ConsentChoice = ConsentChoice.entries.firstOrNull { it.name == stored } ?: ConsentChoice.NOT_ASKED
 
     fun setChoice(context: Context, choice: ConsentChoice) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("choice", choice.name).apply()
@@ -36,6 +38,9 @@ object TelemetryInit {
             o.isAttachViewHierarchy = false
             o.tracesSampleRate = 0.1
             o.setBeforeSend { event, _ ->
+                event.user = null
+                event.request = null
+                event.extras?.keys?.toList()?.forEach { k -> event.extras?.get(k)?.let { v -> event.setExtra(k, PiiScrubber.scrub(v.toString())) } }
                 event.message?.let { m -> m.formatted = m.formatted?.let(PiiScrubber::scrub); m.message = m.message?.let(PiiScrubber::scrub) }
                 event.exceptions?.forEach { ex -> ex.value = ex.value?.let(PiiScrubber::scrub) }
                 event

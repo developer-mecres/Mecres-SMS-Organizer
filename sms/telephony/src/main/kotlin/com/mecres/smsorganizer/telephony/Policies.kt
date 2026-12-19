@@ -11,6 +11,21 @@ object IngestPolicy {
     }
 }
 
+/**
+ * The radio can deliver the same SMS twice (lost acknowledgement). A copy is the same sender, the same body and
+ * the same sent time (from the PDU) seen in the last few minutes; it is not written again.
+ */
+object DuplicateDelivery {
+    const val WINDOW_MILLIS = 5 * 60_000L
+
+    data class Recent(val address: String, val body: String, val sentAtMillis: Long, val receivedAtMillis: Long)
+
+    fun isDuplicate(address: String, body: String, sentAtMillis: Long, nowMillis: Long, recent: List<Recent>): Boolean =
+        sentAtMillis > 0 && recent.any { r ->
+            r.address == address && r.body == body && r.sentAtMillis == sentAtMillis && nowMillis - r.receivedAtMillis in 0..WINDOW_MILLIS
+        }
+}
+
 /** Catches provider changes made while the app was not running (delta by MAX(_id)). */
 object DeltaSync {
     fun selection(lastMaxId: Long): Pair<String, Array<String>> = "_id > ?" to arrayOf(lastMaxId.toString())

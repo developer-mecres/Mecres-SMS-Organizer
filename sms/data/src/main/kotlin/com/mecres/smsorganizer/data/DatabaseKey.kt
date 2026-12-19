@@ -6,6 +6,7 @@ import android.security.keystore.KeyProperties
 import androidx.room.Room
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 import java.io.File
+import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.security.SecureRandom
 import javax.crypto.Cipher
@@ -13,26 +14,44 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+/** The wrapped key file exists but cannot be opened (Keystore key gone or file damaged). The app shows a recovery screen. */
+class DatabaseKeyUnavailableException(cause: Throwable?) : Exception("database key cannot be unwrapped", cause)
+
 /**
  * 32 random bytes, wrapped by an AES-GCM Android Keystore key, stored in noBackupFilesDir (handoff 5).
  * CHECK AT BUILD: StrongBox when available; SQLCipher build includes FTS5 + trigram (else FTS4 unicode61 + LIKE).
+ *
+ * Review 2026-12-19: creation is serialised (two threads on first start used to make two different keys, so the
+ * database became unreadable), the file is written atomically, and a damaged file is a typed error, not a crash loop.
  */
 object DatabaseKey {
     private const val ALIAS = "mecres_sms_db_wrap"
     private const val FILE = "db.key"
+    private const val IV_LEN = 12
+    private const val TAG_BYTES = 16
+    private val lock = Any()
 
-    fun get(context: Context): ByteArray {
+    fun get(context: Context): ByteArray = synchronized(lock) {
         val f = File(context.noBackupFilesDir, FILE)
         val wrapKey = keystoreKey()
-        if (f.exists()) {
-            val bytes = f.readBytes()
-            val iv = bytes.copyOfRange(0, 12)
-            return Cipher.getInstance("AES/GCM/NoPadding").run { init(Cipher.DECRYPT_MODE, wrapKey, GCMParameterSpec(128, iv)); doFinal(bytes, 12, bytes.size - 12) }
-        }
+        if (f.exists()) return unwrap(f.readBytes(), wrapKey)
         val raw = ByteArray(32).also { SecureRandom().nextBytes(it) }
         val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, wrapKey) }
-        f.writeBytes(c.iv + c.doFinal(raw))
-        return raw
+        val tmp = File(f.parentFile, "$FILE.tmp")
+        tmp.writeBytes(c.iv + c.doFinal(raw))
+        check(tmp.renameTo(f)) { "could not store the database key" }
+        raw
+    }
+
+    /** Pure part of [get], testable without the Keystore. */
+    internal fun unwrap(bytes: ByteArray, wrapKey: SecretKey): ByteArray {
+        if (bytes.size != IV_LEN + 32 + TAG_BYTES) throw DatabaseKeyUnavailableException(null)
+        return try {
+            Cipher.getInstance("AES/GCM/NoPadding").run {
+                init(Cipher.DECRYPT_MODE, wrapKey, GCMParameterSpec(128, bytes, 0, IV_LEN))
+                doFinal(bytes, IV_LEN, bytes.size - IV_LEN)
+            }
+        } catch (e: GeneralSecurityException) { throw DatabaseKeyUnavailableException(e) }
     }
 
     private fun keystoreKey(): SecretKey {
@@ -44,10 +63,15 @@ object DatabaseKey {
         }.generateKey()
     }
 
-    fun open(context: Context): SmsDatabase {
-        System.loadLibrary("sqlcipher")
-        return Room.databaseBuilder(context, SmsDatabase::class.java, "sms.db")
-            .openHelperFactory(SupportOpenHelperFactory(get(context)))
-            .build()
+    @Volatile private var instance: SmsDatabase? = null
+
+    /** One database per process: two Room instances on the same file race on writes and invalidation. */
+    fun open(context: Context): SmsDatabase = instance ?: synchronized(lock) {
+        instance ?: run {
+            System.loadLibrary("sqlcipher")
+            Room.databaseBuilder(context.applicationContext, SmsDatabase::class.java, "sms.db")
+                .openHelperFactory(SupportOpenHelperFactory(get(context)))
+                .build().also { instance = it }
+        }
     }
 }

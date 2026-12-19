@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.IBinder
 import android.provider.BlockedNumberContract
 import android.provider.Telephony
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -30,7 +31,7 @@ class SmsDeliverReceiver : BroadcastReceiver() {
         if (intent.action != Telephony.Sms.Intents.SMS_DELIVER_ACTION) return
         val pending = goAsync()
         val messages = Telephony.Sms.Intents.getMessagesFromIntent(intent) ?: return pending.finish()
-        val subId = intent.getIntExtra("android.telephony.extra.SUBSCRIPTION_INDEX", -1).takeIf { it >= 0 }
+        val subId = intent.getIntExtra("android.telephony.extra.SUBSCRIPTION_INDEX", intent.getIntExtra("subscription", -1)).takeIf { it >= 0 }
         val address = messages.firstOrNull()?.displayOriginatingAddress ?: return pending.finish()
         val body = messages.joinToString("") { it.displayMessageBody ?: "" }
         val sentAt = messages.first().timestampMillis
@@ -43,6 +44,11 @@ class SmsDeliverReceiver : BroadcastReceiver() {
                         IngestDecision.DROP, IngestDecision.IGNORE_NOT_DEFAULT -> Unit
                     }
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // An uncaught error here would crash the app process. Nothing personal is logged (only the type).
+                Log.e("SmsDeliverReceiver", "ingest failed: ${e.javaClass.simpleName}")
             } finally {
                 pending.finish()
             }

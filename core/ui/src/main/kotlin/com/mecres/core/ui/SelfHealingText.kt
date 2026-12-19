@@ -9,6 +9,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
@@ -39,7 +41,11 @@ fun SelfHealingText(
 ) {
     val spec = HealingSpec(baseLines, maxLines, shortText != null, sideBySide = false, baseSp = style.fontSize.value.takeIf { it > 0 } ?: 16f, role = role)
     val attempts = remember(spec) { SelfHealing.attempts(spec) + HealingAttempt.EllipsizeWithLongPress }
-    var step by remember(text) { mutableStateOf(0) }
+    // Start again from "as designed" when the text, the width (rotation, fold, split screen) or the font size change:
+    // a wider screen may not need the shorter text or the smaller size any more.
+    val widthDp = LocalConfiguration.current.screenWidthDp
+    val fontScale = LocalDensity.current.fontScale
+    var step by remember(text, spec, widthDp, fontScale) { mutableStateOf(0) }
     var showFull by remember { mutableStateOf(false) }
     val attempt = attempts[step.coerceAtMost(attempts.lastIndex)]
     val shortActive = shortText != null && attempts.take(step + 1).any { it is HealingAttempt.ShortString }

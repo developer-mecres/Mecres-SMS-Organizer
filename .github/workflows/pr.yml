@@ -51,7 +51,16 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
-      - name: Android unit, Robolectric and Compose tests + debug build
-        run: ./gradlew --continue testDebugUnitTest assembleDebug
+      - name: Android unit, Robolectric and Compose tests (incl. the rendering matrix) + debug build
+        # roborazzi.test.record writes the screenshots of every rendering check so they can be looked at.
+        run: ./gradlew --continue testDebugUnitTest assembleDebug -Proborazzi.test.record=true
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: '**/build/outputs/roborazzi/**/*.png'
+          if-no-files-found: warn
+          retention-days: 14
       - name: Lint (MissingTranslation, HardcodedText, RtlHardcoded as errors)
         run: ./gradlew --continue lintDebug

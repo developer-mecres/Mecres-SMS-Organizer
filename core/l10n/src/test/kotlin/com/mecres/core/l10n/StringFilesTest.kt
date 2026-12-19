@@ -57,7 +57,7 @@ class StringFilesTest {
         val used = mutableSetOf<String>()
         val patterns = listOf(
             Regex("\\b(?:str|section)\\(\"([a-z0-9_]+)\""),                                   // str("key"), section("key")
-            Regex("\\b(?:row|toggle)\\(\"[a-z0-9_]+\", \"([a-z0-9_]+)\"(?:, \"([a-z0-9_]+)\")?"), // row(tag, title, sub)
+            Regex("\\b(?:row|rowText|toggle)\\(\"[a-z0-9_]+\", \"([a-z0-9_]+)\"(?:, \"([a-z0-9_]+)\")?"), // row(tag, title, sub)
             Regex("\\bto \"(perm_[a-z0-9_]+)\""),                                               // onboarding row titles
             Regex("\"(set_[a-z0-9_]+|common_[a-z0-9_]+|chip_[a-z0-9_]+)\"(?= else| ->|\\))"), // keys chosen in when/if
         )
