@@ -9,6 +9,9 @@ data class FoundAmount(val money: Money, val start: Int, val end: Int, val raw: 
 object AmountParser {
     internal val pattern = Regex("""(?:(₹|\$|£|€|(?<![\p{L}])(?:rs\.?|inr|usd|gbp|eur))\s?)(\d[\d,]*(?:\.\d{1,2})?)(?![\d]|[.,]\d)""", RegexOption.IGNORE_CASE)
 
+    private val plainNumber = Regex("""\d+(\.\d+)?""")
+    private val anyNumber = Regex("""\d[\d,]*(?:\.\d+)?""")
+
     fun currencyOf(marker: String): String = when (marker.lowercase().trimEnd('.')) {
         "₹", "rs", "inr" -> "INR"
         "$", "usd" -> "USD"
@@ -25,7 +28,7 @@ object AmountParser {
     /** "1,23,456.78" or "123,456.78" -> Money. Null when it is not a number. */
     fun parseNumber(text: String, currency: String): Money? {
         val cleaned = text.trim().replace(",", "")
-        if (!cleaned.matches(Regex("""\d+(\.\d+)?"""))) return null
+        if (!cleaned.matches(plainNumber)) return null
         return runCatching { Money.fromDecimal(cleaned, currency) }.getOrNull()
     }
 
@@ -35,7 +38,7 @@ object AmountParser {
     /** True when [amount] equals a number written in [text] (commas and trailing zeros ignored). */
     fun appearsIn(amount: String, text: String): Boolean {
         val target = runCatching { BigDecimal(amount.replace(",", "")) }.getOrNull() ?: return false
-        return Regex("""\d[\d,]*(?:\.\d+)?""").findAll(text).any { m ->
+        return anyNumber.findAll(text).any { m ->
             runCatching { BigDecimal(m.value.replace(",", "").trimEnd('.')) }.getOrNull()?.compareTo(target) == 0
         }
     }

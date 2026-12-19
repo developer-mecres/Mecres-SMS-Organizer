@@ -48,12 +48,15 @@ object TemplateFingerprint {
             i = p.end
         }
         sb.append(text.substring(i))
-        return lowerKeepingPlaceholders(sb.toString()).replace(Regex("\\s+"), " ").trim()
+        return lowerKeepingPlaceholders(sb.toString()).replace(spaces, " ").trim()
     }
 
+    private val tag = Regex("<[A-Z]+>")
+    private val spaces = Regex("\\s+")
+
     private fun lowerKeepingPlaceholders(s: String): String =
-        Regex("<[A-Z]+>").split(s).let { parts ->
-            val tags = Regex("<[A-Z]+>").findAll(s).map { it.value }.toList()
+        tag.split(s).let { parts ->
+            val tags = tag.findAll(s).map { it.value }.toList()
             buildString { parts.forEachIndexed { idx, part -> append(part.lowercase()); if (idx < tags.size) append(tags[idx]) } }
         }
 

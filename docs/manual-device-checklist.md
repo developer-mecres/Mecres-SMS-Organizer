@@ -47,3 +47,10 @@ What the automated tests cannot prove. Run on Pixel, Samsung, Xiaomi/Redmi or Po
 - [ ] Per-app language appears in Android 13+ settings; Arabic, Urdu, Persian and Hebrew flip to right to left.
 - [ ] Hebrew (`iw`), Indonesian (`in`) and Filipino (`fil`, also a phone set to `tl`) resolve on API 29 to 36.
 - [ ] Largest font size: no clipped text on the main screens.
+
+## Added by the review (19 Dec 2026)
+- [ ] First start shows Welcome, then Permissions; declining the SMS role shows "can't work yet"; Try again re-opens the role dialog.
+- [ ] Rotate on every onboarding step: the step stays.
+- [ ] A redelivered SMS (airplane mode on/off during delivery) shows once.
+- [ ] Clear app storage but keep the Keystore (or restore a damaged `db.key`): the app reports the key problem instead of crashing on every start.
+- [ ] Tablet and foldable in landscape: no text under the status bar, camera cutout or navigation bar.

@@ -47,15 +47,17 @@ data class Extraction(
 object ExtractionValidator {
     private val json = Json { ignoreUnknownKeys = false; isLenient = false }
     private val upi = Regex("^[a-z0-9][a-z0-9.\\-_]*@[a-z][a-z0-9]+$")
+    private val iso = Regex("^[A-Z]{3}$")
+    private val last4 = Regex("^\\d{3,4}$")
 
     fun validate(raw: String, message: String): Extraction? {
         val e = runCatching { json.decodeFromString(Extraction.serializer(), raw.trim()) }.getOrNull() ?: return null
         val lower = message.lowercase()
         // Empty or blank strings from the model are not values ("".contains is always true).
         if (Extraction.FIELDS.any { f -> e.field(f)?.isBlank() == true } || e.currency?.isBlank() == true) return null
-        if (e.currency != null && !e.currency.matches(Regex("^[A-Z]{3}$"))) return null
+        if (e.currency != null && !e.currency.matches(iso)) return null
         for (amt in listOfNotNull(e.amount, e.balance, e.limitRemaining)) if (!AmountParser.appearsIn(amt, message)) return null
-        if (e.accountLast4 != null && (!e.accountLast4.matches(Regex("^\\d{3,4}$")) || !message.contains(e.accountLast4))) return null
+        if (e.accountLast4 != null && (!e.accountLast4.matches(last4) || !message.contains(e.accountLast4))) return null
         if (e.upiId != null && (!upi.matches(e.upiId.lowercase()) || !lower.contains(e.upiId.lowercase()))) return null
         if (e.merchant != null && !lower.contains(e.merchant.lowercase())) return null
         if (e.pnr != null && !message.contains(e.pnr, ignoreCase = true)) return null
