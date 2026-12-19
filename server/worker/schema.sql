@@ -26,6 +26,12 @@ CREATE TABLE IF NOT EXISTS item (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS item_household_seq ON item (household_id, seq);
+-- Signatures of state-changing requests seen in the last 10 minutes (replay protection).
+CREATE TABLE IF NOT EXISTS seen_request (
+  sig TEXT PRIMARY KEY,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS seen_request_created ON seen_request (created_at);
 CREATE TABLE IF NOT EXISTS feedback (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   app TEXT NOT NULL,

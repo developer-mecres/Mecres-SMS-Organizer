@@ -16,6 +16,10 @@ const ITEM_TTL_MS = 30 * 86_400_000;
 const MAX_ITEM_B64 = 64 * 1024;
 const MAX_ITEMS_PER_POST = 50;
 const MAX_FEEDBACK = 5000;
+/** Largest request body read (50 items of 64 KiB plus JSON). Anything larger is refused unread. */
+const MAX_BODY_BYTES = 4 * 1024 * 1024;
+/** Replay records are kept a little longer than the accepted clock difference. */
+const REPLAY_KEEP_MS = 2 * MAX_SKEW_MS;
 const APPS = new Set(['sms', 'security']);
 const FEEDBACK_CATEGORIES = new Set(['bug', 'idea', 'other']);
 
@@ -29,8 +33,13 @@ function randomId(prefix: string): string {
   return prefix + [...b].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
+class TooLarge extends Error {}
+
 async function readJson(req: Request): Promise<{ raw: Uint8Array<ArrayBuffer>; data: any } | null> {
+  const declared = Number(req.headers.get('content-length') ?? '0');
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) throw new TooLarge();
   const raw = new Uint8Array(await req.arrayBuffer());
+  if (raw.length > MAX_BODY_BYTES) throw new TooLarge();
   if (raw.length === 0) return { raw, data: null };
   try { return { raw, data: JSON.parse(new TextDecoder().decode(raw)) }; } catch { return null; }
 }
@@ -50,6 +59,12 @@ async function authenticate(req: Request, raw: Uint8Array<ArrayBuffer>, env: Env
   const canonical = await canonicalString(req.method, url.pathname + url.search, ts, raw);
   if (!(await verifyDeviceSignature(pub, canonical, sig))) return err(401, 'bad_signature');
   if (!(await deps.rateLimit(id, env))) return err(429, 'rate_limited');
+  // A captured POST or DELETE must not work twice. Reads may repeat (Ed25519 signatures are deterministic, and
+  // a poll and an app-open refresh can fall in the same millisecond).
+  if (req.method !== 'GET') {
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO seen_request (sig, created_at) VALUES (?, ?)').bind(sigB64, deps.now()).run();
+    if (!r.meta || Number((r.meta as any).changes) === 0) return err(401, 'replay');
+  }
   return id;
 }
 
@@ -58,6 +73,19 @@ async function isMember(env: Env, householdId: string, deviceId: string) {
 }
 
 export function createHandler(deps: Deps) {
+  const inner = createInner(deps);
+  return async function handle(req: Request, env: Env): Promise<Response> {
+    try {
+      return await inner(req, env);
+    } catch (e) {
+      if (e instanceof TooLarge) return err(413, 'too_large');
+      console.error('unhandled', e instanceof Error ? e.name : 'error'); // never the message: it can hold input
+      return err(500, 'internal');
+    }
+  };
+}
+
+function createInner(deps: Deps) {
   return async function handle(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     const path = url.pathname;
@@ -128,10 +156,13 @@ export function createHandler(deps: Deps) {
       const d = body.data;
       if (typeof d?.join_token !== 'string' || typeof d?.sealed_key !== 'string' || typeof d?.hmac !== 'string') return err(400, 'invalid');
       if ((await sha256Hex(new TextEncoder().encode(d.join_token))) !== house.join_token_hash) return err(403, 'bad_token');
-      const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM member WHERE household_id = ?').bind(householdId).first<number>('n');
-      if ((count ?? 0) >= 2) return err(409, 'full');
-      await env.DB.prepare('INSERT INTO member (household_id, device_id, sealed_key, hmac, joined_at) VALUES (?,?,?,?,?)')
-        .bind(householdId, device, d.sealed_key, d.hmac, deps.now()).run();
+      if (await isMember(env, householdId, device)) return err(409, 'already_member');
+      // One statement, so two partners joining at the same moment cannot both pass a separate count check.
+      const r = await env.DB.prepare(
+        'INSERT OR IGNORE INTO member (household_id, device_id, sealed_key, hmac, joined_at) ' +
+        'SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM member WHERE household_id = ?) < 2')
+        .bind(householdId, device, d.sealed_key, d.hmac, deps.now(), householdId).run();
+      if (Number((r.meta as any)?.changes ?? 0) === 0) return err(409, 'full');
       return json(200, { ok: true });
     }
 
@@ -185,4 +216,5 @@ export function createHandler(deps: Deps) {
 /** Daily cron: delete items older than 30 days (handoff 15). */
 export async function purgeOld(env: Env, nowMs: number): Promise<void> {
   await env.DB.prepare('DELETE FROM item WHERE created_at < ?').bind(nowMs - ITEM_TTL_MS).run();
+  await env.DB.prepare('DELETE FROM seen_request WHERE created_at < ?').bind(nowMs - REPLAY_KEEP_MS).run();
 }
