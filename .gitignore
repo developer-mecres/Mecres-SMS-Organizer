@@ -37,5 +37,5 @@ google-services.json
 # Worker
 server/worker/node_modules/
 server/worker/.wrangler/
-# Screenshot test output
-**/screenshots/
+# Screenshot test output (Roborazzi writes under build/, which is ignored above). Never ignore a
+# "screenshots" folder by name: that once kept the screenshot test sources out of the repository.
