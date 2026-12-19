@@ -27,6 +27,9 @@ internal fun Project.configureAndroidCommon(ext: CommonExtension) {
     // Print a one-line total per test task, so CI logs show that tests ran and how many (review 2026-12-19).
     tasks.withType(org.gradle.api.tasks.testing.Test::class.java).configureEach {
         val taskPath = path
+        testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        testLogging.events(org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED)
+        addTestOutputListener { _, out -> if (out.message.startsWith("RENDER CHECK")) println(out.message.trim()) }
         addTestListener(object : org.gradle.api.tasks.testing.TestListener {
             override fun beforeSuite(suite: org.gradle.api.tasks.testing.TestDescriptor) {}
             override fun beforeTest(testDescriptor: org.gradle.api.tasks.testing.TestDescriptor) {}
