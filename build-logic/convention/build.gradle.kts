@@ -22,9 +22,12 @@ if (!jvmOnly) {
 dependencies {
     implementation(libs.kotlin.gradlePlugin)
     if (!jvmOnly) {
-        compileOnly(libs.android.gradlePlugin)
-        compileOnly(libs.compose.gradlePlugin)
-        compileOnly(libs.ksp.gradlePlugin)
+        // implementation, not compileOnly: no module declares these plugins with a version, so build-logic is
+        // what puts them on the build classpath.
+        implementation(libs.android.gradlePlugin)
+        implementation(libs.compose.gradlePlugin)
+        implementation(libs.ksp.gradlePlugin)
+        implementation(libs.hilt.gradlePlugin)
     }
     testImplementation(libs.junit4)
     testImplementation(libs.truth)
