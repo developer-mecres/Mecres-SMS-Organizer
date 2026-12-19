@@ -15,15 +15,27 @@ data class JointTxnPayload(
     val merchant: String?,
     val ownerTag: String,
     val dedupeKey: String,
-)
+) {
+    fun isValid(): Boolean = amountMinor >= 0 && currency.matches(Regex("^[A-Z]{3}$")) && direction.uppercase() in setOf("IN", "OUT") &&
+        dedupeKey.isNotBlank() && ownerTag.isNotBlank() && (merchant?.length ?: 0) <= 200
+}
+
+/** Decrypted fine but the content is not a valid joint transaction. */
+class InvalidJointPayloadException(msg: String) : java.security.GeneralSecurityException(msg)
 
 /** AES-256-GCM(shared_key, payload), bound to the household id as associated data. */
 object JointTxnEnvelope {
     fun seal(key: SharedKey, payload: JointTxnPayload, householdId: String): ByteArray =
         AesGcmJce(key.bytes).encrypt(Json.encodeToString(JointTxnPayload.serializer(), payload).toByteArray(), householdId.toByteArray())
 
-    fun open(key: SharedKey, blob: ByteArray, householdId: String): JointTxnPayload =
-        Json.decodeFromString(JointTxnPayload.serializer(), String(AesGcmJce(key.bytes).decrypt(blob, householdId.toByteArray())))
+    /** Throws GeneralSecurityException for a wrong key, tampering, or content that is not a valid joint transaction. */
+    fun open(key: SharedKey, blob: ByteArray, householdId: String): JointTxnPayload {
+        val plain = AesGcmJce(key.bytes).decrypt(blob, householdId.toByteArray())
+        val p = runCatching { Json.decodeFromString(JointTxnPayload.serializer(), String(plain, Charsets.UTF_8)) }
+            .getOrElse { throw InvalidJointPayloadException("not a joint transaction") }
+        if (!p.isValid()) throw InvalidJointPayloadException("invalid joint transaction")
+        return p
+    }
 }
 
 class SignedRequest(val timestampMillis: Long, val signature: ByteArray)

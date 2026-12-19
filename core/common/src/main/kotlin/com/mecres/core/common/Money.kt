@@ -17,8 +17,13 @@ data class Money(val amountMinor: Long, val currency: String) : Comparable<Money
     operator fun unaryMinus() = Money(Math.negateExact(amountMinor), currency)
     override fun compareTo(other: Money): Int { same(other); return amountMinor.compareTo(other.amountMinor) }
 
-    /** Whole percent of [of], rounded down; 0 when [of] is zero. */
-    fun percentOf(of: Money): Int { same(of); return if (of.amountMinor == 0L) 0 else (amountMinor * 100 / of.amountMinor).toInt() }
+    /** Whole percent of [of], rounded down, without overflow; 0 when [of] is zero (budgets refuse a zero limit). */
+    fun percentOf(of: Money): Int {
+        same(of)
+        if (of.amountMinor == 0L) return 0
+        val p = java.math.BigInteger.valueOf(amountMinor).multiply(java.math.BigInteger.valueOf(100)).divide(java.math.BigInteger.valueOf(of.amountMinor))
+        return p.coerceIn(java.math.BigInteger.valueOf(Int.MIN_VALUE.toLong()), java.math.BigInteger.valueOf(Int.MAX_VALUE.toLong())).toInt()
+    }
 
     fun toDecimalString(): String = BigDecimal.valueOf(amountMinor, fractionDigits(currency)).toPlainString()
 
@@ -33,7 +38,8 @@ data class Money(val amountMinor: Long, val currency: String) : Comparable<Money
         /** "1234.5" -> 123450 for INR. Rejects more decimals than the currency has. */
         fun fromDecimal(text: String, currency: String): Money {
             val digits = fractionDigits(currency)
-            val bd = BigDecimal(text.trim())
+            var bd = BigDecimal(text.trim())
+            if (bd.scale() > digits) bd = bd.stripTrailingZeros() // "1250.500" is fine for INR
             require(bd.scale() <= digits) { "too many decimals for $currency: $text" }
             return Money(bd.movePointRight(digits).longValueExact(), currency)
         }

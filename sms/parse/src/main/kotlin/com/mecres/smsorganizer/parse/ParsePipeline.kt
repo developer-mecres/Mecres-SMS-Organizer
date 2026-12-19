@@ -28,11 +28,18 @@ data class TemplateRule(
     val currency: String? = null,
     val fieldMap: Map<String, String> = emptyMap(),
     val hits: Int = 0,
+    /** Scam score of the message the template was learned from, so a cache hit keeps the warning. */
+    val scamScore: Float = 0f,
 )
 
 data class UserRule(val senderPattern: String, val category: Category, val createdAtMillis: Long = 0)
 
-interface TemplateRuleStore { fun get(hash: String): TemplateRule?; fun put(rule: TemplateRule) }
+interface TemplateRuleStore {
+    fun get(hash: String): TemplateRule?
+    fun put(rule: TemplateRule)
+    /** Counts one cache hit. Implementations must do this atomically (concurrent parses of the same template). */
+    fun recordHit(hash: String)
+}
 interface UserRuleStore { fun find(sender: NormalizedSender): UserRule?; fun save(rule: UserRule) }
 /** Remembers which senders were already asked the learn-once question. */
 interface AskedSenderStore { fun markAsked(senderPattern: String): Boolean }
@@ -41,6 +48,7 @@ class InMemoryTemplateRuleStore : TemplateRuleStore {
     private val m = ConcurrentHashMap<String, TemplateRule>()
     override fun get(hash: String) = m[hash]
     override fun put(rule: TemplateRule) { m[rule.templateHash] = rule }
+    override fun recordHit(hash: String) { m.computeIfPresent(hash) { _, r -> r.copy(hits = r.hits + 1) } }
 }
 class InMemoryUserRuleStore : UserRuleStore {
     private val m = ConcurrentHashMap<String, UserRule>()
@@ -86,8 +94,8 @@ class ParsePipeline(
         OtpDetector.detect(body)?.let { return result(Category.OTP, 0.99f, ParseSource.OTP_RULE).copy(otpCode = it.code) }
 
         templates.get(hash)?.takeIf { it.confidence >= TEMPLATE_CONFIDENCE }?.let { t ->
-            templates.put(t.copy(hits = t.hits + 1))
-            return result(t.category, t.confidence, ParseSource.TEMPLATE_CACHE, applyTemplate(t, body))
+            templates.recordHit(hash)
+            return result(t.category, t.confidence, ParseSource.TEMPLATE_CACHE, applyTemplate(t, body), scam = t.scamScore)
         }
 
         val userRule = userRules.find(msg.sender)
@@ -106,7 +114,7 @@ class ParsePipeline(
         if (extractor != null && c.category in EXTRACT_CATEGORIES) {
             val ex = ExtractionValidator.validate(extractor.extract(body), body)
             if (ex != null) {
-                templates.put(generalize(hash, c.category, LLM_CONFIDENCE, TemplateSource.LLM, ex, body))
+                templates.put(generalize(hash, c.category, LLM_CONFIDENCE, TemplateSource.LLM, ex, body).copy(scamScore = c.scamScore))
                 out = out.copy(source = ParseSource.LLM, extraction = ex)
             }
         }
@@ -157,8 +165,11 @@ class ParsePipeline(
         val fields = LinkedHashMap<String, String>()
         for ((field, slot) in t.fieldMap) {
             if (slot.startsWith("=")) { fields[field] = slot.drop(1); continue }
-            val (typeName, idx) = slot.split(":").let { it[0] to it[1].toInt() }
-            val p = byType[PlaceholderType.valueOf(typeName)]?.getOrNull(idx) ?: continue
+            // Stored rows come from the database: a damaged slot is skipped, never a crash.
+            val parts = slot.split(":")
+            val type = parts.getOrNull(0)?.let { n -> PlaceholderType.entries.firstOrNull { it.name == n } } ?: continue
+            val idx = parts.getOrNull(1)?.toIntOrNull() ?: continue
+            val p = byType[type]?.getOrNull(idx) ?: continue
             fields[field] = when (p.type) {
                 PlaceholderType.AMT -> AmountParser.findAll(p.value).firstOrNull()?.money?.toDecimalString() ?: continue
                 PlaceholderType.UPI -> p.value.lowercase()

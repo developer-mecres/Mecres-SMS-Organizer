@@ -21,8 +21,7 @@ class MoneyEdgeCasesTest {
         assertThat(Money(Long.MAX_VALUE / 20, "INR").percentOf(big)).isEqualTo(50)
     }
 
-    @Test fun percentOfZeroBaseWithSpendingIsOverOneHundred() {
-        assertThat(Money(1, "INR").percentOf(Money.zero("INR"))).isAtLeast(101)
-        assertThat(Money.zero("INR").percentOf(Money.zero("INR"))).isEqualTo(0)
+    @Test fun negativeAmountsGiveNegativePercent() {
+        assertThat(Money(-500, "INR").percentOf(Money(1000, "INR"))).isEqualTo(-50)
     }
 }

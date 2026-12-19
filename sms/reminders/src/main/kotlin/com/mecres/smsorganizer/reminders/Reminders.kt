@@ -42,8 +42,20 @@ object ReminderSchedule {
     const val USES_EXACT_ALARMS = false
     val NOTIFY_TIME: LocalTime = LocalTime.of(9, 0)
 
+    /** Remaining 09:00 notices for an existing reminder (safe to call again on reboot or daily run: never "now"). */
     fun notifyTimes(dueDate: LocalDate, nowMillis: Long, zone: ZoneId): List<Long> =
         listOf(dueDate.minusDays(1), dueDate).map { it.atTime(NOTIFY_TIME).atZone(zone).toInstant().toEpochMilli() }.filter { it > nowMillis }
+
+    /**
+     * Notices for a reminder created just now. A bill text that arrives on its due day after 09:00 would
+     * otherwise get no notice at all, so it gets one straight away. Call once, when the reminder is created.
+     */
+    fun notifyTimesForNew(dueDate: LocalDate, nowMillis: Long, zone: ZoneId): List<Long> {
+        val times = notifyTimes(dueDate, nowMillis, zone)
+        if (times.isNotEmpty()) return times
+        val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
+        return if (dueDate == today) listOf(nowMillis) else emptyList()
+    }
 
     fun nextDailyRun(nowMillis: Long, zone: ZoneId): Long {
         val now = Instant.ofEpochMilli(nowMillis).atZone(zone)

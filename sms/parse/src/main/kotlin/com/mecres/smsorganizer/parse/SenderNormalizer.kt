@@ -36,6 +36,13 @@ object SenderNormalizer {
         if (!looksNumeric) return NormalizedSender(upper.replace(" ", ""), SenderKind.ALPHANUMERIC, homeCountry)
 
         if (s.startsWith("+")) {
+            // "+44 (0)7700 900123": the national trunk 0 written after the country code is dropped.
+            val trunkAfterCode = Regex("^\\+\\s*(\\d{1,3})\\s*\\(0\\)").find(s)
+            if (trunkAfterCode != null) {
+                val code = trunkAfterCode.groupValues[1]
+                val rest = s.substring(trunkAfterCode.range.last + 1).filter(Char::isDigit)
+                return normalize("+$code$rest", homeCountry)
+            }
             val country = plans.entries.filter { digitsOnly.startsWith(it.value.code) && digitsOnly.length == it.value.code.length + it.value.nationalLength }
                 .map { it.key }.let { list -> if ("US" in list && homeCountry == "CA") "CA" else list.firstOrNull() }
             return NormalizedSender("+$digitsOnly", SenderKind.PHONE, country)

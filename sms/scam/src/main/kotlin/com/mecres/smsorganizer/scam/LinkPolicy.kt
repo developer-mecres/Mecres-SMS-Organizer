@@ -3,7 +3,8 @@ package com.mecres.smsorganizer.scam
 data class FoundLink(val url: String, val start: Int, val end: Int)
 
 object LinkExtractor {
-    private val link = Regex("""\b(?:https?://\S+|www\.\S+|[a-z0-9-]+\.(?:ly|co|in|io|me|gl|to|it|top|xyz|link|com)/\S*)""", RegexOption.IGNORE_CASE)
+    /** Bare links keep every subdomain ("login.hdfc-bank.com/x"), so what is shown is exactly what opens. */
+    private val link = Regex("""(?<![\w.@-])(?:https?://\S+|www\.\S+|(?:[a-z0-9-]+\.)+(?:ly|co|in|io|me|gl|to|it|top|xyz|link|com)/\S*)""", RegexOption.IGNORE_CASE)
 
     fun find(text: String): List<FoundLink> = link.findAll(text).map { m ->
         val trimmed = m.value.trimEnd('.', ',', ')', '!', '?', ';', ':')
@@ -38,10 +39,18 @@ object LinkPolicy {
     fun openAction(isScam: Boolean, confirmed: Boolean): LinkAction =
         if (isScam && !confirmed) LinkAction.ASK_CONFIRMATION else LinkAction.OPEN_IN_BROWSER
 
-    /** Only http(s); bare domains get https. Anything else (javascript:, intent:, file:) is refused. */
-    fun browserUrl(link: String): String? = when {
-        link.startsWith("https://", true) || link.startsWith("http://", true) -> link
-        link.contains(":") -> null
-        else -> "https://$link"
+    /**
+     * Only http(s); bare domains get https. Anything else (javascript:, intent:, file:) is refused, and so is a
+     * link with a user name before the host ("https://bank.com@evil.top"): the host shown is not the host opened.
+     */
+    fun browserUrl(link: String): String? {
+        val url = when {
+            link.startsWith("https://", true) || link.startsWith("http://", true) -> link
+            link.contains(":") -> return null
+            else -> "https://$link"
+        }
+        val authority = url.substringAfter("://").substringBefore('/').substringBefore('?').substringBefore('#')
+        if ('@' in authority || authority.isEmpty()) return null
+        return url
     }
 }

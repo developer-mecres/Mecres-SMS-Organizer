@@ -12,19 +12,21 @@ class ReminderEdgeCasesTest {
     private fun at(h: Int, m: Int = 0) = ZonedDateTime.of(2026, 12, 19, h, m, 0, 0, z).toInstant().toEpochMilli()
 
     @Test fun dueTodayAfterNineNotifiesNow() {
-        assertThat(ReminderSchedule.notifyTimes(LocalDate.of(2026, 12, 19), at(14), z)).containsExactly(at(14))
+        assertThat(ReminderSchedule.notifyTimesForNew(LocalDate.of(2026, 12, 19), at(14), z)).containsExactly(at(14))
+        // Recomputing later (reboot, daily run) never repeats the "now" notice.
+        assertThat(ReminderSchedule.notifyTimes(LocalDate.of(2026, 12, 19), at(15), z)).isEmpty()
     }
 
     @Test fun dueTodayBeforeNineNotifiesAtNine() {
-        assertThat(ReminderSchedule.notifyTimes(LocalDate.of(2026, 12, 19), at(7), z)).containsExactly(at(9))
+        assertThat(ReminderSchedule.notifyTimesForNew(LocalDate.of(2026, 12, 19), at(7), z)).containsExactly(at(9))
     }
 
     @Test fun alreadyPastDueGetsNothingNew() {
-        assertThat(ReminderSchedule.notifyTimes(LocalDate.of(2026, 12, 18), at(14), z)).isEmpty()
+        assertThat(ReminderSchedule.notifyTimesForNew(LocalDate.of(2026, 12, 18), at(14), z)).isEmpty()
     }
 
     @Test fun dueTomorrowArrivingAfterNineGetsOnlyTomorrowsNotice() {
-        assertThat(ReminderSchedule.notifyTimes(LocalDate.of(2026, 12, 20), at(14), z))
+        assertThat(ReminderSchedule.notifyTimesForNew(LocalDate.of(2026, 12, 20), at(14), z))
             .containsExactly(ZonedDateTime.of(2026, 12, 20, 9, 0, 0, 0, z).toInstant().toEpochMilli())
     }
 }

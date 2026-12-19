@@ -7,6 +7,8 @@ package com.mecres.core.telemetry
 object PiiScrubber {
     private const val OWN_PACKAGE = "com.mecres."
     private val email = Regex("""[\w.+-]+@[\w-]+(\.[\w-]+)+""")
+    /** UPI IDs (name@okaxis) have no dot after the @. */
+    private val upi = Regex("""[\w.-]+@[A-Za-z][A-Za-z0-9]+\b""")
     private val url = Regex("""\b(?:https?://|www\.)\S+|\b[\w-]+\.(?:ly|co|in|io|me|gl|to|top|xyz|link)/\S*""", RegexOption.IGNORE_CASE)
     private val amount = Regex("""(?:[₹$£€]|\b(?:rs\.?|inr|usd|gbp|eur)\s?)\s?\d[\d,]*(?:\.\d+)?""", RegexOption.IGNORE_CASE)
     private val phone = Regex("""\+?\(?\d[\d\s().-]{6,}\d""")
@@ -20,6 +22,7 @@ object PiiScrubber {
         var s = input
         s = pkg.replace(s) { if (it.value.startsWith(OWN_PACKAGE)) it.value else "[pkg]" }
         s = email.replace(s, "[email]")
+        s = upi.replace(s, "[upi]")
         s = url.replace(s, "[url]")
         s = amount.replace(s, "[amount]")
         s = masked.replace(s, "[acct]")

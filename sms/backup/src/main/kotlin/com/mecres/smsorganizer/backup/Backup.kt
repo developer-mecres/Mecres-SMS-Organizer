@@ -60,13 +60,22 @@ data class BackupHeader(val version: Int, val kdfMemoryKiB: Int, val kdfIteratio
 object BackupArchive {
     const val SEGMENT_SIZE = 4 * 1024 * 1024
 
+    /** Limits for KDF settings read from a file: a crafted header must not exhaust memory or hang the phone. */
+    const val MIN_MEMORY_KIB = 8 * 1024
+    const val MAX_MEMORY_KIB = 1024 * 1024
+    const val MAX_ITERATIONS = 20
+    const val MAX_PARALLELISM = 16
+
     fun write(input: InputStream, output: OutputStream, passphrase: CharArray, kdf: Argon2idKdf, random: Random = SecureRandom().asKotlinRandom()) {
+        require(passphrase.isNotEmpty()) { "backup passphrase is empty" }
         val salt = random.nextBytes(BackupHeader.SALT_LEN)
         val km = kdf.derive(passphrase, salt, 64)
         val header = BackupHeader(1, kdf.memoryKiB, kdf.iterations, kdf.parallelism, salt, keyCheck(km))
         val h = header.encode()
         output.write(h)
-        streaming(km).newEncryptingStream(NonClosing(output), h).use { input.copyTo(it) }
+        try {
+            streaming(km).newEncryptingStream(NonClosing(output), h).use { input.copyTo(it) }
+        } finally { km.fill(0) }
         output.flush()
     }
 
@@ -79,18 +88,25 @@ object BackupArchive {
             val salt = ByteArray(BackupHeader.SALT_LEN).also(d::readFully)
             val check = ByteArray(BackupHeader.CHECK_LEN).also(d::readFully)
             if (v != 1) throw BackupException.NotABackup()
+            if (mem !in MIN_MEMORY_KIB..MAX_MEMORY_KIB || it !in 1..MAX_ITERATIONS || par !in 1..MAX_PARALLELISM) throw BackupException.Corrupt()
             BackupHeader(v, mem, it, par, salt, check)
         } catch (e: IOException) { throw BackupException.Corrupt(e) }
     }
 
+    /**
+     * Decrypts into [output]. On any exception the caller must discard what was written (each 4 MB segment is
+     * authenticated, but a cut-off file is only detected at the end).
+     */
+    @Suppress("UNUSED_PARAMETER")
     fun read(input: InputStream, output: OutputStream, passphrase: CharArray, kdf: Argon2idKdf) {
         val header = readHeader(input)
         val params = Argon2idKdf(header.kdfMemoryKiB, header.kdfIterations, header.kdfParallelism)
         val km = params.derive(passphrase, header.salt, 64)
-        if (!MessageDigest.isEqual(keyCheck(km), header.keyCheck)) throw BackupException.WrongPassphrase()
         try {
+            if (!MessageDigest.isEqual(keyCheck(km), header.keyCheck)) throw BackupException.WrongPassphrase()
             streaming(km).newDecryptingStream(input, header.encode()).use { it.copyTo(output) }
         } catch (e: IOException) { throw BackupException.Corrupt(e) } catch (e: java.security.GeneralSecurityException) { throw BackupException.Corrupt(e) }
+        finally { km.fill(0) }
     }
 
     private fun streaming(km: ByteArray) = AesGcmHkdfStreaming(km.copyOfRange(0, 32), "HmacSha256", 32, SEGMENT_SIZE, 0)
@@ -107,7 +123,8 @@ object BackupArchive {
 data class BackupFile(val id: String, val createdAtMillis: Long)
 
 object BackupRetention {
-    fun toDelete(all: List<BackupFile>, keep: Int = 3): List<BackupFile> = all.sortedByDescending { it.createdAtMillis }.drop(keep)
+    /** Keeps the newest [keep] (at least one, always the newest). */
+    fun toDelete(all: List<BackupFile>, keep: Int = 3): List<BackupFile> = all.sortedByDescending { it.createdAtMillis }.drop(keep.coerceAtLeast(1))
 }
 
 /** Restore skips duplicates by (address, date, body hash). */

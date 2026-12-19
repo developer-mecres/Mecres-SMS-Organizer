@@ -15,7 +15,12 @@ data class Budget(
     val monthlyLimit: Money,
     val alert80SentMonth: YearMonth? = null,
     val alert100SentMonth: YearMonth? = null,
-)
+) {
+    init {
+        require(monthlyLimit.amountMinor > 0) { "a budget limit must be above zero" }
+        require((scope == BudgetScope.CATEGORY) == (categoryId != null)) { "a category budget needs a category, an overall one none" }
+    }
+}
 
 data class MonthSpend(val month: YearMonth, val spent: Money)
 data class BudgetProgress(val percent: Int, val over: Boolean)

@@ -25,9 +25,11 @@ object RecentTransactions {
         RangeKind.CUSTOM -> throw IllegalArgumentException("use custom(from, to, zone)")
     }
 
-    /** Both days included, in the user's local time. */
-    fun custom(from: LocalDate, to: LocalDate, zone: ZoneId): TimeRange =
-        TimeRange(from.atStartOfDay(zone).toInstant().toEpochMilli(), to.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli())
+    /** Both days included, in the user's local time. Days picked in the wrong order are swapped. */
+    fun custom(from: LocalDate, to: LocalDate, zone: ZoneId): TimeRange {
+        val (a, b) = if (to.isBefore(from)) to to from else from to to
+        return TimeRange(a.atStartOfDay(zone).toInstant().toEpochMilli(), b.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli())
+    }
 
     fun summarize(txns: List<Txn>, range: TimeRange, currency: String): TxnSummary {
         val inRange = txns.filter { it.postedAtMillis in range }.sortedByDescending { it.postedAtMillis }

@@ -34,7 +34,8 @@ private data class QrJson(val v: Int, val h: String, val s: String, val k: Strin
 
 /** QR content {household_id, pairing_secret (32 bytes), A_public_key}; expires after 10 minutes. */
 class PairingQr(val householdId: String, val pairingSecret: ByteArray, val devicePublic: ByteArray, val createdAtMillis: Long) {
-    fun isExpired(nowMillis: Long) = nowMillis - createdAtMillis >= TTL_MILLIS
+    /** Expired after 10 minutes, and also when it claims to be from the future (beyond a 5-minute clock difference). */
+    fun isExpired(nowMillis: Long) = nowMillis - createdAtMillis >= TTL_MILLIS || createdAtMillis - nowMillis > MAX_CLOCK_SKEW_MILLIS
 
     fun encode(): String = Json.encodeToString(QrJson.serializer(), QrJson(1, householdId, b64e(pairingSecret), b64e(devicePublic), createdAtMillis))
 
@@ -43,6 +44,7 @@ class PairingQr(val householdId: String, val pairingSecret: ByteArray, val devic
 
     companion object {
         const val TTL_MILLIS = 10 * 60_000L
+        const val MAX_CLOCK_SKEW_MILLIS = 5 * 60_000L
         private fun b64e(b: ByteArray) = Base64.getEncoder().encodeToString(b)
 
         fun create(householdId: String, devicePublic: ByteArray, nowMillis: Long) =
@@ -65,7 +67,9 @@ enum class HouseholdState(val syncs: Boolean = false) {
     NONE, WAITING_FOR_PARTNER, CONFIRM_SAFETY_CODE, PICK_JOINT_ACCOUNT, LINKED(syncs = true);
 
     fun next(e: HouseholdEvent): HouseholdState = when {
-        e == HouseholdEvent.UNLINKED || e == HouseholdEvent.CODE_MISMATCH -> NONE
+        e == HouseholdEvent.UNLINKED -> NONE
+        // A mismatch only matters while the codes are being compared; a late event must not unlink a linked pair.
+        e == HouseholdEvent.CODE_MISMATCH -> if (this == CONFIRM_SAFETY_CODE) NONE else this
         this == NONE && e == HouseholdEvent.QR_SHOWN -> WAITING_FOR_PARTNER
         this == NONE && e == HouseholdEvent.QR_SCANNED -> CONFIRM_SAFETY_CODE
         this == WAITING_FOR_PARTNER && e == HouseholdEvent.PARTNER_JOINED -> CONFIRM_SAFETY_CODE

@@ -11,6 +11,9 @@ data class SearchQuery(val text: String, val activeFilter: MessageFilter = Messa
 
     /** FTS5 phrase query with quotes escaped. */
     fun toFtsMatch(): String = "\"" + text.replace("\"", "\"\"") + "\""
+
+    /** The query to run, or null for a blank search box (an empty FTS phrase is an error, and matches nothing useful). */
+    fun toFtsMatchOrNull(): String? = text.trim().takeIf { it.isNotEmpty() }?.let { "\"" + it.replace("\"", "\"\"") + "\"" }
 }
 
 object SearchHighlighter {

@@ -7,7 +7,7 @@ data class FoundAmount(val money: Money, val start: Int, val end: Int, val raw: 
 
 /** Finds currency-marked amounts. Bare numbers are never guessed to be money. */
 object AmountParser {
-    internal val pattern = Regex("""(?:(₹|rs\.?|inr|\$|usd|£|gbp|€|eur)\s?)(\d[\d,]*(?:\.\d{1,2})?)(?![\d])""", RegexOption.IGNORE_CASE)
+    internal val pattern = Regex("""(?:(₹|\$|£|€|(?<![\p{L}])(?:rs\.?|inr|usd|gbp|eur))\s?)(\d[\d,]*(?:\.\d{1,2})?)(?![\d]|[.,]\d)""", RegexOption.IGNORE_CASE)
 
     fun currencyOf(marker: String): String = when (marker.lowercase().trimEnd('.')) {
         "₹", "rs", "inr" -> "INR"

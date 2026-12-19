@@ -51,6 +51,8 @@ object ExtractionValidator {
     fun validate(raw: String, message: String): Extraction? {
         val e = runCatching { json.decodeFromString(Extraction.serializer(), raw.trim()) }.getOrNull() ?: return null
         val lower = message.lowercase()
+        // Empty or blank strings from the model are not values ("".contains is always true).
+        if (Extraction.FIELDS.any { f -> e.field(f)?.isBlank() == true } || e.currency?.isBlank() == true) return null
         if (e.currency != null && !e.currency.matches(Regex("^[A-Z]{3}$"))) return null
         for (amt in listOfNotNull(e.amount, e.balance, e.limitRemaining)) if (!AmountParser.appearsIn(amt, message)) return null
         if (e.accountLast4 != null && (!e.accountLast4.matches(Regex("^\\d{3,4}$")) || !message.contains(e.accountLast4))) return null
