@@ -25,7 +25,8 @@ object OverflowReporter { @Volatile var report: (stringKey: String) -> Unit = {}
 /**
  * Self-healing text (handoff S6.4). Tries each step of [SelfHealing.attempts] until the text no longer overflows:
  * more lines, the `_short` string, up to 10% smaller, then ellipsis with the full text on long press + a report.
- * Stacking side-by-side items is done by the parent row (FlowRow fallback).
+ * Stacking side-by-side items is done by the parent: pass [onStack], and the parent lays its items out one
+ * under the other (then passes [stacked] = true so the text starts again at full width).
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -38,8 +39,10 @@ fun SelfHealingText(
     baseLines: Int = 1,
     maxLines: Int = 2,
     role: TextRole = TextRole.BODY,
+    stacked: Boolean = false,
+    onStack: (() -> Unit)? = null,
 ) {
-    val spec = HealingSpec(baseLines, maxLines, shortText != null, sideBySide = false, baseSp = style.fontSize.value.takeIf { it > 0 } ?: 16f, role = role)
+    val spec = HealingSpec(baseLines, maxLines, shortText != null, sideBySide = onStack != null && !stacked, baseSp = style.fontSize.value.takeIf { it > 0 } ?: 16f, role = role)
     val attempts = remember(spec) { SelfHealing.attempts(spec) + HealingAttempt.EllipsizeWithLongPress }
     // Start again from "as designed" when the text, the width (rotation, fold, split screen) or the font size change:
     // a wider screen may not need the shorter text or the smaller size any more.
@@ -60,8 +63,12 @@ fun SelfHealingText(
         modifier = if (attempt == HealingAttempt.EllipsizeWithLongPress) modifier.combinedClickable(onClick = {}, onLongClick = { showFull = !showFull }) else modifier,
         onTextLayout = { r ->
             if ((r.hasVisualOverflow || r.didOverflowHeight) && step < attempts.lastIndex) {
-                step++
-                if (step == attempts.lastIndex) OverflowReporter.report(stringKey)
+                if (attempts[step + 1] == HealingAttempt.Stack && onStack != null) {
+                    onStack() // the parent re-lays out; `stacked` changes the spec, which starts this text again
+                } else {
+                    step++
+                    if (step == attempts.lastIndex) OverflowReporter.report(stringKey)
+                }
             }
         },
     )
