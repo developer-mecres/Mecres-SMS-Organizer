@@ -26,7 +26,7 @@ import com.mecres.core.ui.str
 @Composable
 fun OnboardingWelcome(onGetStarted: () -> Unit, onLanguage: () -> Unit, onPrivacyPolicy: () -> Unit, logo: @Composable () -> Unit = {}) {
     WelcomeScreen(
-        appName = str("app_name"),
+        appName = str("product_name"),
         tagline = str("onb_tagline"),
         cards = listOf(
             WelcomeCard(str("common_no_ads_title"), str("onb_card_noads")),
