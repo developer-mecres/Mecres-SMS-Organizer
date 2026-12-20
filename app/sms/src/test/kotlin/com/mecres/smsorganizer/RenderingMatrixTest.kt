@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Alarm
@@ -19,6 +20,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
@@ -150,7 +152,7 @@ class RenderingMatrixTest {
     private fun androidx.compose.ui.test.junit4.ComposeTestRule.onAllNodesWithAction() =
         onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick), useUnmergedTree = false)
 
-    @Test fun welcome() = each("welcome", { OnboardingWelcome(onGetStarted = {}, onLanguage = {}, onPrivacyPolicy = {}) }) {
+    @Test fun welcome() = each("welcome", { OnboardingWelcome(onGetStarted = {}, onLanguage = {}, onPrivacyPolicy = {}, logo = { MecresLogo(Modifier.width(220.dp)) }) }) {
         compose.onNodeWithTag("get_started").assertIsDisplayed()
         compose.onNodeWithTag("privacy_link").assertIsDisplayed()
     }
@@ -199,7 +201,7 @@ class RenderingMatrixTest {
         compose.onNodeWithTag("settings_theme").assertIsDisplayed()
     }
 
-    @Test fun helpAndSupport() = each("help", { HelpAndSupportScreen(versionName = "2026.12.19", onContactSupport = {}, onSendFeedback = {}, copyrightYear = 2026) }) {
+    @Test fun helpAndSupport() = each("help", { HelpAndSupportScreen(versionName = "2026.12.19", onContactSupport = {}, onSendFeedback = {}, copyrightYear = 2026, logo = { MecresLogo(Modifier.width(140.dp)) }) }) {
         compose.onNodeWithTag("contact_support").assertIsDisplayed()
         compose.onNodeWithTag("send_feedback").assertIsDisplayed()
     }
