@@ -24,7 +24,7 @@ import com.mecres.core.ui.str
 
 /** Welcome (Battery Doctor style, Arif): three cards, ad-free text from the approved wording. */
 @Composable
-fun OnboardingWelcome(onGetStarted: () -> Unit, onLanguage: () -> Unit, onPrivacyPolicy: () -> Unit) {
+fun OnboardingWelcome(onGetStarted: () -> Unit, onLanguage: () -> Unit, onPrivacyPolicy: () -> Unit, logo: @Composable () -> Unit = {}) {
     WelcomeScreen(
         appName = str("app_name"),
         tagline = str("onb_tagline"),
@@ -35,6 +35,7 @@ fun OnboardingWelcome(onGetStarted: () -> Unit, onLanguage: () -> Unit, onPrivac
         ),
         adFreeNote = str("common_ad_free_full"),
         onLanguage = onLanguage, onPrivacyPolicy = onPrivacyPolicy, onGetStarted = onGetStarted,
+        logo = logo,
     )
 }
 
