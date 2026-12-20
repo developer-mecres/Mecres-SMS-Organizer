@@ -33,6 +33,9 @@
         android:theme="@style/Theme.Mecres"
         tools:targetApi="36">
 
+        <!-- Sentry starts only from TelemetryInit, after consent. Its auto-start would skip consent and crashes on an empty DSN. -->
+        <meta-data android:name="io.sentry.auto-init" android:value="false" />
+
         <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

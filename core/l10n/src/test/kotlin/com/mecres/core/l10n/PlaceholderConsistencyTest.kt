@@ -20,7 +20,7 @@ class PlaceholderConsistencyTest {
     @Test fun everyTranslationUsesTheEnglishPlaceholders() {
         val problems = mutableListOf<String>()
         root.walkTopDown().onEnter { it.name != "build" && it.name != "node_modules" && !it.name.startsWith(".") }
-            .filter { it.name == "strings.xml" && it.parentFile.name == "values" && it.path.contains("src/main/res") }
+            .filter { it.name == "strings.xml" && it.parentFile.name == "values" && it.invariantSeparatorsPath.contains("src/main/res") }
             .forEach { en ->
                 val english = strings(en)
                 en.parentFile.parentFile.listFiles()!!.filter { it.name.startsWith("values-") }.forEach { dir ->
