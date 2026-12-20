@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand names: the same in every language (branding/README.md, product name lockups). -->
+<resources>
+    <string name="brand_company" translatable="false">MECRES</string>
+    <string name="product_name" translatable="false">SMS Organizer</string>
+</resources>
