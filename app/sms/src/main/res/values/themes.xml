@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompatActivity (needed for per-app languages on every API level) requires an AppCompat theme:
+         a platform Material parent crashes on launch with "You need to use a Theme.AppCompat theme". -->
+    <style name="Theme.Mecres" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">#0F0B16</item>
+    </style>
+</resources>

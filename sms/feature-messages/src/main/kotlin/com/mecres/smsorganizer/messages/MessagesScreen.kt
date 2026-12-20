@@ -1,0 +1,109 @@
+package com.mecres.smsorganizer.messages
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.mecres.core.designsystem.LocalMecresColors
+import com.mecres.core.designsystem.LocalMecresDensity
+import com.mecres.core.ui.str
+import com.mecres.smsorganizer.model.MessageFilter
+import com.mecres.smsorganizer.model.MessageSummary
+
+data class MessagesUiState(
+    val filter: MessageFilter = MessageFilter.DEFAULT,
+    val unread: Map<MessageFilter, Int> = emptyMap(),
+    val items: List<MessageSummary> = emptyList(),
+    val senderNames: Map<String, String> = emptyMap(),
+    val isDefaultSmsApp: Boolean = true,
+)
+
+/** Key in the supplied strings for each chip; `_short` variants exist for some (self-healing). */
+val MessageFilter.labelKey: String get() = "chip_" + analyticsName
+
+/**
+ * Messages tab (mockup + Arif's screenshot): big "Messages" title, search and three-dot icons, pill chips with red
+ * unread dots, list. The New message button is NOT here yet: Arif approves one of three mockups first (handoff M1).
+ */
+@Composable
+fun MessagesScreen(
+    state: MessagesUiState,
+    onFilter: (MessageFilter) -> Unit,
+    onSearch: () -> Unit,
+    onMenu: () -> Unit,
+    onOpen: (MessageSummary) -> Unit,
+    onMakeDefault: () -> Unit = {},
+) {
+    val density = LocalMecresDensity.current
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(str("nav_messages"), fontSize = density.titleSize, style = MaterialTheme.typography.headlineLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("title"))
+            IconButton(onClick = onSearch, modifier = Modifier.testTag("search")) { Icon(Icons.Filled.Search, contentDescription = str("common_search")) }
+            IconButton(onClick = onMenu, modifier = Modifier.testTag("overflow")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
+        }
+        if (!state.isDefaultSmsApp) {
+            Row(Modifier.fillMaxWidth().background(LocalMecresColors.current.dangerBg).padding(12.dp).testTag("banner_make_default"), verticalAlignment = Alignment.CenterVertically) {
+                Text(str("perm_set_default"), modifier = Modifier.weight(1f), color = LocalMecresColors.current.dangerInk)
+                TextButton(onClick = onMakeDefault) { Text(str("role_set")) }
+            }
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (f in MessageFilter.entries) {
+                Box {
+                    FilterChip(
+                        selected = state.filter == f,
+                        onClick = { onFilter(f) },
+                        label = { Text(str(f.labelKey), fontSize = density.chipTextSize) },
+                        modifier = Modifier.testTag("chip_${f.analyticsName}"),
+                    )
+                    if ((state.unread[f] ?: 0) > 0) {
+                        Box(Modifier.align(Alignment.TopEnd).size(8.dp).background(LocalMecresColors.current.unreadDot, CircleShape).testTag("dot_${f.analyticsName}"))
+                    }
+                }
+            }
+        }
+        val visible = remember(state.items, state.filter) { state.items.filter { state.filter.matches(it) } }
+        if (visible.isEmpty()) {
+            Text(str("msg_empty_filter", str(state.filter.labelKey)), modifier = Modifier.padding(24.dp).testTag("empty"))
+        } else {
+            LazyColumn(Modifier.fillMaxSize()) {
+                items(visible, key = { "${it.id.kind}:${it.id.providerId}" }) { m ->
+                    ListItem(
+                        headlineContent = { Text(state.senderNames[m.address] ?: m.address, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = { Text(m.snippet, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                        modifier = Modifier.clickable(role = Role.Button) { onOpen(m) }.testTag("message_${m.id.providerId}"),
+                    )
+                }
+            }
+        }
+    }
+}

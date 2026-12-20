@@ -1,0 +1,77 @@
+package com.mecres.smsorganizer.telephony
+
+import android.app.Service
+import android.app.role.RoleManager
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.os.IBinder
+import android.provider.BlockedNumberContract
+import android.provider.Telephony
+import android.util.Log
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
+
+object DefaultSmsRole {
+    fun isHeld(context: Context): Boolean =
+        context.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_SMS) == true
+
+    /** Shown from the onboarding row "Default SMS app" (handoff 4). */
+    fun requestIntent(context: Context): Intent? =
+        context.getSystemService(RoleManager::class.java)?.takeIf { it.isRoleAvailable(RoleManager.ROLE_SMS) }
+            ?.createRequestRoleIntent(RoleManager.ROLE_SMS)
+}
+
+/** Incoming SMS. goAsync() and finish within 10 s; slow work goes to ParseWorker (handoff 6). */
+class SmsDeliverReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Telephony.Sms.Intents.SMS_DELIVER_ACTION) return
+        val pending = goAsync()
+        val messages = Telephony.Sms.Intents.getMessagesFromIntent(intent) ?: return pending.finish()
+        val subId = intent.getIntExtra("android.telephony.extra.SUBSCRIPTION_INDEX", intent.getIntExtra("subscription", -1)).takeIf { it >= 0 }
+        val address = messages.firstOrNull()?.displayOriginatingAddress ?: return pending.finish()
+        val body = messages.joinToString("") { it.displayMessageBody ?: "" }
+        val sentAt = messages.first().timestampMillis
+        scope.launch {
+            try {
+                withTimeout(9_000) {
+                    val blocked = runCatching { BlockedNumberContract.isBlocked(context, address) }.getOrDefault(false)
+                    when (IngestPolicy.decide(DefaultSmsRole.isHeld(context), blocked)) {
+                        IngestDecision.STORE -> IngestPipelineEntry.ingest(context, address, body, sentAt, subId)
+                        IngestDecision.DROP, IngestDecision.IGNORE_NOT_DEFAULT -> Unit
+                    }
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // An uncaught error here would crash the app process. Nothing personal is logged (only the type).
+                Log.e("SmsDeliverReceiver", "ingest failed: ${e.javaClass.simpleName}")
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+
+    private companion object { val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO) }
+}
+
+/** MMS notification; download with SmsManager.downloadMultimediaMessage (sms/mms, not in this PR). */
+class WapPushReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        // TODO(M3): parse the WAP push PDU (ported AOSP classes) and start the MMS download.
+    }
+}
+
+/** Quick reply to an incoming call ("Can't talk now"). Required for the default-SMS role. */
+class RespondViaMessageService : Service() {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // TODO(M3): send the quick reply through SendQueue on the call's SIM.
+        stopSelf(startId)
+        return START_NOT_STICKY
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+}

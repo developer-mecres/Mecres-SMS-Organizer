@@ -1,0 +1,281 @@
+{
+ "country": "IN",
+ "version": 1,
+ "currency": "INR",
+ "rules": [
+  {
+   "id": "in.epf.balance",
+   "kind": "EPF_BALANCE",
+   "type": "EPF_BALANCE",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bepf\\b.*?\\bbalance is\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)",
+   "examples": [
+    {
+     "text": "Dear Member, your EPF balance is Rs 3,45,678 as on 01-12-2026. UAN 1009XXXX4321",
+     "expect": {
+      "amount": "345678.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.upi.debit.vpa",
+   "kind": "UPI_DEBIT",
+   "type": "UPI_DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+debited from (?:a/c|ac|acct)\\s*[x*]*(?<last4>\\d{3,4}).*?\\bvpa\\s+(?<upi>[a-z0-9.\\-_]+@[a-z0-9]+)(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
+   "examples": [
+    {
+     "text": "Rs.1,250.00 debited from A/c XX1234 on 12-12-26 to VPA swiggy@icici. Avl Bal Rs.10,000.00. Not you? Call 18002586161 -HDFC Bank",
+     "expect": {
+      "amount": "1250.00",
+      "account_last4": "1234",
+      "upi_id": "swiggy@icici",
+      "balance": "10000.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.upi.debit.sent",
+   "kind": "UPI_DEBIT",
+   "type": "UPI_DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) sent from .*?\\b(?:a/?c|acct)\\s*[x*]*(?<last4>\\d{3,4}) to (?<upi>[a-z0-9.\\-_]+@[a-z0-9]+)",
+   "examples": [
+    {
+     "text": "Rs 2,100.00 sent from Kotak Bank AC X3344 to bigbasket@ybl on 17-12-26. UPI Ref 635512349876",
+     "expect": {
+      "amount": "2100.00",
+      "account_last4": "3344",
+      "upi_id": "bigbasket@ybl"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.upi.debit.trf",
+   "kind": "UPI_DEBIT",
+   "type": "UPI_DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)a/c\\s*[x*]*(?<last4>\\d{3,4}) debited by\\s*(?:(?:rs\\.?|inr|₹)\\s?)?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) on date \\S+ trf to (?<merchant>.+?) ref\\s?no",
+   "examples": [
+    {
+     "text": "Dear UPI user A/C X4521 debited by 340.0 on date 14Dec26 trf to RAMESH KIRANA Refno 634512987654. If not u? call 1800111109. -SBI",
+     "expect": {
+      "amount": "340.00",
+      "account_last4": "4521",
+      "merchant": "RAMESH KIRANA"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.bank.debit",
+   "kind": "DEBIT",
+   "type": "DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+(?:has been |is )?debited from (?:your )?(?:a/c|ac|acct|account)\\s*(?:no\\.?\\s*)?[x*]*(?<last4>\\d{3,4})(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
+   "examples": [
+    {
+     "text": "Rs.500.00 debited from A/c XX4455 on 10-12-26. Avl Bal Rs.2,000.00",
+     "expect": {
+      "amount": "500.00",
+      "account_last4": "4455",
+      "balance": "2000.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.bank.credit",
+   "kind": "CREDIT",
+   "type": "CREDIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+(?:has been |is )?credited to (?:your )?(?:a/c|ac|acct|account)\\s*[x*]*(?<last4>\\d{3,4})(?:.*?\\bfrom (?<merchant>[^.]+?)\\.)?(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
+   "examples": [
+    {
+     "text": "INR 5,000.00 credited to Acct XX7788 on 15-Dec-26 by NEFT from ACME PVT LTD. Avl Bal INR 62,410.50",
+     "expect": {
+      "amount": "5000.00",
+      "account_last4": "7788",
+      "merchant": "ACME PVT LTD",
+      "balance": "62410.50"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.card.spend",
+   "kind": "CARD_SPEND",
+   "type": "CARD_SPEND",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bspent\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) on .*?\\bcard(?: no\\.?)?\\s*[x*]*(?<last4>\\d{4}) at (?<merchant>.+?) on \\d(?:.*?\\bavl\\.? limit:?\\s*(?:rs\\.?|inr|₹)\\s?(?<limit>[\\d,]+(?:\\.\\d{1,2})?))?",
+   "examples": [
+    {
+     "text": "Spent INR 799.00 on Axis Bank Card no. XX9012 at AMAZON on 16-12-26. Avl Limit: INR 1,12,300.00",
+     "expect": {
+      "amount": "799.00",
+      "account_last4": "9012",
+      "merchant": "AMAZON",
+      "limit_remaining": "112300.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.bank.balance",
+   "kind": "BALANCE",
+   "type": "BALANCE",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bavailable balance in (?:a/c|ac|acct|account)\\s*[x*]*(?<last4>\\d{3,4}) is\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)",
+   "examples": [
+    {
+     "text": "Available balance in A/c XX1234 is Rs.18,450.25 as on 18-12-26",
+     "expect": {
+      "amount": "18450.25",
+      "account_last4": "1234"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.card.statement",
+   "kind": "BILL_DUE",
+   "type": "BILL_DUE",
+   "category": "SERVICES",
+   "pattern": "(?i)\\bcard\\s*[x*]*(?<last4>\\d{4}) statement:? total due\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?).*?\\bdue date:?\\s*(?<due>\\d{2}[-/]\\d{2}[-/]\\d{4})",
+   "examples": [
+    {
+     "text": "Credit Card XX9876 statement: Total due Rs.12,340.00, minimum due Rs.620.00, due date 08-01-2027.",
+     "expect": {
+      "amount": "12340.00",
+      "account_last4": "9876",
+      "due_date": "2027-01-08"
+     }
+    }
+   ],
+   "dateFormats": [
+    "dd-MM-yyyy",
+    "dd/MM/yyyy"
+   ]
+  },
+  {
+   "id": "in.bill.due",
+   "kind": "BILL_DUE",
+   "type": "BILL_DUE",
+   "category": "SERVICES",
+   "pattern": "(?i)\\bbill\\s+(?:of\\s+)?(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?).*?\\bdue (?:on|by)\\s*(?<due>\\d{2}[-/]\\d{2}[-/]\\d{4})",
+   "examples": [
+    {
+     "text": "Your Airtel bill of Rs.599.00 for 98XXXXXX10 is due on 05-01-2027. Pay now to avoid late fee.",
+     "expect": {
+      "amount": "599.00",
+      "due_date": "2027-01-05"
+     }
+    },
+    {
+     "text": "BESCOM: Electricity bill Rs.1,480.00 for RR No 1234567 due by 10-01-2027.",
+     "expect": {
+      "amount": "1480.00",
+      "due_date": "2027-01-10"
+     }
+    }
+   ],
+   "dateFormats": [
+    "dd-MM-yyyy",
+    "dd/MM/yyyy"
+   ]
+  },
+  {
+   "id": "in.booking.train",
+   "kind": "BOOKING_TRAIN",
+   "type": "BOOKING_TRAIN",
+   "category": "SERVICES",
+   "pattern": "(?i)\\bpnr:?\\s*(?<pnr>\\d{10}).*?\\bdoj:?\\s*(?<travel>\\d{2}-\\d{2}-\\d{2,4})",
+   "examples": [
+    {
+     "text": "PNR:4521367890,TRN:12628,DOJ:12-01-27,SL,SBC-NDLS,Dep:20:00,ARIF,S5 34",
+     "expect": {
+      "pnr": "4521367890",
+      "travel_date": "2027-01-12"
+     }
+    }
+   ],
+   "dateFormats": [
+    "dd-MM-yy",
+    "dd-MM-yyyy"
+   ]
+  },
+  {
+   "id": "in.booking.flight",
+   "kind": "BOOKING_FLIGHT",
+   "type": "BOOKING_FLIGHT",
+   "category": "SERVICES",
+   "pattern": "(?i)\\bbooking is confirmed\\.? pnr:?\\s*(?<pnr>[a-z0-9]{6})\\b.*?\\bon (?<travel>\\d{1,2} [a-z]{3} \\d{4})",
+   "examples": [
+    {
+     "text": "Your IndiGo booking is confirmed. PNR AB3XYZ, 6E 2131 BLR-BHO on 15 Jan 2027 06:10.",
+     "expect": {
+      "pnr": "AB3XYZ",
+      "travel_date": "2027-01-15"
+     }
+    }
+   ],
+   "dateFormats": [
+    "d MMM yyyy"
+   ]
+  },
+  {
+   "id": "in.delivery",
+   "kind": "DELIVERY",
+   "type": "DELIVERY",
+   "category": "SERVICES",
+   "pattern": "(?i)\\b(?:shipment|parcel|package|order|consignment)\\b.*?\\b(?:out for delivery|delivered|dispatched|shipped)\\b",
+   "examples": [
+    {
+     "text": "Your shipment AWB 1234567890 from Flipkart is out for delivery today.",
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "in.government",
+   "kind": "GOVERNMENT",
+   "type": "GOVERNMENT",
+   "category": "GOVERNMENT",
+   "pattern": "(?i)\\b(?:aadhaar|uidai|digilocker|pan card|income tax|passport seva|e-?challan|driving licence)\\b",
+   "examples": [
+    {
+     "text": "Your Aadhaar update request URN 1234/56789/01234 has been received.",
+     "expect": {}
+    },
+    {
+     "text": "Your driving licence has been issued to your DigiLocker account.",
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "id": "in.promotion",
+   "kind": "PROMOTION",
+   "type": "PROMOTION",
+   "category": "PROMOTIONS",
+   "pattern": "(?i)(?:\\b\\d+% off\\b|\\bflat \\d+%|\\bbuy \\d+ get \\d+\\b|\\bshop now\\b|\\border now\\b|\\brecharge (?:now|today)\\b|\\bsale\\b|\\bdiscount\\b|\\bcashback\\b|\\bfree delivery\\b|\\breply stop\\b|\\btext stop\\b|\\bopt out\\b|\\bunsubscribe\\b|\\bt&cs?\\b)",
+   "examples": [
+    {
+     "text": "FLAT 60% OFF on winter wear! Shop now at https://myntr.it/abc T&C",
+     "expect": {}
+    },
+    {
+     "text": "Buy 1 Get 1 free on medium pizzas this weekend. Order now!",
+     "expect": {}
+    },
+    {
+     "text": "Get 2GB extra data with the Rs.299 plan. Recharge today!",
+     "expect": {}
+    }
+   ]
+  }
+ ]
+}

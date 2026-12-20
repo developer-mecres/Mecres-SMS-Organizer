@@ -1,0 +1,26 @@
+# CHECK AT BUILD: account id, route/domain (api.mecres.<domain>), D1 database id,
+# Workers free-plan request limits and D1 free limits (handoff 15).
+name = "mecres-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mecres"
+database_id = "REPLACE_ME"
+
+# Workers rate limiting binding (per device).
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+[triggers]
+crons = ["17 3 * * *"] # daily purge of items older than 30 days
+
+[vars]
+# Play Integrity: set PLAY_INTEGRITY_MODE = "google" in production with the service-account secret.
+# "deny" (default) refuses every registration until it is configured.
+PLAY_INTEGRITY_MODE = "deny"
+ALLOWED_PACKAGES = "com.mecres.smsorganizer,com.mecres.securityadvisor"

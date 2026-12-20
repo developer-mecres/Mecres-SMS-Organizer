@@ -1,0 +1,20 @@
+{"sender":"262966","body":"Chase: You sent $45.10 to Bob Smith with Zelle on Dec 14.","category":"TRANSACTIONS","amount":"45.10"}
+{"sender":"227898","body":"Bank of America: You received $120.00 from Jane Doe with Zelle.","category":"TRANSACTIONS","amount":"120.00"}
+{"sender":"24273","body":"Chase: A $62.37 transaction was made on your card ending in 4421 at TARGET.","category":"TRANSACTIONS","amount":"62.37"}
+{"sender":"692632","body":"Wells Fargo: Purchase of $8.99 on card ending 1188 at NETFLIX.COM.","category":"TRANSACTIONS","amount":"8.99"}
+{"sender":"262966","body":"Chase: Direct deposit of $2,450.00 posted to account ending 7712 via ACH.","category":"TRANSACTIONS","amount":"2450.00"}
+{"sender":"227898","body":"BofA: Your available balance in account ending 3390 is $1,204.55.","category":"TRANSACTIONS","amount":"1204.55"}
+{"sender":"33733","body":"Verizon: Your bill of $85.40 is due on 01/05/2027.","category":"SERVICES","amount":"85.40"}
+{"sender":"89203","body":"Comcast: Payment of $79.99 is due 01/08/2027 for account ending 5521.","category":"SERVICES","amount":"79.99"}
+{"sender":"28777","body":"USPS: Your package 9400111899223344556677 was delivered at 2:15 pm.","category":"SERVICES"}
+{"sender":"36397","body":"Delta: Your flight DL 1234 ATL-BOS on Jan 12 is confirmed. Confirmation GHT7KL.","category":"SERVICES"}
+{"sender":"IRS","body":"IRS: Your tax refund has been approved and will be issued.","category":"GOVERNMENT"}
+{"sender":"22000","body":"Your Google verification code is G-482913","category":"OTP"}
+{"sender":"32665","body":"Your Venmo code is 772514. Never share this code.","category":"OTP"}
+{"sender":"24273","body":"Chase: Your one-time code is 55198043. Don't share it with anyone.","category":"OTP"}
+{"sender":"40404","body":"Use 5521 as your Uber verification code.","category":"OTP"}
+{"sender":"88202","body":"BIG SALE: 40% off everything this weekend only! Shop now at https://shop.example/sale Reply STOP to opt out","category":"PROMOTIONS"}
+{"sender":"55222","body":"Get a free burger with any order today. Reply STOP to unsubscribe","category":"PROMOTIONS"}
+{"sender":"+14155550134","body":"Running 10 min late, see you soon","category":"PERSONAL"}
+{"sender":"(415) 555-0199","body":"Dinner at 7? I'll book the table","category":"PERSONAL"}
+{"sender":"+16175550111","body":"Got the tickets, row 12","category":"PERSONAL"}

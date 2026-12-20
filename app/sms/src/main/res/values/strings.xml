@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mecres SMS Organizer: source strings (English). Translations are supplied in values-*/; do not machine-translate. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- common -->
+    <string name="common_back">Back</string>
+    <string name="common_close">Close</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_done">Done</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_more_options">More options</string>
+    <string name="common_search">Search</string>
+    <string name="common_open_settings">Open settings</string>
+    <string name="common_change">Change</string>
+    <string name="common_allow">Allow</string>
+    <string name="common_got_it">Got it</string>
+    <string name="common_not_now">Not now</string>
+    <string name="common_ok">OK</string>
+    <string name="common_on">On</string>
+    <string name="common_off">Off</string>
+    <string name="common_settings">Settings</string>
+    <string name="common_help_support">Help and support</string>
+    <string name="common_contact_support">Contact support</string>
+    <string name="common_send_feedback">Send feedback</string>
+    <string name="common_privacy_policy">Privacy policy</string>
+    <!-- Shown under the separator in the menu and Help and support. %1$s = build date such as 2026.12.19 -->
+    <string name="common_version">Version %1$s</string>
+    <!-- Copyright line. %1$s = year. Mecres is a brand name, never translate. -->
+    <string name="common_copyright">© %1$s Mecres</string>
+    <string name="common_by_mecres">by Mecres</string>
+    <string name="common_ad_free_badge">Ad-free</string>
+    <!-- Approved wording (Arif, Dec 19). Keep the meaning complete: ad-free now and forever, please use Help and support to send feedback. -->
+    <string name="common_ad_free_full">This app is ad-free and will remain ad-free. However, we need your support in improving this app, so please use Help and support and keep giving us feedback when something isn\'t working.</string>
+    <string name="common_no_ads_title">No ads, ever</string>
+    <string name="common_get_started">Get started</string>
+    <string name="common_change_language">Change language</string>
+    <!-- Step counter on onboarding screens. %1$d = current step, %2$d = total steps -->
+    <string name="common_step_of">Step %1$d of %2$d</string>
+
+    <!-- common_settings -->
+    <string name="set_appearance">Appearance</string>
+    <string name="set_theme">Theme</string>
+    <string name="set_theme_follow">Follow phone</string>
+    <string name="set_theme_follow_sub">Default</string>
+    <string name="set_theme_dark">Dark</string>
+    <!-- Theme name. Translate the idea (a dark plum colour at midnight), or keep it short and poetic. -->
+    <string name="set_theme_dark_sub">Midnight Plum</string>
+    <!-- Theme name. Light lavender colour, daytime. -->
+    <string name="set_theme_light">Light</string>
+    <string name="set_theme_light_sub">Lavender Day</string>
+    <string name="set_display_size">Display size</string>
+    <string name="set_comfortable">Comfortable</string>
+    <string name="set_comfortable_sub">Bigger text and buttons</string>
+    <string name="set_compact">Compact</string>
+    <string name="set_compact_sub">More on each screen</string>
+    <string name="set_language">Language</string>
+    <string name="set_lang_follow">Follow phone</string>
+    <!-- Under "Follow phone" in the language list. %1$s = phone language name, e.g. English -->
+    <string name="set_lang_follow_sub">Your phone: %1$s</string>
+    <string name="set_lang_note_rtl">Follow phone uses your phone\'s language. Arabic, Urdu, Persian and Hebrew flip the layout to right to left.</string>
+    <string name="set_lang_note">The app follows your phone\'s language unless you pick one here. You can also change it in your phone\'s settings.</string>
+    <string name="set_privacy">Privacy</string>
+    <string name="set_about">About</string>
+    <string name="set_share_data">Share usage and crash data</string>
+    <string name="set_share_data_short">Share usage data</string>
+    <string name="set_share_data_sub">Which features are used, and crashes or bugs. Only to improve the app.</string>
+    <string name="set_privacy_policy_sub">Simple version or legal language</string>
+
+    <!-- common_support -->
+    <string name="sup_help_sub">Contact support, send feedback</string>
+    <string name="sup_contact_sub">Ask a question or report a problem</string>
+    <string name="sup_feedback_sub">Tell us what to improve</string>
+    <string name="sup_send_to_support">Send to support</string>
+    <string name="sup_what_happened">What happened?</string>
+    <string name="sup_describe_problem">Describe the problem</string>
+    <string name="sup_reply_email">Reply to (email)</string>
+    <string name="sup_email_hint">you@example.com</string>
+    <string name="sup_topic">Topic</string>
+    <string name="sup_your_feedback">Your feedback</string>
+    <string name="sup_how_like">How do you like the app?</string>
+    <string name="sup_about">About</string>
+    <!-- Accessibility label for the star rating. %1$d = number of stars -->
+    <plurals name="sup_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <string name="sup_attach_screenshot">Attach a screenshot of this screen</string>
+    <string name="sup_message_sent">Message sent</string>
+    <string name="sup_thanks_feedback">Thanks for your feedback</string>
+
+    <!-- common_privacy -->
+    <string name="pp_title">Privacy policy</string>
+    <string name="pp_simple_tab">Help me understand</string>
+    <string name="pp_legal_tab">Legal language</string>
+    <string name="pp_features_used">Which features of the app are used</string>
+    <string name="pp_crashes">Crashes and bugs found in the app</string>
+    <string name="pp_never_share">What we never share</string>
+    <string name="pp_read_legal">Read the legal language</string>
+    <!-- Banner on the legal tab. The legal text itself is a placeholder and stays in English until a lawyer approves it. -->
+    <string name="pp_legal_draft_title">Draft, to be reviewed by a lawyer</string>
+    <string name="pp_legal_draft_body">This text is a placeholder for the build. It is not the final policy.</string>
+    <string name="pp_consent_tag">Europe and UK only</string>
+    <string name="pp_consent_title">Help us improve?</string>
+    <string name="pp_consent_body">Share which features you use and any crashes. Nothing personal.</string>
+    <string name="pp_dont_share">Don\'t share</string>
+    <string name="pp_change_later">You can change this any time in Settings.</string>
+
+    <!-- sms_nav -->
+    <string name="app_name">Mecres SMS Organizer</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_finance">Finance</string>
+    <string name="nav_main">Main</string>
+    <string name="new_message">New message</string>
+    <string name="new_message_short">New</string>
+    <string name="nav_messages_app">Messages app</string>
+
+    <!-- sms_menu -->
+    <string name="menu_mark_all_read">Mark all as read</string>
+    <string name="menu_blocked_senders">Blocked senders</string>
+    <string name="menu_scam_filter">Scam filter</string>
+
+    <!-- sms_messages -->
+    <!-- Filter chips at the top of Messages. Keep each to one or two short words. -->
+    <string name="chip_all">All</string>
+    <string name="chip_personal">Personal</string>
+    <string name="chip_transactions">Transactions</string>
+    <string name="chip_transactions_short">Money</string>
+    <string name="chip_promotions">Promotions</string>
+    <string name="chip_promotions_short">Offers</string>
+    <string name="chip_otp">OTP</string>
+    <string name="chip_starred">Starred</string>
+    <string name="chip_services">Services</string>
+    <string name="chip_government">Government</string>
+    <string name="chip_government_short">Govt</string>
+    <string name="chip_groups">Groups</string>
+    <string name="chip_scam">Scam</string>
+    <string name="filters">Filters</string>
+    <string name="unread">unread</string>
+    <!-- %1$s = filter name, e.g. Promotions -->
+    <string name="msg_empty_filter">No messages in %1$s</string>
+    <string name="msg_photo">Photo</string>
+    <string name="msg_pick_conversation">Pick a conversation</string>
+    <!-- Red warning on a scam message. Approved wording; keep it direct and short. -->
+    <string name="scam_warning">Don\'t click, this appears to be a scam</string>
+    <string name="scam_banner_kyc">Banks never ask you to update KYC through a link in a text. Links in this message are blocked.</string>
+    <string name="scam_block_sender">Block sender</string>
+    <string name="scam_not_scam">Not a scam</string>
+    <!-- Button that copies a one-time code. %1$s = the code -->
+    <string name="otp_copy_code_inline">Copy %1$s</string>
+    <string name="msg_text_hint">Text message</string>
+    <string name="msg_message">Message</string>
+    <string name="msg_send">Send</string>
+    <string name="msg_sending_sim">Sending SIM</string>
+    <!-- Shown on the SIM button when the app will ask which SIM to use -->
+    <string name="msg_sim_ask">SIM ?</string>
+    <string name="msg_cant_reply">You can\'t reply to this sender</string>
+    <string name="search_hint">Search all messages</string>
+    <string name="search_note">Searches every message, whatever filter is on</string>
+    <!-- Example search words. Keep "OTP" and "PNR" as people say them locally; replace "Amma" with a common word for mother if natural. -->
+    <string name="search_try">Try \"OTP\", \"PNR\" or \"Amma\"</string>
+    <string name="search_no_match">No messages match</string>
+    <string name="compose_to">To: name or number</string>
+    <string name="compose_to_label">To</string>
+    <string name="compose_suggested">Suggested</string>
+    <!-- Contact row subtitle. %1$s = phone number -->
+    <string name="compose_mobile">Mobile · %1$s</string>
+    <string name="blocked_as_scam">Blocked as scam</string>
+    <string name="unblock">Unblock</string>
+    <string name="blocked_empty">No blocked senders. Open a scam message and tap Block sender.</string>
+
+    <!-- sms_settings -->
+    <string name="set_messages">Messages</string>
+    <string name="set_default_filter">Default filter</string>
+    <string name="set_default_filter_sub">Shown when the app opens</string>
+    <string name="set_sim_sending">SIM for sending</string>
+    <string name="set_sim_sending_sub">Dual SIM phones</string>
+    <string name="set_sim_ask">Ask every time</string>
+    <!-- %1$d = SIM slot number -->
+    <string name="set_sim_n">SIM %1$d</string>
+    <string name="set_blocked">Blocked senders</string>
+    <!-- %1$d = number of blocked senders -->
+    <string name="set_blocked_count">Blocked: %1$d</string>
+    <string name="set_otp">OTP</string>
+    <string name="set_otp_delete">Auto-delete OTP messages</string>
+    <string name="set_otp_delete_short">Auto-delete OTPs</string>
+    <string name="set_otp_delete_sub">Keeps your inbox clean</string>
+    <string name="set_otp_delete_1h">After 1 hour</string>
+    <string name="set_otp_delete_24h">After 24 hours</string>
+    <string name="set_otp_delete_7d">After 7 days</string>
+    <string name="set_otp_overlay">Show OTP over other apps</string>
+    <string name="set_otp_overlay_short">OTP over apps</string>
+    <string name="set_otp_overlay_sub">Needs \"Display over other apps\". Without it you get a notification with Copy.</string>
+    <string name="set_otp_speak">Read code aloud button</string>
+    <string name="set_otp_speak_short">Read aloud button</string>
+    <string name="set_otp_speak_sub">Reads the code digit by digit, on your phone</string>
+    <string name="set_privacy_security">Privacy and security</string>
+    <string name="set_lock_previews">Lock screen previews</string>
+    <string name="set_lock_previews_sub">What shows when the phone is locked</string>
+    <string name="set_prev_all">Show all</string>
+    <string name="set_prev_otp">Hide OTPs only</string>
+    <string name="set_prev_none">Hide all</string>
+    <string name="set_app_lock">App lock</string>
+    <string name="set_app_lock_sub">Fingerprint or phone PIN</string>
+    <string name="set_fin_lock">Separate lock for Finance</string>
+    <string name="set_fin_lock_short">Finance lock</string>
+    <string name="set_fin_lock_sub">Asks again when you open Finance</string>
+    <string name="set_finance">Finance</string>
+    <string name="set_household">Household link</string>
+    <string name="set_household_off">Share one joint account with your partner</string>
+    <!-- %1$s = account name and last digits, e.g. HDFC Joint xx8830 -->
+    <string name="set_household_on">Linked: %1$s</string>
+    <string name="set_bank_regions">Bank message regions</string>
+    <string name="set_backup">Backup</string>
+    <string name="set_drive_backup">Google Drive backup</string>
+    <string name="set_drive_backup_off">Off · nothing leaves your phone</string>
+    <!-- %1$s = schedule (Daily, Weekly, Monthly), %2$s = when the last backup ran -->
+    <string name="set_drive_backup_on">%1$s, encrypted · last %2$s</string>
+
+    <!-- sms_help -->
+    <string name="help_articles">Help articles</string>
+    <string name="help_articles_sub">Default SMS app, OTP, backup, scam filter</string>
+    <string name="contact_topic_otp">OTP not showing</string>
+    <string name="contact_topic_sorting">Messages sorted wrongly</string>
+    <string name="contact_topic_finance">Finance or bank balance</string>
+    <string name="contact_topic_backup">Backup and restore</string>
+    <string name="contact_topic_other">Something else</string>
+    <string name="contact_include_info">Include phone model and app version (no messages)</string>
+    <string name="contact_done_body">Support usually replies within 2 working days, to the email you gave.</string>
+    <string name="fb_cat_idea">Idea</string>
+    <string name="fb_cat_wrong">Something is wrong</string>
+    <string name="fb_cat_sorting">Sorting</string>
+    <string name="fb_cat_finance">Finance</string>
+    <string name="fb_cat_design">Design</string>
+    <string name="fb_hint">What should we change?</string>
+    <string name="fb_done_body">It goes straight to the team that builds the app.</string>
+
+    <!-- sms_backup -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_off_body">Off. Your messages stay only on this phone until you turn backup on.</string>
+    <!-- %1$s = when the last backup ran -->
+    <string name="backup_on_body">On. Last backup %1$s.</string>
+    <string name="backup_what_sent_label">What gets sent when backup is on:</string>
+    <string name="backup_what_sent">your messages and settings, encrypted on this phone first, then saved to your own Google Drive. Mecres can\'t read them.</string>
+    <string name="backup_account">Google account</string>
+    <string name="backup_auto">Back up automatically</string>
+    <string name="backup_daily">Daily</string>
+    <string name="backup_weekly">Weekly</string>
+    <string name="backup_monthly">Monthly</string>
+    <string name="backup_local">Also save a backup file on the phone</string>
+    <string name="backup_local_short">Backup file on phone</string>
+    <string name="backup_local_sub">For restoring without internet</string>
+    <string name="backup_turn_on">Turn on backup</string>
+    <string name="backup_now">Back up now</string>
+    <string name="backup_restore">Restore from a backup</string>
+    <!-- %1$d = percent done -->
+    <string name="backup_progress">Backing up… %1$d%%</string>
+    <string name="backup_never">never</string>
+    <string name="backup_just_now">Today, just now</string>
+    <string name="backup_toast_on">Backup is on. It runs daily, encrypted.</string>
+    <string name="backup_toast_done">Backup finished</string>
+
+    <!-- sms_household -->
+    <string name="hh_title">Household</string>
+    <string name="hh_link_partner">Link with your partner</string>
+    <string name="hh_scan">Scan on your partner\'s phone</string>
+    <!-- %1$s = invite code such as 7K4-Q9M -->
+    <string name="hh_invite_body">Or share the invite code %1$s. Both of you have to accept. Only the joint account you pick is shared, end-to-end encrypted.</string>
+    <string name="hh_share_code">Share invite code</string>
+    <string name="hh_pick_account">Pick the joint account</string>
+    <string name="hh_pick_body">Only this account\'s transactions are shared. Your other accounts stay private.</string>
+    <string name="hh_seen_both">Seen in both phones\' messages</string>
+    <string name="hh_only_yours">Only on your phone</string>
+    <string name="hh_share_this">Share this account</string>
+    <string name="hh_share_title">Share a joint account</string>
+    <string name="hh_share_body">Off until you link. You and your partner each see your own spending. Link your phones to see the joint account together, with who spent what.</string>
+    <string name="hh_what_sent_label">What gets sent when you link:</string>
+    <string name="hh_what_sent">only the transactions of the one joint account you pick, to your partner\'s phone, end-to-end encrypted. Mecres can\'t read them. Your other accounts stay on your phone.</string>
+    <string name="hh_link_btn">Link with partner</string>
+    <string name="hh_stop">Stop sharing</string>
+    <string name="hh_you_month">You this month</string>
+    <string name="hh_partner_month">Partner this month</string>
+    <string name="hh_you">You</string>
+    <string name="hh_partner">Partner</string>
+    <!-- One-letter badges on joint transactions: Y = you, P = partner. Use the first letter of your words for You and Partner. -->
+    <string name="hh_badge_you">Y</string>
+    <string name="hh_badge_partner">P</string>
+    <string name="hh_qr">Pairing QR code</string>
+    <string name="hh_toast_shared">Joint account shared with your partner</string>
+    <string name="hh_toast_stopped">Sharing stopped</string>
+
+    <!-- sms_privacy -->
+    <string name="pp_sms_collect">What we collect, only to improve the app</string>
+    <string name="pp_sms_features_sub">So we know which parts to make better</string>
+    <string name="pp_sms_crashes_sub">So we can fix what breaks</string>
+    <string name="pp_sms_switch_sub">On by default, except in Europe and the UK, where you choose when you first open the app. Turn it off to stop sharing both.</string>
+    <string name="pp_sms_never_body">In both cases, your personal data, like your name, email, phone number and the apps installed on your phone, is never shared. Your contacts and messages aren\'t shared either.</string>
+    <string name="pp_sms_your_messages">Your messages</string>
+    <string name="pp_sms_stay">Your messages stay on your phone</string>
+    <string name="pp_sms_stay_sub">The only copy that leaves is your own encrypted backup in your Google Drive, if you turn backup on.</string>
+    <string name="pp_sms_joint">Joint account, only if you link one</string>
+    <string name="pp_sms_joint_sub">Only that account\'s transactions go to your partner\'s phone, end-to-end encrypted.</string>
+    <string name="pp_sms_no_ip">No IP addresses stored</string>
+    <string name="pp_sms_no_ip_sub">Crash and usage reports are kept without your IP address.</string>
+    <string name="pp_policy_version">Policy version</string>
+
+    <!-- sms_reminders -->
+    <string name="rem_overdue">Overdue</string>
+    <string name="rem_today">Today</string>
+    <string name="rem_upcoming">Upcoming</string>
+    <!-- Section heading with count. %1$s = section name, %2$d = number of items -->
+    <string name="rem_section_count">%1$s · %2$d</string>
+    <string name="rem_mark_paid">Mark paid</string>
+    <string name="rem_paid">Paid</string>
+    <string name="rem_done">Done</string>
+    <string name="rem_add">Reminder</string>
+    <string name="rem_new">New reminder</string>
+    <string name="rem_what">What</string>
+    <string name="rem_what_hint">Pay school fees</string>
+    <string name="rem_when">When</string>
+    <string name="rem_amount">Amount (optional)</string>
+    <string name="rem_saved">Reminder saved</string>
+    <!-- Reminder card subtitles. %1$s = date -->
+    <string name="rem_was_due">was due %1$s</string>
+    <string name="rem_due_today">Due today, %1$s</string>
+    <!-- %1$s = amount -->
+    <string name="rem_minimum">minimum %1$s</string>
+    <string name="rem_your_reminder">your reminder</string>
+    <!-- %1$s = date -->
+    <string name="rem_checkin_opens">Web check-in opens %1$s</string>
+    <string name="rem_mark_bill_paid">Mark bill paid</string>
+
+    <!-- sms_finance -->
+    <string name="fin_overview">Overview</string>
+    <string name="fin_recent">Recent Transactions</string>
+    <string name="fin_recent_short">Transactions</string>
+    <string name="fin_budget">Budget</string>
+    <string name="fin_views">Finance views</string>
+    <string name="fin_total_balance">Total bank balance</string>
+    <string name="fin_credit_left">Credit remaining</string>
+    <string name="fin_bank_accounts">Bank accounts</string>
+    <string name="fin_credit_cards">Credit cards</string>
+    <string name="fin_retirement">Retirement</string>
+    <!-- Under a credit card's remaining limit. %1$s = total limit -->
+    <string name="fin_of_left">of %1$s left</string>
+    <string name="fin_from_sms">from SMS</string>
+    <string name="fin_added_by_you">added by you</string>
+    <string name="fin_estimate">estimate</string>
+    <string name="fin_link_joint">Link a joint account</string>
+    <string name="fin_link_joint_sub">Share one account with your partner</string>
+    <!-- %1$s = joint account name -->
+    <string name="fin_household_on">Household: %1$s</string>
+    <string name="fin_who_spent">See who spent what</string>
+    <string name="fin_this_week">This week</string>
+    <string name="fin_this_month">This month</string>
+    <string name="fin_custom">Custom</string>
+    <string name="fin_period">Period</string>
+    <string name="fin_transactions">Transactions</string>
+    <string name="fin_money_in">Money in</string>
+    <string name="fin_money_out">Money out</string>
+    <string name="fin_tag">Tag</string>
+    <!-- %1$s = start month, %2$s = end month, %3$s = monthly average amount -->
+    <string name="fin_monthly_spending">Monthly spending · %1$s to %2$s · avg %3$s</string>
+    <!-- %1$s = month name -->
+    <string name="fin_month_so_far">%1$s so far</string>
+    <!-- %1$s = amount spent, %2$s = limit -->
+    <string name="fin_of_limit">%1$s of %2$s</string>
+    <string name="fin_category_limits">Category limits</string>
+    <string name="fin_edit_limits">Edit limits</string>
+    <string name="fin_over_limit">over limit</string>
+    <!-- %1$d = percent of the limit used, e.g. 80 -->
+    <string name="fin_alert_pct">%1$d%% alert</string>
+    <!-- %1$s = UPI ID. UPI is a brand name. -->
+    <string name="fin_tag_every">Tag every payment to %1$s</string>
+    <string name="fin_tag_note">Later payments to this UPI ID get the same tag.</string>
+    <!-- %1$s = tag name -->
+    <string name="fin_tagged_from_msg">Tagged %1$s from the bank message.</string>
+    <!-- Toast after tagging. %1$s = UPI ID, %2$s = tag name -->
+    <string name="fin_tag_toast">Payments to %1$s tagged %2$s. Future ones will be too.</string>
+    <string name="fin_intro_title">About Finance</string>
+    <string name="fin_intro_body">This screen shows your bank balances, card limits, transactions and budgets, read from your bank texts.</string>
+    <!-- Approved wording (Arif). No exceptions. -->
+    <string name="fin_intro_promise">Your personal and financial data stays on your phone.</string>
+    <string name="fin_cat_food_dining">Food and dining</string>
+    <string name="tag_groceries">Groceries</string>
+    <string name="tag_food">Food</string>
+    <string name="tag_shopping">Shopping</string>
+    <string name="tag_bills">Bills</string>
+    <string name="tag_travel">Travel</string>
+    <string name="tag_rent">Rent</string>
+    <string name="tag_health">Health</string>
+    <string name="tag_other">Other</string>
+    <string name="tag_income">Income</string>
+    <string name="acc_savings">Savings</string>
+    <string name="acc_salary">Salary</string>
+    <string name="acc_salary_credit">Salary credit</string>
+
+    <!-- sms_dialogs -->
+    <string name="otp_dialog">One-time code</string>
+    <!-- %1$d = minutes the code is valid -->
+    <string name="otp_login_code">Login code · valid %1$d min</string>
+    <string name="otp_copy">Copy code</string>
+    <string name="otp_read_aloud">Read code aloud</string>
+    <string name="otp_kept">Kept in your inbox</string>
+    <string name="otp_auto_1h">Auto-deletes after 1 hour</string>
+    <string name="otp_auto_24h">Auto-deletes after 24 hours</string>
+    <string name="otp_auto_7d">Auto-deletes after 7 days</string>
+    <string name="otp_over_apps">shown over other apps</string>
+    <string name="otp_as_notification">shown as a notification</string>
+    <!-- Notification shown on the lock screen when OTP previews are hidden. %1$s = sender -->
+    <string name="otp_lock_hidden">Code from %1$s</string>
+    <string name="otp_copied">Code copied</string>
+    <!-- %1$s = digits separated by spaces -->
+    <string name="otp_reading">Reading the code aloud: %1$s</string>
+    <string name="sim_which">Send from which SIM?</string>
+    <string name="sim_choose">Choose SIM</string>
+    <string name="sim_always">Always use this SIM (change in Settings)</string>
+    <!-- %1$s = SIM name -->
+    <string name="sim_sent_from">Sent from %1$s</string>
+    <string name="sim_saved_default">Saved as your default SIM.</string>
+    <string name="msg_type_first">Type a message first</string>
+    <string name="link_blocked_title">This link was blocked</string>
+    <!-- %1$s = the blocked web address -->
+    <string name="link_blocked_body">%1$s is not your bank\'s website. Opening it could put your money at risk.</string>
+    <string name="link_open_anyway">Open anyway</string>
+    <string name="link_keep_safe">Keep me safe</string>
+    <string name="toast_all_read">All messages marked as read</string>
+    <string name="toast_blocked">Sender blocked. Find it in Blocked senders.</string>
+    <string name="toast_not_scam">Thanks. The app learns from this.</string>
+    <string name="toast_describe_first">Describe the problem first</string>
+    <string name="lang_choose">Choose your language</string>
+
+    <!-- sms_onboarding -->
+    <string name="onb_tagline">Your texts, sorted, with OTPs, bills and spending in one place.</string>
+    <string name="onb_card_noads">This app is ad-free and will stay ad-free.</string>
+    <string name="onb_card_phone">Stays on your phone</string>
+    <string name="onb_card_phone_body">Your messages, name, phone number, financial data and OTPs never leave your phone.</string>
+    <string name="onb_card_help">Help us improve</string>
+    <string name="onb_card_help_body">Tell us when something isn\'t working, from Help and support.</string>
+    <string name="onb_off_note">Google Drive backup and joint-account sharing stay off unless you turn them on.</string>
+    <string name="onb_app_logo">App logo</string>
+    <string name="perm_title">A few permissions</string>
+    <string name="perm_body">So the app can sort your texts and show OTPs and bills on time.</string>
+    <string name="perm_needed">Needed</string>
+    <string name="perm_optional">Optional</string>
+    <string name="perm_default_sms">Default SMS app</string>
+    <string name="perm_default_sms_why">Lets the app read, sort and send your texts</string>
+    <string name="perm_notif">Notifications</string>
+    <string name="perm_notif_why">New messages, OTPs and bill alerts</string>
+    <string name="perm_contacts">Contacts</string>
+    <string name="perm_contacts_why">Shows names instead of numbers</string>
+    <string name="perm_phone">Phone</string>
+    <string name="perm_phone_why">Lets you pick a SIM on dual-SIM phones</string>
+    <string name="perm_overlay">Display over other apps</string>
+    <string name="perm_overlay_short">Over other apps</string>
+    <string name="perm_overlay_why">Shows OTPs on top of any app</string>
+    <string name="perm_change_anytime">Change these anytime in Settings.</string>
+    <string name="perm_set_default">Set the default SMS app to continue.</string>
+    <string name="perm_finish">Finish</string>
+    <!-- Android shows its own dialog; this text is only used if the app shows its own explanation first. -->
+    <string name="role_title">Set Mecres SMS Organizer as your default SMS app?</string>
+    <string name="role_this_app">This app</string>
+    <string name="role_current">Current default</string>
+    <string name="role_set">Set as default</string>
+    <string name="declined_title">Mecres SMS Organizer can\'t work yet</string>
+    <string name="declined_body">Without being your default SMS app, it can\'t:</string>
+    <string name="declined_read">Read or sort your messages</string>
+    <string name="declined_otp">Show OTPs with Copy</string>
+    <string name="declined_reminders">Create bill and travel reminders</string>
+    <string name="declined_retry">Try again</string>
+    <string name="declined_close">Close the app</string>
+    <string name="scan_title">Sorting your messages</string>
+    <!-- %1$s = number sorted, %2$s = total (already formatted) -->
+    <string name="scan_progress">%1$s of %2$s sorted, on your phone</string>
+    <string name="scan_open_inbox">Open my inbox</string>
+    <string name="consent_share">Share usage and crash data</string>
+    <string name="lock_title">Messages are locked</string>
+    <string name="lock_body">Use your fingerprint or phone PIN</string>
+    <string name="lock_fingerprint">Unlock with fingerprint</string>
+    <string name="lock_pin">Use phone PIN</string>
+    <string name="reopen_body">The app closed. Open it again to set it up.</string>
+    <string name="reopen_btn">Open the app</string>
+
+    <!-- sms_onboarding_background -->
+    <!-- Optional permission row (onboarding and Settings > Permissions). -->
+    <string name="perm_battery">Run in background without limits</string>
+    <string name="perm_battery_why">Keeps OTPs and reminders on time when the app is closed</string>
+    <!-- Hint shown when App info opens. "Battery" and "Unrestricted" are Android Settings labels: use the words the phone shows in this language. -->
+    <string name="perm_battery_hint">Tap Battery, then Unrestricted</string>
+    <!-- Xiaomi, Redmi and Poco only. "Autostart" is the MIUI/HyperOS setting name: use the word the phone shows. -->
+    <string name="perm_autostart">Autostart</string>
+    <string name="perm_autostart_why">Lets the app start again after a restart on Xiaomi, Redmi and Poco phones</string>
+    <string name="perm_shortcuts">Home screen shortcuts</string>
+    <string name="perm_shortcuts_why">Lets you add OTP and Finance shortcuts to your home screen</string>
+    <!-- Dialog title. %1$s = setting name, such as Autostart or Home screen shortcuts -->
+    <string name="perm_selfconf_title">Did you turn on %1$s?</string>
+    <!-- Mecres SMS Organizer is a brand name, never translate. -->
+    <string name="perm_selfconf_body_autostart">Xiaomi, Redmi and Poco phones don\'t tell apps this setting, so please confirm. In Autostart, Mecres SMS Organizer should be switched on.</string>
+    <!-- "Create desktop shortcuts" is the MIUI/HyperOS permission name: use the words the phone shows. -->
+    <string name="perm_selfconf_body_shortcuts">Xiaomi, Redmi and Poco phones don\'t tell apps this setting, so please confirm. In the app\'s permissions, \"Create desktop shortcuts\" should be allowed.</string>
+    <string name="perm_selfconf_yes">Yes, it\'s on</string>
+    <string name="perm_selfconf_not_yet">Not yet</string>
+    <string name="perm_selfconf_open_again">Open again</string>
+    <!-- Row status after the user confirmed a setting the app cannot read. -->
+    <string name="perm_said_on">You said it\'s on</string>
+    <!-- Row status while the app cannot read the setting. -->
+    <string name="perm_please_check">Please check</string>
+    <!-- Settings section title -->
+    <string name="set_permissions">Permissions</string>
+</resources>

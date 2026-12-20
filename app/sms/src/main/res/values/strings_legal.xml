@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legal tab of the privacy policy screen. PLACEHOLDER text from the approved mockup, to be replaced by the
+     lawyer-approved policy. Kept in English only on purpose (no values-*/ copies), so every language falls back to
+     this file until the final text is approved and translated by a professional legal translator.
+     Bracketed parts are to-dos for the build, not user-facing copy. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="legal_s1_title">1. Who we are</string>
+    <string name="legal_s1_body">Mecres LLC (\"Mecres\", \"we\") provides this app. [Registered address and contact email to be added.]</string>
+    <string name="legal_s2_title">2. Data we process</string>
+    <string name="legal_s2_body">(a) Product usage events describing which features are used; (b) crash and error diagnostics, including device model, operating system version and app version. We do not collect names, email addresses, phone numbers, contact lists, message content or the list of installed applications.</string>
+    <string name="legal_s3_title">3. Processors</string>
+    <string name="legal_s3_body">Usage events are processed by PostHog and crash diagnostics by Sentry, under data processing agreements. IP addresses are not stored. [Hosting regions to be confirmed.]</string>
+    <string name="legal_s4_title">4. Messages and backups</string>
+    <string name="legal_s4_body">Message content is processed on the device only. Optional backups are encrypted on the device and stored in the user\'s own Google Drive. Optional household sharing transmits transactions from one selected account, end-to-end encrypted, through our relay server, which cannot read them.</string>
+    <string name="legal_s5_title">5. Choices</string>
+    <string name="legal_s5_body">Sharing of usage events and crash diagnostics is on by default, except in the European Economic Area and the United Kingdom, where users are asked to opt in when they first open the app. Users can change this at any time in Settings or on this screen. Both are used only to improve the app.</string>
+    <string name="legal_s6_title">6. Retention</string>
+    <string name="legal_s6_body">[Retention periods to be added.]</string>
+    <string name="legal_s7_title">7. Your rights</string>
+    <string name="legal_s7_body">[Rights under applicable laws, including India\'s DPDP Act 2023, GDPR and CCPA, to be added.]</string>
+    <string name="legal_s8_title">8. Changes and contact</string>
+    <string name="legal_s8_body">[To be added.]</string>
+</resources>

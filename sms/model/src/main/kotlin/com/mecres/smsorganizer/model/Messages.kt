@@ -1,0 +1,54 @@
+package com.mecres.smsorganizer.model
+
+/** Chip-level categories. The classifier's labels map onto these (docs/decisions.md D-004). */
+enum class Category { PERSONAL, TRANSACTIONS, PROMOTIONS, OTP, SERVICES, GOVERNMENT, UNKNOWN }
+
+enum class MessageKind { SMS, MMS }
+
+data class MessageId(val kind: MessageKind, val providerId: Long)
+
+/** What the Messages list needs about one message (from the Room index + provider). */
+data class MessageSummary(
+    val id: MessageId,
+    val threadId: Long,
+    val address: String,
+    val category: Category,
+    val isStarred: Boolean,
+    val participantCount: Int,
+    val isScam: Boolean,
+    val senderBlocked: Boolean,
+    val isOtp: Boolean,
+    val dateMillis: Long,
+    val snippet: String,
+    val unread: Boolean,
+)
+
+/** Filter chips in the approved order (Arif). */
+enum class MessageFilter(val analyticsName: String) {
+    ALL("all"), PERSONAL("personal"), TRANSACTIONS("transactions"), PROMOTIONS("promotions"), OTP("otp"),
+    STARRED("starred"), SERVICES("services"), GOVERNMENT("government"), GROUPS("groups"), SCAM("scam");
+
+    fun matches(m: MessageSummary): Boolean {
+        if (m.senderBlocked) return false
+        return when (this) {
+            ALL -> true
+            PERSONAL -> m.category == Category.PERSONAL && !m.isScam
+            TRANSACTIONS -> m.category == Category.TRANSACTIONS
+            PROMOTIONS -> m.category == Category.PROMOTIONS
+            OTP -> m.isOtp
+            STARRED -> m.isStarred
+            SERVICES -> m.category == Category.SERVICES
+            GOVERNMENT -> m.category == Category.GOVERNMENT
+            GROUPS -> m.participantCount > 1
+            SCAM -> m.isScam
+        }
+    }
+
+    companion object {
+        val DEFAULT = ALL
+
+        /** Unread counts for the red dots on chips. */
+        fun unreadCounts(list: List<MessageSummary>): Map<MessageFilter, Int> =
+            entries.associateWith { f -> list.count { it.unread && f.matches(it) } }.filterValues { it > 0 }
+    }
+}

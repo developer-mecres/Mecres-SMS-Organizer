@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings are looked up by key name (ResourceStrings), so keep all of them from resource shrinking. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/*,@plurals/*,@array/*" />

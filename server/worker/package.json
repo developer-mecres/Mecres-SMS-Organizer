@@ -1,0 +1,21 @@
+{
+  "name": "mecres-worker",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Mecres Cloudflare Worker: household sync (opaque encrypted blobs only), feedback, signed remote config. Serves both Mecres apps.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.6.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

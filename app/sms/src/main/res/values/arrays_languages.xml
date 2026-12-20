@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Language picker (Settings > Language). Same order as the mockups. "Follow phone" is set_lang_follow and sits above this list.
+     First line = native name (never translated). Second line = the name in the current app language: build it at runtime with
+     Locale.forLanguageTag(tag).getDisplayName(currentAppLocale) so it is correct in all 35 languages without hand translation.
+     app_language_english_names is only a fallback for the second line when the app runs in English. -->
+<resources>
+    <string-array name="app_language_tags" translatable="false">
+        <item>en</item>
+        <item>es</item>
+        <item>pt-BR</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>ru</item>
+        <item>ar</item>
+        <item>it</item>
+        <item>nl</item>
+        <item>pl</item>
+        <item>uk</item>
+        <item>tr</item>
+        <item>hi</item>
+        <item>bn</item>
+        <item>ur</item>
+        <item>ta</item>
+        <item>te</item>
+        <item>mr</item>
+        <item>gu</item>
+        <item>kn</item>
+        <item>id</item>
+        <item>ms</item>
+        <item>vi</item>
+        <item>th</item>
+        <item>fil</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>zh-Hans</item>
+        <item>zh-Hant</item>
+        <item>fa</item>
+        <item>sw</item>
+        <item>ro</item>
+        <item>el</item>
+        <item>he</item>
+        <item>pa</item>
+    </string-array>
+    <string-array name="app_language_native_names" translatable="false">
+        <item>English</item>
+        <item>Español</item>
+        <item>Português (Brasil)</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Русский</item>
+        <item>العربية</item>
+        <item>Italiano</item>
+        <item>Nederlands</item>
+        <item>Polski</item>
+        <item>Українська</item>
+        <item>Türkçe</item>
+        <item>हिन्दी</item>
+        <item>বাংলা</item>
+        <item>اردو</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>मराठी</item>
+        <item>ગુજરાતી</item>
+        <item>ಕನ್ನಡ</item>
+        <item>Bahasa Indonesia</item>
+        <item>Bahasa Melayu</item>
+        <item>Tiếng Việt</item>
+        <item>ไทย</item>
+        <item>Filipino</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>فارسی</item>
+        <item>Kiswahili</item>
+        <item>Română</item>
+        <item>Ελληνικά</item>
+        <item>עברית</item>
+        <item>ਪੰਜਾਬੀ</item>
+    </string-array>
+    <string-array name="app_language_english_names" translatable="false">
+        <item>English</item>
+        <item>Spanish</item>
+        <item>Portuguese, Brazil</item>
+        <item>French</item>
+        <item>German</item>
+        <item>Russian</item>
+        <item>Arabic</item>
+        <item>Italian</item>
+        <item>Dutch</item>
+        <item>Polish</item>
+        <item>Ukrainian</item>
+        <item>Turkish</item>
+        <item>Hindi</item>
+        <item>Bengali</item>
+        <item>Urdu</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Marathi</item>
+        <item>Gujarati</item>
+        <item>Kannada</item>
+        <item>Indonesian</item>
+        <item>Malay</item>
+        <item>Vietnamese</item>
+        <item>Thai</item>
+        <item>Filipino</item>
+        <item>Japanese</item>
+        <item>Korean</item>
+        <item>Chinese, simplified</item>
+        <item>Chinese, traditional</item>
+        <item>Persian</item>
+        <item>Swahili</item>
+        <item>Romanian</item>
+        <item>Greek</item>
+        <item>Hebrew</item>
+        <item>Punjabi</item>
+    </string-array>
+</resources>
