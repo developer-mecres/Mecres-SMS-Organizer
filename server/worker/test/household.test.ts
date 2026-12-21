@@ -171,7 +171,7 @@ describe('household', () => {
       .map((r: any) => t.db._raw.prepare(`SELECT * FROM ${r.name}`).all()));
     for (const p of plaintextMarkers) expect(dump).not.toContain(p);
     const cols = t.db._raw.prepare('PRAGMA table_info(item)').all().map((c: any) => c.name).sort();
-    expect(cols).toEqual(['blob', 'created_at', 'from_device', 'household_id', 'seq']);
+    expect(cols).toEqual(['blob', 'client_id', 'created_at', 'from_device', 'household_id', 'seq']); // client_id: a random id from the phone (offline review)
   });
 
   it('rate limits per device', async () => {

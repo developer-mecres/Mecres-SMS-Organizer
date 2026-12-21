@@ -5,6 +5,7 @@ import com.mecres.core.telemetry.ConsentChoice
 import com.mecres.core.telemetry.ConsentRegion
 import com.mecres.core.telemetry.PiiScrubber
 import com.mecres.core.telemetry.TelemetryGate
+import com.mecres.core.telemetry.TelemetryStorage
 import io.sentry.android.core.SentryAndroid
 
 /**
@@ -29,10 +30,19 @@ object TelemetryInit {
     }
 
     fun applyCurrentConsent(context: Context) {
-        if (!gate(context).canSend) { io.sentry.Sentry.close(); return }
+        val cache = TelemetryStorage.sentryDir(context.noBackupFilesDir)
+        if (!TelemetryStorage.keepBuffered(gate(context))) {
+            // Switched off, or never allowed: stop, and delete events still waiting offline (offline review O-09).
+            io.sentry.Sentry.close()
+            TelemetryStorage.purge(cache)
+            return
+        }
         if (BuildConfig.SENTRY_DSN.isBlank()) return
         SentryAndroid.init(context) { o ->
             o.dsn = BuildConfig.SENTRY_DSN
+            // Offline: Sentry keeps scrubbed events here (beforeSend runs first) and sends them when back online.
+            o.cacheDirPath = cache.absolutePath
+            o.maxCacheItems = TelemetryStorage.MAX_CACHED_SENTRY_ENVELOPES
             o.isSendDefaultPii = false
             o.isAttachScreenshot = false
             o.isAttachViewHierarchy = false
@@ -52,7 +62,8 @@ object TelemetryInit {
                 b
             }
         }
-        // TODO(M0): PostHog init here with personProfiles = identified_only, no identify(), no autocapture of text,
+        // TODO(M0): PostHog init here (offline review O-09: PostHog keeps its own disk queue; when wired, set
+        // maxQueueSize, and on opt-out call optOut() and delete that queue as for Sentry above) with personProfiles = identified_only, no identify(), no autocapture of text,
         // and only TelemetryEvents.build(...) events. CHECK AT BUILD: posthog-android API version.
     }
 }

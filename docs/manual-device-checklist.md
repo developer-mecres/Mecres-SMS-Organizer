@@ -54,3 +54,13 @@ What the automated tests cannot prove. Run on Pixel, Samsung, Xiaomi/Redmi or Po
 - [ ] A redelivered SMS (airplane mode on/off during delivery) shows once.
 - [ ] Clear app storage but keep the Keystore (or restore a damaged `db.key`): the app reports the key problem instead of crashing on every start.
 - [ ] Tablet and foldable in landscape: no text under the status bar, camera cutout or navigation bar.
+
+## Offline (review 21 Dec 2026; run once the workers are built)
+- [ ] Airplane mode on, receive and read messages, open every tab: no freeze, no crash, no "not responding".
+- [ ] Joint account: add a joint transaction in airplane mode, kill the app, restart the phone, turn the network on: the partner sees it once, within about 15 minutes (Doze may stretch this).
+- [ ] Joint account: partner phone offline for a day, then online: every transaction arrives once.
+- [ ] Set the phone's clock 20 minutes wrong by hand, then sync: it still works.
+- [ ] Hotel or airport Wi-Fi before signing in to it: sync and backup wait, nothing is shown as failed for good; after signing in to the Wi-Fi they finish.
+- [ ] Drive backup: start a large backup, turn Wi-Fi off half-way, kill the app, turn Wi-Fi on: the backup finishes without starting from zero (check upload size in Drive's storage), and restoring it works.
+- [ ] Gemma pack: start the download on Wi-Fi, turn Wi-Fi off half-way, back on later: it continues; sorting works the whole time.
+- [ ] Crash the app (debug build) in airplane mode, reconnect: the crash appears in Sentry with no message text or numbers. Switch sharing off before reconnecting: it never appears.
