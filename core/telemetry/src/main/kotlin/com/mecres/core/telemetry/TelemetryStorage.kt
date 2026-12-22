@@ -21,11 +21,10 @@ object TelemetryStorage {
      * Sharing switched off (or never allowed): events captured earlier and still waiting offline are deleted, so they
      * are not sent the next time sharing is on. Safe to call on every start. Returns false if something stayed.
      */
-    fun purge(dir: File): Boolean {
-        if (!dir.exists()) return true
-        dir.walkBottomUp().forEach { it.delete() }
-        return !dir.exists()
-    }
+    fun purge(dir: File): Boolean = runCatching {
+        if (dir.exists()) dir.walkBottomUp().forEach { it.delete() }
+        !dir.exists()
+    }.getOrDefault(false) // never throws: a full or read-only disk must not crash start-up or the switch
 
     /** What the gate means for buffered events. */
     fun keepBuffered(gate: TelemetryGate): Boolean = gate.canSend

@@ -1,5 +1,7 @@
 package com.mecres.core.net
 
+import okhttp3.CertificatePinner
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
 import java.io.EOFException
@@ -50,6 +52,7 @@ sealed interface NetResult<out T> {
 object FailureClassifier {
     /** Never includes the exception message: it can hold a URL, and only the type is useful anyway. */
     fun of(e: Throwable): FailureKind = when (e) {
+        is UnexpectedHostException -> FailureKind.CLIENT_ERROR // our own refusal: retrying will not help
         is UnknownHostException, is ConnectException, is NoRouteToHostException, is PortUnreachableException -> FailureKind.OFFLINE
         is SocketTimeoutException -> FailureKind.TIMEOUT
         // A portal that intercepts HTTPS presents a certificate we do not trust.
@@ -171,23 +174,69 @@ class ClockOffset(private val localNow: () -> Long = System::currentTimeMillis) 
     }
 }
 
+/** How long one call may take. Values for our Worker match Mecres Security Advisor's core/network (2026-12-21). */
+data class Timeouts(val connectMillis: Long, val readMillis: Long, val writeMillis: Long, val callMillis: Long) {
+    companion object {
+        /** Small JSON calls to our Worker: a portal or weak signal must not hold a job or a screen for long. */
+        val WORKER = Timeouts(10_000, 15_000, 15_000, 20_000)
+        /** 2 MiB backup chunks on a slow mobile link. */
+        val UPLOAD = Timeouts(15_000, 30_000, 30_000, 120_000)
+    }
+}
+
+class UnexpectedHostException(host: String) : IOException("Blocked request to a host that is not allowed: $host")
+
+/**
+ * Refuses any request to a host that is not on the list, before it leaves the phone. Added as an application and a
+ * network interceptor, so no hop can reach another host (ported from Mecres Security Advisor core/network).
+ */
+class HostAllowlistInterceptor(allowed: Set<String>) : Interceptor {
+    private val hosts = allowed.map { it.lowercase() }.toSet()
+    fun isAllowed(host: String): Boolean = host.lowercase() in hosts
+
+    override fun intercept(chain: Interceptor.Chain): Response {
+        val host = chain.request().url.host
+        if (!isAllowed(host)) throw UnexpectedHostException(host)
+        return chain.proceed(chain.request())
+    }
+}
+
 object HttpClients {
-    const val CONNECT_TIMEOUT_S = 15L
-    const val READ_TIMEOUT_S = 30L
-    const val WRITE_TIMEOUT_S = 30L
-    /** Whole call, including retries on a stale pooled connection. Keeps a worker from hanging on a dead network. */
-    const val CALL_TIMEOUT_S = 120L
+    /** Google hosts the backup talks to (Drive upload, token refresh). */
+    val GOOGLE_HOSTS = setOf("www.googleapis.com", "oauth2.googleapis.com")
 
     /**
-     * One client for our own API and Google's. Redirects are not followed: we never redirect, so a redirect is a
-     * Wi-Fi sign-in page, and following it would send our signed headers to a stranger.
+     * The base every client is built on. Redirects are not followed: we never redirect, so a redirect is a Wi-Fi
+     * sign-in page, and following it would send our signed headers (or a 307's body) to a stranger. Tests use this
+     * directly; the app uses [worker] or [google], which add the host allowlist.
      */
-    fun create(builder: OkHttpClient.Builder = OkHttpClient.Builder()): OkHttpClient = builder
-        .connectTimeout(CONNECT_TIMEOUT_S, TimeUnit.SECONDS)
-        .readTimeout(READ_TIMEOUT_S, TimeUnit.SECONDS)
-        .writeTimeout(WRITE_TIMEOUT_S, TimeUnit.SECONDS)
-        .callTimeout(CALL_TIMEOUT_S, TimeUnit.SECONDS)
+    fun create(builder: OkHttpClient.Builder = OkHttpClient.Builder(), timeouts: Timeouts = Timeouts.WORKER): OkHttpClient = builder
+        .connectTimeout(timeouts.connectMillis, TimeUnit.MILLISECONDS)
+        .readTimeout(timeouts.readMillis, TimeUnit.MILLISECONDS)
+        .writeTimeout(timeouts.writeMillis, TimeUnit.MILLISECONDS)
+        .callTimeout(timeouts.callMillis, TimeUnit.MILLISECONDS)
         .followRedirects(false)
         .followSslRedirects(false)
         .build()
+
+    /**
+     * Our Cloudflare Worker only. [pins]: the intermediate CA key plus at least one backup CA (handoff S11;
+     * CHECK AT BUILD: the real keys once the domain is set). Null only in debug builds.
+     */
+    fun worker(host: String, pins: List<String>?, timeouts: Timeouts = Timeouts.WORKER): OkHttpClient {
+        val b = allowlisted(setOf(host))
+        if (pins != null) {
+            require(pins.size >= 2) { "Pin the intermediate CA and at least one backup CA" }
+            b.certificatePinner(CertificatePinner.Builder().apply { pins.forEach { add(host, it) } }.build())
+        }
+        return create(b, timeouts)
+    }
+
+    /** Google Drive backup. Not pinned: Google rotates its certificates; the system trust store is used. */
+    fun google(timeouts: Timeouts = Timeouts.UPLOAD): OkHttpClient = create(allowlisted(GOOGLE_HOSTS), timeouts)
+
+    private fun allowlisted(hosts: Set<String>): OkHttpClient.Builder {
+        val a = HostAllowlistInterceptor(hosts)
+        return OkHttpClient.Builder().addInterceptor(a).addNetworkInterceptor(a)
+    }
 }
