@@ -2,6 +2,14 @@ package com.mecres.smsorganizer.parse
 
 import com.mecres.smsorganizer.model.Category
 import com.mecres.smsorganizer.otp.OtpDetector
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 
 data class IncomingText(val sender: NormalizedSender, val body: String, val language: String?)
@@ -84,7 +92,10 @@ class ParsePipeline(
     private val extractor: TextExtractor?,
     private val askedSenders: AskedSenderStore,
     private val homeCountry: String,
+    private val modelDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
+    private val modelScope = CoroutineScope(SupervisorJob() + modelDispatcher)
+
     suspend fun parse(msg: IncomingText): ParseResult {
         val body = msg.body
         val hash = TemplateFingerprint.hash(body)
@@ -108,11 +119,13 @@ class ParsePipeline(
             return result(m.rule.category, PACK_CONFIDENCE, ParseSource.RULE_PACK, ex)
         }
 
-        if (classifier == null) return fallback(msg, hash)
-        val c = classifier.classify(body, msg.language)
+        // A model that is missing, still downloading, out of memory, failing or hanging must never lose the message
+        // or stall the receiver (offline review O-10, O-11): fall back to the stage below.
+        val c = classifier?.let { m -> guarded(CLASSIFY_TIMEOUT_MS) { m.classify(body, msg.language) } } ?: return fallback(msg, hash)
         var out = result(c.category, c.confidence, ParseSource.CLASSIFIER, scam = c.scamScore)
         if (extractor != null && c.category in EXTRACT_CATEGORIES) {
-            val ex = ExtractionValidator.validate(extractor.extract(body), body)
+            val raw = guarded(EXTRACT_TIMEOUT_MS) { extractor.extract(body) }
+            val ex = raw?.let { ExtractionValidator.validate(it, body) }
             if (ex != null) {
                 templates.put(generalize(hash, c.category, LLM_CONFIDENCE, TemplateSource.LLM, ex, body).copy(scamScore = c.scamScore))
                 out = out.copy(source = ParseSource.LLM, extraction = ex)
@@ -126,6 +139,24 @@ class ParsePipeline(
     fun learn(sender: NormalizedSender, category: Category, nowMillis: Long = 0) {
         userRules.save(UserRule(sender.addressNorm, category, nowMillis))
         askedSenders.markAsked(sender.addressNorm)
+    }
+
+    /**
+     * Null on timeout or any failure of the model. The model runs detached on [modelDispatcher], so even a blocking
+     * native call that ignores cancellation is abandoned at the timeout instead of holding the receiver.
+     * Real time, not the caller's clock. Cancellation of the caller still propagates.
+     */
+    private suspend fun <T> guarded(timeoutMs: Long, block: suspend () -> T): T? = try {
+        withContext(modelDispatcher) {
+            val job = modelScope.async { block() }
+            withTimeoutOrNull(timeoutMs) { job.await() } ?: run { job.cancel(); null }
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
+    } catch (e: OutOfMemoryError) {
+        null // a large model on a low-RAM phone: rules and fallback still sort the message
     }
 
     private fun fallback(msg: IncomingText, hash: String): ParseResult {
@@ -185,6 +216,9 @@ class ParsePipeline(
         const val PACK_CONFIDENCE = 0.95f
         const val LLM_CONFIDENCE = 0.9f
         const val ASK_BELOW = 0.6f
+        /** The SMS receiver has about 10 s in total (goAsync); the models get a share each. CHECK AT BUILD on a low-end phone. */
+        const val CLASSIFY_TIMEOUT_MS = 1_500L
+        const val EXTRACT_TIMEOUT_MS = 4_000L
         private val EXTRACT_CATEGORIES = setOf(Category.TRANSACTIONS, Category.SERVICES)
         private val DATE_FIELDS = setOf("due_date", "travel_date")
         private val PROMO_HINT = Regex("""(?i)\b\d+% off\b|\bshop now\b|\bsale\b|\boffer\b|\bt&c""")

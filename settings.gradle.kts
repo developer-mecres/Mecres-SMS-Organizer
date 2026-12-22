@@ -35,6 +35,7 @@ val jvmModules = listOf(
     ":core:l10n",
     ":core:telemetry",
     ":core:config",
+    ":core:net",
     ":sms:model",
     ":sms:parse",
     ":sms:otp",

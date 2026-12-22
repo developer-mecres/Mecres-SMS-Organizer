@@ -1,7 +1,7 @@
 // Plugins are put on the classpath by build-logic (see build-logic/convention).
 
 val jvmModulePaths = listOf(
-    ":core:common", ":core:l10n", ":core:telemetry", ":core:config",
+    ":core:common", ":core:l10n", ":core:telemetry", ":core:config", ":core:net",
     ":sms:model", ":sms:parse", ":sms:otp", ":sms:scam", ":sms:finance",
     ":sms:reminders", ":sms:household", ":sms:backup",
 )
