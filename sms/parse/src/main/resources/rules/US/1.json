@@ -4,6 +4,38 @@
  "currency": "USD",
  "rules": [
   {
+   "id": "us.balance.asof",
+   "kind": "BALANCE",
+   "type": "BALANCE",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\bavailable balance is \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) on \\d{2}/\\d{2}/\\d{4} for account(?: -)? (?<last4>\\d{4})",
+   "examples": [
+    {
+     "text": "BofA: Available balance is $1,204.55 on 12/01/2026 for account - 3390. HELP for help. STOP to end account texts",
+     "expect": {
+      "amount": "1204.55",
+      "account_last4": "3390"
+     }
+    }
+   ]
+  },
+  {
+   "id": "us.draft.deducted",
+   "kind": "DEBIT",
+   "type": "DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\belectronic draft of \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) for account(?: -)? (?<last4>\\d{4}) was deducted",
+   "examples": [
+    {
+     "text": "BofA: Electronic draft of $85.00 for account - 3390 was deducted on 12/01/2026. STOP to end account texts",
+     "expect": {
+      "amount": "85.00",
+      "account_last4": "3390"
+     }
+    }
+   ]
+  },
+  {
    "id": "us.zelle.sent",
    "kind": "ZELLE",
    "type": "DEBIT",
@@ -173,7 +205,7 @@
    "kind": "PROMOTION",
    "type": "PROMOTION",
    "category": "PROMOTIONS",
-   "pattern": "(?i)(?:\\b\\d+% off\\b|\\bshop now\\b|\\bsale\\b|\\breply stop\\b|\\btext stop\\b|\\bopt out\\b|\\bunsubscribe\\b|\\bfree delivery\\b|\\bcoupon\\b)",
+   "pattern": "(?is)(?:\\b\\d+% off\\b|\\bshop now\\b|\\bsale\\b|\\bfree delivery\\b|\\bcoupon\\b|\\A(?!.*\\b(?:payment|bill|balance|due|appointment|account|claim|technician|refund|invoice|tuition|prescription)\\b).*?\\b(?:reply stop|text stop|opt out|unsubscribe)\\b)",
    "examples": [
     {
      "text": "BIG SALE: 40% off everything this weekend only! Shop now at https://shop.example/sale Reply STOP to opt out",

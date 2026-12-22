@@ -4,6 +4,72 @@
  "currency": "INR",
  "rules": [
   {
+   "id": "in.upi.sent.hdfc",
+   "kind": "UPI_DEBIT",
+   "type": "UPI_DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?is)\\bsent\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+from\\s+HDFC Bank\\s+a/c\\s*[x*]*(?<last4>\\d{3,4})\\s+to\\s+(?<merchant>.+?)\\s+on\\s+\\d{2}/\\d{2}/\\d{2}",
+   "examples": [
+    {
+     "text": "Sent Rs.45.00\nFrom HDFC Bank A/C *1234\nTo Test Store\nOn 01/12/26\nRef 100000000001\nNot You?\nCall 18000000000/SMS BLOCK UPI to 7000000000",
+     "expect": {
+      "amount": "45.00",
+      "account_last4": "1234",
+      "merchant": "Test Store"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.debit.idfc.payee",
+   "kind": "DEBIT",
+   "type": "DEBIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?i)\\ba/c\\s*[x*]*(?<last4>\\d{3,4})\\s+debited by\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+on\\s+\\S+;\\s*(?<merchant>.+?)\\s+credited\\.",
+   "examples": [
+    {
+     "text": "Your A/c XX4321 debited by Rs. 120.50 on 01/12/26; TEST DAIRY credited. RRN 100000000002. Available balance Rs. 9,000.00. Team IDFC FIRST Bank",
+     "expect": {
+      "amount": "120.50",
+      "account_last4": "4321",
+      "merchant": "TEST DAIRY"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.credit.alert.vpa",
+   "kind": "CREDIT",
+   "type": "CREDIT",
+   "category": "TRANSACTIONS",
+   "pattern": "(?is)\\bcredit alert!\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+credited to\\s+HDFC Bank\\s+a/c\\s*[x*]*(?<last4>\\d{3,4})",
+   "examples": [
+    {
+     "text": "Credit Alert!\nRs.500.00 credited to HDFC Bank A/c XX1234 on 01-12-26 from VPA someone@okbank (UPI 100000000003)",
+     "expect": {
+      "amount": "500.00",
+      "account_last4": "1234"
+     }
+    }
+   ]
+  },
+  {
+   "id": "in.balance.yesterday",
+   "kind": "BALANCE",
+   "type": "BALANCE",
+   "category": "TRANSACTIONS",
+   "pattern": "(?is)\\bavailable bal in\\s+.+?\\ba/c\\s*[x*]*(?<last4>\\d{3,4})\\s+as on\\s+yesterday:\\S+\\s+is\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)",
+   "examples": [
+    {
+     "text": "Available Bal in HDFC Bank A/c XX1234 as on yesterday:30-NOV-26 is INR 1,234.56. Cheques are subject to clearing.",
+     "expect": {
+      "amount": "1234.56",
+      "account_last4": "1234"
+     }
+    }
+   ]
+  },
+  {
    "id": "in.epf.balance",
    "kind": "EPF_BALANCE",
    "type": "EPF_BALANCE",

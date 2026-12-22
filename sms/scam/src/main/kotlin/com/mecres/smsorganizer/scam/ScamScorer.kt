@@ -24,13 +24,13 @@ object ScamScorer {
     private val kyc = Regex("""\b(?:kyc|pan|aadhaar|verify (?:your )?(?:account|pan|details)|update (?:your )?(?:kyc|details)|bank details)\b""", ic)
     private val shortener = Regex("""\b(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd|cutt\.ly|rb\.gy|tiny\.cc|shorturl\.at)/""", ic)
     private val oddTld = Regex("""\bhttps?://[^\s/]+\.(?:top|xyz|click|live|icu|buzz|cfd|rest|work|co)(?:/|\b)""", ic)
-    private val prize = Regex("""\b(?:won|winner|lottery|lucky draw|prize|congratulations)\b""", ic)
+    private val prize = Regex("""\b(?:won(?!['’]t)|winner|lottery|lucky draw|prize|congratulations)\b""", ic)
     private val payRelease = Regex("""\b(?:unpaid fee|pay now|redelivery fee|customs fee|tax refund|refund of|you are owed)\b""", ic)
     private val callNumber = Regex("""\bcall (?:officer|executive|us|this number)?\s*\+?\d{10,}""", ic)
     private val bankWords = Regex("""\b(?:bank|sbi|hdfc|icici|axis|kotak|paytm|account|a/c|kyc|hmrc|usps|irs)\b""", ic)
 
     /** Known DLT entities of big banks; a close spelling from another sender is a look-alike. */
-    private val knownEntities = listOf("HDFCBK", "SBIUPI", "SBIINB", "ICICIB", "AXISBK", "KOTAKB", "PAYTMB", "IDFCFB", "YESBNK", "PNBSMS")
+    private val knownEntities = listOf("HDFCBK", "HDFCBN", "SBIUPI", "SBIINB", "ICICIB", "AXISBK", "KOTAKB", "PAYTMB", "IDFCFB", "YESBNK", "PNBSMS")
 
     fun score(input: ScamInput, classifierScamScore: Float? = null): ScamResult {
         val b = input.body
