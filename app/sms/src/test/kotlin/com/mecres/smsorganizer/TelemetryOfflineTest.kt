@@ -15,6 +15,8 @@ class TelemetryOfflineTest {
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
     private val cache get() = TelemetryStorage.sentryDir(ctx.noBackupFilesDir)
 
+    @org.junit.Before fun runSdkWorkInline() { TelemetryInit.sdkExecutor = java.util.concurrent.Executor { it.run() } }
+
     private fun bufferSomething() {
         cache.resolve("outbox").mkdirs()
         cache.resolve("outbox/crash.envelope").writeText("{\"scrubbed\":true}")
@@ -42,5 +44,22 @@ class TelemetryOfflineTest {
     @Test fun cacheIsOutsideDeviceBackupAndTheClearableCache() {
         assertThat(cache.absolutePath).startsWith(ctx.noBackupFilesDir.absolutePath)
         assertThat(cache.absolutePath).doesNotContain(ctx.cacheDir.absolutePath)
+    }
+
+    /** Ported from Security Advisor: closing Sentry offline can wait seconds, so the switch only queues the work. */
+    @Test fun switchingOffDoesTheSdkWorkOffTheCallingThread() {
+        val queued = mutableListOf<Runnable>()
+        TelemetryInit.sdkExecutor = java.util.concurrent.Executor { queued += it }
+        bufferSomething()
+        TelemetryInit.setChoice(ctx, ConsentChoice.DENIED)
+        assertThat(cache.exists()).isTrue() // not done on this thread
+        assertThat(queued).hasSize(1)
+        queued.single().run()
+        assertThat(cache.exists()).isFalse()
+    }
+
+    @Test fun aRefusingExecutorNeverCrashesTheSwitch() {
+        TelemetryInit.sdkExecutor = java.util.concurrent.Executor { throw java.util.concurrent.RejectedExecutionException() }
+        TelemetryInit.setChoice(ctx, ConsentChoice.DENIED)
     }
 }

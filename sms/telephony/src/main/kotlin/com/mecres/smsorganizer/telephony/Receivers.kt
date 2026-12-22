@@ -9,9 +9,8 @@ import android.os.IBinder
 import android.provider.BlockedNumberContract
 import android.provider.Telephony
 import android.util.Log
-import kotlinx.coroutines.CoroutineScope
+import com.mecres.core.common.AppScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
@@ -55,7 +54,8 @@ class SmsDeliverReceiver : BroadcastReceiver() {
         }
     }
 
-    private companion object { val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO) }
+    /** AppScope: a failure that escapes the try below still cannot reach the crash handler (ported from Security Advisor). */
+    private companion object { val scope = AppScope.create(Dispatchers.IO) { e -> Log.e("SmsDeliverReceiver", "ingest failed: ${e.javaClass.simpleName}") } }
 }
 
 /** MMS notification; download with SmsManager.downloadMultimediaMessage (sms/mms, not in this PR). */

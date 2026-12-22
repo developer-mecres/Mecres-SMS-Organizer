@@ -27,7 +27,8 @@ offline-first, test-first, as plain Kotlin modules. The Android workers that wil
 | O-12 | Data integrity on resume | Done (sync, backup upload) | Kill at every step, repeats, damaged state file, tampered items: tested. Applies to the parts that exist. |
 | O-13 | Rendering on popular screen sizes (offline states) | Not done | No offline banner, retry or "waiting for Wi-Fi" screen exists yet to render. |
 | O-14 | Thread safety, security, efficiency of the new code | Done | One sync at a time (tested with 8 parallel runs); server ignores repeated item ids; clock-skew fix does not widen the 5-minute window; network work off the main thread; resumes avoid re-sending finished chunks. |
-| O-15 | Findings in the review doc, CI green, pull request | See PR | Review doc added; PR opened on top of PR #4. |
+| O-15 | Findings in the review doc, CI green, pull request | See PR | Review doc added; PR #5 opened on top of PR #4. |
+| O-16 | Port Security Advisor's offline core changes (one repo per app, core kept in step) | Done | `core/VERSION` 2026-12-21. Came over: `AppScope` (core/common, with its tests); Worker timeouts 10/15/15/20 s, host allowlist on every hop, certificate pinning with a backup pin, no redirects even to the same host (core/net; SMS keeps its own module name and adds a longer upload profile for Drive); SDK start/stop on one background thread so switching sharing off cannot freeze the screen offline, purge that never throws (core/telemetry + `TelemetryInit`). Not needed here: the 2 Security strings (only Security's app code uses them). Not identical by design: SMS's core/net and core/telemetry were already different code from Security's core/network and core/telemetry; the behaviour was ported, not the files. |
 
 ## Earlier requests
 

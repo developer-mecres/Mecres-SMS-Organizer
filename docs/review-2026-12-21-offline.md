@@ -32,9 +32,23 @@ plain Kotlin modules that run on any machine (`./gradlew -Pmecres.jvmOnly=true j
 | F3 | Parsing: a classifier or extractor that threw (model not ready, AICore busy, out of memory) made the whole parse fail; one that hung would hold the SMS receiver past its 10 s. | Fixed: each model call is bounded (1.5 s classify, 4 s extract, CHECK AT BUILD on a low-end phone) and runs detached, so even a blocking native call is abandoned; the message falls back to rules or regex. |
 | F4 | Sentry: offline events went to the default cache folder (cleared by Android when storage is low, so crash reports could be lost) with the default limit, and stayed on disk after sharing was switched off, to be sent if it was switched on again. | Fixed: fixed folder under `noBackupFilesDir`, at most 30 events, deleted on opt-out and on every start while sharing is off. |
 | F5 | Sync design: the server deletes partner items after 30 days even if never acknowledged, so a phone offline for more than 30 days silently misses joint transactions. | Open, needs Arif: suggest a "partner's transactions may be missing" notice when the last successful pull is older than 30 days. |
-| F6 | `network_security_config.xml` says certificate pinning is in OkHttp's CertificatePinner, but there is no pinner anywhere. | Open: needs the real API domain and its keys (CHECK AT BUILD). `HttpClients.create` is the one place to add it. |
+| F6 | `network_security_config.xml` says certificate pinning is in OkHttp's CertificatePinner, but there was no pinner anywhere. | Partly fixed (ported from Security Advisor): `HttpClients.worker(host, pins)` pins the intermediate CA plus a backup and refuses other hosts. Open: the real domain and keys (CHECK AT BUILD). |
 | F7 | SMS receiver (not offline, found on the way): if its 9 s timeout runs out before the row is written (busy phone just after boot), the message is not stored, and the default SMS app is the only one that stores it. | Open: needs a decision on writing the row before the blocked-number and role checks; check on a phone. |
 | F8 | PostHog is not initialised at all (existing TODO), so its offline queue cannot be tested. | Open: when wired, bound its queue and delete it on opt-out as for Sentry (note left in `TelemetryInit`). |
+
+## Ported from Mecres Security Advisor (its offline review, PR #4 there)
+
+| From Security | Here |
+|---|---|
+| `AppScope`: background launches that fail cannot crash the app | `core/common/AppScope.kt` + test, used by the SMS receiver's scope |
+| Worker client: 10/15/15/20 s timeouts, no redirects, allowlist as application and network interceptor, pinning with a backup pin | `HttpClients.worker` / `HttpClients.google` in `core/net` (`ClientsTest`, 6 tests). Drive keeps a longer upload profile. |
+| TelemetryGate runs SDK calls on one background thread (closing Sentry offline froze the Settings switch) | `TelemetryInit.setChoice` saves the choice at once and does the SDK work on one background thread (`TelemetryOfflineTest`, 2 more tests) |
+| Offline queue purge never throws | `TelemetryStorage.purge` |
+| Strings `toast_check_failed`, `toast_no_browser` | Not added: only Security's app code uses them |
+
+One difference kept on purpose: Security stores the SDKs' offline queue in the app's cache folder; here it is under
+`noBackupFilesDir`, because Android may empty the cache folder when storage is low and a crash report would be lost.
+Worth copying back to Security.
 
 ## Design points (for whoever builds the workers)
 

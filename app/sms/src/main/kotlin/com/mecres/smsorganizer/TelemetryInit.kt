@@ -7,6 +7,8 @@ import com.mecres.core.telemetry.PiiScrubber
 import com.mecres.core.telemetry.TelemetryGate
 import com.mecres.core.telemetry.TelemetryStorage
 import io.sentry.android.core.SentryAndroid
+import java.util.concurrent.Executor
+import java.util.concurrent.Executors
 
 /**
  * Sentry + PostHog behind TelemetryGate (handoff S9). Nothing starts before consent is known; the switch off closes both.
@@ -24,9 +26,18 @@ object TelemetryInit {
     /** A damaged or unknown stored value means "not asked": it must never crash Application.onCreate. */
     fun readChoice(stored: String?): ConsentChoice = ConsentChoice.entries.firstOrNull { it.name == stored } ?: ConsentChoice.NOT_ASKED
 
+    /**
+     * Runs SDK start/stop in order on one background thread. Switching sharing off closes Sentry, which waits up to
+     * its shutdown timeout for the network: with no network that froze the caller (the Settings switch) for seconds.
+     * Ported from Mecres Security Advisor core/telemetry (offline review 2026-12-21). Tests replace it.
+     */
+    @Volatile var sdkExecutor: Executor = Executors.newSingleThreadExecutor { r -> Thread(r, "telemetry-sdk").apply { isDaemon = true } }
+
+    /** The choice is saved at once (nothing new is let through); the SDK work runs on [sdkExecutor]. */
     fun setChoice(context: Context, choice: ConsentChoice) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("choice", choice.name).apply()
-        applyCurrentConsent(context)
+        val app = context.applicationContext
+        runCatching { sdkExecutor.execute { runCatching { applyCurrentConsent(app) } } }
     }
 
     fun applyCurrentConsent(context: Context) {
