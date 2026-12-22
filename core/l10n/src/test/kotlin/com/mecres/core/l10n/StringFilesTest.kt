@@ -19,7 +19,7 @@ class StringFilesTest {
     /** Every module's English strings file (app, core/ui, features). */
     private val englishFiles: List<File> = root.walkTopDown()
         .onEnter { it.name != "build" && it.name != "node_modules" && !it.name.startsWith(".") }
-        .filter { it.name == "strings.xml" && it.parentFile.name == "values" && it.path.contains("src/main/res") }
+        .filter { it.name == "strings.xml" && it.parentFile.name == "values" && it.invariantSeparatorsPath.contains("src/main/res") }
         .toList()
 
     @Test fun englishFilesExistAndKeysAreSnakeCaseAndUnique() {
@@ -62,7 +62,7 @@ class StringFilesTest {
             Regex("\"(set_[a-z0-9_]+|common_[a-z0-9_]+|chip_[a-z0-9_]+)\"(?= else| ->|\\))"), // keys chosen in when/if
         )
         root.walkTopDown().onEnter { it.name != "build" && !it.name.startsWith(".") && it.name != "node_modules" }
-            .filter { it.extension == "kt" && it.path.contains("/src/main/") && (it.path.contains("/sms/") || it.path.contains("/app/") || it.path.contains("/core/ui/")) }
+            .filter { it.extension == "kt" && it.invariantSeparatorsPath.let { p -> p.contains("/src/main/") && (p.contains("/sms/") || p.contains("/app/") || p.contains("/core/ui/")) } }
             .forEach { f -> val t = f.readText(); patterns.forEach { r -> r.findAll(t).forEach { m -> m.groupValues.drop(1).filter { it.isNotEmpty() && !it.endsWith("_") }.forEach { used += it } } } }
         // Keys built at runtime: chip labels and permission descriptions.
         used += listOf("all", "personal", "transactions", "promotions", "otp", "starred", "services", "government", "groups", "scam").map { "chip_$it" }

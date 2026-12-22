@@ -59,6 +59,11 @@ class ManifestTest {
         )
     }
 
+    @Test fun sentryDoesNotAutoStart() {
+        val info = pm.getApplicationInfo(ctx.packageName, PackageManager.GET_META_DATA)
+        assertThat(info.metaData.getBoolean("io.sentry.auto-init", true)).isFalse()
+    }
+
     @Test fun backupIsDisabled() {
         assertThat(ctx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP).isEqualTo(0)
     }

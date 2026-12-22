@@ -58,7 +58,7 @@ class AppLanguagesTest {
         // The app's res/xml/locales_config.xml must be exactly what AppLanguages generates.
         val root = generateSequence(File("").absoluteFile) { it.parentFile }
             .first { File(it, "settings.gradle.kts").exists() && File(it, "app").exists() }
-        val committed = File(root, "app/sms/src/main/res/xml/locales_config.xml").readText()
+        val committed = File(root, "app/sms/src/main/res/xml/locales_config.xml").readText().replace("\r\n", "\n") // CRLF on Windows checkouts
         assertThat(committed.trim()).isEqualTo(AppLanguages.localesConfigXml().trim())
     }
 
