@@ -22,10 +22,14 @@ CREATE TABLE IF NOT EXISTS item (
   seq INTEGER PRIMARY KEY AUTOINCREMENT,
   household_id TEXT NOT NULL,
   from_device TEXT NOT NULL,
+  client_id TEXT,                -- chosen by the sending phone; a resend after a lost answer is ignored
   blob TEXT NOT NULL,            -- AES-256-GCM ciphertext, base64
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS item_household_seq ON item (household_id, seq);
+-- NULL client_id (older builds) never collides: SQLite treats NULLs as distinct in a UNIQUE index.
+-- Existing databases: ALTER TABLE item ADD COLUMN client_id TEXT; then this index (not deployed yet on 2026-12-21).
+CREATE UNIQUE INDEX IF NOT EXISTS item_client_id ON item (household_id, from_device, client_id);
 -- Signatures of state-changing requests seen in the last 10 minutes (replay protection).
 CREATE TABLE IF NOT EXISTS seen_request (
   sig TEXT PRIMARY KEY,

@@ -15,6 +15,7 @@ const JOIN_WINDOW_MS = 10 * 60_000;
 const ITEM_TTL_MS = 30 * 86_400_000;
 const MAX_ITEM_B64 = 64 * 1024;
 const MAX_ITEMS_PER_POST = 50;
+const CLIENT_ID = /^[A-Za-z0-9-]{8,64}$/;
 const MAX_FEEDBACK = 5000;
 /** Largest request body read (50 items of 64 KiB plus JSON). Anything larger is refused unread. */
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
@@ -50,7 +51,8 @@ async function authenticate(req: Request, raw: Uint8Array<ArrayBuffer>, env: Env
   const ts = req.headers.get('x-timestamp');
   const sigB64 = req.headers.get('x-signature');
   if (!id || !ts || !sigB64 || !/^\d+$/.test(ts)) return err(401, 'unsigned');
-  if (Math.abs(deps.now() - Number(ts)) > MAX_SKEW_MS) return err(401, 'stale');
+  // The server's time goes back with 'stale', so a phone whose clock drifted while offline can correct itself.
+  if (Math.abs(deps.now() - Number(ts)) > MAX_SKEW_MS) return json(401, { error: 'stale' }, { 'x-server-time': String(deps.now()) });
   const row = await env.DB.prepare('SELECT pubkey FROM device WHERE id = ?').bind(id).first<{ pubkey: string }>();
   const pub = row && b64decode(row.pubkey);
   const sig = b64decode(sigB64);
@@ -176,12 +178,20 @@ function createInner(deps: Deps) {
     if (action === 'items' && m === 'POST') {
       const items = body.data?.items;
       if (!Array.isArray(items) || items.length === 0 || items.length > MAX_ITEMS_PER_POST) return err(400, 'invalid');
+      // Each item is { id, blob } (id chosen by the phone, so a resend after a lost answer is ignored) or, from
+      // older builds, a bare blob string.
+      const rows: { id: string | null; blob: string }[] = [];
       for (const it of items) {
-        if (typeof it !== 'string' || !b64decode(it)) return err(400, 'invalid_item');
-        if (it.length > MAX_ITEM_B64) return err(413, 'too_large');
+        const blob = typeof it === 'string' ? it : it?.blob;
+        const id = typeof it === 'string' ? null : it?.id;
+        if (typeof blob !== 'string' || !b64decode(blob)) return err(400, 'invalid_item');
+        if (id !== null && (typeof id !== 'string' || !CLIENT_ID.test(id))) return err(400, 'invalid_item');
+        if (blob.length > MAX_ITEM_B64) return err(413, 'too_large');
+        rows.push({ id, blob });
       }
-      await env.DB.batch(items.map((it: string) =>
-        env.DB.prepare('INSERT INTO item (household_id, from_device, blob, created_at) VALUES (?,?,?,?)').bind(householdId, device, it, deps.now())));
+      await env.DB.batch(rows.map(r =>
+        env.DB.prepare('INSERT OR IGNORE INTO item (household_id, from_device, client_id, blob, created_at) VALUES (?,?,?,?,?)')
+          .bind(householdId, device, r.id, r.blob, deps.now())));
       return json(201, { ok: true });
     }
 
