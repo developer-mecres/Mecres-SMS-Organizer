@@ -15,8 +15,12 @@ android {
         "ta", "te", "mr", "gu", "kn", "pa", "in", "ms", "vi", "th", "fil", "ja", "ko", "b+zh+Hans", "b+zh+Hant", "fa", "iw", "sw",
     )
     androidResources.generateLocaleConfig = false
-    // CHECK AT BUILD: real DSN from Mecres's Sentry project (public by design, handoff S11). Empty = Sentry off.
-    defaultConfig.buildConfigField("String", "SENTRY_DSN", "\"\"") // we ship res/xml/locales_config.xml, checked by AppLanguagesTest
+    // Keys come from Gradle properties (CI: ORG_GRADLE_PROJECT_mecresSentryDsn / mecresPosthogKey; locally:
+    // ~/.gradle/gradle.properties). Public by design. Empty = that half is off. PostHog is EU Cloud.
+    defaultConfig.buildConfigField("String", "SENTRY_DSN", "\"${providers.gradleProperty("mecresSentryDsn").getOrElse("")}\"")
+    defaultConfig.buildConfigField("String", "POSTHOG_KEY", "\"${providers.gradleProperty("mecresPosthogKey").getOrElse("")}\"")
+    defaultConfig.buildConfigField("String", "POSTHOG_HOST", "\"https://eu.i.posthog.com\"")
+    buildFeatures.buildConfig = true // we ship res/xml/locales_config.xml, checked by AppLanguagesTest
 }
 
 dependencies {

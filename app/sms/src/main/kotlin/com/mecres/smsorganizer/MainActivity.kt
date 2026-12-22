@@ -23,6 +23,16 @@ import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Column
+import android.widget.Toast
+import com.mecres.core.telemetry.FeedbackSurvey
+import com.mecres.core.telemetry.PiiScrubber
+import com.mecres.core.ui.FeedbackScreen
+import com.mecres.core.ui.HelpAndSupportScreen
+import com.mecres.core.ui.Mood
+import com.mecres.core.ui.SupportEmail
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -55,6 +65,9 @@ import dagger.hilt.android.AndroidEntryPoint
 enum class Stage { WELCOME, PERMISSIONS, CANT_WORK_YET, MAIN }
 
 /** Remembers that onboarding finished, and the "Yes, it's on" answers for rows Android cannot read. */
+/** Placeholder until the real Mecres support mailbox exists. */
+private const val SUPPORT_ADDRESS = "support@mecres.invalid"
+
 class OnboardingPrefs(context: Context) : ConfirmStore {
     private val p = context.applicationContext.getSharedPreferences("onboarding", Context.MODE_PRIVATE)
     var done: Boolean
@@ -127,6 +140,33 @@ class MainActivity : AppCompatActivity() {
 
     @androidx.compose.runtime.Composable
     private fun Main() {
+        var screen by rememberSaveable { mutableStateOf("main") }
+        var sending by rememberSaveable { mutableStateOf(false) }
+        if (screen != "main") {
+            Insets {
+                Column {
+                    TextButton(onClick = { screen = if (screen == "feedback") "help" else "main" }) { Text(str("common_back")) }
+                    if (screen == "help") {
+                        HelpAndSupportScreen(
+                            versionName = BuildConfig.VERSION_NAME,
+                            onContactSupport = ::contactSupport,
+                            onSendFeedback = { screen = "feedback" },
+                            logo = { MecresLogo(Modifier.width(140.dp)) },
+                        )
+                    } else {
+                        FeedbackScreen(sending = sending, onSend = { mood, text ->
+                            sending = true
+                            sendFeedback(mood, text) { ok ->
+                                sending = false
+                                Toast.makeText(this@MainActivity, if (ok) "Thanks for your feedback" else "Couldn't send it. Check your internet connection and try again.", Toast.LENGTH_LONG).show()
+                                if (ok) screen = "help"
+                            }
+                        })
+                    }
+                }
+            }
+            return
+        }
         var tab by rememberSaveable { mutableStateOf("messages") }
         AdaptiveScaffold(
             destinations = listOf(
@@ -140,11 +180,29 @@ class MainActivity : AppCompatActivity() {
             when (tab) {
                 "messages" -> MessagesScreen(
                     MessagesUiState(isDefaultSmsApp = DefaultSmsRole.isHeld(this@MainActivity)),
-                    onFilter = {}, onSearch = {}, onMenu = {}, onOpen = {},
+                    onFilter = {}, onSearch = {}, onMenu = { screen = "help" }, onOpen = {},
                     onMakeDefault = { handle(SystemRequest.SmsRole) },
                 )
                 else -> Unit
             }
+        }
+    }
+
+    /** Contact support: an email with the app, version, Android version and phone model, nothing else. */
+    private fun contactSupport() {
+        val body = SupportEmail.body("Mecres SMS Organizer", BuildConfig.VERSION_NAME, Build.VERSION.RELEASE, Build.MODEL)
+        val i = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_ADDRESS"))
+            .putExtra(Intent.EXTRA_SUBJECT, "Mecres SMS Organizer").putExtra(Intent.EXTRA_TEXT, body)
+        runCatching { startActivity(i) }
+    }
+
+    /** Feedback goes to PostHog only: the text is scrubbed first, then posted off the main thread. */
+    private fun sendFeedback(mood: Int, text: String, done: (Boolean) -> Unit) {
+        val clean = PiiScrubber.scrub(text.trim()).take(2000)
+        val bodies = FeedbackSurvey.bodies(Mood.answer(mood), clean, BuildConfig.VERSION_NAME, "fb-" + java.util.UUID.randomUUID())
+        kotlin.concurrent.thread {
+            val ok = bodies.isNotEmpty() && bodies.map { FeedbackSurvey.post(it) }.all { it }
+            runOnUiThread { done(ok) }
         }
     }
 
