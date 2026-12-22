@@ -32,10 +32,11 @@ class HelpAndSupportScreenTest {
         assertThat(contact).isEqualTo(1); assertThat(feedback).isEqualTo(1)
     }
 
-    @Test fun supportEmailBodyHasOnlyAppPhoneAndAndroidDetails() {
-        val body = SupportEmail.body(appName = "Mecres SMS Organizer", versionName = "2026.12.19", androidRelease = "15", model = "Pixel 9")
-        assertThat(body.lines().filter { it.isNotBlank() }).containsExactly(
-            "App: Mecres SMS Organizer", "Version: 2026.12.19", "Android: 15", "Phone: Pixel 9",
-        )
+    @Test fun myTicketsRowShowsTheUnreadBadge() {
+        var opened = 0
+        compose.setContent { HelpAndSupportScreen("2026.12.19", {}, {}, myTickets = "My tickets", onMyTickets = { opened++ }, unread = 2) }
+        compose.onNodeWithText("2", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("help_my_tickets").performClick()
+        assertThat(opened).isEqualTo(1)
     }
 }

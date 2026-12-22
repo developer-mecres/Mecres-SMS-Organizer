@@ -16,22 +16,42 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.layout.Column
+import android.widget.Toast
+import com.mecres.core.telemetry.SurveyProduct
+import com.mecres.core.telemetry.PiiScrubber
+import com.mecres.core.ui.FeedbackForm
+import com.mecres.core.ui.HelpAndSupportScreen
+import com.mecres.core.ui.ContactSupportForm
+import com.mecres.core.ui.MyTicketsList
+import com.mecres.core.ui.SupportController
+import com.mecres.core.ui.TicketConversation
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.mecres.core.designsystem.MecresTheme
@@ -84,6 +104,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val support by lazy { SupportController.get(this, "sms", BuildConfig.VERSION_NAME) }
+
     /** Set from composition so the role result can move the flow; read only on the main thread. */
     private var onRoleResult: (Boolean) -> Unit = {}
 
@@ -102,6 +124,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val strings = ResourceStrings(this)
+        // New support replies: on launch and every 15 minutes while the app is on screen.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    support.refresh()
+                    delay(SupportController.REFRESH_MS)
+                }
+            }
+        }
         setContent {
             CompositionLocalProvider(LocalStrings provides strings) {
                 MecresTheme {
@@ -109,7 +140,7 @@ class MainActivity : AppCompatActivity() {
                         var stage by rememberSaveable { mutableStateOf(if (prefs.done) Stage.MAIN else Stage.WELCOME) }
                         SideEffect { onRoleResult = { held -> if (!held && stage == Stage.PERMISSIONS) stage = Stage.CANT_WORK_YET } }
                         when (stage) {
-                            Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = {}, logo = { MecresLogo(Modifier.width(220.dp)) }) }
+                            Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = {}, logo = { MecresBrandMark() }) }
                             Stage.PERMISSIONS -> Insets {
                                 OnboardingPermissions(onboarding, onRequest = { r -> if (!handle(r)) stage = Stage.CANT_WORK_YET }, onFinish = { prefs.done = true; stage = Stage.MAIN })
                             }
@@ -129,6 +160,44 @@ class MainActivity : AppCompatActivity() {
 
     @androidx.compose.runtime.Composable
     private fun Main() {
+        var screen by rememberSaveable { mutableStateOf("main") }
+        if (screen != "main") {
+            val back = {
+                screen = when (screen) {
+                    "help" -> "main"
+                    "ticket" -> "tickets"
+                    else -> "help"
+                }
+            }
+            BackHandler(onBack = back)
+            Insets {
+                Column {
+                    TextButton(onClick = back) { Text(str("common_back")) }
+                    when (screen) {
+                        "help" -> {
+                            LaunchedEffect(Unit) { support.refresh() }
+                            HelpAndSupportScreen(
+                                versionName = BuildConfig.VERSION_NAME,
+                                onContactSupport = { screen = "contact" },
+                                onSendFeedback = { screen = "feedback" },
+                                logo = { MecresLogo(Modifier.width(140.dp)) },
+                                myTickets = stringResource(R.string.support_my_tickets),
+                                onMyTickets = { screen = "tickets" },
+                                unread = support.data.unreadCount,
+                            )
+                        }
+                        "contact" -> ContactSupportForm(support, supportTexts())
+                        "tickets" -> MyTicketsList(support, supportTexts(), onOpen = { support.open(it); screen = "ticket" })
+                        "ticket" -> TicketConversation(support, supportTexts())
+                        else -> FeedbackForm(SurveyProduct.SmsOrganizer, BuildConfig.VERSION_NAME, feedbackTexts(), scrub = PiiScrubber::scrub, onResult = { ok ->
+                            Toast.makeText(this@MainActivity, if (ok) "Thanks for your feedback" else "Couldn't send it. Check your internet connection and try again.", Toast.LENGTH_LONG).show()
+                            if (ok) screen = "help"
+                        })
+                    }
+                }
+            }
+            return
+        }
         var tab by rememberSaveable { mutableStateOf("messages") }
         AdaptiveScaffold(
             destinations = listOf(
@@ -142,7 +211,7 @@ class MainActivity : AppCompatActivity() {
             when (tab) {
                 "messages" -> MessagesScreen(
                     MessagesUiState(isDefaultSmsApp = DefaultSmsRole.isHeld(this@MainActivity)),
-                    onFilter = {}, onSearch = {}, onMenu = {}, onOpen = {},
+                    onFilter = {}, onSearch = {}, onMenu = { screen = "help" }, onOpen = {},
                     onMakeDefault = { handle(SystemRequest.SmsRole) },
                 )
                 else -> Unit

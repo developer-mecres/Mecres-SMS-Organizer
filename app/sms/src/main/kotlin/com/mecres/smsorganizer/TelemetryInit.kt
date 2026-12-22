@@ -6,16 +6,20 @@ import com.mecres.core.telemetry.ConsentRegion
 import com.mecres.core.telemetry.PiiScrubber
 import com.mecres.core.telemetry.TelemetryGate
 import com.mecres.core.telemetry.TelemetryStorage
+import com.posthog.PostHog
+import com.posthog.android.PostHogAndroid
+import com.posthog.android.PostHogAndroidConfig
 import io.sentry.android.core.SentryAndroid
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 
 /**
  * Sentry + PostHog behind TelemetryGate (handoff S9). Nothing starts before consent is known; the switch off closes both.
- * CHECK AT BUILD: Sentry DSN and PostHog key (public by design), PostHog EU host, "Discard client IP data" on.
+ * Keys are Gradle properties (see app/sms/build.gradle.kts). CHECK: "Discard client IP data" is on in the PostHog project.
  */
 object TelemetryInit {
     private const val PREFS = "telemetry"
+    @Volatile private var postHogStarted = false
 
     fun gate(context: Context): TelemetryGate {
         val tm = context.getSystemService(android.telephony.TelephonyManager::class.java)
@@ -42,12 +46,17 @@ object TelemetryInit {
 
     fun applyCurrentConsent(context: Context) {
         val cache = TelemetryStorage.sentryDir(context.noBackupFilesDir)
+        val postHogQueue = TelemetryStorage.postHogDir(context.noBackupFilesDir)
         if (!TelemetryStorage.keepBuffered(gate(context))) {
-            // Switched off, or never allowed: stop, and delete events still waiting offline (offline review O-09).
+            // Switched off, or never allowed: stop both SDKs, and delete events still waiting offline so they are
+            // never sent later (offline review O-09).
             io.sentry.Sentry.close()
+            if (postHogStarted) { PostHog.optOut(); PostHog.close(); postHogStarted = false }
             TelemetryStorage.purge(cache)
+            TelemetryStorage.purge(postHogQueue)
             return
         }
+        startPostHog(context, postHogQueue)
         if (BuildConfig.SENTRY_DSN.isBlank()) return
         SentryAndroid.init(context) { o ->
             o.dsn = BuildConfig.SENTRY_DSN
@@ -66,6 +75,9 @@ object TelemetryInit {
                 event.exceptions?.forEach { ex -> ex.value = ex.value?.let(PiiScrubber::scrub) }
                 event
             }
+            // Logs follow the same consent gate (Sentry.close() above on opt-out) and are scrubbed, attributes allow-listed.
+            o.logs.isEnabled = true
+            o.logs.setBeforeSend { log -> LogScrub.clean(log) }
             o.setBeforeBreadcrumb { b, _ ->
                 b.message = b.message?.let(PiiScrubber::scrub)
                 val kept = PiiScrubber.scrubData(b.data.mapValues { it.value.toString() })
@@ -73,8 +85,23 @@ object TelemetryInit {
                 b
             }
         }
-        // TODO(M0): PostHog init here (offline review O-09: PostHog keeps its own disk queue; when wired, set
-        // maxQueueSize, and on opt-out call optOut() and delete that queue as for Sentry above) with personProfiles = identified_only, no identify(), no autocapture of text,
-        // and only TelemetryEvents.build(...) events. CHECK AT BUILD: posthog-android API version.
+    }
+
+    /** Starts PostHog (EU) once consent allows it. No identify(), no autocapture, no replay, no person profiles. */
+    private fun startPostHog(context: Context, queueDir: java.io.File) {
+        if (BuildConfig.POSTHOG_KEY.isBlank()) return
+        if (postHogStarted) { PostHog.optIn(); return }
+        val c = PostHogAndroidConfig(BuildConfig.POSTHOG_KEY, BuildConfig.POSTHOG_HOST).apply {
+            captureApplicationLifecycleEvents = false
+            captureDeepLinks = false
+            captureScreenViews = false
+            sessionReplay = false
+            personProfiles = com.posthog.PersonProfiles.NEVER
+            // Offline: events wait in this folder (outside device backup and the clearable cache), at most this many.
+            storagePrefix = queueDir.absolutePath
+            maxQueueSize = TelemetryStorage.MAX_QUEUED_POSTHOG_EVENTS
+        }
+        PostHogAndroid.setup(context, c)
+        postHogStarted = true
     }
 }

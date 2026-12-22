@@ -17,6 +17,12 @@ object TelemetryStorage {
 
     fun sentryDir(noBackupFilesDir: File) = File(noBackupFilesDir, SENTRY_DIR)
 
+    const val POSTHOG_DIR = "posthog"
+    /** PostHog's own default is 1000; analytics events are small and only from the typed catalogue. */
+    const val MAX_QUEUED_POSTHOG_EVENTS = 1000
+
+    fun postHogDir(noBackupFilesDir: File) = File(noBackupFilesDir, POSTHOG_DIR)
+
     /**
      * Sharing switched off (or never allowed): events captured earlier and still waiting offline are deleted, so they
      * are not sent the next time sharing is on. Safe to call on every start. Returns false if something stayed.
