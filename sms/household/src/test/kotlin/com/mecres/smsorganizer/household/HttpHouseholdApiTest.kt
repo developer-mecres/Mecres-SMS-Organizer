@@ -111,7 +111,9 @@ class HttpHouseholdApiTest {
     @Test fun engineOverHttpRecoversFromAFlakyHalfHour() = runTest {
         val key = SharedKey.generate()
         val blob = Base64.getEncoder().encodeToString(JointTxnEnvelope.seal(key, JointTxnPayload(500, "INR", "in", 1, null, "S", "k1"), hh))
-        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START))
+        // The upload's answer is cut off mid-body (lost answer), then resent. A refused connection is "offline" and
+        // is left to WorkManager instead (on Linux CI DISCONNECT_AT_START can surface as a refused connection).
+        server.enqueue(json("""{"ok":true,"pad":"${"x".repeat(50_000)}"}""", 201).setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY))
         server.enqueue(json("""{"ok":true}""", 201))
         server.enqueue(json("""{"items":[{"seq":9,"blob":"$blob"}]}"""))
         server.enqueue(MockResponse().setResponseCode(503))
