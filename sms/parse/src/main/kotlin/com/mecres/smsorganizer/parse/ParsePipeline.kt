@@ -165,7 +165,8 @@ class ParsePipeline(
             s.dlt?.type == DltType.PROMOTIONAL -> Category.PROMOTIONS to 0.7f
             s.dlt?.type == DltType.GOVERNMENT -> Category.GOVERNMENT to 0.7f
             PROMO_HINT.containsMatchIn(msg.body) -> Category.PROMOTIONS to 0.6f
-            s.kind == SenderKind.PHONE -> Category.PERSONAL to 0.6f
+            // Businesses also text from phone numbers; an opt-out line means it is not from a person.
+            s.kind == SenderKind.PHONE && !OPT_OUT_HINT.containsMatchIn(msg.body) -> Category.PERSONAL to 0.6f
             else -> Category.SERVICES to 0.5f
         }
         return ParseResult(cat, conf, ParseSource.REGEX_FALLBACK, null, hash, askUser = false)
@@ -221,6 +222,7 @@ class ParsePipeline(
         const val EXTRACT_TIMEOUT_MS = 4_000L
         private val EXTRACT_CATEGORIES = setOf(Category.TRANSACTIONS, Category.SERVICES)
         private val DATE_FIELDS = setOf("due_date", "travel_date")
+        private val OPT_OUT_HINT = Regex("""(?i)\b(?:reply|text|txt) stop\b|\bopt out\b|\bunsubscribe\b|\bstop to (?:end|unsubscribe|opt)""")
         private val PROMO_HINT = Regex("""(?i)\b\d+% off\b|\bshop now\b|\bsale\b|\boffer\b|\bt&c""")
     }
 }
