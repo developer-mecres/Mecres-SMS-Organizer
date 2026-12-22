@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Support screens. English only until the translator sends these. Do not machine-translate. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="support_my_tickets">My tickets</string>
+    <string name="support_ticket_title">Ticket</string>
+    <string name="support_email_reason">We need your email because our replies go there. They also appear in My tickets.</string>
+    <string name="support_privacy_line">Pressing Send sends your message, email, app version and Android version to Mecres.</string>
+    <string name="support_failed">Couldn\'t send it. Check your internet connection and try again.</string>
+    <string name="support_load_failed">Couldn\'t load it. Check your internet connection and try again.</string>
+    <string name="support_sent">Sent. Your ticket number is %1$d.</string>
+    <string name="support_wait">You can send another request in %1$d min.</string>
+    <string name="support_need_message">Please write your message first.</string>
+    <string name="support_too_long">That message is too long. Please shorten it.</string>
+    <string name="support_need_email">Please add your email so we can reply.</string>
+    <string name="support_bad_email">That email address doesn\'t look right.</string>
+    <string name="support_number">Ticket %1$d</string>
+    <string name="support_open">Open</string>
+    <string name="support_waiting">Waiting for you</string>
+    <string name="support_resolved">Resolved</string>
+    <string name="support_new">New</string>
+    <string name="support_unread">Unread: %1$d</string>
+    <string name="support_tickets_empty">You have no support tickets yet.</string>
+    <string name="support_clear">Clear my support data</string>
+    <string name="support_clear_confirm">This removes your email and ticket list from this device. Tickets already sent are not deleted.</string>
+    <string name="support_you">You</string>
+    <string name="support_sender">Mecres Support</string>
+    <string name="support_reply_by_email">To answer, reply to our email.</string>
+    <string name="support_loading">Loading</string>
+    <string name="fb_top_label">What is your feedback about?</string>
+    <string name="fb_top_broken">Something isn\'t working</string>
+    <string name="fb_top_speed">Speed or battery</string>
+    <string name="fb_top_feature">Feature request</string>
+    <string name="fb_top_design">Design or ease of use</string>
+    <string name="fb_top_general">General comment</string>
+    <string name="fb_top_other">Other</string>
+</resources>

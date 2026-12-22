@@ -11,9 +11,8 @@ class MoodTest {
         assertThat(Mood.answer(-1)).isNull()
     }
 
-    @Test fun `send needs a mood or some text`() {
-        assertThat(Mood.canSend(-1, "  ")).isFalse()
-        assertThat(Mood.canSend(0, "")).isTrue()
-        assertThat(Mood.canSend(-1, "hi")).isTrue()
+    @Test fun `send needs some text`() {
+        assertThat(Mood.canSend("  ")).isFalse()
+        assertThat(Mood.canSend("hi")).isTrue()
     }
 }

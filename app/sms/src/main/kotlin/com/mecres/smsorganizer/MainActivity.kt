@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Alarm
@@ -27,13 +29,23 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.Column
 import android.widget.Toast
-import com.mecres.core.telemetry.FeedbackSurvey
+import com.mecres.core.telemetry.SurveyProduct
 import com.mecres.core.telemetry.PiiScrubber
-import com.mecres.core.ui.FeedbackScreen
+import com.mecres.core.ui.FeedbackForm
 import com.mecres.core.ui.HelpAndSupportScreen
-import com.mecres.core.ui.Mood
-import com.mecres.core.ui.SupportEmail
+import com.mecres.core.ui.ContactSupportForm
+import com.mecres.core.ui.MyTicketsList
+import com.mecres.core.ui.SupportController
+import com.mecres.core.ui.TicketConversation
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,9 +77,6 @@ import dagger.hilt.android.AndroidEntryPoint
 enum class Stage { WELCOME, PERMISSIONS, CANT_WORK_YET, MAIN }
 
 /** Remembers that onboarding finished, and the "Yes, it's on" answers for rows Android cannot read. */
-/** Placeholder until the real Mecres support mailbox exists. */
-private const val SUPPORT_ADDRESS = "support@mecres.invalid"
-
 class OnboardingPrefs(context: Context) : ConfirmStore {
     private val p = context.applicationContext.getSharedPreferences("onboarding", Context.MODE_PRIVATE)
     var done: Boolean
@@ -95,6 +104,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val support by lazy { SupportController.get(this, "sms", BuildConfig.VERSION_NAME) }
+
     /** Set from composition so the role result can move the flow; read only on the main thread. */
     private var onRoleResult: (Boolean) -> Unit = {}
 
@@ -113,6 +124,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val strings = ResourceStrings(this)
+        // New support replies: on launch and every 15 minutes while the app is on screen.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    support.refresh()
+                    delay(SupportController.REFRESH_MS)
+                }
+            }
+        }
         setContent {
             CompositionLocalProvider(LocalStrings provides strings) {
                 MecresTheme {
@@ -141,26 +161,37 @@ class MainActivity : AppCompatActivity() {
     @androidx.compose.runtime.Composable
     private fun Main() {
         var screen by rememberSaveable { mutableStateOf("main") }
-        var sending by rememberSaveable { mutableStateOf(false) }
         if (screen != "main") {
+            val back = {
+                screen = when (screen) {
+                    "help" -> "main"
+                    "ticket" -> "tickets"
+                    else -> "help"
+                }
+            }
+            BackHandler(onBack = back)
             Insets {
                 Column {
-                    TextButton(onClick = { screen = if (screen == "feedback") "help" else "main" }) { Text(str("common_back")) }
-                    if (screen == "help") {
-                        HelpAndSupportScreen(
-                            versionName = BuildConfig.VERSION_NAME,
-                            onContactSupport = ::contactSupport,
-                            onSendFeedback = { screen = "feedback" },
-                            logo = { MecresLogo(Modifier.width(140.dp)) },
-                        )
-                    } else {
-                        FeedbackScreen(sending = sending, onSend = { mood, text ->
-                            sending = true
-                            sendFeedback(mood, text) { ok ->
-                                sending = false
-                                Toast.makeText(this@MainActivity, if (ok) "Thanks for your feedback" else "Couldn't send it. Check your internet connection and try again.", Toast.LENGTH_LONG).show()
-                                if (ok) screen = "help"
-                            }
+                    TextButton(onClick = back) { Text(str("common_back")) }
+                    when (screen) {
+                        "help" -> {
+                            LaunchedEffect(Unit) { support.refresh() }
+                            HelpAndSupportScreen(
+                                versionName = BuildConfig.VERSION_NAME,
+                                onContactSupport = { screen = "contact" },
+                                onSendFeedback = { screen = "feedback" },
+                                logo = { MecresLogo(Modifier.width(140.dp)) },
+                                myTickets = stringResource(R.string.support_my_tickets),
+                                onMyTickets = { screen = "tickets" },
+                                unread = support.data.unreadCount,
+                            )
+                        }
+                        "contact" -> ContactSupportForm(support, supportTexts())
+                        "tickets" -> MyTicketsList(support, supportTexts(), onOpen = { support.open(it); screen = "ticket" })
+                        "ticket" -> TicketConversation(support, supportTexts())
+                        else -> FeedbackForm(SurveyProduct.SmsOrganizer, BuildConfig.VERSION_NAME, feedbackTexts(), scrub = PiiScrubber::scrub, onResult = { ok ->
+                            Toast.makeText(this@MainActivity, if (ok) "Thanks for your feedback" else "Couldn't send it. Check your internet connection and try again.", Toast.LENGTH_LONG).show()
+                            if (ok) screen = "help"
                         })
                     }
                 }
@@ -185,24 +216,6 @@ class MainActivity : AppCompatActivity() {
                 )
                 else -> Unit
             }
-        }
-    }
-
-    /** Contact support: an email with the app, version, Android version and phone model, nothing else. */
-    private fun contactSupport() {
-        val body = SupportEmail.body("Mecres SMS Organizer", BuildConfig.VERSION_NAME, Build.VERSION.RELEASE, Build.MODEL)
-        val i = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$SUPPORT_ADDRESS"))
-            .putExtra(Intent.EXTRA_SUBJECT, "Mecres SMS Organizer").putExtra(Intent.EXTRA_TEXT, body)
-        runCatching { startActivity(i) }
-    }
-
-    /** Feedback goes to PostHog only: the text is scrubbed first, then posted off the main thread. */
-    private fun sendFeedback(mood: Int, text: String, done: (Boolean) -> Unit) {
-        val clean = PiiScrubber.scrub(text.trim()).take(2000)
-        val bodies = FeedbackSurvey.bodies(Mood.answer(mood), clean, BuildConfig.VERSION_NAME, "fb-" + java.util.UUID.randomUUID())
-        kotlin.concurrent.thread {
-            val ok = bodies.isNotEmpty() && bodies.map { FeedbackSurvey.post(it) }.all { it }
-            runOnUiThread { done(ok) }
         }
     }
 
