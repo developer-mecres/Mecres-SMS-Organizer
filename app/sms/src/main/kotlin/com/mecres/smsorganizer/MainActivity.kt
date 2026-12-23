@@ -61,6 +61,7 @@ import com.mecres.core.ui.NavDestination
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.messages.MessagesScreen
 import com.mecres.smsorganizer.messages.ConversationScreen
+import com.mecres.smsorganizer.messages.SimDialog
 import com.mecres.smsorganizer.notifications.SmsNotifier
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -194,7 +195,18 @@ class MainActivity : AppCompatActivity() {
             }
             LaunchedEffect(shown) { shown?.let(inbox::onConversationShown) }
             BackHandler(onBack = inbox::close)
-            Insets { ConversationScreen(shown, onBack = inbox::close) }
+            val reply by inbox.reply.collectAsStateWithLifecycle()
+            val sims by inbox.sims.pending.collectAsStateWithLifecycle()
+            Insets {
+                ConversationScreen(
+                    shown, onBack = inbox::close, reply = reply, onReply = inbox::onReply,
+                    canReply = shown != null && inbox.canReply(shown),
+                    onSend = { shown?.let(inbox::send) }, onRetry = inbox::retry,
+                )
+            }
+            sims?.let { list ->
+                SimDialog(list.map { it.subId to "${str("set_sim_n", it.slot + 1)} · ${it.name}" }, onPick = inbox.sims::pick, onDismiss = inbox.sims::dismiss)
+            }
             return
         }
         if (screen != "main") {
@@ -249,6 +261,7 @@ class MainActivity : AppCompatActivity() {
                     MessagesScreen(
                         state, onFilter = inbox::onFilter, onSearch = {}, onMenu = { screen = "help" }, onOpen = { inbox.open(it.threadId) },
                         onMakeDefault = { handle(SystemRequest.SmsRole) }, listState = listState,
+                        onNew = { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) },
                     )
                 }
                 else -> Unit

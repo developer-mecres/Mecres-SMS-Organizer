@@ -53,7 +53,11 @@ enum class MessageFilter(val analyticsName: String) {
     }
 }
 
-data class ConversationMessage(val id: Long, val body: String, val dateMillis: Long, val incoming: Boolean, val unread: Boolean, val isScam: Boolean)
+data class ConversationMessage(val id: Long, val body: String, val dateMillis: Long, val incoming: Boolean, val unread: Boolean, val isScam: Boolean, val sendState: SendState? = null)
+
+enum class SendState { SENDING, SENT, DELIVERED, FAILED }
+
+data class ContactNumber(val name: String, val number: String)
 
 /** One thread, newest message first. */
 data class Conversation(val threadId: Long, val address: String, val title: String, val messages: List<ConversationMessage>)

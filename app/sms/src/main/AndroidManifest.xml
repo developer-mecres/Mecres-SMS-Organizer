@@ -45,7 +45,7 @@
         </activity>
 
         <!-- Other apps start a new message (required for the default-SMS role). -->
-        <activity android:name=".ComposeActivity" android:exported="true">
+        <activity android:name=".ComposeActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <action android:name="android.intent.action.SENDTO" />

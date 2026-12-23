@@ -42,14 +42,16 @@ class MessagesScreenTest {
         assertThat(listOf(search, menu)).containsExactly(1, 1)
     }
 
-    @Test fun newMessageButtonWaitsForArifsApproval() {
-        // Handoff section 0 / M1: build it only after Arif approves one of three mockups.
-        compose.setContent { MessagesScreen(MessagesUiState(), {}, {}, {}, {}) }
-        compose.onNodeWithTag("new_message").assertDoesNotExist()
+    @Test fun newMessageButtonOnlyWhileDefaultApp() {
+        var new = 0
+        compose.setContent { MessagesScreen(MessagesUiState(), {}, {}, {}, {}, onNew = { new++ }) }
+        compose.onNodeWithTag("new_message").performClick()
+        assertThat(new).isEqualTo(1)
     }
 
     @Test fun notDefaultBannerOffersMakeDefault() {
         compose.setContent { MessagesScreen(MessagesUiState(isDefaultSmsApp = false), {}, {}, {}, {}) }
         compose.onNodeWithTag("banner_make_default").assertExists()
+        compose.onNodeWithTag("new_message").assertDoesNotExist()
     }
 }

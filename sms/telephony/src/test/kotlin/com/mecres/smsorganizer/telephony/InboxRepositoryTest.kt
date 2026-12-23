@@ -23,7 +23,7 @@ import org.robolectric.Shadows.shadowOf
 class FakeSmsProvider : ContentProvider() {
     private val db by lazy {
         SQLiteDatabase.create(null).apply {
-            execSQL("CREATE TABLE sms (_id INTEGER PRIMARY KEY, thread_id INTEGER, address TEXT, body TEXT, date INTEGER, read INTEGER, seen INTEGER, type INTEGER)")
+            execSQL("CREATE TABLE sms (_id INTEGER PRIMARY KEY, thread_id INTEGER, address TEXT, body TEXT, date INTEGER, read INTEGER, seen INTEGER, type INTEGER, status INTEGER, error_code INTEGER, sub_id INTEGER)")
         }
     }
     override fun onCreate() = true
@@ -31,7 +31,11 @@ class FakeSmsProvider : ContentProvider() {
         val where = listOfNotNull(selection?.let { "($it)" }, "type = 1".takeIf { uri.path == "/inbox" }).joinToString(" AND ")
         return db.query("sms", projection, where.ifEmpty { null }, args, null, null, sort)
     }
-    override fun insert(uri: Uri, values: ContentValues?): Uri = Uri.parse("content://sms/${db.insert("sms", null, values)}")
+    override fun insert(uri: Uri, values: ContentValues?): Uri {
+        val row = ContentValues(values)
+        if (!row.containsKey("thread_id")) row.put("thread_id", 99)
+        return Uri.parse("content://sms/${db.insert("sms", null, row)}")
+    }
     override fun update(uri: Uri, values: ContentValues?, selection: String?, args: Array<String>?) = db.update("sms", values, selection, args)
     override fun delete(uri: Uri, selection: String?, args: Array<String>?) = 0
     override fun getType(uri: Uri): String? = null
@@ -101,5 +105,16 @@ class InboxRepositoryTest {
         assertThat(repo.markRead(7, 1)).isEqualTo(1)
         assertThat(repo.conversation(7).first()!!.messages.map { it.unread }).containsExactly(true, false).inOrder()
         assertThat(repo.conversation(8).first()!!.messages.single().unread).isTrue()
+    }
+
+    @Test fun aThreadWithOnlySentMessagesIsListedAndAReplyKeepsTheCategory() = runBlocking {
+        holdRole()
+        add(1, 7, "123456 is your OTP for login. Do not share it.")
+        add(2, 7, "thanks", type = 2)
+        add(3, 8, "hello there", type = 2)
+        val items = repo.inbox().first().items
+        assertThat(items.map { it.snippet }).containsExactly("hello there", "thanks").inOrder()
+        assertThat(items[1].category).isEqualTo(Category.OTP)
+        assertThat(items[0].unread).isFalse()
     }
 }

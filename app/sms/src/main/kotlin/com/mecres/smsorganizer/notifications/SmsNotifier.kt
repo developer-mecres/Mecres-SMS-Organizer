@@ -40,6 +40,8 @@ class SmsNotifier @Inject constructor(
         val manager = NotificationManagerCompat.from(context)
         if (!manager.areNotificationsEnabled()) return
         val threadId = repo.threadIdOf(providerId) ?: 0L
+        // A message that could not be stored has no row id; its text keeps notifications apart.
+        val notificationId = if (providerId > 0) providerId.toInt() else (address + body).hashCode()
         if (threadId != 0L && threadId == visibleThreadId) return
         context.getSystemService(NotificationManager::class.java)
             .createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.new_message), NotificationManager.IMPORTANCE_HIGH))
@@ -58,14 +60,14 @@ class SmsNotifier @Inject constructor(
         }
         if (otpCode != null) {
             val copy = Intent(context, OtpCopyReceiver::class.java).putExtra(OtpCopyReceiver.EXTRA_CODE, otpCode)
-                .putExtra(OtpCopyReceiver.EXTRA_TAG, tag(threadId)).putExtra(OtpCopyReceiver.EXTRA_ID, providerId.toInt())
-            val pending = PendingIntent.getBroadcast(context, providerId.toInt(), copy, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+                .putExtra(OtpCopyReceiver.EXTRA_TAG, tag(threadId)).putExtra(OtpCopyReceiver.EXTRA_ID, notificationId)
+            val pending = PendingIntent.getBroadcast(context, notificationId, copy, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             builder.addAction(
                 NotificationCompat.Action.Builder(R.drawable.ic_stat_message, context.getString(R.string.otp_copy), pending)
                     .setAuthenticationRequired(true).build(),
             )
         }
-        manager.notify(tag(threadId), providerId.toInt(), builder.build())
+        manager.notify(tag(threadId), notificationId, builder.build())
     }
 
     fun cancelThread(threadId: Long) {

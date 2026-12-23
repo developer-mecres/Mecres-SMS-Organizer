@@ -6,6 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.FilterChip
@@ -56,7 +59,7 @@ val MessageFilter.labelKey: String get() = "chip_" + analyticsName
 
 /**
  * Messages tab (mockup + Arif's screenshot): big "Messages" title, search and three-dot icons, pill chips with red
- * unread dots, list. The New message button is NOT here yet: Arif approves one of three mockups first (handoff M1).
+ * unread dots, list. New message is a floating button bottom-right (Arif approved it, 2026-12-24).
  */
 @Composable
 fun MessagesScreen(
@@ -67,8 +70,10 @@ fun MessagesScreen(
     onOpen: (MessageSummary) -> Unit,
     onMakeDefault: () -> Unit = {},
     listState: LazyListState = rememberLazyListState(),
+    onNew: () -> Unit = {},
 ) {
     val density = LocalMecresDensity.current
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(str("nav_messages"), fontSize = density.titleSize, style = MaterialTheme.typography.headlineLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("title"))
@@ -102,7 +107,7 @@ fun MessagesScreen(
                 Text(str("msg_empty_filter", str(state.filter.labelKey)), modifier = Modifier.padding(24.dp).testTag("empty"))
             }
         } else {
-            LazyColumn(Modifier.fillMaxSize(), state = listState) {
+            LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 88.dp)) {
                 items(visible, key = { "${it.id.kind}:${it.id.providerId}" }) { m ->
                     ListItem(
                         headlineContent = {
@@ -120,5 +125,11 @@ fun MessagesScreen(
                 }
             }
         }
+    }
+    if (state.isDefaultSmsApp) {
+        FloatingActionButton(onClick = onNew, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag("new_message")) {
+            Icon(Icons.Filled.Edit, contentDescription = str("new_message"))
+        }
+    }
     }
 }

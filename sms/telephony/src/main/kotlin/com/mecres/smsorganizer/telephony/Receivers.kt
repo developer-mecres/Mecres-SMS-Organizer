@@ -65,13 +65,29 @@ class WapPushReceiver : BroadcastReceiver() {
     }
 }
 
-/** Quick reply to an incoming call ("Can't talk now"). Required for the default-SMS role. */
+/** Quick reply to an incoming call ("Can't talk now"). Only the system can start it (manifest permission). */
 class RespondViaMessageService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // TODO(M3): send the quick reply through SendQueue on the call's SIM.
-        stopSelf(startId)
+        val text = intent?.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
+        val numbers = intent?.data?.schemeSpecificPart?.substringBefore('?')?.split(',', ';').orEmpty().filter { it.isNotBlank() }
+        if (intent?.action != "android.intent.action.RESPOND_VIA_MESSAGE" || text.isBlank() || numbers.isEmpty()) {
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
+        val sims = Sims.active(this)
+        val asked = intent.getIntExtra("android.telephony.extra.SUBSCRIPTION_INDEX", -1)
+        val subId = asked.takeIf { a -> sims.any { it.subId == a } } ?: sims.singleOrNull()?.subId
+        scope.launch {
+            try {
+                numbers.forEach { SmsSender(applicationContext).send(it, text, subId) }
+            } finally {
+                stopSelf(startId)
+            }
+        }
         return START_NOT_STICKY
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private companion object { val scope = AppScope.create(Dispatchers.IO) { e -> Log.e("RespondViaMessage", "send failed: ${e.javaClass.simpleName}") } }
 }

@@ -26,8 +26,8 @@ object IngestPipelineEntry {
             put(Telephony.Sms.TYPE, Telephony.Sms.MESSAGE_TYPE_INBOX)
             if (subId != null) put(Telephony.Sms.SUBSCRIPTION_ID, subId)
         }
-        val uri = context.contentResolver.insert(Telephony.Sms.Inbox.CONTENT_URI, values) ?: return
-        val id = uri.lastPathSegment?.toLongOrNull() ?: return
+        // If the message cannot be stored it is still announced (id 0), never dropped silently.
+        val id = runCatching { context.contentResolver.insert(Telephony.Sms.Inbox.CONTENT_URI, values)?.lastPathSegment?.toLongOrNull() }.getOrNull() ?: 0L
         onStored(context, id, address, body, OtpDetector.detect(body)?.code)
     }
 

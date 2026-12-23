@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.provider.ContactsContract.CommonDataKinds.Phone
+import com.mecres.smsorganizer.model.ContactNumber
 import android.provider.ContactsContract.PhoneLookup
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.ConcurrentHashMap
@@ -25,5 +27,16 @@ class ContactNames @Inject constructor(@ApplicationContext private val context: 
             }.getOrNull().orEmpty()
         }
         return name.ifEmpty { null }
+    }
+
+    /** Phone numbers of contacts matching [query], for the New message screen. */
+    fun suggest(query: String): List<ContactNumber> {
+        if (query.isBlank() || context.checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return emptyList()
+        return runCatching {
+            val uri = Uri.withAppendedPath(Phone.CONTENT_FILTER_URI, Uri.encode(query))
+            context.contentResolver.query(uri, arrayOf(Phone.DISPLAY_NAME, Phone.NUMBER), null, null, null)?.use { c ->
+                buildList { while (c.moveToNext() && size < 8) add(ContactNumber(c.getString(0).orEmpty(), c.getString(1).orEmpty())) }
+            }.orEmpty()
+        }.getOrDefault(emptyList())
     }
 }

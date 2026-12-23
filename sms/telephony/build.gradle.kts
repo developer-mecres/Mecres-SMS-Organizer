@@ -13,4 +13,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.work.ktx)
     implementation(libs.hilt.work)
+    testImplementation(libs.androidx.work.testing)
 }

@@ -1,15 +1,80 @@
 package com.mecres.smsorganizer
 
+import android.content.Intent
 import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mecres.core.designsystem.MecresTheme
+import com.mecres.core.ui.LocalStrings
+import com.mecres.smsorganizer.messages.ComposeScreen
+import com.mecres.smsorganizer.messages.SimDialog
+import com.mecres.smsorganizer.notifications.SmsNotifier
+import com.mecres.smsorganizer.telephony.DefaultSmsRole
+import dagger.hilt.android.AndroidEntryPoint
 
 /**
- * Handles SEND / SENDTO with sms:, smsto:, mms:, mmsto: from other apps (required for the default-SMS role).
- * TODO(M3): open the compose screen with the recipient and body from the intent.
+ * New message, also for SEND / SENDTO from other apps (required for the default-SMS role). Exported: the intent
+ * only fills the fields; a message leaves the phone only when the user taps Send here.
  */
+@AndroidEntryPoint
 class ComposeActivity : AppCompatActivity() {
+    private val model: ComposeViewModel by viewModels()
+    private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { model.onResume() }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        window.decorView.filterTouchesWhenObscured = true // no taps through another app's overlay
+        model.prefill(intent)
+        val strings = ResourceStrings(this)
+        setContent {
+            CompositionLocalProvider(LocalStrings provides strings) {
+                MecresTheme {
+                    Surface(color = MaterialTheme.colorScheme.background) {
+                        val state by model.state.collectAsStateWithLifecycle()
+                        val sims by model.sims.pending.collectAsStateWithLifecycle()
+                        val sent by model.sentThread.collectAsStateWithLifecycle()
+                        LaunchedEffect(sent) { sent?.let(::openThread) }
+                        Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                            ComposeScreen(
+                                state, onBack = ::finish, onTo = model::onTo, onPick = model::onPick, onBody = model::onBody, onSend = model::send,
+                                onMakeDefault = { DefaultSmsRole.requestIntent(this@ComposeActivity)?.let(roleLauncher::launch) },
+                            )
+                        }
+                        sims?.let { list ->
+                            SimDialog(list.map { it.subId to "${strings.get("set_sim_n", it.slot + 1)} · ${it.name}" }, onPick = model.sims::pick, onDismiss = model.sims::dismiss)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        model.onResume()
+    }
+
+    private fun openThread(threadId: Long) {
+        startActivity(
+            Intent(this, MainActivity::class.java).putExtra(SmsNotifier.EXTRA_THREAD, threadId)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        )
         finish()
     }
 }

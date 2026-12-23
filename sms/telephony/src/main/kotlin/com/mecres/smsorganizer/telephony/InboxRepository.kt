@@ -5,7 +5,9 @@ import android.content.Context
 import android.database.ContentObserver
 import android.database.Cursor
 import android.provider.Telephony.Sms
+import com.mecres.smsorganizer.model.Category
 import com.mecres.smsorganizer.model.Conversation
+import com.mecres.smsorganizer.model.SendState
 import com.mecres.smsorganizer.model.ConversationMessage
 import com.mecres.smsorganizer.model.MessageId
 import com.mecres.smsorganizer.model.MessageKind
@@ -51,35 +53,44 @@ class InboxRepository @Inject constructor(
             ?.use { if (it.moveToFirst()) it.getLong(0) else null }
     }.getOrNull()
 
+    private class Thread(val newestId: Long, val address: String, val body: String, val date: Long) {
+        var incomingId: Long? = null
+        var incomingBody = ""
+        var unread = false
+    }
+
     private suspend fun loadInbox(): Inbox {
-        val newest = LinkedHashMap<Long, MessageSummary>()
-        val unread = HashSet<Long>()
-        val names = HashMap<String, String>()
-        query(Sms.Inbox.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.READ), null, null)?.use { c ->
+        val threads = LinkedHashMap<Long, Thread>()
+        query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.READ, Sms.TYPE), "${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", null)?.use { c ->
             while (c.moveToNext()) {
-                val thread = c.getLong(1)
-                if (c.getInt(5) == 0) unread.add(thread)
-                if (thread in newest) continue
-                val id = c.getLong(0)
-                val address = c.getString(2).orEmpty()
-                val body = c.getString(3).orEmpty()
-                val name = contacts.nameFor(address)?.also { names[address] = it }
-                val sorted = sorter.sort(id, address, body, name != null)
-                newest[thread] = MessageSummary(
-                    MessageId(MessageKind.SMS, id), thread, address, sorted.category, isStarred = false, participantCount = 1,
-                    isScam = sorted.isScam, senderBlocked = false, isOtp = sorted.otpCode != null, dateMillis = c.getLong(4),
-                    snippet = body.take(SNIPPET), unread = false,
-                )
+                val thread = threads.getOrPut(c.getLong(1)) { Thread(c.getLong(0), c.getString(2).orEmpty(), c.getString(3).orEmpty(), c.getLong(4)) }
+                if (c.getInt(6) != Sms.MESSAGE_TYPE_INBOX) continue
+                if (c.getInt(5) == 0) thread.unread = true
+                if (thread.incomingId == null) {
+                    thread.incomingId = c.getLong(0)
+                    thread.incomingBody = c.getString(3).orEmpty()
+                }
             }
         }
-        return Inbox(latestPerThread(newest.values.map { it.copy(unread = it.threadId in unread) }), names)
+        val names = HashMap<String, String>()
+        val items = threads.map { (threadId, t) ->
+            val name = contacts.nameFor(t.address)?.also { names[t.address] = it }
+            // Category, scam and OTP come from the newest incoming message; a thread we only wrote to is personal.
+            val sorted = t.incomingId?.let { sorter.sort(it, t.address, t.incomingBody, name != null) }
+            MessageSummary(
+                MessageId(MessageKind.SMS, t.newestId), threadId, t.address, sorted?.category ?: Category.PERSONAL, isStarred = false,
+                participantCount = 1, isScam = sorted?.isScam == true, senderBlocked = false, isOtp = sorted?.otpCode != null,
+                dateMillis = t.date, snippet = t.body.take(SNIPPET), unread = t.unread,
+            )
+        }
+        return Inbox(latestPerThread(items), names)
     }
 
     private fun loadConversation(threadId: Long): Conversation {
         var address = ""
         var name: String? = null
         val messages = ArrayList<ConversationMessage>()
-        query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ), "${Sms.THREAD_ID} = ? AND ${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", arrayOf("$threadId"))?.use { c ->
+        query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS), "${Sms.THREAD_ID} = ? AND ${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", arrayOf("$threadId"))?.use { c ->
             while (c.moveToNext()) {
                 if (address.isEmpty()) {
                     address = c.getString(1).orEmpty()
@@ -87,10 +98,17 @@ class InboxRepository @Inject constructor(
                 }
                 val body = c.getString(2).orEmpty()
                 val incoming = c.getInt(4) == Sms.MESSAGE_TYPE_INBOX
-                messages += ConversationMessage(c.getLong(0), body, c.getLong(3), incoming, incoming && c.getInt(5) == 0, incoming && sorter.isScam(address, body, name != null))
+                messages += ConversationMessage(c.getLong(0), body, c.getLong(3), incoming, incoming && c.getInt(5) == 0, incoming && sorter.isScam(address, body, name != null), sendState(c.getInt(4), c.getInt(6)))
             }
         }
         return Conversation(threadId, address, name ?: address, messages)
+    }
+
+    private fun sendState(type: Int, status: Int): SendState? = when (type) {
+        Sms.MESSAGE_TYPE_OUTBOX, Sms.MESSAGE_TYPE_QUEUED -> SendState.SENDING
+        Sms.MESSAGE_TYPE_FAILED -> SendState.FAILED
+        Sms.MESSAGE_TYPE_SENT -> if (status == Sms.STATUS_COMPLETE) SendState.DELIVERED else SendState.SENT
+        else -> null
     }
 
     private fun query(uri: android.net.Uri, columns: Array<String>, where: String?, args: Array<String>?): Cursor? =

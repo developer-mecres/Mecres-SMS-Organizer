@@ -33,4 +33,9 @@
     <string name="fb_top_design">Design or ease of use</string>
     <string name="fb_top_general">General comment</string>
     <string name="fb_top_other">Other</string>
+    <string name="msg_sending">Sending</string>
+    <string name="msg_sent">Sent</string>
+    <string name="msg_delivered">Delivered</string>
+    <string name="msg_not_sent">Not sent. Tap to retry.</string>
+    <string name="compose_one_number">Enter one phone number.</string>
 </resources>
