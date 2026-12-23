@@ -103,5 +103,7 @@ object TelemetryInit {
         }
         PostHogAndroid.setup(context, c)
         postHogStarted = true
+        // setup() restores a saved opt-out; we only get here with consent, so clear it.
+        PostHog.optIn()
     }
 }
