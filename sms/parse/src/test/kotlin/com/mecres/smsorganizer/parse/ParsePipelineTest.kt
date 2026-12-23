@@ -126,6 +126,12 @@ class ParsePipelineTest {
         assertThat(personal.source).isEqualTo(ParseSource.REGEX_FALLBACK)
     }
 
+    @Test fun aBusinessTextFromAPhoneNumberWithAnOptOutLineIsNotPersonal() = runTest {
+        val p = pipeline(c = null, e = null)
+        assertThat(p.parse(incoming("+14155550100", "Your account statement is ready. Reply STOP to unsubscribe", "US")).category).isEqualTo(Category.SERVICES)
+        assertThat(p.parse(incoming("+14155550100", "Stop by the shop when you can", "US")).category).isEqualTo(Category.PERSONAL)
+    }
+
     @Test fun dltPromotionalSuffixHintsPromotions() = runTest {
         val p = pipeline(c = null, e = null)
         assertThat(p.parse(incoming("JD-SHOPPY-P", "New arrivals this weekend")).category).isEqualTo(Category.PROMOTIONS)

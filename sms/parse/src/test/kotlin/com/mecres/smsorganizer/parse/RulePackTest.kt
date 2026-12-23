@@ -54,6 +54,15 @@ class RulePackTest {
         for (pack in packs.all) for (rule in pack.rules) assertThat(rule.category).isNotEqualTo(Category.UNKNOWN)
     }
 
+    @Test fun anOptOutLineAloneDoesNotMakeATransactionalTextAPromotion() {
+        val us = packs.forCountry("US")!!
+        val bill = "This is a courtesy reminder that you have a balance due with Test Clinic. Reply STOP to end."
+        val visit = "Your appointment is today between 9 AM and 11 AM.\nReply STOP to unsubscribe"
+        assertThat(us.firstMatch(bill)?.rule?.category).isNotEqualTo(Category.PROMOTIONS)
+        assertThat(us.firstMatch(visit)?.rule?.category).isNotEqualTo(Category.PROMOTIONS)
+        assertThat(us.firstMatch("New menu this week. Reply STOP to unsubscribe")?.rule?.category).isEqualTo(Category.PROMOTIONS)
+    }
+
     @Test fun packVersionIsPositive() {
         for (pack in packs.all) assertThat(pack.version).isAtLeast(1)
     }

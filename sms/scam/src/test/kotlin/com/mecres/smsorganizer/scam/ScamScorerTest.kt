@@ -33,6 +33,18 @@ class ScamScorerTest {
         for ((s, b) in legit) assertThat(score(s, b).isScam).isFalse()
     }
 
+    @Test fun genuineHdfcSecondHeaderIsNotALookalike() {
+        val body = "Sent Rs.45.00 From HDFC Bank A/C *1234 To Test Store On 01/12/26. Not You? Call 18000000000/SMS BLOCK UPI"
+        val r = score("VM-HDFCBN-S", body)
+        assertThat(r.signals).doesNotContain(ScamSignal.LOOKALIKE_SENDER)
+        assertThat(r.isScam).isFalse()
+    }
+
+    @Test fun wontIsNotAPrize() {
+        assertThat(score("+919800000003", "We won't be there today").signals).doesNotContain(ScamSignal.PRIZE)
+        assertThat(score("+919800000003", "We won’t be there today").signals).doesNotContain(ScamSignal.PRIZE)
+    }
+
     @Test fun reportsSignals() {
         val r = score("+919800011122", "Your SBI account will be BLOCKED today. Update KYC at http://bit.ly/x")
         assertThat(r.signals).containsAtLeast(ScamSignal.ACCOUNT_THREAT, ScamSignal.LINK_SHORTENER, ScamSignal.PERSONAL_NUMBER_CLAIMS_BANK, ScamSignal.URGENCY)
