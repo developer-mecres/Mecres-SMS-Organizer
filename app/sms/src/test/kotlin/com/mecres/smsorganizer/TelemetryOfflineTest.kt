@@ -62,4 +62,12 @@ class TelemetryOfflineTest {
         TelemetryInit.sdkExecutor = java.util.concurrent.Executor { throw java.util.concurrent.RejectedExecutionException() }
         TelemetryInit.setChoice(ctx, ConsentChoice.DENIED)
     }
+
+    @Test fun postHogEventsWaitingOfflineAreDeletedWhenSharingIsOff() {
+        val q = TelemetryStorage.postHogDir(ctx.noBackupFilesDir)
+        q.mkdirs(); q.resolve("event-1").writeText("{}")
+        TelemetryInit.setChoice(ctx, ConsentChoice.DENIED)
+        assertThat(q.exists()).isFalse()
+        assertThat(q.absolutePath).startsWith(ctx.noBackupFilesDir.absolutePath)
+    }
 }

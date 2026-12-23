@@ -5,10 +5,10 @@ import com.mecres.core.telemetry.ConsentChoice
 import com.mecres.core.telemetry.ConsentRegion
 import com.mecres.core.telemetry.PiiScrubber
 import com.mecres.core.telemetry.TelemetryGate
+import com.mecres.core.telemetry.TelemetryStorage
 import com.posthog.PostHog
 import com.posthog.android.PostHogAndroid
 import com.posthog.android.PostHogAndroidConfig
-import com.mecres.core.telemetry.TelemetryStorage
 import io.sentry.android.core.SentryAndroid
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
@@ -19,7 +19,7 @@ import java.util.concurrent.Executors
  */
 object TelemetryInit {
     private const val PREFS = "telemetry"
-    private var postHogStarted = false
+    @Volatile private var postHogStarted = false
 
     fun gate(context: Context): TelemetryGate {
         val tm = context.getSystemService(android.telephony.TelephonyManager::class.java)
@@ -46,14 +46,17 @@ object TelemetryInit {
 
     fun applyCurrentConsent(context: Context) {
         val cache = TelemetryStorage.sentryDir(context.noBackupFilesDir)
+        val postHogQueue = TelemetryStorage.postHogDir(context.noBackupFilesDir)
         if (!TelemetryStorage.keepBuffered(gate(context))) {
-            // Switched off, or never allowed: stop, and delete events still waiting offline (offline review O-09).
+            // Switched off, or never allowed: stop both SDKs, and delete events still waiting offline so they are
+            // never sent later (offline review O-09).
             io.sentry.Sentry.close()
+            if (postHogStarted) { PostHog.optOut(); PostHog.close(); postHogStarted = false }
             TelemetryStorage.purge(cache)
-            if (postHogStarted) PostHog.optOut()
+            TelemetryStorage.purge(postHogQueue)
             return
         }
-        startPostHog(context)
+        startPostHog(context, postHogQueue)
         if (BuildConfig.SENTRY_DSN.isBlank()) return
         SentryAndroid.init(context) { o ->
             o.dsn = BuildConfig.SENTRY_DSN
@@ -85,7 +88,7 @@ object TelemetryInit {
     }
 
     /** Starts PostHog (EU) once consent allows it. No identify(), no autocapture, no replay, no person profiles. */
-    private fun startPostHog(context: Context) {
+    private fun startPostHog(context: Context, queueDir: java.io.File) {
         if (BuildConfig.POSTHOG_KEY.isBlank()) return
         if (postHogStarted) { PostHog.optIn(); return }
         val c = PostHogAndroidConfig(BuildConfig.POSTHOG_KEY, BuildConfig.POSTHOG_HOST).apply {
@@ -94,8 +97,13 @@ object TelemetryInit {
             captureScreenViews = false
             sessionReplay = false
             personProfiles = com.posthog.PersonProfiles.NEVER
+            // Offline: events wait in this folder (outside device backup and the clearable cache), at most this many.
+            storagePrefix = queueDir.absolutePath
+            maxQueueSize = TelemetryStorage.MAX_QUEUED_POSTHOG_EVENTS
         }
         PostHogAndroid.setup(context, c)
         postHogStarted = true
+        // setup() restores a saved opt-out; we only get here with consent, so clear it.
+        PostHog.optIn()
     }
 }

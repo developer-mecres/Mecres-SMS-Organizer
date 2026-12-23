@@ -22,6 +22,8 @@ class TelemetryStorageTest {
     @Test fun cacheIsBoundedAndInItsOwnFolder() {
         assertThat(TelemetryStorage.MAX_CACHED_SENTRY_ENVELOPES).isIn(10..100)
         assertThat(TelemetryStorage.sentryDir(tmp.root).parentFile).isEqualTo(tmp.root)
+        assertThat(TelemetryStorage.postHogDir(tmp.root)).isNotEqualTo(TelemetryStorage.sentryDir(tmp.root))
+        assertThat(TelemetryStorage.MAX_QUEUED_POSTHOG_EVENTS).isIn(100..1000)
     }
 
     @Test fun bufferedEventsAreKeptOnlyWhileSharingIsAllowed() {

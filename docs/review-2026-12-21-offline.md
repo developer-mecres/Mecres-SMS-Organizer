@@ -34,7 +34,7 @@ plain Kotlin modules that run on any machine (`./gradlew -Pmecres.jvmOnly=true j
 | F5 | Sync design: the server deletes partner items after 30 days even if never acknowledged, so a phone offline for more than 30 days silently misses joint transactions. | Open, needs Arif: suggest a "partner's transactions may be missing" notice when the last successful pull is older than 30 days. |
 | F6 | `network_security_config.xml` says certificate pinning is in OkHttp's CertificatePinner, but there was no pinner anywhere. | Partly fixed (ported from Security Advisor): `HttpClients.worker(host, pins)` pins the intermediate CA plus a backup and refuses other hosts. Open: the real domain and keys (CHECK AT BUILD). |
 | F7 | SMS receiver (not offline, found on the way): if its 9 s timeout runs out before the row is written (busy phone just after boot), the message is not stored, and the default SMS app is the only one that stores it. | Open: needs a decision on writing the row before the blocked-number and role checks; check on a phone. |
-| F8 | PostHog is not initialised at all (existing TODO), so its offline queue cannot be tested. | Open: when wired, bound its queue and delete it on opt-out as for Sentry (note left in `TelemetryInit`). |
+| F8 | PostHog was not initialised at all (TODO), so its offline queue could not be tested. Main wired it on 22 Dec with the queue in PostHog's default folder and only `optOut()` on opt-out, which left events captured earlier on disk. | Fixed when merging main (PR #7): queue in `noBackupFilesDir/posthog`, at most 1000 events; on opt-out PostHog is stopped, closed and the queue deleted (`TelemetryOfflineTest`). |
 
 ## Ported from Mecres Security Advisor (its offline review, PR #4 there)
 
