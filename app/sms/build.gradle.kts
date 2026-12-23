@@ -38,6 +38,7 @@ dependencies {
     implementation(project(":sms:parse"))
     implementation(project(":sms:otp"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtimeCompose)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.navigation.compose)

@@ -58,6 +58,8 @@
             </intent-filter>
         </activity>
 
+        <receiver android:name=".notifications.OtpCopyReceiver" android:exported="false" />
+
         <!-- Per-app language on Android 12 and below. -->
         <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService" android:enabled="false" android:exported="false">
             <meta-data android:name="autoStoreLocales" android:value="true" />

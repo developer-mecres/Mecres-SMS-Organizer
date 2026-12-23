@@ -1,0 +1,87 @@
+package com.mecres.smsorganizer.notifications
+
+import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import com.mecres.smsorganizer.MainActivity
+import com.mecres.smsorganizer.R
+import com.mecres.smsorganizer.model.AppSettings
+import com.mecres.smsorganizer.otp.LockScreenText
+import com.mecres.smsorganizer.otp.PublicText
+import com.mecres.smsorganizer.telephony.ContactNames
+import com.mecres.smsorganizer.telephony.InboxRepository
+import com.mecres.smsorganizer.telephony.IngestPipelineEntry
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** Announces stored incoming messages. */
+@Singleton
+class SmsNotifier @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val repo: InboxRepository,
+    private val contacts: ContactNames,
+) {
+    /** The conversation on screen, which is not notified. */
+    @Volatile var visibleThreadId: Long? = null
+
+    fun install() {
+        IngestPipelineEntry.onStored = { _, providerId, address, body, otp -> onStored(providerId, address, body, otp) }
+    }
+
+    @SuppressLint("MissingPermission") // areNotificationsEnabled() is false without POST_NOTIFICATIONS
+    fun onStored(providerId: Long, address: String, body: String, otpCode: String?) {
+        val manager = NotificationManagerCompat.from(context)
+        if (!manager.areNotificationsEnabled()) return
+        val threadId = repo.threadIdOf(providerId) ?: 0L
+        if (threadId != 0L && threadId == visibleThreadId) return
+        context.getSystemService(NotificationManager::class.java)
+            .createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.new_message), NotificationManager.IMPORTANCE_HIGH))
+        val sender = contacts.nameFor(address) ?: address
+        val open = Intent(context, MainActivity::class.java).putExtra(EXTRA_THREAD, threadId)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val builder = base().setContentTitle(sender).setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentIntent(PendingIntent.getActivity(context, threadId.toInt(), open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+            .setAutoCancel(true)
+        // No settings screen yet, so this is the default (hide OTPs on the lock screen).
+        when (val public = LockScreenText.publicVersion(otpCode != null, sender, AppSettings().lockScreenPreview)) {
+            PublicText.ShowFull -> builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            is PublicText.CodeFrom -> builder.hidden(context.getString(R.string.otp_lock_hidden, public.sender))
+            PublicText.NewMessage -> builder.hidden(context.getString(R.string.new_message))
+        }
+        if (otpCode != null) {
+            val copy = Intent(context, OtpCopyReceiver::class.java).putExtra(OtpCopyReceiver.EXTRA_CODE, otpCode)
+                .putExtra(OtpCopyReceiver.EXTRA_TAG, tag(threadId)).putExtra(OtpCopyReceiver.EXTRA_ID, providerId.toInt())
+            val pending = PendingIntent.getBroadcast(context, providerId.toInt(), copy, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            builder.addAction(
+                NotificationCompat.Action.Builder(R.drawable.ic_stat_message, context.getString(R.string.otp_copy), pending)
+                    .setAuthenticationRequired(true).build(),
+            )
+        }
+        manager.notify(tag(threadId), providerId.toInt(), builder.build())
+    }
+
+    fun cancelThread(threadId: Long) {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.activeNotifications.filter { it.tag == tag(threadId) }.forEach { manager.cancel(it.tag, it.id) }
+    }
+
+    private fun base() = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_message)
+        .setCategory(Notification.CATEGORY_MESSAGE)
+
+    private fun NotificationCompat.Builder.hidden(title: String) =
+        setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(base().setContentTitle(title).build())
+
+    companion object {
+        const val CHANNEL = "messages"
+        const val EXTRA_THREAD = "com.mecres.smsorganizer.THREAD"
+        fun tag(threadId: Long) = "thread:$threadId"
+    }
+}
