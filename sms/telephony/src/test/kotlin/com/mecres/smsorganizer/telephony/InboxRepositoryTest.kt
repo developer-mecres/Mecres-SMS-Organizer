@@ -1,0 +1,105 @@
+package com.mecres.smsorganizer.telephony
+
+import android.app.role.RoleManager
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.content.Context
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+import android.net.Uri
+import androidx.test.core.app.ApplicationProvider
+import com.google.common.truth.Truth.assertThat
+import com.mecres.smsorganizer.model.Category
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+
+/** Stands in for the Telephony provider. */
+class FakeSmsProvider : ContentProvider() {
+    private val db by lazy {
+        SQLiteDatabase.create(null).apply {
+            execSQL("CREATE TABLE sms (_id INTEGER PRIMARY KEY, thread_id INTEGER, address TEXT, body TEXT, date INTEGER, read INTEGER, seen INTEGER, type INTEGER)")
+        }
+    }
+    override fun onCreate() = true
+    override fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): Cursor {
+        val where = listOfNotNull(selection?.let { "($it)" }, "type = 1".takeIf { uri.path == "/inbox" }).joinToString(" AND ")
+        return db.query("sms", projection, where.ifEmpty { null }, args, null, null, sort)
+    }
+    override fun insert(uri: Uri, values: ContentValues?): Uri = Uri.parse("content://sms/${db.insert("sms", null, values)}")
+    override fun update(uri: Uri, values: ContentValues?, selection: String?, args: Array<String>?) = db.update("sms", values, selection, args)
+    override fun delete(uri: Uri, selection: String?, args: Array<String>?) = 0
+    override fun getType(uri: Uri): String? = null
+}
+
+@RunWith(RobolectricTestRunner::class)
+class InboxRepositoryTest {
+    private val ctx = ApplicationProvider.getApplicationContext<Context>()
+    private val repo = InboxRepository(ctx, MessageSorter(ctx), ContactNames(ctx))
+    private lateinit var provider: FakeSmsProvider
+
+    @Before fun setUp() {
+        provider = Robolectric.buildContentProvider(FakeSmsProvider::class.java).create("sms").get()
+    }
+
+    private fun holdRole() = shadowOf(ctx.getSystemService(RoleManager::class.java)).addHeldRole(RoleManager.ROLE_SMS)
+
+    private fun add(id: Long, thread: Long, body: String?, read: Int = 1, type: Int = 1, address: String? = "+15550100") {
+        provider.insert(Uri.parse("content://sms"), ContentValues().apply {
+            put("_id", id); put("thread_id", thread); put("address", address); put("body", body)
+            put("date", id * 1000); put("read", read); put("seen", read); put("type", type)
+        })
+    }
+
+    @Test fun oneRowPerThreadNewestFirstAndUnreadFromOlderMessages() = runBlocking {
+        holdRole()
+        add(1, 7, "older unread", read = 0)
+        add(2, 8, "123456 is your OTP for login. Do not share it.")
+        add(3, 7, "newest")
+        val items = repo.inbox().first().items
+        assertThat(items.map { it.snippet }).containsExactly("newest", "123456 is your OTP for login. Do not share it.").inOrder()
+        assertThat(items[0].unread).isTrue()
+        assertThat(items[1].unread).isFalse()
+        assertThat(items[1].isOtp).isTrue()
+        assertThat(items[1].category).isEqualTo(Category.OTP)
+    }
+
+    @Test fun nullAddressAndBodyDoNotFail() = runBlocking {
+        holdRole()
+        add(1, 7, null, address = null)
+        assertThat(repo.inbox().first().items).hasSize(1)
+    }
+
+    @Test fun nothingIsReadWithoutTheSmsRole() = runBlocking {
+        add(1, 7, "hello", read = 0)
+        assertThat(repo.inbox().first().items).isEmpty()
+        assertThat(repo.conversation(7).first()).isNull()
+        assertThat(repo.markRead(7, 1)).isEqualTo(0)
+    }
+
+    @Test fun conversationHasSentAndReceivedButNoDrafts() = runBlocking {
+        holdRole()
+        add(1, 7, "in", read = 0)
+        add(2, 7, "out", type = 2)
+        add(3, 7, "draft", type = 3)
+        val c = repo.conversation(7).first()!!
+        assertThat(c.messages.map { it.body }).containsExactly("out", "in").inOrder()
+        assertThat(c.messages.map { it.incoming }).containsExactly(false, true).inOrder()
+        assertThat(c.title).isEqualTo("+15550100")
+    }
+
+    @Test fun markReadLeavesNewerMessagesAndOtherThreadsUnread() = runBlocking {
+        holdRole()
+        add(1, 7, "seen", read = 0)
+        add(2, 7, "arrived later", read = 0)
+        add(3, 8, "other", read = 0)
+        assertThat(repo.markRead(7, 1)).isEqualTo(1)
+        assertThat(repo.conversation(7).first()!!.messages.map { it.unread }).containsExactly(true, false).inOrder()
+        assertThat(repo.conversation(8).first()!!.messages.single().unread).isTrue()
+    }
+}

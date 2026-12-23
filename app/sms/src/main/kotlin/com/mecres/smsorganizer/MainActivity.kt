@@ -60,7 +60,12 @@ import com.mecres.core.ui.LocalStrings
 import com.mecres.core.ui.NavDestination
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.messages.MessagesScreen
-import com.mecres.smsorganizer.messages.MessagesUiState
+import com.mecres.smsorganizer.messages.ConversationScreen
+import com.mecres.smsorganizer.notifications.SmsNotifier
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import javax.inject.Inject
 import com.mecres.smsorganizer.onboarding.AndroidPermissionChecker
 import com.mecres.smsorganizer.onboarding.ConfirmStore
 import com.mecres.smsorganizer.onboarding.DeviceInfo
@@ -106,6 +111,9 @@ class MainActivity : AppCompatActivity() {
 
     private val support by lazy { SupportController.get(this, "sms", BuildConfig.VERSION_NAME) }
 
+    private val inbox: InboxViewModel by viewModels()
+    @Inject lateinit var notifier: SmsNotifier
+
     /** Set from composition so the role result can move the flow; read only on the main thread. */
     private var onRoleResult: (Boolean) -> Unit = {}
 
@@ -118,11 +126,23 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         onboarding.onResume() // rows done in system settings turn Done on return
+        inbox.onResume()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openThreadFrom(intent)
+    }
+
+    /** A tapped notification opens its conversation. */
+    private fun openThreadFrom(intent: Intent) {
+        intent.getLongExtra(SmsNotifier.EXTRA_THREAD, 0L).takeIf { it != 0L }?.let(inbox::open)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) openThreadFrom(intent)
         val strings = ResourceStrings(this)
         // New support replies: on launch and every 15 minutes while the app is on screen.
         lifecycleScope.launch {
@@ -161,6 +181,22 @@ class MainActivity : AppCompatActivity() {
     @androidx.compose.runtime.Composable
     private fun Main() {
         var screen by rememberSaveable { mutableStateOf("main") }
+        // Kept above the early returns, so the tab and scroll position survive opening another screen.
+        var tab by rememberSaveable { mutableStateOf("messages") }
+        val listState = rememberLazyListState()
+        val openThread by inbox.openThreadId.collectAsStateWithLifecycle()
+        if (openThread != null) {
+            val conversation by inbox.conversation.collectAsStateWithLifecycle()
+            val shown = conversation?.takeIf { it.threadId == openThread }
+            LifecycleResumeEffect(openThread) {
+                notifier.visibleThreadId = openThread
+                onPauseOrDispose { notifier.visibleThreadId = null }
+            }
+            LaunchedEffect(shown) { shown?.let(inbox::onConversationShown) }
+            BackHandler(onBack = inbox::close)
+            Insets { ConversationScreen(shown, onBack = inbox::close) }
+            return
+        }
         if (screen != "main") {
             val back = {
                 screen = when (screen) {
@@ -198,7 +234,6 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
-        var tab by rememberSaveable { mutableStateOf("messages") }
         AdaptiveScaffold(
             destinations = listOf(
                 NavDestination("messages", str("nav_messages"), Icons.Filled.Sms),
@@ -209,11 +244,13 @@ class MainActivity : AppCompatActivity() {
             onSelect = { tab = it },
         ) { _ ->
             when (tab) {
-                "messages" -> MessagesScreen(
-                    MessagesUiState(isDefaultSmsApp = DefaultSmsRole.isHeld(this@MainActivity)),
-                    onFilter = {}, onSearch = {}, onMenu = { screen = "help" }, onOpen = {},
-                    onMakeDefault = { handle(SystemRequest.SmsRole) },
-                )
+                "messages" -> {
+                    val state by inbox.messages.collectAsStateWithLifecycle()
+                    MessagesScreen(
+                        state, onFilter = inbox::onFilter, onSearch = {}, onMenu = { screen = "help" }, onOpen = { inbox.open(it.threadId) },
+                        onMakeDefault = { handle(SystemRequest.SmsRole) }, listState = listState,
+                    )
+                }
                 else -> Unit
             }
         }

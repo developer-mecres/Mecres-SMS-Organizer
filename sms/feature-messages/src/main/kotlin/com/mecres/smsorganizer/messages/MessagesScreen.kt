@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -28,6 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -45,6 +48,7 @@ data class MessagesUiState(
     val items: List<MessageSummary> = emptyList(),
     val senderNames: Map<String, String> = emptyMap(),
     val isDefaultSmsApp: Boolean = true,
+    val loading: Boolean = false,
 )
 
 /** Key in the supplied strings for each chip; `_short` variants exist for some (self-healing). */
@@ -62,6 +66,7 @@ fun MessagesScreen(
     onMenu: () -> Unit,
     onOpen: (MessageSummary) -> Unit,
     onMakeDefault: () -> Unit = {},
+    listState: LazyListState = rememberLazyListState(),
 ) {
     val density = LocalMecresDensity.current
     Column(Modifier.fillMaxSize()) {
@@ -93,13 +98,23 @@ fun MessagesScreen(
         }
         val visible = remember(state.items, state.filter) { state.items.filter { state.filter.matches(it) } }
         if (visible.isEmpty()) {
-            Text(str("msg_empty_filter", str(state.filter.labelKey)), modifier = Modifier.padding(24.dp).testTag("empty"))
+            if (!state.loading) {
+                Text(str("msg_empty_filter", str(state.filter.labelKey)), modifier = Modifier.padding(24.dp).testTag("empty"))
+            }
         } else {
-            LazyColumn(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.fillMaxSize(), state = listState) {
                 items(visible, key = { "${it.id.kind}:${it.id.providerId}" }) { m ->
                     ListItem(
-                        headlineContent = { Text(state.senderNames[m.address] ?: m.address, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        supportingContent = { Text(m.snippet, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                        headlineContent = {
+                            Text(state.senderNames[m.address] ?: m.address, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (m.unread) FontWeight.Bold else null)
+                        },
+                        supportingContent = {
+                            Column {
+                                Text(m.snippet, maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = if (m.unread) FontWeight.Bold else null)
+                                if (m.isScam) Text(str("scam_warning"), color = LocalMecresColors.current.dangerInk)
+                            }
+                        },
+                        trailingContent = if (m.unread) ({ Box(Modifier.size(8.dp).background(LocalMecresColors.current.unreadDot, CircleShape).testTag("row_dot_${m.id.providerId}")) }) else null,
                         modifier = Modifier.clickable(role = Role.Button) { onOpen(m) }.testTag("message_${m.id.providerId}"),
                     )
                 }

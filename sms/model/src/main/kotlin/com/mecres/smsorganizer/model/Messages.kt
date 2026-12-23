@@ -52,3 +52,8 @@ enum class MessageFilter(val analyticsName: String) {
             entries.associateWith { f -> list.count { it.unread && f.matches(it) } }.filterValues { it > 0 }
     }
 }
+
+data class ConversationMessage(val id: Long, val body: String, val dateMillis: Long, val incoming: Boolean, val unread: Boolean, val isScam: Boolean)
+
+/** One thread, newest message first. */
+data class Conversation(val threadId: Long, val address: String, val title: String, val messages: List<ConversationMessage>)
