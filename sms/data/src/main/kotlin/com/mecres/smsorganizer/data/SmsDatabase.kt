@@ -51,6 +51,7 @@ interface FinanceDao {
 @Dao
 interface ReminderDao {
     @Query("SELECT * FROM reminder WHERE status = 'OPEN' ORDER BY dueDay, id") fun open(): Flow<List<ReminderEntity>>
+    @Query("SELECT * FROM reminder ORDER BY id") fun all(): Flow<List<ReminderEntity>>
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insert(r: ReminderEntity): Long
     @Query("UPDATE reminder SET status = :status WHERE id = :id") suspend fun setStatus(id: Long, status: String)
     @Query("UPDATE reminder SET dueDay = :dueDay, notifiedDay = NULL WHERE sourceKey = :sourceKey AND status = 'OPEN' AND dueDay <> :dueDay")

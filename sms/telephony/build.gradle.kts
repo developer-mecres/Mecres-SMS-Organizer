@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":sms:otp"))
     implementation(project(":sms:scam"))
     implementation(project(":sms:data"))
+    api(project(":sms:backup"))
     implementation(project(":sms:finance"))
     implementation(project(":sms:reminders"))
     implementation(libs.androidx.core.ktx)

@@ -27,6 +27,7 @@ class FakeSmsProvider : ContentProvider() {
         }
     }
     override fun onCreate() = true
+    fun clear() { db.delete("sms", null, null) }
     override fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): Cursor {
         val where = listOfNotNull(selection?.let { "($it)" }, "type = 1".takeIf { uri.path == "/inbox" }).joinToString(" AND ")
         return db.query("sms", projection, where.ifEmpty { null }, args, null, null, sort)
