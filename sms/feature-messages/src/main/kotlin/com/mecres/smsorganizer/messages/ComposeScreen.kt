@@ -50,6 +50,7 @@ fun ComposeScreen(
     photo: ImageBitmap? = null,
     photoSize: String? = null,
     onCamera: () -> Unit = {},
+    voice: VoiceControls? = null,
     onAttach: () -> Unit = {},
     onRemovePhoto: () -> Unit = {},
     notice: String? = null,
@@ -83,8 +84,8 @@ fun ComposeScreen(
         }
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
         Composer(
-            state.body, onBody, enabled = state.isDefaultSmsApp && state.toIsValid && (state.body.isNotBlank() || photo != null), onSend = onSend,
-            photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera,
+            state.body, onBody, enabled = state.isDefaultSmsApp && state.toIsValid && (state.body.isNotBlank() || photo != null || voice?.state?.draft != null), onSend = onSend,
+            photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice,
         )
     }
 }

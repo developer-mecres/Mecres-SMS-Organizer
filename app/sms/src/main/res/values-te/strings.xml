@@ -455,4 +455,10 @@
     <string name="set_permissions">అనుమతులు</string>
     <string name="mms_camera">కెమెరా</string>
     <string name="mms_gallery">గ్యాలరీ</string>
+    <string name="set_voice_speed">వాయిస్ సందేశ వేగం</string>
+    <string name="voice_record">వాయిస్ సందేశం రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి</string>
+    <string name="voice_release">ఆపడానికి వదలండి</string>
+    <string name="voice_play">ప్లే చేయండి</string>
+    <string name="voice_pause">పాజ్ చేయండి</string>
+    <string name="voice_discard">తొలగించండి</string>
 </resources>

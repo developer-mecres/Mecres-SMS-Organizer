@@ -455,4 +455,10 @@
     <string name="set_permissions">Άδειες</string>
     <string name="mms_camera">Κάμερα</string>
     <string name="mms_gallery">Συλλογή</string>
+    <string name="set_voice_speed">Ταχύτητα φωνητικών μηνυμάτων</string>
+    <string name="voice_record">Κρατήστε πατημένο για εγγραφή φωνητικού μηνύματος</string>
+    <string name="voice_release">Αφήστε για διακοπή</string>
+    <string name="voice_play">Αναπαραγωγή</string>
+    <string name="voice_pause">Παύση</string>
+    <string name="voice_discard">Διαγραφή</string>
 </resources>

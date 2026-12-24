@@ -52,7 +52,10 @@ fun Composer(
     onRemovePhoto: () -> Unit = {},
     photoSize: String? = null,
     onCamera: () -> Unit = {},
+    voice: VoiceControls? = null,
 ) {
+    val recording = voice?.state?.recordingSeconds
+    val note = voice?.state?.draft
     var choosing by rememberSaveable { mutableStateOf(false) }
     if (choosing) ModalBottomSheet(onDismissRequest = { choosing = false }) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
@@ -65,7 +68,9 @@ fun Composer(
         Text(photoSize, Modifier.padding(start = 16.dp).testTag("photo_size"), style = MaterialTheme.typography.labelMedium)
     }
     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
-        if (photo == null) {
+        if (recording != null || note != null) {
+            // One thing at a time: no photo can be added to a voice message.
+        } else if (photo == null) {
             IconButton(onClick = { choosing = true }, modifier = Modifier.size(48.dp).testTag("attach")) { Icon(Icons.Filled.Add, contentDescription = str("mms_attach")) }
         } else {
             Image(
@@ -73,12 +78,27 @@ fun Composer(
                 modifier = Modifier.size(48.dp).clickable(role = Role.Button, onClick = onRemovePhoto).testTag("remove_photo"),
             )
         }
-        OutlinedTextField(
-            text, onText, Modifier.weight(1f).heightIn(max = 140.dp).testTag("compose_text"),
-            placeholder = { Text(str("msg_text_hint")) }, maxLines = 4,
-        )
-        IconButton(onClick = onSend, enabled = enabled, modifier = Modifier.size(48.dp).testTag("send")) {
-            Icon(Icons.AutoMirrored.Filled.Send, contentDescription = str("msg_send"))
+        when {
+            recording != null -> Text(
+                "\u25CF ${clock(recording)} · ${str("voice_release")}",
+                Modifier.weight(1f).align(Alignment.CenterVertically).padding(horizontal = 12.dp).testTag("recording"),
+            )
+            voice != null && note != null -> Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                AudioRow(VoiceState.DRAFT, voice)
+                Text("${clock(note.seconds)}\n${megabytes(note.bytes)}", Modifier.weight(1f).testTag("voice_size"), style = MaterialTheme.typography.labelSmall)
+                TextButton(onClick = voice.onDiscard, modifier = Modifier.testTag("voice_discard")) { Text(str("voice_discard")) }
+            }
+            else -> OutlinedTextField(
+                text, onText, Modifier.weight(1f).heightIn(max = 140.dp).testTag("compose_text"),
+                placeholder = { Text(str("msg_text_hint")) }, maxLines = 4,
+            )
+        }
+        if (voice != null && note == null && text.isBlank() && photo == null) {
+            MicButton(voice)
+        } else {
+            IconButton(onClick = onSend, enabled = enabled, modifier = Modifier.size(48.dp).testTag("send")) {
+                Icon(Icons.AutoMirrored.Filled.Send, contentDescription = str("msg_send"))
+            }
         }
     }
 }

@@ -456,4 +456,10 @@
     <string name="set_permissions">Autorizzazioni</string>
     <string name="mms_camera">Fotocamera</string>
     <string name="mms_gallery">Galleria</string>
+    <string name="set_voice_speed">Velocità dei messaggi vocali</string>
+    <string name="voice_record">Tieni premuto per registrare un messaggio vocale</string>
+    <string name="voice_release">Rilascia per fermare</string>
+    <string name="voice_play">Riproduci</string>
+    <string name="voice_pause">Pausa</string>
+    <string name="voice_discard">Elimina</string>
 </resources>

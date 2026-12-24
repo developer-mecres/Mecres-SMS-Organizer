@@ -455,4 +455,10 @@
     <string name="set_permissions">ಅನುಮತಿಗಳು</string>
     <string name="mms_camera">ಕ್ಯಾಮರಾ</string>
     <string name="mms_gallery">ಗ್ಯಾಲರಿ</string>
+    <string name="set_voice_speed">ಧ್ವನಿ ಸಂದೇಶದ ವೇಗ</string>
+    <string name="voice_record">ಧ್ವನಿ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ</string>
+    <string name="voice_release">ನಿಲ್ಲಿಸಲು ಬಿಡಿ</string>
+    <string name="voice_play">ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="voice_pause">ವಿರಾಮ</string>
+    <string name="voice_discard">ಅಳಿಸಿ</string>
 </resources>

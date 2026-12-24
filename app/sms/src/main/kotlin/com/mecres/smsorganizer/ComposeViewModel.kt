@@ -48,6 +48,8 @@ class ComposeViewModel @Inject constructor(
     val sims = SimGate(context) { (settings.settings.value.defaultSim as? DefaultSim.Fixed)?.subscriptionId }
     private val sender = MessageSender(context, sms, mms)
     val photo = PhotoDraft(context, saved)
+    val voice = VoiceController(context, viewModelScope, saved, settings)
+    override fun onCleared() = voice.release()
     private val failed = MutableStateFlow(false)
     /** The photo could not be sent (too large or not a picture). */
     val photoFailed: StateFlow<Boolean> = failed
@@ -81,17 +83,21 @@ class ComposeViewModel @Inject constructor(
 
     fun send() {
         val people = recipientsOf(to.value)
-        if (!allSendable(people) || (body.value.isBlank() && photo.file == null)) return
+        if (!allSendable(people) || (body.value.isBlank() && photo.file == null && voice.file == null)) return
         sims.run { subId ->
             val text = body.value
             val file = photo.file
-            if (text.isBlank() && file == null) return@run // a second tap: the first already took them
+            val note = voice.file
+            val seconds = voice.seconds
+            if (text.isBlank() && file == null && note == null) return@run // a second tap: the first already took them
             saved["body"] = ""
             photo.clear(delete = false)
+            voice.clear(delete = false)
             viewModelScope.launch {
-                val id = sender.send(people, text, file, subId)
+                val id = sender.send(people, text, file, subId, voice = note)
                 if (id == null) {
                     saved["body"] = text
+                    if (note != null) voice.restore(note, seconds)
                     if (file != null) { photo.restore(file); failed.value = true }
                 } else {
                     saved["sent"] = repo.threadIdOf(id) ?: 0L

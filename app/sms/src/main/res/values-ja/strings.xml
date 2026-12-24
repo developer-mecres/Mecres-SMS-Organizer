@@ -454,4 +454,10 @@
     <string name="set_permissions">権限</string>
     <string name="mms_camera">カメラ</string>
     <string name="mms_gallery">ギャラリー</string>
+    <string name="set_voice_speed">ボイスメッセージの再生速度</string>
+    <string name="voice_record">長押しして録音</string>
+    <string name="voice_release">指を離すと停止</string>
+    <string name="voice_play">再生</string>
+    <string name="voice_pause">一時停止</string>
+    <string name="voice_discard">削除</string>
 </resources>

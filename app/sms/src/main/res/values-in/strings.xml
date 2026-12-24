@@ -454,4 +454,10 @@
     <string name="set_permissions">Izin</string>
     <string name="mms_camera">Kamera</string>
     <string name="mms_gallery">Galeri</string>
+    <string name="set_voice_speed">Kecepatan pesan suara</string>
+    <string name="voice_record">Tahan untuk merekam pesan suara</string>
+    <string name="voice_release">Lepas untuk berhenti</string>
+    <string name="voice_play">Putar</string>
+    <string name="voice_pause">Jeda</string>
+    <string name="voice_discard">Hapus</string>
 </resources>

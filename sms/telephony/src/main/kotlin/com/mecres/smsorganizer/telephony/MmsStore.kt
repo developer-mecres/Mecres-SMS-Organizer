@@ -95,13 +95,14 @@ internal class MmsStore(private val context: Context) {
         return id
     }
 
-    fun insertOutgoing(to: List<String>, text: String, image: ByteArray?, subId: Int?, threadId: Long?): Long? {
+    fun insertOutgoing(to: List<String>, text: String, image: ByteArray?, subId: Int?, threadId: Long?, voice: ByteArray? = null): Long? {
         val values = base(Mms.OUTBOX, Mms.SEND_REQ, threadId?.takeIf { it > 0 } ?: threadId(to.toSet()), System.currentTimeMillis() / 1000, subId, read = true).apply {
             put("tr_id", "T" + UUID.randomUUID().toString().replace("-", "").take(20))
         }
         val parts = buildList {
             if (text.isNotBlank()) add(MmsPart("text/plain", text.toByteArray(), name = "text_0.txt", charset = UTF_8))
             if (image != null) add(MmsPart("image/jpeg", image, name = "image_1.jpg"))
+            if (voice != null) add(MmsPart("audio/mp4", voice, name = "voice_2.m4a"))
         }
         return insert(values, parts, to.map { it to Mms.TO })
     }
@@ -125,7 +126,7 @@ internal class MmsStore(private val context: Context) {
                     "text/plain" -> parts += MmsPart(mime, c.getString(2).orEmpty().toByteArray(), name = "text_${parts.size}.txt", charset = UTF_8)
                     else -> {
                         val data = resolver.openInputStream(ContentUris.withAppendedId(Mms.PARTS, c.getLong(0)))?.use { it.readBytes() } ?: return null
-                        parts += MmsPart(mime, data, name = "image_${parts.size}.jpg")
+                        parts += MmsPart(mime, data, name = if (mime.startsWith("audio/")) "voice_${parts.size}.m4a" else "image_${parts.size}.jpg")
                     }
                 }
             }

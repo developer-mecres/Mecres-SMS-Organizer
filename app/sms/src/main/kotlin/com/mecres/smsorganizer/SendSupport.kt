@@ -99,16 +99,20 @@ class PhotoDraft(private val context: Context, private val saved: SavedStateHand
 }
 
 /**
- * One person without a photo gets a text; a photo or several people make a picture message. Returns the stored row
+ * One person without an attachment gets a text; a photo, a voice message or several people make a picture message. Returns the stored row
  * id (negative for a picture message), null when nothing was stored.
  */
 class MessageSender(private val context: Context, private val sms: SmsSender, private val mms: MmsTransport) {
-    suspend fun send(to: List<String>, text: String, photo: File?, subId: Int?, threadId: Long? = null): Long? {
-        if (photo == null && to.size == 1) return sms.send(to.single(), text, subId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms")) }
+    suspend fun send(to: List<String>, text: String, photo: File?, subId: Int?, threadId: Long? = null, voice: File? = null): Long? {
+        if (photo == null && voice == null && to.size == 1) return sms.send(to.single(), text, subId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms")) }
         val image = photo?.let {
             val limit = MmsImages.maxMessageBytes(context, subId) - text.toByteArray().size - 5 * 1024
             withContext(Dispatchers.IO) { MmsImages.shrink(context, Uri.fromFile(it), limit) } ?: return null
         }
-        return mms.send(to, text, image, subId, threadId)?.let { -it }?.also { photo?.delete(); Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms")) }
+        val audio = voice?.let { note ->
+            if (note.length() > MmsImages.maxMessageBytes(context, subId) - text.toByteArray().size - 5 * 1024) return null
+            withContext(Dispatchers.IO) { reporting("SendSupport.2") { note.readBytes() }.getOrNull() } ?: return null
+        }
+        return mms.send(to, text, image, subId, threadId, audio)?.let { -it }?.also { photo?.delete(); voice?.delete(); Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms")) }
     }
 }

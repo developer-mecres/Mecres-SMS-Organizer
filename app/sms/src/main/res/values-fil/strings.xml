@@ -455,4 +455,10 @@
     <string name="set_permissions">Mga pahintulot</string>
     <string name="mms_camera">Camera</string>
     <string name="mms_gallery">Gallery</string>
+    <string name="set_voice_speed">Bilis ng voice message</string>
+    <string name="voice_record">Pindutin nang matagal para mag-record</string>
+    <string name="voice_release">Bitawan para huminto</string>
+    <string name="voice_play">I-play</string>
+    <string name="voice_pause">I-pause</string>
+    <string name="voice_discard">Burahin</string>
 </resources>

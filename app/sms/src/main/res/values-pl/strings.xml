@@ -457,4 +457,10 @@
     <string name="set_permissions">Uprawnienia</string>
     <string name="mms_camera">Aparat</string>
     <string name="mms_gallery">Galeria</string>
+    <string name="set_voice_speed">Szybkość wiadomości głosowych</string>
+    <string name="voice_record">Przytrzymaj, aby nagrać wiadomość głosową</string>
+    <string name="voice_release">Puść, aby zatrzymać</string>
+    <string name="voice_play">Odtwórz</string>
+    <string name="voice_pause">Wstrzymaj</string>
+    <string name="voice_discard">Usuń</string>
 </resources>

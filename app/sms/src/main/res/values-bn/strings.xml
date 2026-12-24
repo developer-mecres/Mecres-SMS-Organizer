@@ -455,4 +455,10 @@
     <string name="set_permissions">অনুমতি</string>
     <string name="mms_camera">ক্যামেরা</string>
     <string name="mms_gallery">গ্যালারি</string>
+    <string name="set_voice_speed">ভয়েস মেসেজের গতি</string>
+    <string name="voice_record">ভয়েস মেসেজ রেকর্ড করতে ধরে রাখুন</string>
+    <string name="voice_release">থামাতে ছেড়ে দিন</string>
+    <string name="voice_play">চালান</string>
+    <string name="voice_pause">বিরতি</string>
+    <string name="voice_discard">মুছুন</string>
 </resources>

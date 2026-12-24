@@ -85,6 +85,7 @@ class InboxViewModel @Inject constructor(
 
     private val sender = MessageSender(context, sms, mms)
     val photo = PhotoDraft(context, saved)
+    val voice = VoiceController(context, viewModelScope, saved, settings)
     private val failed = MutableStateFlow(false)
     val photoFailed: StateFlow<Boolean> = failed
     fun onPhoto(uri: Uri?) { failed.value = false; if (uri != null) viewModelScope.launch { photo.choose(uri) } }
@@ -100,11 +101,16 @@ class InboxViewModel @Inject constructor(
         sims.run { subId ->
             val text = reply.value
             val file = photo.file
-            if (text.isBlank() && file == null) return@run // a second tap: the first already took them
+            voice.stop(keep = true)
+            val note = voice.file
+            val seconds = voice.seconds
+            if (text.isBlank() && file == null && note == null) return@run // a second tap: the first already took them
             saved["reply"] = ""
             photo.clear(delete = false)
+            voice.clear(delete = false)
             viewModelScope.launch {
-                if (sender.send(recipientsOf(c.address), text, file, subId, c.threadId) == null) {
+                if (sender.send(recipientsOf(c.address), text, file, subId, c.threadId, note) == null) {
+                    if (note != null) voice.restore(note, seconds)
                     saved["reply"] = text
                     if (file != null) { photo.restore(file); failed.value = true }
                 }
@@ -172,10 +178,16 @@ class InboxViewModel @Inject constructor(
         if (saved.get<Long?>("thread") != threadId) {
             saved["reply"] = ""
             removePhoto()
+            voice.release()
+            voice.clear()
         }
         saved["thread"] = threadId
     }
-    fun close() { saved["thread"] = null }
+    fun close() {
+        voice.release()
+        saved["thread"] = null
+    }
+    override fun onCleared() = voice.release()
     fun onResume() {
         refresh.value++
         viewModelScope.launch {

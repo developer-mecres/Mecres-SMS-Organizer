@@ -56,9 +56,11 @@ object PduComposer {
     private fun smil(parts: List<MmsPart>): String = buildString {
         append("<smil><head><layout><root-layout/><region id=\"Image\" fit=\"meet\"/><region id=\"Text\"/></layout></head><body><par dur=\"5000ms\">")
         for (part in parts) {
-            val tag = if (part.contentType.startsWith("image/")) "img" else "text"
-            val region = if (tag == "img") "Image" else "Text"
-            append("<$tag src=\"${part.name}\" region=\"$region\"/>")
+            when {
+                part.contentType.startsWith("audio/") -> append("<audio src=\"${part.name}\"/>")
+                part.contentType.startsWith("image/") -> append("<img src=\"${part.name}\" region=\"Image\"/>")
+                else -> append("<text src=\"${part.name}\" region=\"Text\"/>")
+            }
         }
         append("</par></body></smil>")
     }

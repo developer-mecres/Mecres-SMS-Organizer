@@ -455,4 +455,10 @@
     <string name="set_permissions">அனுமதிகள்</string>
     <string name="mms_camera">கேமரா</string>
     <string name="mms_gallery">கேலரி</string>
+    <string name="set_voice_speed">குரல் செய்தி வேகம்</string>
+    <string name="voice_record">குரல் செய்தியைப் பதிவுசெய்ய அழுத்திப் பிடிக்கவும்</string>
+    <string name="voice_release">நிறுத்த விடுங்கள்</string>
+    <string name="voice_play">இயக்கு</string>
+    <string name="voice_pause">இடைநிறுத்து</string>
+    <string name="voice_discard">நீக்கு</string>
 </resources>

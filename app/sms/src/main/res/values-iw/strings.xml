@@ -456,4 +456,10 @@
     <string name="set_permissions">הרשאות</string>
     <string name="mms_camera">מצלמה</string>
     <string name="mms_gallery">גלריה</string>
+    <string name="set_voice_speed">מהירות הודעות קוליות</string>
+    <string name="voice_record">לחיצה ארוכה להקלטת הודעה קולית</string>
+    <string name="voice_release">שחררו כדי לעצור</string>
+    <string name="voice_play">הפעלה</string>
+    <string name="voice_pause">השהיה</string>
+    <string name="voice_discard">מחיקה</string>
 </resources>

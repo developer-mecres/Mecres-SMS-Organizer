@@ -7,6 +7,9 @@ enum class OtpAutoDelete(val durationMillis: Long?) {
     OFF(null), HOUR_1(3_600_000L), HOURS_24(86_400_000L), DAYS_7(604_800_000L)
 }
 
+/** How fast voice messages play. */
+enum class VoiceSpeed(val factor: Float, val label: String) { NORMAL(1f, "1x"), FASTER(1.5f, "1.5x"), DOUBLE(2f, "2x") }
+
 enum class LockScreenPreview { SHOW_ALL, HIDE_OTPS, HIDE_ALL }
 
 sealed interface DefaultSim {
@@ -36,6 +39,7 @@ data class AppSettings(
     val mmsAutoDownloadWhenRoaming: Boolean = false,
     val appLock: Boolean = false,
     val financeLock: Boolean = false,
+    val voiceSpeed: VoiceSpeed = VoiceSpeed.FASTER,
     val backup: BackupSettings = BackupSettings(),
     val householdSyncEnabled: Boolean = false,
 )

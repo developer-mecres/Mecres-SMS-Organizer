@@ -1,5 +1,9 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.messages.VoiceState
+import com.mecres.smsorganizer.messages.VoiceControls
+import android.content.pm.PackageManager
+import android.Manifest
 import com.mecres.smsorganizer.messages.megabytes
 import com.mecres.core.common.reporting
 import android.net.Uri
@@ -47,6 +51,14 @@ class ComposeActivity : AppCompatActivity() {
     @Inject lateinit var lock: LockController
     private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { model.onResume() }
 
+    /** Asked the first time the microphone button is held; the next hold records. */
+    private val microphone = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+
+    private fun record() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) model.voice.start()
+        else microphone.launch(Manifest.permission.RECORD_AUDIO)
+    }
+
     private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) model.onPhoto(Uri.fromFile(CameraShot.file(this))) }
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { model.onPhoto(it) }
 
@@ -57,6 +69,7 @@ class ComposeActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        model.voice.release()
         lock.onStop(isChangingConfigurations)
     }
 
@@ -92,6 +105,8 @@ class ComposeActivity : AppCompatActivity() {
                         val sims by model.sims.pending.collectAsStateWithLifecycle()
                         val sent by model.sentThread.collectAsStateWithLifecycle()
                         LaunchedEffect(sent) { sent?.let(::openThread) }
+                        val voiceState by model.voice.state.collectAsStateWithLifecycle(VoiceState())
+                        val voice = VoiceControls(voiceState, ::record, model.voice::stop, { model.voice.clear() }, model.voice::toggle, model.voice::cycleSpeed)
                         val draft by model.photo.preview.collectAsStateWithLifecycle(null)
                         val photoFailed by model.photoFailed.collectAsStateWithLifecycle()
                         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -99,6 +114,7 @@ class ComposeActivity : AppCompatActivity() {
                                 state.copy(to = to, body = body), onBack = ::finish, onTo = model::onTo, onPick = model::onPick, onBody = model::onBody, onSend = model::send,
                                 onMakeDefault = { DefaultSmsRole.requestIntent(this@ComposeActivity)?.let(roleLauncher::launch) },
                                 photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = model::removePhoto,
+                    voice = voice,
                     onCamera = { reporting("ComposeActivity.camera") { camera.launch(CameraShot.uri(this@ComposeActivity)) } },
                                 onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                                 notice = if (photoFailed) strings.get("mms_too_large") else null,

@@ -455,4 +455,10 @@
     <string name="set_permissions">Machtigingen</string>
     <string name="mms_camera">Camera</string>
     <string name="mms_gallery">Galerij</string>
+    <string name="set_voice_speed">Snelheid spraakberichten</string>
+    <string name="voice_record">Houd ingedrukt om op te nemen</string>
+    <string name="voice_release">Laat los om te stoppen</string>
+    <string name="voice_play">Afspelen</string>
+    <string name="voice_pause">Pauzeren</string>
+    <string name="voice_discard">Verwijderen</string>
 </resources>

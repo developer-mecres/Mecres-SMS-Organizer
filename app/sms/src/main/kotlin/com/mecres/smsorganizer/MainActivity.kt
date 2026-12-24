@@ -1,5 +1,10 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.messages.VoiceState
+import com.mecres.smsorganizer.messages.VoiceControls
+import android.content.pm.PackageManager
+import android.Manifest
+import com.mecres.smsorganizer.model.VoiceSpeed
 import com.mecres.smsorganizer.messages.megabytes
 import com.mecres.core.common.ErrorReport
 import com.mecres.core.common.reporting
@@ -156,6 +161,14 @@ class MainActivity : AppCompatActivity() {
     private val requestedTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
+    /** Asked the first time the microphone button is held; the next hold records. */
+    private val microphone = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+
+    private fun record() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) inbox.voice.start()
+        else microphone.launch(Manifest.permission.RECORD_AUDIO)
+    }
+
     private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) inbox.onPhoto(Uri.fromFile(CameraShot.file(this))) }
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { inbox.onPhoto(it) }
     private val saveFile = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { inbox.saveTo(it) }
@@ -167,6 +180,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        inbox.voice.release()
         lock.onStop(isChangingConfigurations)
     }
 
@@ -267,6 +281,8 @@ class MainActivity : AppCompatActivity() {
             BackHandler(onBack = inbox::close)
             val reply by inbox.reply.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
             val sims by inbox.sims.pending.collectAsStateWithLifecycle()
+            val voiceState by inbox.voice.state.collectAsStateWithLifecycle(VoiceState())
+            val voice = VoiceControls(voiceState, ::record, inbox.voice::stop, { inbox.voice.clear() }, inbox.voice::toggle, inbox.voice::cycleSpeed)
             val draft by inbox.photo.preview.collectAsStateWithLifecycle(null)
             val photoFailed by inbox.photoFailed.collectAsStateWithLifecycle()
             val tooLarge = str("mms_too_large")
@@ -277,6 +293,7 @@ class MainActivity : AppCompatActivity() {
                     canReply = shown != null && inbox.canReply(shown),
                     onSend = { shown?.let(inbox::send) }, onRetry = inbox::retry,
                     photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = inbox::removePhoto,
+                    voice = voice,
                     onCamera = { reporting("MainActivity.camera") { camera.launch(CameraShot.uri(this@MainActivity)) } }, notice = tooLarge.takeIf { photoFailed },
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
@@ -453,6 +470,7 @@ class MainActivity : AppCompatActivity() {
             SettingsTarget.DEFAULT_FILTER -> "set_default_filter" to MessageFilter.entries.map {
                 Triple(str("chip_" + it.analyticsName), it == settings.defaultFilter, settings.copy(defaultFilter = it))
             }
+            SettingsTarget.VOICE_SPEED -> "set_voice_speed" to VoiceSpeed.entries.map { Triple(it.label, it == settings.voiceSpeed, settings.copy(voiceSpeed = it)) }
             SettingsTarget.DEFAULT_SIM -> "set_sim_sending" to (
                 listOf(Triple(str("set_sim_ask"), settings.defaultSim == DefaultSim.AskEveryTime, settings.copy(defaultSim = DefaultSim.AskEveryTime))) +
                     sims.map { Triple("${str("set_sim_n", it.slot + 1)} · ${it.name}", settings.defaultSim == DefaultSim.Fixed(it.subId), settings.copy(defaultSim = DefaultSim.Fixed(it.subId))) }

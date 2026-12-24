@@ -455,4 +455,10 @@
     <string name="set_permissions">İzinler</string>
     <string name="mms_camera">Kamera</string>
     <string name="mms_gallery">Galeri</string>
+    <string name="set_voice_speed">Sesli mesaj hızı</string>
+    <string name="voice_record">Sesli mesaj kaydetmek için basılı tutun</string>
+    <string name="voice_release">Durdurmak için bırakın</string>
+    <string name="voice_play">Oynat</string>
+    <string name="voice_pause">Duraklat</string>
+    <string name="voice_discard">Sil</string>
 </resources>

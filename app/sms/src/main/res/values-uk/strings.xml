@@ -457,4 +457,10 @@
     <string name="set_permissions">Дозволи</string>
     <string name="mms_camera">Камера</string>
     <string name="mms_gallery">Галерея</string>
+    <string name="set_voice_speed">Швидкість голосових повідомлень</string>
+    <string name="voice_record">Утримуйте, щоб записати голосове повідомлення</string>
+    <string name="voice_release">Відпустіть, щоб зупинити</string>
+    <string name="voice_play">Відтворити</string>
+    <string name="voice_pause">Пауза</string>
+    <string name="voice_discard">Видалити</string>
 </resources>

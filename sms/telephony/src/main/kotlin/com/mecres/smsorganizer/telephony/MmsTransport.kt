@@ -151,12 +151,12 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
 
     // ---- sending
 
-    /** Returns the stored row id, or null when nothing was stored or sent. [image] is an already shrunk JPEG. */
-    suspend fun send(to: List<String>, text: String, image: ByteArray?, subId: Int?, threadId: Long? = null): Long? = withContext(NonCancellable + Dispatchers.IO) {
+    /** Returns the stored row id, or null when nothing was stored or sent. [image] is an already shrunk JPEG, [voice] an MP4 audio note. */
+    suspend fun send(to: List<String>, text: String, image: ByteArray?, subId: Int?, threadId: Long? = null, voice: ByteArray? = null): Long? = withContext(NonCancellable + Dispatchers.IO) {
         val home = homeCountry(context)
         val numbers = to.map { Recipients.sendable(it, home) ?: return@withContext null }.distinct()
-        if (numbers.isEmpty() || (text.isBlank() && image == null) || !DefaultSmsRole.isHeld(context)) return@withContext null
-        val id = store.insertOutgoing(numbers, text, image, subId, threadId) ?: return@withContext null
+        if (numbers.isEmpty() || (text.isBlank() && image == null && voice == null) || !DefaultSmsRole.isHeld(context)) return@withContext null
+        val id = store.insertOutgoing(numbers, text, image, subId, threadId, voice) ?: return@withContext null
         store.row(id)?.let { transmit(it.copy(subId = subId), 1) }
         id
     }

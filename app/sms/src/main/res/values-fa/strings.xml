@@ -455,4 +455,10 @@
     <string name="set_permissions">مجوزها</string>
     <string name="mms_camera">دوربین</string>
     <string name="mms_gallery">گالری</string>
+    <string name="set_voice_speed">سرعت پیام صوتی</string>
+    <string name="voice_record">برای ضبط پیام صوتی نگه دارید</string>
+    <string name="voice_release">برای توقف رها کنید</string>
+    <string name="voice_play">پخش</string>
+    <string name="voice_pause">مکث</string>
+    <string name="voice_discard">حذف</string>
 </resources>

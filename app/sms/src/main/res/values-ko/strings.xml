@@ -454,4 +454,10 @@
     <string name="set_permissions">권한</string>
     <string name="mms_camera">카메라</string>
     <string name="mms_gallery">갤러리</string>
+    <string name="set_voice_speed">음성 메시지 재생 속도</string>
+    <string name="voice_record">길게 눌러 음성 메시지 녹음</string>
+    <string name="voice_release">손을 떼면 중지</string>
+    <string name="voice_play">재생</string>
+    <string name="voice_pause">일시중지</string>
+    <string name="voice_discard">삭제</string>
 </resources>

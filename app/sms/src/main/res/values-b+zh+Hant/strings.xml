@@ -454,4 +454,10 @@
     <string name="set_permissions">權限</string>
     <string name="mms_camera">相機</string>
     <string name="mms_gallery">相簿</string>
+    <string name="set_voice_speed">語音訊息播放速度</string>
+    <string name="voice_record">按住錄製語音訊息</string>
+    <string name="voice_release">放開停止</string>
+    <string name="voice_play">播放</string>
+    <string name="voice_pause">暫停</string>
+    <string name="voice_discard">刪除</string>
 </resources>

@@ -454,4 +454,10 @@
     <string name="set_permissions">Quyền</string>
     <string name="mms_camera">Máy ảnh</string>
     <string name="mms_gallery">Thư viện</string>
+    <string name="set_voice_speed">Tốc độ tin nhắn thoại</string>
+    <string name="voice_record">Nhấn giữ để ghi âm tin nhắn thoại</string>
+    <string name="voice_release">Thả tay để dừng</string>
+    <string name="voice_play">Phát</string>
+    <string name="voice_pause">Tạm dừng</string>
+    <string name="voice_discard">Xóa</string>
 </resources>

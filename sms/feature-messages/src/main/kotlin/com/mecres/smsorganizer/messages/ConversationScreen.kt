@@ -73,6 +73,7 @@ fun ConversationScreen(
     photo: ImageBitmap? = null,
     photoSize: String? = null,
     onCamera: () -> Unit = {},
+    voice: VoiceControls? = null,
     onAttach: () -> Unit = {},
     onRemovePhoto: () -> Unit = {},
     /** Decodes a received or sent picture part, scaled to about this many pixels. */
@@ -121,6 +122,7 @@ fun ConversationScreen(
                                 }
                             }
                             for (attachment in m.attachments) {
+                                if (attachment.isAudio && voice != null) AudioRow(attachment.partId, voice)
                                 if (attachment.isImage) {
                                     Photo(attachment, m.hidePhotos, loadImage) { viewing = attachment }
                                 } else {
@@ -157,7 +159,7 @@ fun ConversationScreen(
         }
         }
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
-        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera)
+        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null || voice?.state?.draft != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice)
         else if (state != null) Text(str("msg_cant_reply"), Modifier.fillMaxWidth().padding(16.dp).testTag("cant_reply"))
     }
     if (confirmBlock && onBlock != null) {

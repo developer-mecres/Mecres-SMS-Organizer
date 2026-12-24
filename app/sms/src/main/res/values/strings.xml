@@ -510,4 +510,10 @@
     <string name="set_permissions">Permissions</string>
     <string name="mms_camera">Camera</string>
     <string name="mms_gallery">Gallery</string>
+    <string name="set_voice_speed">Voice message speed</string>
+    <string name="voice_record">Hold to record a voice message</string>
+    <string name="voice_release">Release to stop</string>
+    <string name="voice_play">Play</string>
+    <string name="voice_pause">Pause</string>
+    <string name="voice_discard">Delete</string>
 </resources>

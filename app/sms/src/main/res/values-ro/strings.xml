@@ -456,4 +456,10 @@
     <string name="set_permissions">Permisiuni</string>
     <string name="mms_camera">Cameră</string>
     <string name="mms_gallery">Galerie</string>
+    <string name="set_voice_speed">Viteza mesajelor vocale</string>
+    <string name="voice_record">Țineți apăsat pentru a înregistra un mesaj vocal</string>
+    <string name="voice_release">Eliberați pentru a opri</string>
+    <string name="voice_play">Redare</string>
+    <string name="voice_pause">Pauză</string>
+    <string name="voice_discard">Ștergeți</string>
 </resources>

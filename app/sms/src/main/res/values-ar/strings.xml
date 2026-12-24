@@ -459,4 +459,10 @@
     <string name="set_permissions">الأذونات</string>
     <string name="mms_camera">الكاميرا</string>
     <string name="mms_gallery">المعرض</string>
+    <string name="set_voice_speed">سرعة الرسائل الصوتية</string>
+    <string name="voice_record">اضغط مطولاً لتسجيل رسالة صوتية</string>
+    <string name="voice_release">ارفع إصبعك للإيقاف</string>
+    <string name="voice_play">تشغيل</string>
+    <string name="voice_pause">إيقاف مؤقت</string>
+    <string name="voice_discard">حذف</string>
 </resources>

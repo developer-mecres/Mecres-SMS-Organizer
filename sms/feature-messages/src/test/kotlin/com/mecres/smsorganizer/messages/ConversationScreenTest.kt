@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.messages
 
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.Modifier
@@ -95,4 +96,37 @@ class ConversationScreenTest {
         compose.onNodeWithTag("progress_-5").assertExists()
         compose.onNodeWithText(megabytes(1_048_576), substring = true).assertExists()
     }
+
+    @Test fun holdingTheMicrophoneRecordsAndLettingGoKeepsIt() {
+        val events = mutableListOf<String>()
+        compose.setContent {
+            ConversationScreen(conversation(scam = false), {}, voice = VoiceControls(VoiceState(), { events += "start" }, { events += "stop $it" }))
+        }
+        compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(1_000); up() }
+        compose.waitForIdle()
+        assertThat(events).containsExactly("start", "stop true").inOrder()
+    }
+
+    @Test fun anUnsentVoiceMessageCanBePlayedDeletedAndSent() {
+        val events = mutableListOf<String>()
+        val voice = VoiceControls(VoiceState(draft = VoiceNote(7, 21_000)), onDiscard = { events += "discard" }, onToggle = { events += "play $it" }, onSpeed = { events += "speed" })
+        compose.setContent {
+            Box(Modifier.requiredSize(360.dp, 260.dp)) { ConversationScreen(conversation(scam = false), {}, voice = voice, onSend = { events += "send" }) }
+        }
+        compose.onNodeWithTag("voice_size").assertIsDisplayed()
+        compose.onNodeWithTag("play_-1").performClick()
+        compose.onNodeWithTag("speed_-1").performClick()
+        compose.onNodeWithTag("voice_discard").performClick()
+        compose.onNodeWithTag("send").assertIsDisplayed().performClick()
+        assertThat(events).containsExactly("play -1", "speed", "discard", "send").inOrder()
+    }
+
+    @Test fun aReceivedVoiceMessageHasAPlayer() {
+        var played = 0L
+        val message = ConversationMessage(-9, "", 1_000, true, false, false, attachments = listOf(Attachment(4, "audio/amr", "a.amr")))
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}, voice = VoiceControls(VoiceState(), onToggle = { played = it })) }
+        compose.onNodeWithTag("play_4").performClick()
+        assertThat(played).isEqualTo(4L)
+    }
+
 }

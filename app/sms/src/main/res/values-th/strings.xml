@@ -454,4 +454,10 @@
     <string name="set_permissions">สิทธิ์</string>
     <string name="mms_camera">กล้อง</string>
     <string name="mms_gallery">แกลเลอรี</string>
+    <string name="set_voice_speed">ความเร็วข้อความเสียง</string>
+    <string name="voice_record">กดค้างเพื่ออัดข้อความเสียง</string>
+    <string name="voice_release">ปล่อยเพื่อหยุด</string>
+    <string name="voice_play">เล่น</string>
+    <string name="voice_pause">หยุดชั่วคราว</string>
+    <string name="voice_discard">ลบ</string>
 </resources>

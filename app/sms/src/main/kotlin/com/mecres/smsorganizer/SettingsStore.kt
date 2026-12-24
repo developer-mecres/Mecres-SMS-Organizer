@@ -22,6 +22,7 @@ class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
             .putString("density", value.density.name)
             .putString("filter", value.defaultFilter.name)
             .putInt("sim", (value.defaultSim as? DefaultSim.Fixed)?.subscriptionId ?: -1)
+            .putString("voice_speed", value.voiceSpeed.name)
             .putString("otp", value.otpAutoDelete.name)
             .putString("lock", value.lockScreenPreview.name)
             .putBoolean("app_lock", value.appLock)
@@ -41,6 +42,7 @@ class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
             density = read("density", d.density),
             defaultFilter = read("filter", d.defaultFilter),
             defaultSim = if (sim >= 0) DefaultSim.Fixed(sim) else DefaultSim.AskEveryTime,
+            voiceSpeed = read("voice_speed", d.voiceSpeed),
             otpAutoDelete = read("otp", d.otpAutoDelete),
             lockScreenPreview = read("lock", d.lockScreenPreview),
             appLock = prefs.getBoolean("app_lock", d.appLock),

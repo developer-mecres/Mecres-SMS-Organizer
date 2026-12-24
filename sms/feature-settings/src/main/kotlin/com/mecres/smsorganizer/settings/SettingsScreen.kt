@@ -26,7 +26,7 @@ import com.mecres.smsorganizer.model.ThemeMode
 
 /** Things a row can open (pickers, sub-screens, system settings). */
 enum class SettingsTarget {
-    THEME, DENSITY, LANGUAGE, DEFAULT_FILTER, DEFAULT_SIM, BLOCKED, OTP_AUTO_DELETE, LOCK_SCREEN, HOUSEHOLD, BACKUP,
+    THEME, DENSITY, LANGUAGE, DEFAULT_FILTER, DEFAULT_SIM, VOICE_SPEED, BLOCKED, OTP_AUTO_DELETE, LOCK_SCREEN, HOUSEHOLD, BACKUP,
     HELP_AND_SUPPORT, PRIVACY_POLICY, PERMISSION_BATTERY, PERMISSION_XIAOMI_AUTOSTART, PERMISSION_XIAOMI_SHORTCUTS,
 }
 
@@ -60,6 +60,7 @@ fun SettingsScreen(
         // A fixed SIM that is no longer in the phone falls back to asking (SimChooser), so the row says so too.
         val slot = (settings.defaultSim as? DefaultSim.Fixed)?.let { simSlots[it.subscriptionId] }
         if ("default_sim" !in hidden) rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
+        if ("voice_speed" !in hidden) rowText("voice_speed", "set_voice_speed", settings.voiceSpeed.label) { onOpen(SettingsTarget.VOICE_SPEED) }
         if ("blocked" !in hidden) row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
 
         section("set_otp")

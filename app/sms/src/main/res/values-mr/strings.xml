@@ -455,4 +455,10 @@
     <string name="set_permissions">परवानग्या</string>
     <string name="mms_camera">कॅमेरा</string>
     <string name="mms_gallery">गॅलरी</string>
+    <string name="set_voice_speed">व्हॉइस मेसेजचा वेग</string>
+    <string name="voice_record">व्हॉइस मेसेज रेकॉर्ड करण्यासाठी दाबून ठेवा</string>
+    <string name="voice_release">थांबवण्यासाठी सोडा</string>
+    <string name="voice_play">प्ले करा</string>
+    <string name="voice_pause">थांबवा</string>
+    <string name="voice_discard">हटवा</string>
 </resources>

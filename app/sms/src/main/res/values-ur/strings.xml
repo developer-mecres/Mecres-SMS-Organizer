@@ -455,4 +455,10 @@
     <string name="set_permissions">اجازتیں</string>
     <string name="mms_camera">کیمرا</string>
     <string name="mms_gallery">گیلری</string>
+    <string name="set_voice_speed">وائس میسج کی رفتار</string>
+    <string name="voice_record">وائس میسج ریکارڈ کرنے کے لیے دبائے رکھیں</string>
+    <string name="voice_release">روکنے کے لیے چھوڑ دیں</string>
+    <string name="voice_play">چلائیں</string>
+    <string name="voice_pause">موقوف کریں</string>
+    <string name="voice_discard">حذف کریں</string>
 </resources>

@@ -455,4 +455,10 @@
     <string name="set_permissions">Ruhusa</string>
     <string name="mms_camera">Kamera</string>
     <string name="mms_gallery">Matunzio</string>
+    <string name="set_voice_speed">Kasi ya ujumbe wa sauti</string>
+    <string name="voice_record">Shikilia ili urekodi ujumbe wa sauti</string>
+    <string name="voice_release">Achilia ili usimamishe</string>
+    <string name="voice_play">Cheza</string>
+    <string name="voice_pause">Sitisha</string>
+    <string name="voice_discard">Futa</string>
 </resources>

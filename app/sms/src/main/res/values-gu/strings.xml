@@ -455,4 +455,10 @@
     <string name="set_permissions">મંજૂરીઓ</string>
     <string name="mms_camera">કૅમેરા</string>
     <string name="mms_gallery">ગૅલેરી</string>
+    <string name="set_voice_speed">વૉઇસ મેસેજની ઝડપ</string>
+    <string name="voice_record">વૉઇસ મેસેજ રેકોર્ડ કરવા દબાવી રાખો</string>
+    <string name="voice_release">રોકવા માટે છોડો</string>
+    <string name="voice_play">ચલાવો</string>
+    <string name="voice_pause">થોભાવો</string>
+    <string name="voice_discard">કાઢી નાખો</string>
 </resources>
