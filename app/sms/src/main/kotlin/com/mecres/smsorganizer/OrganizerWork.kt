@@ -97,7 +97,7 @@ class IngestWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         reporting("OrganizerWork.3") {
             val entry = entry(applicationContext)
             entry.ingest().run()
-            (entry.database().open() as? DbState.Ready)?.let { OrganizerWork.notifyDue(applicationContext, it.db, includeTomorrow = false) }
+            (entry.database().open() as? DbState.Ready)?.let { OrganizerWork.notifyDue(applicationContext, it.db, includeTomorrow = false); BudgetAlerts.check(applicationContext, it.db) }
         }
         return Result.success() // the next new text or app start tries again
     }
@@ -108,7 +108,7 @@ class DailyReminderWorker(context: Context, params: WorkerParameters) : Coroutin
         reporting("OrganizerWork.4") {
             val entry = entry(applicationContext)
             entry.ingest().run()
-            (entry.database().open() as? DbState.Ready)?.let { OrganizerWork.notifyDue(applicationContext, it.db, includeTomorrow = true) }
+            (entry.database().open() as? DbState.Ready)?.let { OrganizerWork.notifyDue(applicationContext, it.db, includeTomorrow = true); BudgetAlerts.check(applicationContext, it.db) }
         }
         OrganizerWork.scheduleDaily(applicationContext, ExistingWorkPolicy.APPEND_OR_REPLACE)
         return Result.success()

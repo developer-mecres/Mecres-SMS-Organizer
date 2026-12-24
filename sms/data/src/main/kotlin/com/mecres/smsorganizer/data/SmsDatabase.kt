@@ -49,6 +49,9 @@ interface FinanceDao {
 
     @Query("SELECT * FROM budget ORDER BY id") fun budgets(): Flow<List<BudgetEntity>>
     @Upsert suspend fun upsertBudget(b: BudgetEntity)
+    /** An update, not an upsert: a limit removed meanwhile must stay removed. */
+    @Query("UPDATE budget SET alert80SentMonth = :alert80, alert100SentMonth = :alert100 WHERE id = :id")
+    suspend fun markBudget(id: Long, alert80: String?, alert100: String?)
     /** [categoryKey] is 0 for the overall budget. */
     @Query("DELETE FROM budget WHERE currency = :currency AND IFNULL(categoryId, 0) = :categoryKey")
     suspend fun deleteBudget(currency: String, categoryKey: Long)

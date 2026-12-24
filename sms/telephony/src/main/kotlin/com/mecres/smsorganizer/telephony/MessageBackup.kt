@@ -7,6 +7,9 @@ import com.mecres.smsorganizer.backup.Argon2idKdf
 import com.mecres.smsorganizer.backup.BackupArchive
 import com.mecres.smsorganizer.backup.RestoreKey
 import com.mecres.smsorganizer.data.AppDatabase
+import com.mecres.smsorganizer.data.BudgetEntity
+import com.mecres.smsorganizer.data.MerchantEntity
+import com.mecres.smsorganizer.data.SmsDatabase
 import com.mecres.smsorganizer.data.DbState
 import com.mecres.smsorganizer.data.ReminderEntity
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -60,7 +63,15 @@ class MessageBackup @Inject constructor(
                     .put("currency", r.currency).put("status", r.status).put("ref", r.sourceMessageRef).put("key", r.sourceKey),
             )
         }
-        val json = JSONObject().put("messages", messages).put("reminders", reminders).toString().toByteArray()
+        val budgets = JSONArray()
+        db.financeDao().budgets().first().forEach { b ->
+            budgets.put(JSONObject().put("scope", b.scope).put("category", b.categoryId).put("limit", b.monthlyLimitMinor).put("currency", b.currency))
+        }
+        val merchants = JSONArray()
+        db.financeDao().merchants().first().forEach { m ->
+            merchants.put(JSONObject().put("name", m.nameNorm).put("display", m.display).put("category", m.categoryId))
+        }
+        val json = JSONObject().put("messages", messages).put("reminders", reminders).put("budgets", budgets).put("merchants", merchants).toString().toByteArray()
         BackupArchive.write(json.inputStream(), output, passphrase, kdf)
         messages.length()
     } }
@@ -121,8 +132,34 @@ class MessageBackup @Inject constructor(
                 same.status == "OPEN" && entity.status != "OPEN" -> db.reminderDao().setStatus(same.id, entity.status)
             }
         }
+        restoreBudgets(db, root)
         added
     } }
+
+    /** Adds only what is missing: a limit or category chosen on this phone is newer than the file. */
+    private suspend fun restoreBudgets(db: SmsDatabase, root: JSONObject) {
+        // Files made before budgets existed have neither list.
+        val budgets = root.optJSONArray("budgets") ?: JSONArray()
+        val have = db.financeDao().budgets().first().mapTo(HashSet()) { it.currency to it.categoryId }
+        for (i in 0 until budgets.length()) {
+            val b = budgets.getJSONObject(i)
+            val category = if (b.has("category")) b.getLong("category") else null
+            val limit = b.getLong("limit")
+            val scope = b.getString("scope")
+            val valid = limit > 0 && (scope == "OVERALL" && category == null || scope == "CATEGORY" && category != null)
+            if (valid && have.add(b.getString("currency") to category)) {
+                db.financeDao().upsertBudget(BudgetEntity(scope = scope, categoryId = category, monthlyLimitMinor = limit, currency = b.getString("currency"), alert80SentMonth = null, alert100SentMonth = null))
+            }
+        }
+        val merchants = root.optJSONArray("merchants") ?: JSONArray()
+        val known = db.financeDao().merchants().first().mapTo(HashSet()) { it.nameNorm }
+        for (i in 0 until merchants.length()) {
+            val m = merchants.getJSONObject(i)
+            if (m.has("category") && known.add(m.getString("name"))) {
+                db.financeDao().putMerchant(MerchantEntity(nameNorm = m.getString("name"), display = m.getString("display"), categoryId = m.getLong("category")))
+            }
+        }
+    }
 
     private companion object {
         val KEPT_TYPES = "${Sms.TYPE} IN (${Sms.MESSAGE_TYPE_INBOX}, ${Sms.MESSAGE_TYPE_SENT}, ${Sms.MESSAGE_TYPE_FAILED})"

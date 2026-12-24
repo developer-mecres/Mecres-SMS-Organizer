@@ -11,6 +11,7 @@ import com.google.common.truth.Truth.assertThat
 import com.mecres.smsorganizer.backup.Argon2idKdf
 import com.mecres.smsorganizer.backup.BackupException
 import com.mecres.smsorganizer.data.AppDatabase
+import com.mecres.smsorganizer.data.BudgetEntity
 import com.mecres.smsorganizer.data.ReminderEntity
 import com.mecres.smsorganizer.data.SmsDatabase
 import java.io.ByteArrayOutputStream
@@ -49,7 +50,9 @@ class MessageBackupTest {
     @Test fun restoreBringsBackOnlyWhatIsMissingAndNeverQueuesASend() {
         add(1, "hello"); add(2, "reply", type = 2); add(3, "waiting to send", type = 6)
         runBlocking { db.reminderDao().insert(ReminderEntity(kind = "CUSTOM", title = "Fees", dueDay = 20000, amountMinor = null, currency = null, status = "DONE", sourceMessageRef = null, sourceKey = null)) }
+        runBlocking { db.financeDao().upsertBudget(BudgetEntity(scope = "OVERALL", categoryId = null, monthlyLimitMinor = 500, currency = "USD", alert80SentMonth = null, alert100SentMonth = null)) }
         val file = export()
+        runBlocking { db.financeDao().deleteBudget("USD", 0) }
         assertThat(String(file, Charsets.ISO_8859_1)).doesNotContain("hello")
         assertThat(restore(file)).isEqualTo(0)
         ctx.contentResolver.delete(Sms.CONTENT_URI, null, null)
@@ -58,6 +61,7 @@ class MessageBackupTest {
         assertThat(restore(file)).isEqualTo(0)
         assertThat(count()).isEqualTo(2)
         assertThat(runBlocking { db.reminderDao().all().first() }).hasSize(1)
+        assertThat(runBlocking { db.financeDao().budgets().first() }).hasSize(1)
     }
 
     @Test fun aWrongPassphraseOrDamagedFileWritesNothing() {

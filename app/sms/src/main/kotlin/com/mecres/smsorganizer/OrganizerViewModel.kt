@@ -121,6 +121,7 @@ class OrganizerViewModel @Inject constructor(
             }
         }
         if (amountMinor != null) Analytics.track(TelemetryEvent.BUDGET_SET)
+        BudgetAlerts.check(context, db)
     }
 
     /** Remembered for every payment to the same name; a payment that names nobody is changed alone. */
