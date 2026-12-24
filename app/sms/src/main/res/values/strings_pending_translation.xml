@@ -62,4 +62,14 @@
     <string name="db_retry">Try again</string>
     <string name="db_rebuild">Rebuild from messages</string>
     <string name="db_rebuild_confirm">Your own reminders and Paid marks will be lost.</string>
+    <string name="backup_file_body">Save your text messages, stars and reminders to one encrypted file, and bring them back later. Picture messages are not included yet. Keep a copy of the file off this phone.</string>
+    <string name="backup_pass">Passphrase</string>
+    <string name="backup_pass_again">Passphrase again (for a new backup)</string>
+    <string name="backup_pass_hint">At least 8 characters. If you forget it, nobody can open the backup.</string>
+    <string name="backup_working">Working…</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_restored">Messages restored: %1$d</string>
+    <string name="backup_wrong_pass">Wrong passphrase</string>
+    <string name="backup_damaged">This file is damaged or is not a backup</string>
+    <string name="backup_failed">That did not work. Nothing new was saved.</string>
 </resources>

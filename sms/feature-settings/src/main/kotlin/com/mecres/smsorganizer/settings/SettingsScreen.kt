@@ -80,7 +80,7 @@ fun SettingsScreen(
         if ("household" !in hidden) section("set_finance")
         if ("household" !in hidden) row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }
         if ("backup" !in hidden) section("set_backup")
-        if ("backup" !in hidden) row("backup", "set_drive_backup", if (settings.backup.enabled) null else "set_drive_backup_off") { onOpen(SettingsTarget.BACKUP) }
+        if ("backup" !in hidden) row("backup", "backup_title", null) { onOpen(SettingsTarget.BACKUP) }
 
         section("set_privacy")
         if ("share_usage" !in hidden) toggle("share_usage", "set_share_data", "set_share_data_sub", shareUsage, onShareUsage)

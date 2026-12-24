@@ -139,6 +139,9 @@ class MainActivity : AppCompatActivity() {
         onRoleResult(DefaultSmsRole.isHeld(this))
     }
     private val organizer: OrganizerViewModel by viewModels()
+    private val backup: BackupViewModel by viewModels()
+    private val createBackup = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { backup.save(it) }
+    private val openBackup = registerForActivityResult(ActivityResultContracts.OpenDocument()) { backup.restore(it) }
     private val requestedTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
@@ -250,8 +253,8 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val settings by inbox.settings.settings.collectAsStateWithLifecycle()
-        if (screen == "settings" || screen == "blocked" || screen == "search") {
-            val back = { screen = if (screen == "blocked") "settings" else "main" }
+        if (screen == "settings" || screen == "blocked" || screen == "search" || screen == "backup") {
+            val back = { screen = if (screen == "blocked" || screen == "backup") "settings" else "main" }
             BackHandler(onBack = back)
             Insets {
                 when (screen) {
@@ -259,6 +262,14 @@ class MainActivity : AppCompatActivity() {
                         val query by inbox.query.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
                         val results by inbox.results.collectAsStateWithLifecycle()
                         SearchScreen(query, results, onQuery = inbox::onQuery, onBack = back, onOpen = { inbox.open(it.threadId) })
+                    }
+                    "backup" -> {
+                        val status by backup.status.collectAsStateWithLifecycle()
+                        BackupScreen(
+                            status, backup.isDefault, back,
+                            onBackUp = { backup.prepare(it); createBackup.launch("sms-organizer-${java.time.LocalDate.now()}.mbk") },
+                            onRestore = { backup.prepare(it); openBackup.launch(arrayOf("*/*")) },
+                        )
                     }
                     "blocked" -> {
                         val blocked by inbox.blocked.collectAsStateWithLifecycle()
@@ -359,6 +370,7 @@ class MainActivity : AppCompatActivity() {
                 when (target) {
                     SettingsTarget.LANGUAGE -> openLanguageSettings()
                     SettingsTarget.BLOCKED -> onOpenScreen("blocked")
+                    SettingsTarget.BACKUP -> onOpenScreen("backup")
                     SettingsTarget.HELP_AND_SUPPORT -> onOpenScreen("help")
                     SettingsTarget.PERMISSION_BATTERY -> handle(if (Build.VERSION.SDK_INT >= 31) SystemRequest.BatteryAppDetails else SystemRequest.BatteryOptimizationList)
                     SettingsTarget.PERMISSION_XIAOMI_AUTOSTART -> handle(SystemRequest.XiaomiAutostart)
@@ -373,7 +385,7 @@ class MainActivity : AppCompatActivity() {
             },
             simSlots = sims.associate { it.subId to it.slot },
             hidden = buildSet {
-                addAll(listOf("app_lock", "finance_lock", "household", "backup", "privacy_policy"))
+                addAll(listOf("app_lock", "finance_lock", "household", "privacy_policy"))
                 if (Build.VERSION.SDK_INT < 33) add("language")
                 if (sims.size < 2) add("default_sim")
             },
