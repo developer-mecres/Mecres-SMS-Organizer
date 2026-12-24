@@ -58,11 +58,27 @@ class SmsDeliverReceiver : BroadcastReceiver() {
     private companion object { val scope = AppScope.create(Dispatchers.IO) { e -> Log.e("SmsDeliverReceiver", "ingest failed: ${e.javaClass.simpleName}") } }
 }
 
-/** MMS notification; download with SmsManager.downloadMultimediaMessage (sms/mms, not in this PR). */
+/** MMS notification: a WAP push that says where to download the message. */
 class WapPushReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        // TODO(M3): parse the WAP push PDU (ported AOSP classes) and start the MMS download.
+        if (intent.action != Telephony.Sms.Intents.WAP_PUSH_DELIVER_ACTION) return
+        val data = intent.getByteArrayExtra("data")?.takeIf { it.size <= 64 * 1024 } ?: return
+        val subId = intent.getIntExtra("android.telephony.extra.SUBSCRIPTION_INDEX", intent.getIntExtra("subscription", -1)).takeIf { it >= 0 }
+        val pending = goAsync()
+        scope.launch {
+            try {
+                withTimeout(9_000) { MmsTransport(context.applicationContext).onPush(data, subId) }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("WapPushReceiver", "push failed: ${e.javaClass.simpleName}")
+            } finally {
+                pending?.finish()
+            }
+        }
     }
+
+    private companion object { val scope = AppScope.create(Dispatchers.IO) { e -> Log.e("WapPushReceiver", "push failed: ${e.javaClass.simpleName}") } }
 }
 
 /** Quick reply to an incoming call ("Can't talk now"). Only the system can start it (manifest permission). */

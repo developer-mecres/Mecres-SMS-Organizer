@@ -41,15 +41,17 @@ class SmsNotifier @Inject constructor(
         if (!manager.areNotificationsEnabled()) return
         val threadId = repo.threadIdOf(providerId) ?: 0L
         // A message that could not be stored has no row id; its text keeps notifications apart.
-        val notificationId = if (providerId > 0) providerId.toInt() else (address + body).hashCode()
+        val notificationId = if (providerId != 0L) providerId.toInt() else (address + body).hashCode()
+        // A picture message may have no text, or not be downloaded yet.
+        val text = body.ifEmpty { context.getString(if (repo.isAwaitingDownload(providerId)) R.string.mms_not_downloaded else R.string.msg_photo) }
         if (threadId != 0L && threadId == visibleThreadId) return
         context.getSystemService(NotificationManager::class.java)
             .createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.new_message), NotificationManager.IMPORTANCE_HIGH))
         val sender = contacts.nameFor(address) ?: address
         val open = Intent(context, MainActivity::class.java).putExtra(EXTRA_THREAD, threadId)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        val builder = base().setContentTitle(sender).setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+        val builder = base().setContentTitle(sender).setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(PendingIntent.getActivity(context, threadId.toInt(), open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
             .setAutoCancel(true)
         // No settings screen yet, so this is the default (hide OTPs on the lock screen).

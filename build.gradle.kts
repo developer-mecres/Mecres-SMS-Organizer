@@ -2,7 +2,7 @@
 
 val jvmModulePaths = listOf(
     ":core:common", ":core:l10n", ":core:telemetry", ":core:config", ":core:net",
-    ":sms:model", ":sms:parse", ":sms:otp", ":sms:scam", ":sms:finance",
+    ":sms:model", ":sms:mms", ":sms:parse", ":sms:otp", ":sms:scam", ":sms:finance",
     ":sms:reminders", ":sms:household", ":sms:backup",
 )
 

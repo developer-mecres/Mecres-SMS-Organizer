@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer.messages
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,6 +11,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -23,10 +29,29 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.mecres.core.ui.str
 
-/** Text box and Send. The text scrolls inside the box; Send stays beside it. */
+/**
+ * Photo, text box and Send in one row. The text scrolls inside the box; Send stays beside it. A chosen photo takes
+ * the place of the photo button (tap it to remove), so it adds no height.
+ */
 @Composable
-fun Composer(text: String, onText: (String) -> Unit, enabled: Boolean, onSend: () -> Unit) {
+fun Composer(
+    text: String,
+    onText: (String) -> Unit,
+    enabled: Boolean,
+    onSend: () -> Unit,
+    photo: ImageBitmap? = null,
+    onAttach: () -> Unit = {},
+    onRemovePhoto: () -> Unit = {},
+) {
     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
+        if (photo == null) {
+            IconButton(onClick = onAttach, modifier = Modifier.size(48.dp).testTag("attach")) { Icon(Icons.Filled.Add, contentDescription = str("mms_attach")) }
+        } else {
+            Image(
+                photo, contentDescription = str("mms_remove_photo"), contentScale = ContentScale.Crop,
+                modifier = Modifier.size(48.dp).clickable(role = Role.Button, onClick = onRemovePhoto).testTag("remove_photo"),
+            )
+        }
         OutlinedTextField(
             text, onText, Modifier.weight(1f).heightIn(max = 140.dp).testTag("compose_text"),
             placeholder = { Text(str("msg_text_hint")) }, maxLines = 4,

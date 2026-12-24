@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -16,6 +17,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.Dispatchers
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,6 +39,8 @@ class ComposeActivity : AppCompatActivity() {
     private val model: ComposeViewModel by viewModels()
     private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { model.onResume() }
 
+    private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { model.onPhoto(it) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -47,13 +52,20 @@ class ComposeActivity : AppCompatActivity() {
                 MecresTheme {
                     Surface(color = MaterialTheme.colorScheme.background) {
                         val state by model.state.collectAsStateWithLifecycle()
+                        val to by model.to.collectAsState(Dispatchers.Main.immediate)
+                        val body by model.body.collectAsState(Dispatchers.Main.immediate)
                         val sims by model.sims.pending.collectAsStateWithLifecycle()
                         val sent by model.sentThread.collectAsStateWithLifecycle()
                         LaunchedEffect(sent) { sent?.let(::openThread) }
+                        val photo by model.photo.preview.collectAsStateWithLifecycle(null)
+                        val photoFailed by model.photoFailed.collectAsStateWithLifecycle()
                         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                             ComposeScreen(
-                                state, onBack = ::finish, onTo = model::onTo, onPick = model::onPick, onBody = model::onBody, onSend = model::send,
+                                state.copy(to = to, body = body), onBack = ::finish, onTo = model::onTo, onPick = model::onPick, onBody = model::onBody, onSend = model::send,
                                 onMakeDefault = { DefaultSmsRole.requestIntent(this@ComposeActivity)?.let(roleLauncher::launch) },
+                                photo = photo, onRemovePhoto = model::removePhoto,
+                                onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                                notice = if (photoFailed) strings.get("mms_too_large") else null,
                             )
                         }
                         sims?.let { list ->

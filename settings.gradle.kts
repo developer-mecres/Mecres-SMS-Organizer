@@ -37,6 +37,7 @@ val jvmModules = listOf(
     ":core:config",
     ":core:net",
     ":sms:model",
+    ":sms:mms",
     ":sms:parse",
     ":sms:otp",
     ":sms:scam",

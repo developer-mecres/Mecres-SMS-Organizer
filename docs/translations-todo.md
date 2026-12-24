@@ -8,3 +8,7 @@ the battery and Xiaomi rows. Copied unchanged into `app/sms/src/main/res/` (`val
 - `locales_config.xml` is generated from `core/l10n/AppLanguages` and checked by `AppLanguagesTest`.
 - New strings go back to the translator (source and rebuild scripts are with the translation files), never machine-translated.
 - Native-speaker review is advised before launch (see the translation README for the screens to check).
+
+## Sending and picture messages (English only, strings_pending_translation.xml)
+
+`msg_sending`, `msg_sent`, `msg_delivered`, `msg_not_sent`, `mms_attach`, `mms_remove_photo`, `mms_show_photo`, `mms_photo_failed`, `mms_saved`, `mms_save_failed`, `mms_tap_download`, `mms_downloading`, `mms_download_failed`, `mms_expired`, `mms_not_downloaded`, `mms_too_large`, `mms_group_to`

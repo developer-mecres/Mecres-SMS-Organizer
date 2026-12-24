@@ -31,3 +31,9 @@ This file records choices made while building, and the results of **CHECK AT BUI
 ## CHECK AT BUILD results
 
 None measured yet (no Android SDK on the machine that wrote this PR). Record each result here with the date.
+
+## Picture messages (2026-12-24)
+
+- Our own small message codec (`:sms:mms`); tests check it against Android's built-in parser. No third-party library.
+- Photos from people who are not contacts and were never written to are shown only after a tap.
+- No automatic download while roaming. A send that may have reached the server is never retried by itself.

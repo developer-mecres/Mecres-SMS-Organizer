@@ -1,6 +1,15 @@
 package com.mecres.smsorganizer
 
 import android.content.Context
+import android.net.Uri
+import android.widget.Toast
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import com.mecres.smsorganizer.model.Attachment
+import com.mecres.smsorganizer.telephony.MmsImages
+import com.mecres.smsorganizer.telephony.MmsTransport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -33,7 +42,8 @@ class InboxViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val repo: InboxRepository,
     private val notifier: SmsNotifier,
-    private val sender: SmsSender,
+    private val sms: SmsSender,
+    private val mms: MmsTransport,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
     private val refresh = MutableStateFlow(0) // bumped on resume, so a newly granted SMS role is picked up
@@ -61,36 +71,86 @@ class InboxViewModel @Inject constructor(
     val reply: StateFlow<String> = saved.getStateFlow("reply", "")
     fun onReply(text: String) { saved["reply"] = text }
 
-    fun canReply(c: Conversation) = Recipients.sendable(c.address, homeCountry(context)) != null
+    private val sender = MessageSender(context, sms, mms)
+    val photo = PhotoDraft(context, saved)
+    private val failed = MutableStateFlow(false)
+    val photoFailed: StateFlow<Boolean> = failed
+    fun onPhoto(uri: Uri?) { failed.value = false; if (uri != null) viewModelScope.launch { photo.choose(uri) } }
+    fun removePhoto() { failed.value = false; photo.clear() }
+
+    fun canReply(c: Conversation): Boolean {
+        val home = homeCountry(context)
+        val people = recipientsOf(c.address)
+        return people.isNotEmpty() && people.all { Recipients.sendable(it, home) != null }
+    }
 
     fun send(c: Conversation) {
         sims.run { subId ->
             val text = reply.value
-            if (text.isBlank()) return@run // a second tap: the first already took the text
+            val file = photo.file
+            if (text.isBlank() && file == null) return@run // a second tap: the first already took them
             saved["reply"] = ""
-            viewModelScope.launch { if (sender.send(c.address, text, subId) == null) saved["reply"] = text }
+            photo.clear(delete = false)
+            viewModelScope.launch {
+                if (sender.send(recipientsOf(c.address), text, file, subId, c.threadId) == null) {
+                    saved["reply"] = text
+                    if (file != null) { photo.restore(file); failed.value = true }
+                }
+            }
         }
     }
 
+    /** A failed text or (negative id) picture message. */
     fun retry(id: Long) {
-        sims.run { subId -> viewModelScope.launch { sender.retry(id, subId) } }
+        sims.run { subId -> viewModelScope.launch { if (id < 0) mms.retry(-id, subId) else sms.retry(id, subId) } }
+    }
+
+    fun download(id: Long) { viewModelScope.launch { mms.download(-id, null) } }
+
+    suspend fun loadImage(attachment: Attachment, maxSide: Int): ImageBitmap? =
+        withContext(Dispatchers.IO) { MmsImages.decodePart(context, attachment.partId, maxSide)?.asImageBitmap() }
+
+    /** The part the user is choosing a place for. */
+    fun onSaveRequested(attachment: Attachment) { saved["save"] = attachment.partId }
+
+    fun saveTo(target: Uri?) {
+        val partId = saved.get<Long>("save") ?: return
+        if (target == null) return
+        viewModelScope.launch {
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    val source = context.contentResolver.openInputStream(Uri.parse("content://mms/part/$partId")) ?: error("unreadable")
+                    source.use { i -> context.contentResolver.openOutputStream(target)!!.use { o -> i.copyTo(o) } }
+                }.isSuccess
+            }
+            val strings = ResourceStrings(context)
+            Toast.makeText(context, strings.get(if (ok) "mms_saved" else "mms_save_failed"), Toast.LENGTH_SHORT).show()
+        }
     }
 
     fun onFilter(f: MessageFilter) { saved["filter"] = f.name }
     fun open(threadId: Long) {
-        if (saved.get<Long?>("thread") != threadId) saved["reply"] = ""
+        if (saved.get<Long?>("thread") != threadId) {
+            saved["reply"] = ""
+            removePhoto()
+        }
         saved["thread"] = threadId
     }
     fun close() { saved["thread"] = null }
     fun onResume() {
         refresh.value++
-        viewModelScope.launch { sender.failStale() }
+        viewModelScope.launch {
+            sms.failStale()
+            mms.failStale()
+        }
     }
 
     /** Called while the conversation is on screen: mark it read and drop its notifications. */
     fun onConversationShown(c: Conversation) {
         notifier.cancelThread(c.threadId)
-        val newestUnread = c.messages.filter { it.unread }.maxOfOrNull { it.id } ?: return
-        viewModelScope.launch { repo.markRead(c.threadId, newestUnread) }
+        // Texts and picture messages (negative ids) are numbered separately.
+        val unread = c.messages.filter { it.unread }.map { it.id }
+        val newest = listOfNotNull(unread.filter { it > 0 }.maxOrNull(), unread.filter { it < 0 }.minOrNull())
+        if (newest.isNotEmpty()) viewModelScope.launch { newest.forEach { repo.markRead(c.threadId, it) } }
     }
 }

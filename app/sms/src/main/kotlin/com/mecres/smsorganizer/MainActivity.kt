@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -46,6 +47,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -124,6 +126,9 @@ class MainActivity : AppCompatActivity() {
     }
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
+    private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { inbox.onPhoto(it) }
+    private val saveFile = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { inbox.saveTo(it) }
+
     override fun onResume() {
         super.onResume()
         onboarding.onResume() // rows done in system settings turn Done on return
@@ -195,13 +200,20 @@ class MainActivity : AppCompatActivity() {
             }
             LaunchedEffect(shown) { shown?.let(inbox::onConversationShown) }
             BackHandler(onBack = inbox::close)
-            val reply by inbox.reply.collectAsStateWithLifecycle()
+            val reply by inbox.reply.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
             val sims by inbox.sims.pending.collectAsStateWithLifecycle()
+            val photo by inbox.photo.preview.collectAsStateWithLifecycle(null)
+            val photoFailed by inbox.photoFailed.collectAsStateWithLifecycle()
+            val tooLarge = str("mms_too_large")
             Insets {
                 ConversationScreen(
                     shown, onBack = inbox::close, reply = reply, onReply = inbox::onReply,
                     canReply = shown != null && inbox.canReply(shown),
                     onSend = { shown?.let(inbox::send) }, onRetry = inbox::retry,
+                    photo = photo, onRemovePhoto = inbox::removePhoto, notice = tooLarge.takeIf { photoFailed },
+                    onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                    loadImage = inbox::loadImage, onDownload = inbox::download,
+                    onSave = { inbox.onSaveRequested(it); saveFile.launch(it.name) },
                 )
             }
             sims?.let { list ->

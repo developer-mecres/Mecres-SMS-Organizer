@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
@@ -33,6 +34,8 @@ data class ComposeUiState(
     val suggestions: List<ContactNumber> = emptyList(),
     val toIsValid: Boolean = false,
     val isDefaultSmsApp: Boolean = true,
+    /** How many people the message goes to. */
+    val recipients: Int = 0,
 )
 
 @Composable
@@ -44,6 +47,10 @@ fun ComposeScreen(
     onBody: (String) -> Unit,
     onSend: () -> Unit,
     onMakeDefault: () -> Unit,
+    photo: ImageBitmap? = null,
+    onAttach: () -> Unit = {},
+    onRemovePhoto: () -> Unit = {},
+    notice: String? = null,
 ) {
     val colors = LocalMecresColors.current
     Column(Modifier.fillMaxSize()) {
@@ -62,7 +69,7 @@ fun ComposeScreen(
                 state.to, onTo, Modifier.fillMaxWidth().padding(horizontal = 8.dp).testTag("compose_to"), label = { Text(str("compose_to_label")) },
                 placeholder = { Text(str("compose_to")) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
             )
-            if (state.to.any { it == ',' || it == ';' }) Text(str("compose_one_number"), Modifier.padding(horizontal = 16.dp), color = colors.dangerInk)
+            if (state.recipients > 1) Text(str("mms_group_to", state.recipients), Modifier.padding(horizontal = 16.dp).testTag("group_to"))
             LazyColumn(Modifier.weight(1f)) {
                 items(state.suggestions) { c ->
                     ListItem(
@@ -72,6 +79,10 @@ fun ComposeScreen(
                 }
             }
         }
-        Composer(state.body, onBody, enabled = state.isDefaultSmsApp && state.toIsValid && state.body.isNotBlank(), onSend = onSend)
+        if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
+        Composer(
+            state.body, onBody, enabled = state.isDefaultSmsApp && state.toIsValid && (state.body.isNotBlank() || photo != null), onSend = onSend,
+            photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto,
+        )
     }
 }

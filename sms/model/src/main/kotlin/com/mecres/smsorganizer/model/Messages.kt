@@ -53,11 +53,26 @@ enum class MessageFilter(val analyticsName: String) {
     }
 }
 
-data class ConversationMessage(val id: Long, val body: String, val dateMillis: Long, val incoming: Boolean, val unread: Boolean, val isScam: Boolean, val sendState: SendState? = null)
+/** [id] is the SMS row id, or minus the MMS row id (the two tables number their rows separately). */
+data class ConversationMessage(
+    val id: Long, val body: String, val dateMillis: Long, val incoming: Boolean, val unread: Boolean, val isScam: Boolean, val sendState: SendState? = null,
+    /** Who wrote it, in group conversations only. */
+    val sender: String? = null,
+    val attachments: List<Attachment> = emptyList(),
+    val download: DownloadState? = null,
+    /** From a stranger we never wrote to: photos are decoded only after a tap. */
+    val hidePhotos: Boolean = false,
+)
+
+data class Attachment(val partId: Long, val mime: String, val name: String) {
+    val isImage: Boolean get() = mime in setOf("image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp")
+}
+
+enum class DownloadState { WAITING, DOWNLOADING, FAILED, EXPIRED }
 
 enum class SendState { SENDING, SENT, DELIVERED, FAILED }
 
 data class ContactNumber(val name: String, val number: String)
 
-/** One thread, newest message first. */
+/** One thread, newest message first. [address] lists every member of a group, comma separated. */
 data class Conversation(val threadId: Long, val address: String, val title: String, val messages: List<ConversationMessage>)

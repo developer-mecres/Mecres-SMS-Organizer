@@ -64,3 +64,10 @@ What the automated tests cannot prove. Run on Pixel, Samsung, Xiaomi/Redmi or Po
 - [ ] Drive backup: start a large backup, turn Wi-Fi off half-way, kill the app, turn Wi-Fi on: the backup finishes without starting from zero (check upload size in Drive's storage), and restoring it works.
 - [ ] Gemma pack: start the download on Wi-Fi, turn Wi-Fi off half-way, back on later: it continues; sorting works the whole time.
 - [ ] Crash the app (debug build) in airplane mode, reconnect: the crash appears in Sentry with no message text or numbers. Switch sharing off before reconnecting: it never appears.
+
+## Picture and group messages (needs a real SIM; the emulator has no carrier server)
+
+- Receive a photo, and a group message from an iPhone and from Google Messages; replies stay in one conversation.
+- Send a photo, and a group message; check the other phones receive them.
+- Turn mobile data off, send, then tap "Not sent" to retry.
+- Dual SIM and roaming: the right SIM is used; no automatic download while roaming.

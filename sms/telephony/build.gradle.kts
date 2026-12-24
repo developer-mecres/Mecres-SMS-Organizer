@@ -5,6 +5,7 @@ plugins {
 android { namespace = "com.mecres.smsorganizer.telephony" }
 dependencies {
     api(project(":sms:model"))
+    implementation(project(":sms:mms"))
     implementation(project(":core:common"))
     implementation(project(":sms:parse"))
     implementation(project(":sms:otp"))

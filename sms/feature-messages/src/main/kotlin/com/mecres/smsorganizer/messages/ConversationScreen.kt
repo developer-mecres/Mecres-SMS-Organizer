@@ -25,6 +25,23 @@ import androidx.compose.ui.unit.dp
 import com.mecres.core.designsystem.LocalMecresColors
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.Conversation
+import com.mecres.smsorganizer.model.Attachment
+import com.mecres.smsorganizer.model.DownloadState
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.mecres.smsorganizer.model.SendState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
@@ -45,9 +62,18 @@ fun ConversationScreen(
     canReply: Boolean = true,
     onSend: () -> Unit = {},
     onRetry: (Long) -> Unit = {},
+    photo: ImageBitmap? = null,
+    onAttach: () -> Unit = {},
+    onRemovePhoto: () -> Unit = {},
+    /** Decodes a received or sent picture part, scaled to about this many pixels. */
+    loadImage: suspend (Attachment, Int) -> ImageBitmap? = { _, _ -> null },
+    onSave: (Attachment) -> Unit = {},
+    onDownload: (Long) -> Unit = {},
+    notice: String? = null,
 ) {
     val colors = LocalMecresColors.current
     val list = rememberLazyListState()
+    var viewing by remember { mutableStateOf<Attachment?>(null) }
     // A keyed reverse list keeps the old position, which would hide a message just sent.
     val newest = state?.messages?.firstOrNull()
     LaunchedEffect(newest?.id) { if (newest != null && !newest.incoming) list.scrollToItem(0) }
@@ -69,7 +95,23 @@ fun ConversationScreen(
                                 .background(if (m.incoming) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(16.dp))
                                 .padding(12.dp).testTag("bubble_${m.id}"),
                         ) {
-                            Text(m.body)
+                            m.sender?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
+                            when (m.download) {
+                                null -> Unit
+                                DownloadState.DOWNLOADING -> Text(str("mms_downloading"))
+                                DownloadState.EXPIRED -> Text(str("mms_expired"))
+                                DownloadState.WAITING, DownloadState.FAILED -> TextButton(onClick = { onDownload(m.id) }, modifier = Modifier.testTag("download_${m.id}")) {
+                                    Text(str(if (m.download == DownloadState.FAILED) "mms_download_failed" else "mms_tap_download"))
+                                }
+                            }
+                            for (attachment in m.attachments) {
+                                if (attachment.isImage) {
+                                    Photo(attachment, m.hidePhotos, loadImage) { viewing = attachment }
+                                } else {
+                                    TextButton(onClick = { onSave(attachment) }) { Text("${str("common_save")}: ${attachment.name}") }
+                                }
+                            }
+                            if (m.body.isNotEmpty()) Text(m.body)
                             Text(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(m.dateMillis)), style = MaterialTheme.typography.labelSmall)
                             when (m.sendState) {
                                 SendState.SENDING -> Text(str("msg_sending"), style = MaterialTheme.typography.labelSmall)
@@ -84,7 +126,45 @@ fun ConversationScreen(
             }
         }
         }
-        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank(), onSend = onSend)
+        if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
+        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto)
         else if (state != null) Text(str("msg_cant_reply"), Modifier.fillMaxWidth().padding(16.dp).testTag("cant_reply"))
+    }
+    viewing?.let { PhotoViewer(it, loadImage, onSave = { onSave(it) }, onClose = { viewing = null }) }
+}
+
+/** A picture in a bubble. From a stranger it is not even decoded until tapped. */
+@Composable
+private fun Photo(attachment: Attachment, hidden: Boolean, load: suspend (Attachment, Int) -> ImageBitmap?, onOpen: () -> Unit) {
+    var shown by rememberSaveable(attachment.partId) { mutableStateOf(!hidden) }
+    if (!shown) {
+        TextButton(onClick = { shown = true }, modifier = Modifier.testTag("show_photo_${attachment.partId}")) { Text(str("mms_show_photo")) }
+        return
+    }
+    val image by produceState<Result<ImageBitmap?>?>(null, attachment.partId) { value = Result.success(load(attachment, 720)) }
+    val bitmap = image?.getOrNull()
+    if (bitmap != null) {
+        Image(bitmap, contentDescription = str("msg_photo"), modifier = Modifier.heightIn(max = 240.dp).clickable(role = Role.Button, onClick = onOpen).testTag("photo_${attachment.partId}"))
+    } else if (image != null) {
+        Text(str("mms_photo_failed"))
+    }
+}
+
+/** Full screen. Save and Close stay pinned below the picture. */
+@Composable
+private fun PhotoViewer(attachment: Attachment, load: suspend (Attachment, Int) -> ImageBitmap?, onSave: () -> Unit, onClose: () -> Unit) {
+    val image by produceState<ImageBitmap?>(null, attachment.partId) { value = load(attachment, 2048) }
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.safeDrawingPadding()) {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    image?.let { Image(it, contentDescription = str("msg_photo"), modifier = Modifier.fillMaxSize()) }
+                }
+                Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.End) {
+                    TextButton(onClick = onSave, modifier = Modifier.testTag("viewer_save")) { Text(str("common_save")) }
+                    TextButton(onClick = onClose, modifier = Modifier.testTag("viewer_close")) { Text(str("common_close")) }
+                }
+            }
+        }
     }
 }

@@ -2,6 +2,8 @@ package com.mecres.smsorganizer
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import com.mecres.smsorganizer.telephony.MmsTransport
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -32,19 +34,29 @@ import kotlinx.coroutines.launch
 class ComposeViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val contacts: ContactNames,
-    private val sender: SmsSender,
+    sms: SmsSender,
+    mms: MmsTransport,
     private val repo: InboxRepository,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
-    private val to = saved.getStateFlow("to", "")
-    private val body = saved.getStateFlow("body", "")
+    /** Read directly by the text fields: a value that arrives late loses typed characters. */
+    val to = saved.getStateFlow("to", "")
+    val body = saved.getStateFlow("body", "")
     private val refresh = MutableStateFlow(0)
     val sims = SimGate(context)
+    private val sender = MessageSender(context, sms, mms)
+    val photo = PhotoDraft(context, saved)
+    private val failed = MutableStateFlow(false)
+    /** The photo could not be sent (too large or not a picture). */
+    val photoFailed: StateFlow<Boolean> = failed
+    fun onPhoto(uri: Uri?) { failed.value = false; if (uri != null) viewModelScope.launch { photo.choose(uri) } }
+    fun removePhoto() { failed.value = false; photo.clear() }
     /** Set to the thread to open once the message is stored; 0 when it is unknown. */
     val sentThread: StateFlow<Long?> = saved.getStateFlow<Long?>("sent", null)
 
     val state: StateFlow<ComposeUiState> = combine(to, body, to.mapLatest { contacts.suggest(it) }.flowOn(Dispatchers.IO), refresh) { t, b, found, _ ->
-        ComposeUiState(t, b, found.filter { it.number != t }, Recipients.sendable(t, homeCountry(context)) != null, DefaultSmsRole.isHeld(context))
+        val people = recipientsOf(t)
+        ComposeUiState(t, b, found.filter { it.number != t }, allSendable(people), DefaultSmsRole.isHeld(context), people.size)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ComposeUiState())
 
     fun prefill(intent: Intent) {
@@ -60,16 +72,28 @@ class ComposeViewModel @Inject constructor(
     fun onBody(value: String) { saved["body"] = value }
     fun onResume() { refresh.value++ }
 
+    private fun allSendable(people: List<String>): Boolean {
+        val home = homeCountry(context)
+        return people.isNotEmpty() && people.all { Recipients.sendable(it, home) != null }
+    }
+
     fun send() {
-        val address = to.value
-        if (Recipients.sendable(address, homeCountry(context)) == null || body.value.isBlank()) return
+        val people = recipientsOf(to.value)
+        if (!allSendable(people) || (body.value.isBlank() && photo.file == null)) return
         sims.run { subId ->
             val text = body.value
-            if (text.isBlank()) return@run // a second tap: the first already took the text
+            val file = photo.file
+            if (text.isBlank() && file == null) return@run // a second tap: the first already took them
             saved["body"] = ""
+            photo.clear(delete = false)
             viewModelScope.launch {
-                val id = sender.send(address, text, subId)
-                if (id == null) saved["body"] = text else saved["sent"] = repo.threadIdOf(id) ?: 0L
+                val id = sender.send(people, text, file, subId)
+                if (id == null) {
+                    saved["body"] = text
+                    if (file != null) { photo.restore(file); failed.value = true }
+                } else {
+                    saved["sent"] = repo.threadIdOf(id) ?: 0L
+                }
             }
         }
     }

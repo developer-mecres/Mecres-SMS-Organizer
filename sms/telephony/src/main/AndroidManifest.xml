@@ -6,6 +6,12 @@
             <intent-filter><action android:name="android.provider.Telephony.SMS_DELIVER" /></intent-filter>
         </receiver>
         <receiver android:name="com.mecres.smsorganizer.telephony.SmsResultReceiver" android:exported="false" />
+        <receiver android:name="com.mecres.smsorganizer.telephony.MmsResultReceiver" android:exported="false" />
+        <!-- Lets the system MMS service read and write one message file at a time; nothing else is exposed. -->
+        <provider android:name="com.mecres.smsorganizer.telephony.MmsFileProvider" android:authorities="${applicationId}.mms"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/mms_paths" />
+        </provider>
         <receiver android:name="com.mecres.smsorganizer.telephony.WapPushReceiver" android:exported="true"
             android:permission="android.permission.BROADCAST_WAP_PUSH">
             <intent-filter>

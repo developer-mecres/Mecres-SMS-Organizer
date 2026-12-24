@@ -37,5 +37,17 @@
     <string name="msg_sent">Sent</string>
     <string name="msg_delivered">Delivered</string>
     <string name="msg_not_sent">Not sent. Tap to retry.</string>
-    <string name="compose_one_number">Enter one phone number.</string>
+    <string name="mms_attach">Add photo</string>
+    <string name="mms_remove_photo">Remove photo</string>
+    <string name="mms_show_photo">Tap to show photo</string>
+    <string name="mms_photo_failed">Can\'t show this photo</string>
+    <string name="mms_saved">Saved</string>
+    <string name="mms_save_failed">Couldn\'t save it</string>
+    <string name="mms_tap_download">Picture message. Tap to download.</string>
+    <string name="mms_downloading">Downloading</string>
+    <string name="mms_download_failed">Not downloaded. Tap to retry.</string>
+    <string name="mms_expired">This message is no longer available.</string>
+    <string name="mms_not_downloaded">Message not downloaded</string>
+    <string name="mms_too_large">This photo could not be sent.</string>
+    <string name="mms_group_to">Group message to %1$d people</string>
 </resources>
