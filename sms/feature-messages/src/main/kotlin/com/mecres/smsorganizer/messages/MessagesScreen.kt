@@ -15,7 +15,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -116,7 +117,7 @@ fun MessagesScreen(
                 newest
             }
             LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 88.dp)) {
-                items(visible, key = { "${it.id.kind}:${it.id.providerId}" }) { m ->
+                itemsIndexed(visible, key = { _, it -> "${it.id.kind}:${it.id.providerId}" }) { index, m ->
                     ListItem(
                         headlineContent = {
                             Text(state.senderNames[m.address] ?: m.address, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (m.unread) FontWeight.Bold else null)
@@ -128,6 +129,7 @@ fun MessagesScreen(
                             }
                         },
                         trailingContent = if (m.unread) ({ Box(Modifier.size(8.dp).background(LocalMecresColors.current.unreadDot, CircleShape).testTag("row_dot_${m.id.providerId}")) }) else null,
+                        colors = ListItemDefaults.colors(containerColor = if (index % 2 == 1) LocalMecresColors.current.rowAlt else MaterialTheme.colorScheme.background),
                         modifier = Modifier.clickable(role = Role.Button) { onOpen(m) }.testTag("message_${m.id.providerId}"),
                     )
                 }

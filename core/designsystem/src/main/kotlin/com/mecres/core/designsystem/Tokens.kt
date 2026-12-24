@@ -13,6 +13,8 @@ data class MecresColorTokens(
     val nav: Color, val navPill: Color, val danger: Color, val dangerBg: Color, val dangerInk: Color, val warn: Color,
     val ok: Color, val fab: Color, val fabInk: Color, val tint: Color, val bar: Color, val track: Color, val menu: Color,
     val bubbleIn: Color, val bubbleOut: Color, val bubbleOutInk: Color, val band1: Color, val band2: Color, val unreadDot: Color,
+    /** Background of every other row in the Messages list. */
+    val rowAlt: Color,
 )
 
 object MecresColors {
@@ -25,6 +27,7 @@ object MecresColors {
         ok = Color(0xFF7FD99A), fab = Color(0xFF7C5CE0), fabInk = Color(0xFFFFFFFF), tint = Color(0xFF2A2238), bar = Color(0xFF4D3E73),
         track = Color(0xFF2E2640), menu = Color(0xFF2A2238), bubbleIn = Color(0xFF2A2238), bubbleOut = Color(0xFF5B3FA8),
         bubbleOutInk = Color(0xFFFFFFFF), band1 = Color(0xFF231A33), band2 = Color(0xFF17111F), unreadDot = Color(0xFFF28B82),
+        rowAlt = Color(0xFF2A2140),
     )
 
     /** Lavender Day. */
@@ -36,6 +39,7 @@ object MecresColors {
         ok = Color(0xFF1E6B3A), fab = Color(0xFF5B2DB8), fabInk = Color(0xFFFFFFFF), tint = Color(0xFFEFE7FF), bar = Color(0xFFC9B3FF),
         track = Color(0xFFECE6F5), menu = Color(0xFFFFFFFF), bubbleIn = Color(0xFFEFE7FF), bubbleOut = Color(0xFF5B2DB8),
         bubbleOutInk = Color(0xFFFFFFFF), band1 = Color(0xFFEFE7FF), band2 = Color(0xFFFFFFFF), unreadDot = Color(0xFFC5221F),
+        rowAlt = Color(0xFFF3EDFC),
     )
 }
 
