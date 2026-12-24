@@ -53,4 +53,21 @@ class LockControllerTest {
         c.onStop(false); time += 600_000; c.onStart()
         assertThat(c.appLocked.value).isFalse()
     }
+
+    @Test fun movingBetweenOurOwnScreensIsNotLeaving() {
+        settings = settings.copy(appLock = true)
+        val c = controller()
+        c.onStart()
+        c.pass(LockAction.OpenApp)
+        c.onStart() // New message opens over the inbox
+        c.onStop(false)
+        time += 120_000
+        c.onStart()
+        assertThat(c.appLocked.value).isFalse()
+        c.onStop(false)
+        c.onStop(false) // now really gone
+        time += 120_000
+        c.onStart()
+        assertThat(c.appLocked.value).isTrue()
+    }
 }

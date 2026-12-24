@@ -54,17 +54,21 @@ class LockController(
     val appLocked: StateFlow<Boolean> = app
     val financeOpen: StateFlow<Boolean> = finance
     private var leftAt: Long? = null
+    /** Activities on screen. One starts before the previous one stops, so only the last stop means we left. */
+    private var started = 0
 
     /** The action waiting for the unlock prompt's answer. */
     @Volatile var pending: LockAction? = null
 
     @Synchronized fun onStart() {
+        started++
         if (policy.shouldLock(settings().appLock, coldStart = false, leftAt, now())) app.value = true
         leftAt = null
     }
 
     @Synchronized fun onStop(changingConfigurations: Boolean) {
-        if (changingConfigurations) return
+        started = (started - 1).coerceAtLeast(0)
+        if (changingConfigurations || started > 0) return
         // A second stop while locked or away must not restart the clock.
         if (leftAt == null) leftAt = now()
         finance.value = false

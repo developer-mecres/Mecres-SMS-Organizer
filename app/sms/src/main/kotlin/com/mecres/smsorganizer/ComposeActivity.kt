@@ -2,6 +2,9 @@ package com.mecres.smsorganizer
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.WindowManager
+import androidx.compose.runtime.SideEffect
+import javax.inject.Inject
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
@@ -38,9 +41,20 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class ComposeActivity : AppCompatActivity() {
     private val model: ComposeViewModel by viewModels()
+    @Inject lateinit var lock: LockController
     private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { model.onResume() }
 
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { model.onPhoto(it) }
+
+    override fun onStart() {
+        super.onStart()
+        lock.onStart()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        lock.onStop(isChangingConfigurations)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,13 +62,26 @@ class ComposeActivity : AppCompatActivity() {
         window.decorView.filterTouchesWhenObscured = true // no taps through another app's overlay
         model.prefill(intent)
         val strings = ResourceStrings(this)
+        val unlocker = Unlocker(this, lock)
         setContent {
             CompositionLocalProvider(LocalStrings provides strings) {
                 val look by model.settings.settings.collectAsStateWithLifecycle()
                 val dark = isDark(look.theme)
                 SystemBarIcons(window, dark)
+                // Same as the main screen: with a lock on, stay out of screenshots and the recent apps list.
+                SideEffect {
+                    if (look.appLock || look.financeLock) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                }
                 MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
+                        val locked by lock.appLocked.collectAsStateWithLifecycle()
+                        if (locked) {
+                            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                                LockScreen(strings.get("lock_title")) { unlocker.authenticate(LockAction.OpenApp) }
+                            }
+                            return@Surface
+                        }
                         val state by model.state.collectAsStateWithLifecycle()
                         val to by model.to.collectAsState(Dispatchers.Main.immediate)
                         val body by model.body.collectAsState(Dispatchers.Main.immediate)

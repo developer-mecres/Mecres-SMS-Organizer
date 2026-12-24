@@ -2,13 +2,9 @@ package com.mecres.smsorganizer
 
 import com.mecres.core.common.ErrorReport
 import com.mecres.core.common.reporting
-import android.app.KeyguardManager
 import android.content.ActivityNotFoundException
 import android.view.WindowManager
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricPrompt
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.core.content.ContextCompat
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -141,7 +137,7 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var notifier: SmsNotifier
 
     @Inject lateinit var lock: LockController
-    private lateinit var unlockPrompt: BiometricPrompt
+    private lateinit var unlocker: Unlocker
 
     /** Set from composition so the role result can move the flow; read only on the main thread. */
     private var onRoleResult: (Boolean) -> Unit = {}
@@ -172,24 +168,6 @@ class MainActivity : AppCompatActivity() {
         lock.onStop(isChangingConfigurations)
     }
 
-    /** Asks for the fingerprint or phone PIN. A phone with no screen lock has nothing to ask with. */
-    private fun authenticate(action: LockAction) {
-        lock.pending = action
-        if (getSystemService(KeyguardManager::class.java).isDeviceSecure) {
-            unlockPrompt.authenticate(
-                BiometricPrompt.PromptInfo.Builder()
-                    .setTitle(ResourceStrings(this).get(if (action == LockAction.OpenFinance) "set_fin_lock_short" else "set_app_lock"))
-                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                    .build(),
-            )
-        } else if (action is LockAction.Change && (action.settings.appLock || action.settings.financeLock)) {
-            lock.cancelled()
-            Toast.makeText(this, ResourceStrings(this).get("lock_need_screen_lock"), Toast.LENGTH_LONG).show()
-        } else {
-            lock.succeeded()
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         onboarding.onResume() // rows done in system settings turn Done on return
@@ -211,11 +189,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // Created on every start of the activity, so an open prompt reaches the new one after rotation.
-        unlockPrompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = lock.succeeded()
-            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) = lock.cancelled()
-        })
+        unlocker = Unlocker(this, lock)
         if (savedInstanceState == null) {
             Analytics.track(TelemetryEvent.APP_OPENED)
             openThreadFrom(intent)
@@ -254,7 +228,7 @@ class MainActivity : AppCompatActivity() {
                             }
                             Stage.CANT_WORK_YET -> Insets { OnboardingCantWorkYet(onRetry = { stage = Stage.PERMISSIONS; handle(SystemRequest.SmsRole) }, onClose = ::finish) }
                             Stage.MAIN -> if (appLocked) {
-                                Insets { LockScreen(str("lock_title")) { authenticate(LockAction.OpenApp) } }
+                                Insets { LockScreen(str("lock_title")) { unlocker.authenticate(LockAction.OpenApp) } }
                             } else {
                                 // Keeps the open screen and scroll position while locked.
                                 saved.SaveableStateProvider("main") { Main() }
@@ -417,7 +391,7 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
                 else -> if (tab == "finance" && settings.financeLock && !lock.financeOpen.collectAsStateWithLifecycle().value) {
-                    LockScreen(str("set_fin_lock_short")) { authenticate(LockAction.OpenFinance) }
+                    LockScreen(str("set_fin_lock_short")) { unlocker.authenticate(LockAction.OpenFinance) }
                 } else {
                     val data by organizer.state.collectAsStateWithLifecycle()
                     val makeDefault: () -> Unit = { handle(SystemRequest.SmsRole) }
@@ -439,7 +413,7 @@ class MainActivity : AppCompatActivity() {
         SettingsScreen(
             settings, isXiaomiFamily = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco"),
             onChange = { new ->
-                if (new.appLock != settings.appLock || new.financeLock != settings.financeLock) authenticate(LockAction.Change(new)) else inbox.settings.save(new)
+                if (new.appLock != settings.appLock || new.financeLock != settings.financeLock) unlocker.authenticate(LockAction.Change(new)) else inbox.settings.save(new)
             },
             onOpen = { target ->
                 when (target) {
