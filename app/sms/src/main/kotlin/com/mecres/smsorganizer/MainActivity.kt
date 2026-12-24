@@ -304,6 +304,11 @@ class MainActivity : AppCompatActivity() {
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
                     onBlock = blockable?.let { address -> { inbox.block(address) } },
+                    onOpenLink = { url, scam ->
+                        if (scam) Analytics.track(TelemetryEvent.SCAM_LINK_OPENED_ANYWAY)
+                        // In a browser, never inside the app; the address was checked by LinkPolicy.
+                        reporting("MainActivity.link") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)) }
+                    },
                     onSave = { inbox.onSaveRequested(it); saveFile.launch(it.name) },
                 )
             }
@@ -388,6 +393,11 @@ class MainActivity : AppCompatActivity() {
             return
         }
         LaunchedEffect(tab) { if (tab != "finance") lock.leftFinance() }
+        var askConsent by rememberSaveable { mutableStateOf(TelemetryInit.gate(this).showOptInCard) }
+        if (askConsent) ConsentCard(
+            onChoice = { share -> TelemetryInit.setChoice(this, if (share) ConsentChoice.ALLOWED else ConsentChoice.DENIED); askConsent = false },
+            onLater = { askConsent = false },
+        )
         AdaptiveScaffold(
             destinations = listOf(
                 NavDestination("messages", str("nav_messages"), Icons.Filled.Sms),

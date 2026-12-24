@@ -184,6 +184,7 @@ class InboxViewModel @Inject constructor(
     /** Called while the conversation is on screen: mark it read and drop its notifications. */
     fun onConversationShown(c: Conversation) {
         notifier.cancelThread(c.threadId)
+        if (c.messages.any { it.isScam }) Analytics.track(TelemetryEvent.SCAM_WARNING_SHOWN)
         // Texts and picture messages (negative ids) are numbered separately.
         val unread = c.messages.filter { it.unread }.map { it.id }
         val newest = listOfNotNull(unread.filter { it > 0 }.maxOrNull(), unread.filter { it < 0 }.minOrNull())

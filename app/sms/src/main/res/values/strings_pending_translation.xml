@@ -86,4 +86,6 @@
     <string name="budget_overall">This month, all spending</string>
     <string name="budget_remove">Remove limit</string>
     <string name="budget_category">Category</string>
+    <string name="consent_allow">Share</string>
+    <string name="consent_deny">No thanks</string>
 </resources>

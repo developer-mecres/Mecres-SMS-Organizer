@@ -56,7 +56,7 @@ import java.text.DateFormat
 import java.util.Date
 
 /**
- * One thread, newest at the bottom, with the reply box. Plain text (no tappable links). Send is measured first, so
+ * One thread, newest at the bottom, with the reply box. Links are handled by [MessageBody]. Send is measured first, so
  * the banner and messages shrink, never the button (also with the keyboard open and large text).
  */
 @Composable
@@ -79,6 +79,7 @@ fun ConversationScreen(
     onStar: (Long) -> Unit = {},
     /** Null hides the button (groups cannot be blocked as one). */
     onBlock: (() -> Unit)? = null,
+    onOpenLink: (url: String, scam: Boolean) -> Unit = { _, _ -> },
 ) {
     var confirmBlock by remember { mutableStateOf(false) }
     val colors = LocalMecresColors.current
@@ -122,7 +123,7 @@ fun ConversationScreen(
                                     TextButton(onClick = { onSave(attachment) }) { Text("${str("common_save")}: ${attachment.name}") }
                                 }
                             }
-                            if (m.body.isNotEmpty()) Text(m.body)
+                            if (m.body.isNotEmpty()) MessageBody(m.id, m.body, m.isScam, onOpenLink)
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(m.dateMillis)), style = MaterialTheme.typography.labelSmall)
                                 IconButton(onClick = { onStar(m.id) }, modifier = Modifier.testTag("star_${m.id}")) {
