@@ -107,6 +107,14 @@ fun MessagesScreen(
                 Text(str("msg_empty_filter", str(state.filter.labelKey)), modifier = Modifier.padding(24.dp).testTag("empty"))
             }
         } else {
+            // The keyed list keeps its place, which would leave an arriving message just above the screen.
+            val newest = visible.first().id
+            remember(newest) {
+                if (!listState.isScrollInProgress && listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) {
+                    listState.requestScrollToItem(0)
+                }
+                newest
+            }
             LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 88.dp)) {
                 items(visible, key = { "${it.id.kind}:${it.id.providerId}" }) { m ->
                     ListItem(
