@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":sms:feature-messages"))
     implementation(project(":sms:feature-settings"))
     implementation(project(":sms:parse"))
+    testImplementation(project(":sms:scam"))
     implementation(project(":sms:otp"))
     implementation(project(":sms:finance"))
     implementation(project(":sms:reminders"))

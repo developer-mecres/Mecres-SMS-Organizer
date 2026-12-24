@@ -44,7 +44,8 @@ data class MessageFacts(
  * wrong balance or a bill that does not exist.
  */
 class FactExtractor(private val packs: RulePackSet, private val home: String) {
-    fun extract(address: String, body: String, receivedAt: Long, sentAt: Long, now: Long, zone: ZoneId, isContact: Boolean): MessageFacts {
+    fun extract(address: String, fullBody: String, receivedAt: Long, sentAt: Long, now: Long, zone: ZoneId, isContact: Boolean): MessageFacts {
+        val body = fullBody.take(RULES_READ_CHARS)
         if (OtpDetector.detect(body) != null) return MessageFacts(category = "OTP", isOtp = true)
         val sender = SenderNormalizer.normalize(address, home)
         // People, however they word it, never create bills or balances.
@@ -55,7 +56,7 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val bank = if (american) Institutions.american(body) else Institutions.find(sender, body)
         // A real bank header is skipped by the scorer: "HDFCCC" looks like a misspelt "HDFCBK" to it.
         val trusted = bank != null && sender.kind == SenderKind.DLT_HEADER
-        if (!trusted && ScamScorer.score(ScamInput(address, false, isContact, body)).isScam) return MessageFacts()
+        if (!trusted && ScamScorer.score(ScamInput(address, false, isContact, fullBody)).isScam) return MessageFacts()
 
         if (CANCELLED.containsMatchIn(body)) {
             val pnr = PNR.find(body)?.groupValues?.get(1)?.uppercase()

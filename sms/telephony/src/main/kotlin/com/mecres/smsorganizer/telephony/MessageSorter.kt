@@ -18,6 +18,12 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import com.mecres.core.common.SelfHealingLock
 
+/**
+ * How much of a text the rules read. Bank and code messages are a few hundred characters; without a limit a very
+ * long crafted text takes seconds (several patterns grow with the square of the length).
+ */
+internal const val RULES_READ_CHARS = 2_000
+
 data class Sorted(val category: Category, val otpCode: String?, val isScam: Boolean)
 
 /** Category and scam flag of a stored message. Kept in memory only; no models yet (rule packs and fallbacks). */
@@ -32,7 +38,7 @@ class MessageSorter @Inject constructor(@ApplicationContext private val context:
 
     suspend fun sort(id: Long, address: String, body: String, isContact: Boolean): Sorted =
         cache[id to isContact] ?: lock.withLock {
-            val result = pipeline.parse(IncomingText(SenderNormalizer.normalize(address, home), body, null))
+            val result = pipeline.parse(IncomingText(SenderNormalizer.normalize(address, home), body.take(RULES_READ_CHARS), null))
             Sorted(result.category, result.otpCode, isScam(address, body, isContact)).also { cache[id to isContact] = it }
         }
 

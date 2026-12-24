@@ -3,8 +3,9 @@ package com.mecres.smsorganizer.scam
 data class FoundLink(val url: String, val start: Int, val end: Int)
 
 object LinkExtractor {
+    // One character class for the host: a repeated group of labels overflows the stack on a long "a.a.a." text.
     /** Bare links keep every subdomain ("login.hdfc-bank.com/x"), so what is shown is exactly what opens. */
-    private val link = Regex("""(?<![\w.@-])(?:https?://\S+|www\.\S+|(?:[a-z0-9-]+\.)+(?:ly|co|in|io|me|gl|to|it|top|xyz|link|com)/\S*)""", RegexOption.IGNORE_CASE)
+    private val link = Regex("""(?<![\w.@-])(?:https?://\S+|www\.\S+|[a-z0-9.-]*[a-z0-9-]\.(?:ly|co|in|io|me|gl|to|it|top|xyz|link|com)/\S*)""", RegexOption.IGNORE_CASE)
 
     fun find(text: String): List<FoundLink> = link.findAll(text).map { m ->
         val trimmed = m.value.trimEnd('.', ',', ')', '!', '?', ';', ':')
