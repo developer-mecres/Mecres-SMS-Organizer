@@ -26,8 +26,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import com.mecres.core.common.SelfHealingLock
 import kotlinx.coroutines.withContext
 
 /**
@@ -40,7 +39,8 @@ class Ingest @Inject constructor(
     private val database: AppDatabase,
     private val contacts: ContactNames,
 ) {
-    private val lock = Mutex()
+    /** The first run reads the whole inbox, so it gets as long as WorkManager gives a job. */
+    private val lock = SelfHealingLock("ingest", limitMillis = 600_000)
     private val home: String by lazy { homeCountry(context) }
     private val extractor by lazy { FactExtractor(RulePackSet.loadBundled(), home) }
 

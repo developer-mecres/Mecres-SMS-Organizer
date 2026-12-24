@@ -10,8 +10,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import com.mecres.core.common.SelfHealingLock
 import kotlinx.coroutines.withContext
 
 sealed interface DbState {
@@ -31,7 +30,7 @@ class AppDatabase(private val opener: () -> SmsDatabase, private val wipe: () ->
 
     private val current = MutableStateFlow<DbState?>(null)
     val state: StateFlow<DbState?> = current
-    private val lock = Mutex()
+    private val lock = SelfHealingLock("database", limitMillis = 60_000)
 
     suspend fun open(): DbState = lock.withLock {
         (current.value as? DbState.Ready) ?: withContext(Dispatchers.IO) {

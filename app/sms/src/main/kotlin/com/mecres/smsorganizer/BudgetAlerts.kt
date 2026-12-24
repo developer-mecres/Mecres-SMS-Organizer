@@ -21,9 +21,7 @@ import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneId
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withTimeout
+import com.mecres.core.common.SelfHealingLock
 
 /** One notice when a month's spending reaches 80% of a limit, and one at 100%. */
 object BudgetAlerts {
@@ -31,16 +29,16 @@ object BudgetAlerts {
     private const val TIMEOUT_MILLIS = 30_000L
 
     /** Two workers checking at once must not both send. */
-    private val running = Mutex()
+    private val running = SelfHealingLock("budgetAlerts", limitMillis = TIMEOUT_MILLIS)
 
     /** A check that hangs is given up after [TIMEOUT_MILLIS], which frees the lock for the next one. */
     @SuppressLint("MissingPermission")
     suspend fun check(context: Context, db: SmsDatabase, now: Long = System.currentTimeMillis()) = running.withLock {
-        withTimeout(TIMEOUT_MILLIS) {
+        run {
             val manager = NotificationManagerCompat.from(context)
-            if (!manager.areNotificationsEnabled()) return@withTimeout
+            if (!manager.areNotificationsEnabled()) return@run
             val budgets = db.financeDao().budgets().first()
-            if (budgets.isEmpty()) return@withTimeout
+            if (budgets.isEmpty()) return@run
             val zone = ZoneId.systemDefault()
             val month = YearMonth.from(Instant.ofEpochMilli(now).atZone(zone))
             val from = month.atDay(1).atStartOfDay(zone).toInstant().toEpochMilli()

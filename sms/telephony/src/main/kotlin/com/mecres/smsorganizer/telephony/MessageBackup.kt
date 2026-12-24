@@ -21,8 +21,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import com.mecres.core.common.SelfHealingLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -39,7 +38,7 @@ class MessageBackup @Inject constructor(
     var kdf = Argon2idKdf()
 
     /** One export or restore at a time: two restores together would add every message twice. */
-    private val running = Mutex()
+    private val running = SelfHealingLock("backup", limitMillis = 600_000)
 
     /** Returns how many messages were written. Throws rather than writing a file with parts missing. */
     suspend fun export(output: OutputStream, passphrase: CharArray): Int = running.withLock { withContext(Dispatchers.IO) {

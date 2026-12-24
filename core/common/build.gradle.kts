@@ -1,2 +1,5 @@
 plugins { id("mecres.jvm.library") }
-dependencies { implementation(libs.kotlinx.coroutines.core) }
+dependencies {
+    implementation(libs.kotlinx.coroutines.core)
+    testImplementation(libs.kotlinx.coroutines.test)
+}

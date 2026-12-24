@@ -16,8 +16,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import com.mecres.core.common.SelfHealingLock
 
 data class Sorted(val category: Category, val otpCode: String?, val isScam: Boolean)
 
@@ -29,7 +28,7 @@ class MessageSorter @Inject constructor(@ApplicationContext private val context:
         ParsePipeline(RulePackSet.loadBundled(), InMemoryTemplateRuleStore(), InMemoryUserRuleStore(), null, null, InMemoryAskedSenderStore(), home)
     }
     private val cache = ConcurrentHashMap<Pair<Long, Boolean>, Sorted>()
-    private val lock = Mutex() // the in-memory stores are not thread safe
+    private val lock = SelfHealingLock("sorter") // the in-memory stores are not thread safe
 
     suspend fun sort(id: Long, address: String, body: String, isContact: Boolean): Sorted =
         cache[id to isContact] ?: lock.withLock {
