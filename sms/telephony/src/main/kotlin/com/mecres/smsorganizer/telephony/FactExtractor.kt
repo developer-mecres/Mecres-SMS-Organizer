@@ -29,6 +29,8 @@ data class ReminderFact(val kind: ReminderKind, val title: String, val dueDay: L
 data class MessageFacts(
     val account: AccountFact? = null,
     val txn: TxnFact? = null,
+    /** Further payments listed in the same text. */
+    val moreTxns: List<TxnFact> = emptyList(),
     val balance: BalanceFact? = null,
     val reminder: ReminderFact? = null,
     /** A booking that was cancelled: its open reminder is closed. */
@@ -47,9 +49,10 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val sender = SenderNormalizer.normalize(address, home)
         // People, however they word it, never create bills or balances.
         if (sender.kind == SenderKind.PHONE || sender.kind == SenderKind.EMAIL) return MessageFacts()
-        val country = sender.country ?: home
+        val american = sender.kind == SenderKind.SHORT_CODE && Institutions.american(body) != null
+        val country = if (american) "US" else sender.country ?: home
         if (country == "IN" && (sender.kind != SenderKind.DLT_HEADER || sender.dlt?.type == DltType.PROMOTIONAL)) return MessageFacts()
-        val bank = Institutions.find(sender, body)
+        val bank = if (american) Institutions.american(body) else Institutions.find(sender, body)
         // A real bank header is skipped by the scorer: "HDFCCC" looks like a misspelt "HDFCBK" to it.
         val trusted = bank != null && sender.kind == SenderKind.DLT_HEADER
         if (!trusted && ScamScorer.score(ScamInput(address, false, isContact, body)).isScam) return MessageFacts()
@@ -58,6 +61,7 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
             val pnr = PNR.find(body)?.groupValues?.get(1)?.uppercase()
             if (pnr != null) return MessageFacts(cancelledKey = bookingKey(pnr))
         }
+        if (bank != null) severalCharges(body, bank, country, receivedAt, sentAt)?.let { return it }
         val match = (packs.forCountry(country) ?: packs.forCountry(home))?.firstMatch(body) ?: return MessageFacts()
         val e = match.extraction()
         val facts = MessageFacts(category = match.rule.category.name)
@@ -75,7 +79,7 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         }
         if (direction != null && NOT_DONE.containsMatchIn(body)) return facts
 
-        val posted = if (sentAt in (receivedAt - TimeUnit.DAYS.toMillis(30))..receivedAt) sentAt else receivedAt
+        val posted = postedAt(receivedAt, sentAt)
         val asOf = if (AS_ON_YESTERDAY.containsMatchIn(body)) {
             Instant.ofEpochMilli(posted).atZone(zone).toLocalDate().atStartOfDay(zone).toInstant().toEpochMilli() - 1
         } else posted
@@ -93,6 +97,22 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
             account = AccountFact(bank, e.accountLast4.orEmpty(), type, currency, country),
             txn = if (direction != null && amount != null) TxnFact(amount, direction, posted, e.merchant, e.upiId, BankReference.find(body)) else null,
             balance = if (available != null || limit != null) BalanceFact(asOf, available, limit) else null,
+        )
+    }
+
+    private fun postedAt(receivedAt: Long, sentAt: Long) = if (sentAt in (receivedAt - TimeUnit.DAYS.toMillis(30))..receivedAt) sentAt else receivedAt
+
+    /** "Debit card - 1234 charges made ... for $5.00 and $7.50": every amount is a payment of its own. */
+    private fun severalCharges(body: String, bank: String, country: String, receivedAt: Long, sentAt: Long): MessageFacts? {
+        val m = CHARGES.find(body) ?: return null
+        val posted = postedAt(receivedAt, sentAt)
+        // Numbered, so two equal amounts in one text are not taken for one payment reported twice.
+        val txns = DOLLARS.findAll(m.groupValues[2]).mapNotNull { AmountParser.parseNumber(it.groupValues[1], "USD") }
+            .mapIndexed { i, money -> TxnFact(money, Direction.OUT, posted, null, null, "$receivedAt-$i") }.toList()
+        if (txns.isEmpty()) return null
+        return MessageFacts(
+            account = AccountFact(bank, m.groupValues[1], AccountType.OTHER, "USD", country),
+            txn = txns.first(), moreTxns = txns.drop(1), category = "TRANSACTIONS",
         )
     }
 
@@ -122,6 +142,8 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val ALREADY_PAID = Regex("""(?i)\b(?:(?:is|been) paid|payment received|successfully paid)\b""")
         val MINIMUM = Regex("""(?i)\bminimum (?:payment|amount|due)\b""")
         val CANCELLED = Regex("""(?i)\bcancel(?:led|ed)\b""")
+        val CHARGES = Regex("""(?i)\bdebit card - (\d{4}) charges made .*? for ((?:\$[\d,]+(?:\.\d{2})?(?:,\s*|\s+and\s+)?)+)""")
+        val DOLLARS = Regex("""\$([\d,]+(?:\.\d{2})?)""")
         val PNR = Regex("""(?i)\b(?:pnr|booking reference|confirmation)[\s.:#-]*(?=[a-z0-9]*\d)([a-z0-9]{6,10})\b""")
         val AS_ON_YESTERDAY = Regex("""(?i)\bas on yesterday\b""")
     }

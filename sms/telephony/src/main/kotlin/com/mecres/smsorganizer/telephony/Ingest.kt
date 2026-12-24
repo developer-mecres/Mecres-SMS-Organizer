@@ -93,7 +93,7 @@ class Ingest @Inject constructor(
         finance.deleteBalancesOf(ref)
         facts.account?.takeIf { facts.txn != null || facts.balance != null }?.let { a ->
             val accountId = accountId(db, a)
-            facts.txn?.let { t ->
+            listOfNotNull(facts.txn, *facts.moreTxns.toTypedArray()).forEach { t ->
                 val candidate = TxnCandidate(accountId, t.money, t.direction, t.postedAt, t.reference)
                 val others = finance.similar(a.institution, a.last4, t.money.amountMinor, t.money.currency, t.direction.name, t.postedAt - DedupeKey.BUCKET_MILLIS, t.postedAt + DedupeKey.BUCKET_MILLIS)
                     .map { TxnCandidate(accountId, t.money, t.direction, it.postedAt, it.reference) }
@@ -139,7 +139,7 @@ class Ingest @Inject constructor(
 
     companion object {
         /** Raise when rules or extraction change, so stored messages are read again. */
-        const val VERSION = 1
+        const val VERSION = 2 // 2: more bank texts, several payments in one
         private const val HISTORY_DAYS = 550L
     }
 }

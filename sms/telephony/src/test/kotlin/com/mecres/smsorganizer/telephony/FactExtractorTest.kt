@@ -64,5 +64,14 @@ class FactExtractorTest {
     @Test fun oldBillsFromTheFirstScanAreLeftOut() =
         assertThat(read("VM-AIRTEL-S", "Your bill of Rs.599 is due on 05-06-2026.", received = now - 200L * 86_400_000).reminder).isNull()
 
+    @Test fun aUsBankOnAnIndianSimIsStillRead() {
+        val f = read("692632", "BofA: Available balance is \$1,250.00 on 11/05/2026 for account - 4321. HELP for help.", "IN")
+        assertThat(f.account!!.institution).isEqualTo("Bank of America")
+        assertThat(f.balance!!.available!!.currency).isEqualTo("USD")
+    }
+
+    @Test fun aDebitCardBalanceDoesNotBecomeASecondBankAccount() =
+        assertThat(read("VM-HDFCBK-T", "Spent Rs.150 From HDFC Bank Card x4321 At SAMPLE CAFE On 2026-11-05:10:15:00 Bal Rs.5000.00").balance).isNull()
+
     @Test fun oneTimeCodesGiveNothing() = assertThat(read("VM-HDFCBK-T", "123456 is your OTP for Rs.45.00. Do not share it.").isOtp).isTrue()
 }

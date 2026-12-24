@@ -15,17 +15,21 @@ object Institutions {
     ).flatMap { (name, ids) -> ids.map { it to name } }.toMap()
 
     /** US short codes are shared, so the text must start with the bank's name. */
-    private val unitedStates = listOf("Chase", "Bank of America", "BofA", "Wells Fargo", "Citi", "Capital One", "Discover", "American Express", "Amex", "U.S. Bank", "PNC", "TD Bank")
+    private val unitedStates = listOf("Chase", "Bank of America", "BofA", "Wells Fargo", "Citi", "Fidelity Investments", "Capital One", "Discover", "American Express", "Amex", "U.S. Bank", "PNC", "TD Bank")
 
     private val britain = listOf("HSBC", "Barclays", "Lloyds", "NatWest", "Santander", "Monzo", "Nationwide", "Halifax", "Starling", "TSB")
 
     fun find(sender: NormalizedSender, body: String): String? = when {
         sender.kind == SenderKind.PHONE || sender.kind == SenderKind.EMAIL -> null
         sender.kind == SenderKind.DLT_HEADER -> india[sender.addressNorm]
-        sender.country == "IN" -> null
+        // A US bank texting a phone with a foreign SIM still comes from a short code.
+        sender.country == "IN" && sender.kind != SenderKind.SHORT_CODE -> null
         sender.country == "GB" -> britain.firstOrNull { sender.addressNorm.equals(it, true) || (sender.kind == SenderKind.SHORT_CODE && startsWithName(body, it)) }
-        else -> unitedStates.firstOrNull { startsWithName(body, it) }?.let { if (it == "BofA") "Bank of America" else if (it == "Amex") "American Express" else it }
+        else -> american(body)
     }
+
+    fun american(body: String): String? = unitedStates.firstOrNull { startsWithName(body, it) }
+        ?.let { if (it == "BofA") "Bank of America" else if (it == "Amex") "American Express" else it }
 
     private fun startsWithName(body: String, name: String) = body.startsWith(name, true) && body.getOrNull(name.length)?.isLetterOrDigit() != true
 }

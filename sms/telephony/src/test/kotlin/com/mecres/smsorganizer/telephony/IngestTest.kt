@@ -69,6 +69,12 @@ class IngestTest {
         assertThat(accounts()).hasSize(1)
     }
 
+    @Test fun severalPaymentsInOneTextAreEachCounted() {
+        add(1, "692632", "BofA: Debit card - 4321 charges made online, by phone or mail on March 05, 2026 for $12.00 and $12.00.")
+        run(); run()
+        assertThat(txns().map { it.amountMinor }).containsExactly(1200L, 1200L)
+    }
+
     @Test fun aDeletedTextKeepsItsMoneyAndLeavesTheIndex() {
         add(1, "VM-HDFCBK-T", debit)
         run()

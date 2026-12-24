@@ -3,6 +3,9 @@
  "version": 1,
  "currency": "USD",
  "rules": [
+  {"id": "us.debitcard.charge", "kind": "CARD_SPEND", "type": "CARD_SPEND", "category": "TRANSACTIONS", "pattern": "(?i)\\bdebit card - (?<last4>\\d{4}) charge made .*? for \\$(?<amount>[\\d,]+(?:\\.\\d{2})?)", "examples": [{"text": "BofA: Debit card - 4321 charge made online, by phone or mail on April 05, 2026 for $12.50. Log in to view details.", "expect": {"amount": "12.50", "account_last4": "4321"}}]},
+  {"id": "us.account.deducted", "kind": "DEBIT", "type": "DEBIT", "category": "TRANSACTIONS", "pattern": "(?i)\\b(?:debit card/atm deduction|money transfer) of \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) for account(?: -)? (?<last4>\\d{4}) was deducted", "examples": [{"text": "BofA: Money transfer of $300.00 for account - 4321 was deducted on 11/05/2026.", "expect": {"amount": "300.00", "account_last4": "4321"}}]},
+  {"id": "us.fidelity.debitcard", "kind": "CARD_SPEND", "type": "CARD_SPEND", "category": "TRANSACTIONS", "pattern": "(?i)\\bacct#\\.*(?<last4>\\d{4})\\s+a debit card purchase for \\$(?<amount>[\\d,]+(?:\\.\\d{2})?) from (?<merchant>.+?) was posted", "examples": [{"text": "Fidelity Investments Alerts Card#...1111  Acct#...4321  A debit card purchase for $8.25 from SAMPLE PHARMACY was posted to your account on 11/05.", "expect": {"amount": "8.25", "account_last4": "4321", "merchant": "SAMPLE PHARMACY"}}]},
   {
    "id": "us.balance.asof",
    "kind": "BALANCE",
