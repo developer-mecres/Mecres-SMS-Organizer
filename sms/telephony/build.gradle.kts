@@ -11,6 +11,8 @@ dependencies {
     implementation(project(":sms:otp"))
     implementation(project(":sms:scam"))
     implementation(project(":sms:data"))
+    implementation(project(":sms:finance"))
+    implementation(project(":sms:reminders"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.work.ktx)
     implementation(libs.hilt.work)

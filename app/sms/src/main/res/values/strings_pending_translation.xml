@@ -52,4 +52,14 @@
     <string name="mms_group_to">Group message to %1$d people</string>
     <string name="msg_star">Star</string>
     <string name="msg_unstar">Remove star</string>
+    <string name="rem_empty">No reminders. Bills and bookings from your texts appear here.</string>
+    <string name="rem_train">Train · %1$s</string>
+    <string name="rem_flight">Flight · %1$s</string>
+    <string name="common_undo">Undo</string>
+    <string name="fin_empty">Nothing from your bank texts yet.</string>
+    <string name="fin_as_of">As of %1$s</string>
+    <string name="db_error">Your messages are safe. Reminders and Finance data can\'t be opened.</string>
+    <string name="db_retry">Try again</string>
+    <string name="db_rebuild">Rebuild from messages</string>
+    <string name="db_rebuild_confirm">Your own reminders and Paid marks will be lost.</string>
 </resources>

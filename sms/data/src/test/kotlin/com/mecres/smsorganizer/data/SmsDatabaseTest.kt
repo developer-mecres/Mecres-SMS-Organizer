@@ -40,7 +40,7 @@ class SmsDatabaseTest {
     }
 
     @Test fun txnDedupeKeyIsUnique() = runTest {
-        val t = TxnEntity(accountId = 1, messageRef = "sms:1", postedAt = 0, amountMinor = 100, currency = "INR", direction = "out", dedupeKey = "k")
+        val t = TxnEntity(accountId = 1, messageRef = "sms:1", postedAt = 0, amountMinor = 100, currency = "INR", direction = "OUT", dedupeKey = "k")
         assertThat(db.financeDao().insertTxn(t)).isNotEqualTo(-1L)
         assertThat(db.financeDao().insertTxn(t.copy(messageRef = "sms:2"))).isEqualTo(-1L) // IGNORE on conflict
     }

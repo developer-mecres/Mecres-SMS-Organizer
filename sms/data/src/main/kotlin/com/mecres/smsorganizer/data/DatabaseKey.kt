@@ -27,12 +27,16 @@ class DatabaseKeyUnavailableException(cause: Throwable?) : Exception("database k
 object DatabaseKey {
     private const val ALIAS = "mecres_sms_db_wrap"
     private const val FILE = "db.key"
+    private const val DB = "sms.db"
     private const val IV_LEN = 12
     private const val TAG_BYTES = 16
     private val lock = Any()
 
     fun get(context: Context): ByteArray = synchronized(lock) {
         val f = File(context.noBackupFilesDir, FILE)
+        // Never make a new key for an existing database or key file: that would lock the old data away for good.
+        if (f.exists() && !KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.containsAlias(ALIAS)) throw DatabaseKeyUnavailableException(null)
+        if (!f.exists() && context.getDatabasePath(DB).exists()) throw DatabaseKeyUnavailableException(null)
         val wrapKey = keystoreKey()
         if (f.exists()) return unwrap(f.readBytes(), wrapKey)
         val raw = ByteArray(32).also { SecureRandom().nextBytes(it) }
@@ -69,9 +73,20 @@ object DatabaseKey {
     fun open(context: Context): SmsDatabase = instance ?: synchronized(lock) {
         instance ?: run {
             System.loadLibrary("sqlcipher")
-            Room.databaseBuilder(context.applicationContext, SmsDatabase::class.java, "sms.db")
+            val db = Room.databaseBuilder(context.applicationContext, SmsDatabase::class.java, DB)
                 .openHelperFactory(SupportOpenHelperFactory(get(context)))
-                .build().also { instance = it }
+                .build()
+            // Room opens lazily: open now, so a bad key or file fails here and nothing broken is cached.
+            try { db.openHelper.writableDatabase } catch (e: Throwable) { db.close(); throw e }
+            db.also { instance = it }
         }
+    }
+
+    /** Deletes the database and its key. Only on the user's confirmed request. */
+    fun delete(context: Context) = synchronized(lock) {
+        instance?.close(); instance = null
+        context.deleteDatabase(DB)
+        File(context.noBackupFilesDir, FILE).delete()
+        Unit
     }
 }

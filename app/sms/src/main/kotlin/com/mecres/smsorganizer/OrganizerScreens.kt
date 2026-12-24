@@ -1,0 +1,276 @@
+package com.mecres.smsorganizer
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.mecres.core.common.Money
+import com.mecres.core.ui.StringLookup
+import com.mecres.core.ui.str
+import com.mecres.smsorganizer.data.DbState
+import com.mecres.smsorganizer.finance.Direction
+import com.mecres.smsorganizer.finance.RangeKind
+import com.mecres.smsorganizer.finance.RecentTransactions
+import com.mecres.smsorganizer.parse.AmountParser
+import com.mecres.smsorganizer.reminders.Reminder
+import com.mecres.smsorganizer.reminders.ReminderKind
+import java.math.BigDecimal
+import java.text.NumberFormat
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Currency
+import kotlinx.coroutines.launch
+
+fun moneyText(amountMinor: Long?, currency: String?): String? = if (amountMinor == null || currency == null) null else text(Money(amountMinor, currency))
+
+private fun text(m: Money): String = runCatching {
+    NumberFormat.getCurrencyInstance().apply { this.currency = Currency.getInstance(m.currency) }.format(BigDecimal(m.toDecimalString()))
+}.getOrDefault("${m.currency} ${m.toDecimalString()}")
+
+fun dayText(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+private fun dateOf(millis: Long) = dayText(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay())
+
+fun reminderTitle(strings: StringLookup, kind: String, title: String): String = when (kind) {
+    ReminderKind.TRAIN.name -> strings.get("rem_train", title)
+    ReminderKind.FLIGHT.name -> strings.get("rem_flight", title)
+    else -> title
+}
+
+/** Shown above either tab when its data is missing or cannot update. The buttons do not scroll. */
+@Composable
+private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () -> Unit, onRebuild: () -> Unit) {
+    var confirm by remember { mutableStateOf(false) }
+    if (!state.isDefault) TextButton(onClick = onMakeDefault, modifier = Modifier.padding(horizontal = 8.dp)) { Text(str("perm_set_default")) }
+    if (state.db == DbState.KeyLost || state.db == DbState.Failed) {
+        Column(Modifier.padding(16.dp)) {
+            Text(str("db_error"))
+            Row {
+                TextButton(onClick = onRetry, modifier = Modifier.testTag("db_retry")) { Text(str("db_retry")) }
+                if (state.db == DbState.KeyLost) TextButton(onClick = { confirm = true }) { Text(str("db_rebuild")) }
+            }
+        }
+    }
+    if (confirm) AlertDialog(
+        onDismissRequest = { confirm = false },
+        title = { Text(str("db_rebuild")) },
+        text = { Text(str("db_rebuild_confirm")) },
+        confirmButton = { TextButton(onClick = { confirm = false; onRebuild() }) { Text(str("common_ok")) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(str("common_cancel")) } },
+    )
+}
+
+@Composable
+private fun Heading(text: String) =
+    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp))
+
+@Composable
+fun RemindersScreen(
+    state: OrganizerState,
+    onDone: (Reminder, Boolean) -> Unit,
+    onAdd: () -> Unit,
+    onMakeDefault: () -> Unit,
+    onRetry: () -> Unit,
+    onRebuild: () -> Unit,
+) {
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val paid = str("rem_paid")
+    val done = str("rem_done")
+    val undo = str("common_undo")
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            Text(str("nav_reminders"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(16.dp))
+            Problems(state, onMakeDefault, onRetry, onRebuild)
+            val sections = listOf("rem_overdue" to state.reminders.overdue, "rem_today" to state.reminders.today, "rem_upcoming" to state.reminders.upcoming)
+            if (state.db is DbState.Ready && sections.all { it.second.isEmpty() }) Text(str("rem_empty"), Modifier.padding(16.dp))
+            LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 96.dp)) {
+                for ((key, list) in sections) {
+                    if (list.isEmpty()) continue
+                    item(key) { Heading(str("rem_section_count", str(key), list.size)) }
+                    items(list, key = { it.id }) { r ->
+                        val title = when (r.kind) {
+                            ReminderKind.TRAIN -> str("rem_train", r.title)
+                            ReminderKind.FLIGHT -> str("rem_flight", r.title)
+                            else -> r.title
+                        }
+                        ListItem(
+                            headlineContent = { Text(title) },
+                            supportingContent = { Text(listOfNotNull(dayText(r.dueDate.toEpochDay()), r.amount?.let(::text)).joinToString(" · ")) },
+                            trailingContent = {
+                                OutlinedButton(
+                                    onClick = {
+                                        onDone(r, true)
+                                        scope.launch {
+                                            val result = snackbar.showSnackbar(if (r.kind == ReminderKind.BILL) paid else done, undo, duration = SnackbarDuration.Long)
+                                            if (result == SnackbarResult.ActionPerformed) onDone(r, false)
+                                        }
+                                    },
+                                    modifier = Modifier.testTag("done_${r.id}"),
+                                ) { Text(str(if (r.kind == ReminderKind.BILL) "rem_mark_paid" else "rem_done")) }
+                            },
+                        )
+                    }
+                }
+            }
+        }
+        Column(Modifier.align(Alignment.BottomEnd).padding(16.dp), horizontalAlignment = Alignment.End) {
+            if (state.db is DbState.Ready) ExtendedFloatingActionButton(
+                onClick = onAdd, icon = { Icon(Icons.Filled.Add, null) }, text = { Text(str("rem_add")) }, modifier = Modifier.testTag("add_reminder"),
+            )
+            SnackbarHost(snackbar)
+        }
+    }
+}
+
+/** The fields scroll; Save stays above the keyboard. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun NewReminderScreen(currency: String, onBack: () -> Unit, onSave: (String, LocalDate, Long?) -> Unit) {
+    var title by rememberSaveable { mutableStateOf("") }
+    var day by rememberSaveable { mutableStateOf(LocalDate.now().toEpochDay()) }
+    var amount by rememberSaveable { mutableStateOf("") }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val money = AmountParser.parseNumber(amount, currency)
+    Column(Modifier.fillMaxSize().imePadding()) {
+        TextButton(onClick = onBack) { Text(str("common_back")) }
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            Text(str("rem_new"), style = MaterialTheme.typography.headlineSmall)
+            OutlinedTextField(title, { title = it }, Modifier.fillMaxWidth().padding(top = 12.dp).testTag("rem_what"), label = { Text(str("rem_what")) }, placeholder = { Text(str("rem_what_hint")) })
+            Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(str("rem_when"))
+                Spacer(Modifier.width(12.dp))
+                OutlinedButton(onClick = { picking = true }) { Text(dayText(day)) }
+            }
+            OutlinedTextField(
+                amount, { amount = it }, Modifier.fillMaxWidth().padding(top = 12.dp), label = { Text(str("rem_amount")) },
+                prefix = { Text("$currency ") }, isError = amount.isNotBlank() && money == null, singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            )
+        }
+        Button(
+            onClick = { onSave(title, LocalDate.ofEpochDay(day), money?.amountMinor) },
+            enabled = title.isNotBlank() && (amount.isBlank() || money != null),
+            modifier = Modifier.fillMaxWidth().padding(16.dp).testTag("rem_save"),
+        ) { Text(str("common_save")) }
+    }
+    if (picking) {
+        val picker = rememberDatePickerState(initialSelectedDateMillis = LocalDate.ofEpochDay(day).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        DatePickerDialog(
+            onDismissRequest = { picking = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    picker.selectedDateMillis?.let { day = Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate().toEpochDay() }
+                    picking = false
+                }) { Text(str("common_ok")) }
+            },
+        ) { DatePicker(picker) }
+    }
+}
+
+@Composable
+fun FinanceScreen(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () -> Unit, onRebuild: () -> Unit) {
+    var view by rememberSaveable { mutableStateOf("overview") }
+    var range by rememberSaveable { mutableStateOf(RangeKind.THIS_MONTH) }
+    Column(Modifier.fillMaxSize()) {
+        Text(str("nav_finance"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(16.dp))
+        Row(Modifier.padding(horizontal = 16.dp)) {
+            FilterChip(view == "overview", { view = "overview" }, { Text(str("fin_overview")) })
+            Spacer(Modifier.width(8.dp))
+            FilterChip(view == "txns", { view = "txns" }, { Text(str("fin_recent_short")) }, modifier = Modifier.testTag("fin_txns"))
+        }
+        if (view == "txns") Row(Modifier.padding(horizontal = 16.dp)) {
+            FilterChip(range == RangeKind.THIS_WEEK, { range = RangeKind.THIS_WEEK }, { Text(str("fin_this_week")) })
+            Spacer(Modifier.width(8.dp))
+            FilterChip(range == RangeKind.THIS_MONTH, { range = RangeKind.THIS_MONTH }, { Text(str("fin_this_month")) })
+        }
+        Problems(state, onMakeDefault, onRetry, onRebuild)
+        val finance = state.finance
+        LazyColumn(Modifier.weight(1f)) {
+            if (view == "overview") {
+                val o = finance.overview
+                if (state.db is DbState.Ready && o.rows.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
+                for ((key, totals) in listOf("fin_total_balance" to o.totalBankBalance, "fin_credit_left" to o.totalRemainingCredit, "fin_retirement" to o.totalRetirement)) {
+                    if (totals.isEmpty()) continue
+                    item(key) { ListItem(overlineContent = { Text(str(key)) }, headlineContent = { Text(totals.values.joinToString(" · ") { text(it) }, style = MaterialTheme.typography.headlineSmall) }) }
+                }
+                items(o.rows, key = { it.account.id }) { row ->
+                    val latest = row.latest
+                    ListItem(
+                        headlineContent = { Text(finance.accountNames[row.account.id].orEmpty()) },
+                        supportingContent = latest?.let { { Text(str("fin_as_of", dateOf(it.asOfMillis))) } },
+                        trailingContent = { Text((latest?.available ?: latest?.limitRemaining)?.let(::text).orEmpty(), style = MaterialTheme.typography.titleMedium) },
+                    )
+                }
+            } else {
+                val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
+                val inRange = finance.txns.filter { it.postedAtMillis in period }
+                if (state.db is DbState.Ready && inRange.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
+                for (currency in inRange.map { it.money.currency }.distinct()) {
+                    val summary = RecentTransactions.summarize(inRange, period, currency)
+                    item("sum_$currency") {
+                        ListItem(
+                            overlineContent = { Text("${str("fin_transactions")}: ${summary.count}") },
+                            headlineContent = { Text("${str("fin_money_in")} ${text(summary.moneyIn)}") },
+                            supportingContent = { Text("${str("fin_money_out")} ${text(summary.moneyOut)}") },
+                        )
+                    }
+                }
+                items(inRange, key = { it.id }) { t ->
+                    ListItem(
+                        headlineContent = { Text(t.merchantRaw ?: t.upiId ?: finance.accountNames[t.accountId].orEmpty()) },
+                        supportingContent = { Text("${dateOf(t.postedAtMillis)} · ${finance.accountNames[t.accountId].orEmpty()}") },
+                        trailingContent = { Text((if (t.direction == Direction.IN) "+" else "−") + text(t.money), style = MaterialTheme.typography.titleMedium) },
+                    )
+                }
+            }
+        }
+    }
+}

@@ -38,16 +38,18 @@
   {
    "id": "gb.direct.debit",
    "kind": "DIRECT_DEBIT",
-   "type": "DEBIT",
+   "type": "BILL_DUE",
+   "dateFormats": ["dd/MM/yyyy"],
    "category": "TRANSACTIONS",
-   "pattern": "(?i)\\bdirect debit of £(?<amount>[\\d,]+(?:\\.\\d{2})?) to (?<merchant>.+?) will be taken from account ending (?<last4>\\d{4})",
+   "pattern": "(?i)\\bdirect debit of £(?<amount>[\\d,]+(?:\\.\\d{2})?) to (?<merchant>.+?) will be taken from account ending (?<last4>\\d{4}) on (?<due>\\d{2}/\\d{2}/\\d{4})",
    "examples": [
     {
      "text": "HSBC: A Direct Debit of £42.50 to OCTOPUS ENERGY will be taken from account ending 7781 on 02/01/2027.",
      "expect": {
       "amount": "42.50",
       "merchant": "OCTOPUS ENERGY",
-      "account_last4": "7781"
+      "account_last4": "7781",
+      "due_date": "2027-01-02"
      }
     }
    ]

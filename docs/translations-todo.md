@@ -11,4 +11,4 @@ the battery and Xiaomi rows. Copied unchanged into `app/sms/src/main/res/` (`val
 
 ## Sending and picture messages (English only, strings_pending_translation.xml)
 
-`msg_sending`, `msg_sent`, `msg_delivered`, `msg_not_sent`, `mms_attach`, `mms_remove_photo`, `mms_show_photo`, `mms_photo_failed`, `mms_saved`, `mms_save_failed`, `mms_tap_download`, `mms_downloading`, `mms_download_failed`, `mms_expired`, `mms_not_downloaded`, `mms_too_large`, `mms_group_to`, `msg_star`, `msg_unstar`
+`msg_sending`, `msg_sent`, `msg_delivered`, `msg_not_sent`, `mms_attach`, `mms_remove_photo`, `mms_show_photo`, `mms_photo_failed`, `mms_saved`, `mms_save_failed`, `mms_tap_download`, `mms_downloading`, `mms_download_failed`, `mms_expired`, `mms_not_downloaded`, `mms_too_large`, `mms_group_to`, `msg_star`, `msg_unstar`, `rem_empty`, `rem_train`, `rem_flight`, `common_undo`, `fin_empty`, `fin_as_of`, `db_error`, `db_retry`, `db_rebuild`, `db_rebuild_confirm`

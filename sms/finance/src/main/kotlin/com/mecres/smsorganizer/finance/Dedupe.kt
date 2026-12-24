@@ -14,7 +14,7 @@ object DedupeKey {
 
     fun of(t: TxnCandidate): String {
         val ref = normalizedReference(t.reference)
-        val basis = if (ref != null) "ref|${t.accountId}|$ref"
+        val basis = if (ref != null) "ref|${t.accountId}|${t.direction}|$ref"
         else "b|${t.accountId}|${t.money.currency}|${t.money.amountMinor}|${t.direction}|${t.postedAtMillis / BUCKET_MILLIS}"
         return MessageDigest.getInstance("SHA-256").digest(basis.toByteArray()).joinToString("") { "%02x".format(it) }
     }
@@ -25,7 +25,7 @@ object Deduper {
     fun isDuplicate(candidate: TxnCandidate, existing: List<TxnCandidate>): Boolean = existing.any { e ->
         val cr = DedupeKey.normalizedReference(candidate.reference); val er = DedupeKey.normalizedReference(e.reference)
         when {
-            cr != null && er != null -> candidate.accountId == e.accountId && cr == er
+            cr != null && er != null -> candidate.accountId == e.accountId && cr == er && candidate.direction == e.direction
             else -> e.accountId == candidate.accountId && e.money == candidate.money && e.direction == candidate.direction &&
                 kotlin.math.abs(e.postedAtMillis - candidate.postedAtMillis) < DedupeKey.BUCKET_MILLIS
         }

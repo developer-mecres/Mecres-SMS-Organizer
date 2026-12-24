@@ -11,6 +11,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.mecres.smsorganizer.MainActivity
 import com.mecres.smsorganizer.R
+import com.mecres.smsorganizer.OrganizerWork
 import com.mecres.smsorganizer.OtpCleanup
 import com.mecres.smsorganizer.SettingsStore
 import com.mecres.smsorganizer.otp.LockScreenText
@@ -37,6 +38,7 @@ class SmsNotifier @Inject constructor(
         IngestPipelineEntry.onStored = { _, providerId, address, body, otp ->
             // Scheduled first: it must not depend on notifications being allowed.
             if (otp != null) runCatching { OtpCleanup.schedule(context, providerId, otp, settings.settings.value.otpAutoDelete) }
+            if (providerId > 0) OrganizerWork.read(context, newMessage = true)
             onStored(providerId, address, body, otp)
         }
     }

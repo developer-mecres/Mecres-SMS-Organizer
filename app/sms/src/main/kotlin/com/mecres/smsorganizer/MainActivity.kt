@@ -138,6 +138,8 @@ class MainActivity : AppCompatActivity() {
         onboarding.onResume()
         onRoleResult(DefaultSmsRole.isHeld(this))
     }
+    private val organizer: OrganizerViewModel by viewModels()
+    private val requestedTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { inbox.onPhoto(it) }
@@ -147,11 +149,13 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         onboarding.onResume() // rows done in system settings turn Done on return
         inbox.onResume()
+        organizer.onResume()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openThreadFrom(intent)
+        intent.getStringExtra(OrganizerWork.EXTRA_TAB)?.let { requestedTab.value = it; inbox.close() }
     }
 
     /** A tapped notification opens its conversation. */
@@ -162,7 +166,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (savedInstanceState == null) openThreadFrom(intent)
+        if (savedInstanceState == null) {
+            openThreadFrom(intent)
+            intent.getStringExtra(OrganizerWork.EXTRA_TAB)?.let { requestedTab.value = it }
+        }
         val strings = ResourceStrings(this)
         // New support replies: on launch and every 15 minutes while the app is on screen.
         lifecycleScope.launch {
@@ -207,6 +214,8 @@ class MainActivity : AppCompatActivity() {
         // Kept above the early returns, so the tab and scroll position survive opening another screen.
         var tab by rememberSaveable { mutableStateOf("messages") }
         val listState = rememberLazyListState()
+        val wanted by requestedTab.collectAsStateWithLifecycle()
+        LaunchedEffect(wanted) { wanted?.let { tab = it; screen = "main"; requestedTab.value = null } }
         val openThread by inbox.openThreadId.collectAsStateWithLifecycle()
         if (openThread != null) {
             val conversation by inbox.conversation.collectAsStateWithLifecycle()
@@ -264,6 +273,12 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
+        if (screen == "new_reminder") {
+            val back = { screen = "main" }
+            BackHandler(onBack = back)
+            Insets { NewReminderScreen(organizer.currency, back) { title, date, amount -> organizer.add(title, date, amount); back() } }
+            return
+        }
         if (screen != "main") {
             val back = {
                 screen = when (screen) {
@@ -319,7 +334,15 @@ class MainActivity : AppCompatActivity() {
                         onNew = { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) },
                     )
                 }
-                else -> Unit
+                else -> {
+                    val data by organizer.state.collectAsStateWithLifecycle()
+                    val makeDefault: () -> Unit = { handle(SystemRequest.SmsRole) }
+                    if (tab == "reminders") {
+                        RemindersScreen(data, onDone = { r, done -> organizer.setDone(r.id, r.kind, done) }, onAdd = { screen = "new_reminder" }, makeDefault, organizer::onResume, organizer::rebuild)
+                    } else {
+                        FinanceScreen(data, makeDefault, organizer::onResume, organizer::rebuild)
+                    }
+                }
             }
         }
     }

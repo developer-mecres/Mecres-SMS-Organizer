@@ -37,3 +37,10 @@ None measured yet (no Android SDK on the machine that wrote this PR). Record eac
 - Our own small message codec (`:sms:mms`); tests check it against Android's built-in parser. No third-party library.
 - Photos from people who are not contacts and were never written to are shown only after a tap.
 - No automatic download while roaming. A send that may have reached the server is never retried by itself.
+
+## Stage 4: Reminders and Finance (2026-12-24)
+
+- Facts are read only from business senders; money only from the banks listed in `Institutions` (check against real headers before release).
+- Database schema version 1 was changed in place: nothing had opened it before.
+- Budget, categories, UPI tagging, manual accounts and joint accounts are not shown yet.
+- Known limits: transfers between own accounts count as both money in and out; two equal payments within 10 minutes without a reference count once; US flight texts carry no date.

@@ -23,7 +23,7 @@ import org.robolectric.Shadows.shadowOf
 class FakeSmsProvider : ContentProvider() {
     private val db by lazy {
         SQLiteDatabase.create(null).apply {
-            execSQL("CREATE TABLE sms (_id INTEGER PRIMARY KEY, thread_id INTEGER, address TEXT, body TEXT, date INTEGER, read INTEGER, seen INTEGER, type INTEGER, status INTEGER, error_code INTEGER, sub_id INTEGER)")
+            execSQL("CREATE TABLE sms (_id INTEGER PRIMARY KEY, thread_id INTEGER, address TEXT, body TEXT, date INTEGER, read INTEGER, seen INTEGER, type INTEGER, status INTEGER, error_code INTEGER, sub_id INTEGER, date_sent INTEGER DEFAULT 0)")
         }
     }
     override fun onCreate() = true

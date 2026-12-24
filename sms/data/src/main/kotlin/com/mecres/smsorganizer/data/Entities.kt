@@ -58,20 +58,22 @@ data class UserRuleEntity(@PrimaryKey(autoGenerate = true) val id: Long = 0, val
 @Entity(tableName = "account", indices = [Index(value = ["institution", "last4"], unique = true)])
 data class AccountEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val institution: String, val type: String, val last4: String?, val currency: String, val country: String,
+    val institution: String, val type: String,
+    /** "" when the message gave no digits: NULLs would not be unique. */
+    val last4: String, val currency: String, val country: String,
     val isJoint: Boolean, val owner: String, val manual: Boolean,
 )
 
-@Entity(tableName = "balance_snapshot", indices = [Index("accountId", "asOf")])
+@Entity(tableName = "balance_snapshot", indices = [Index("accountId", "asOf"), Index(value = ["messageRef"], unique = true)])
 data class BalanceSnapshotEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val accountId: Long, val asOf: Long, val availableMinor: Long?, val limitRemainingMinor: Long?, val currency: String, val sourceMessageId: Long?,
+    val accountId: Long, val asOf: Long, val availableMinor: Long?, val limitRemainingMinor: Long?, val currency: String, val messageRef: String?,
 )
 
 /** Money is Long minor units + ISO 4217 currency; never Double. */
 @Entity(
     tableName = "txn",
-    indices = [Index("accountId", "postedAt"), Index(value = ["dedupeKey"], unique = true), Index("categoryId", "postedAt"), Index("upiId")],
+    indices = [Index("messageRef"), Index("accountId", "postedAt"), Index(value = ["dedupeKey"], unique = true), Index("categoryId", "postedAt"), Index("upiId")],
 )
 data class TxnEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -88,6 +90,7 @@ data class TxnEntity(
     val owner: String = "me",
     val isJointShared: Boolean = false,
     val dedupeKey: String,
+    val reference: String? = null,
 )
 
 @Entity(tableName = "merchant", indices = [Index(value = ["nameNorm"], unique = true)])
@@ -106,11 +109,12 @@ data class BudgetEntity(
     val alert80SentMonth: String?, val alert100SentMonth: String?,
 )
 
-@Entity(tableName = "reminder", indices = [Index("status", "dueAt")])
+/** [dueDay] is an epoch day, so travelling cannot shift a date. [sourceKey] stops a re-scan from re-creating a reminder. */
+@Entity(tableName = "reminder", indices = [Index("status", "dueDay"), Index(value = ["sourceKey"], unique = true), Index("sourceMessageRef")])
 data class ReminderEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val kind: String, val title: String, val dueAt: Long, val amountMinor: Long?, val currency: String?,
-    val status: String, val sourceMessageRef: String?, val notifyAt: Long?,
+    val kind: String, val title: String, val dueDay: Long, val amountMinor: Long?, val currency: String?,
+    val status: String, val sourceMessageRef: String?, val sourceKey: String?, val notifiedDay: Long? = null,
 )
 
 @Entity(tableName = "outbox", indices = [Index("state")])

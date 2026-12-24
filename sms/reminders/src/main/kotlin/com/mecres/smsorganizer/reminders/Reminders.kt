@@ -28,7 +28,8 @@ data class ReminderSectionsResult(val today: List<Reminder>, val upcoming: List<
 object ReminderSections {
     fun group(all: List<Reminder>, nowMillis: Long, zone: ZoneId): ReminderSectionsResult {
         val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
-        val open = all.filter { it.status == ReminderStatus.OPEN }.sortedBy { it.dueDate }
+        // A trip that has left is not "overdue": only things still to be done are.
+        val open = all.filter { it.status == ReminderStatus.OPEN && (it.dueDate >= today || it.kind == ReminderKind.BILL || it.kind == ReminderKind.CUSTOM) }.sortedBy { it.dueDate }
         return ReminderSectionsResult(
             today = open.filter { it.dueDate == today },
             upcoming = open.filter { it.dueDate.isAfter(today) },
