@@ -37,7 +37,8 @@ class SupportBlobStore(context: Context) : BlobStore {
 
     /** Null when there is nothing, or it cannot be decrypted. */
     override fun read(): String? = reporting("SupportBlobStore.1") {
-        val bytes = file.readFully()
+        // No file yet is the normal first run, not a failure worth reporting.
+        val bytes = try { file.readFully() } catch (e: java.io.FileNotFoundException) { return@reporting null }
         val cipher = Cipher.getInstance(TRANSFORM)
         cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, IV_BYTES))
         String(cipher.doFinal(bytes, IV_BYTES, bytes.size - IV_BYTES), Charsets.UTF_8)
