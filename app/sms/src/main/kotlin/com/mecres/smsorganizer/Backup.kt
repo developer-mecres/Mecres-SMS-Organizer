@@ -75,7 +75,7 @@ class BackupViewModel @Inject constructor(
     }
 
     fun restore(uri: Uri?) = run(uri, "backup_restored") { source, pass ->
-        context.contentResolver.openInputStream(source)!!.use { backup.restore(it, pass) }.also { OrganizerWork.read(context, newMessage = true) }
+        backup.restore({ context.contentResolver.openInputStream(source)!! }, pass).also { OrganizerWork.read(context, newMessage = true) }
     }
 
     private fun run(uri: Uri?, done: String, block: suspend (Uri, CharArray) -> Int) {

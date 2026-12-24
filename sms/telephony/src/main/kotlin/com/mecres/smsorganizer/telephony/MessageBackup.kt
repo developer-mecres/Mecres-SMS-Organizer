@@ -13,7 +13,12 @@ import com.mecres.smsorganizer.data.SmsDatabase
 import com.mecres.smsorganizer.data.DbState
 import com.mecres.smsorganizer.data.ReminderEntity
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.io.ByteArrayOutputStream
+import com.mecres.smsorganizer.backup.BackupException
+import java.io.BufferedInputStream
+import java.util.zip.Deflater
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -27,7 +32,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Text messages, stars and reminders in one passphrase-encrypted file. Picture messages are not included yet.
+ * Text and picture messages, stars, reminders and budgets in one passphrase-encrypted file. Inside it is a zip: first
+ * the JSON description, then one entry per attachment. Older files hold the JSON alone and still restore.
  */
 @Singleton
 class MessageBackup @Inject constructor(
@@ -70,20 +76,37 @@ class MessageBackup @Inject constructor(
         db.financeDao().merchants().first().forEach { m ->
             merchants.put(JSONObject().put("name", m.nameNorm).put("display", m.display).put("category", m.categoryId))
         }
-        val json = JSONObject().put("messages", messages).put("reminders", reminders).put("budgets", budgets).put("merchants", merchants).toString().toByteArray()
-        BackupArchive.write(json.inputStream(), output, passphrase, kdf)
-        messages.length()
+        val pictures = MmsBackup(context)
+        val mms = pictures.list(stars, MmsStore(context)::ownNumberOf)
+        val json = JSONObject().put("messages", messages).put("mms", mms.messages).put("reminders", reminders).put("budgets", budgets).put("merchants", merchants).toString().toByteArray()
+        BackupArchive.write(output, passphrase, kdf) { plain ->
+            ZipOutputStream(plain).use { zip ->
+                zip.setLevel(Deflater.BEST_SPEED)
+                zip.putNextEntry(ZipEntry(DATA))
+                zip.write(json)
+                zip.closeEntry()
+                pictures.write(zip, mms.attachments)
+            }
+        }
+        messages.length() + mms.messages.length()
     } }
 
     /**
      * Adds what is in the file and not already on the phone; returns the number of messages added. The whole file is
-     * decrypted and checked before anything is written.
+     * decrypted and checked before anything is written, so [open] is called twice.
      */
-    suspend fun restore(input: InputStream, passphrase: CharArray): Int = running.withLock { withContext(Dispatchers.IO) {
+    suspend fun restore(open: () -> InputStream, passphrase: CharArray): Int = running.withLock { withContext(Dispatchers.IO) {
         check(DefaultSmsRole.isHeld(context)) { "only the SMS app can write messages" }
-        val plain = ByteArrayOutputStream()
-        BackupArchive.read(input, plain, passphrase, kdf)
-        val root = JSONObject(plain.toString("UTF-8"))
+        BufferedInputStream(BackupArchive.verified(open, passphrase)()).use { plain -> restoreFrom(plain) }
+    } }
+
+    private suspend fun restoreFrom(plain: BufferedInputStream): Int {
+        plain.mark(1)
+        val zipped = plain.read() == 'P'.code
+        plain.reset()
+        val zip = if (zipped) ZipInputStream(plain) else null
+        if (zip != null && zip.nextEntry?.name != DATA) throw BackupException.Corrupt()
+        val root = JSONObject((zip ?: plain).readBytes().toString(Charsets.UTF_8))
 
         val present = HashMap<RestoreKey, Long>()
         context.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.ADDRESS, Sms.BODY, Sms.DATE), null, null, null)
@@ -111,6 +134,9 @@ class MessageBackup @Inject constructor(
             }
             if (m.optBoolean("star") && starred.add(id)) stars.toggle(id)
         }
+        added += MmsBackup(context).restore(root.optJSONArray("mms") ?: JSONArray(), zip) { id, star ->
+            if (star && starred.add(-id)) stars.toggle(-id)
+        }
 
         val db = (database.open() as? DbState.Ready)?.db ?: throw IOException("reminders could not be saved")
         val existing = db.reminderDao().all().first()
@@ -132,8 +158,8 @@ class MessageBackup @Inject constructor(
             }
         }
         restoreBudgets(db, root)
-        added
-    } }
+        return added
+    }
 
     /** Adds only what is missing: a limit or category chosen on this phone is newer than the file. */
     private suspend fun restoreBudgets(db: SmsDatabase, root: JSONObject) {
@@ -161,6 +187,7 @@ class MessageBackup @Inject constructor(
     }
 
     private companion object {
+        const val DATA = "data.json"
         val KEPT_TYPES = "${Sms.TYPE} IN (${Sms.MESSAGE_TYPE_INBOX}, ${Sms.MESSAGE_TYPE_SENT}, ${Sms.MESSAGE_TYPE_FAILED})"
     }
 }

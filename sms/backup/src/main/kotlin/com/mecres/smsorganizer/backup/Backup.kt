@@ -66,7 +66,11 @@ object BackupArchive {
     const val MAX_ITERATIONS = 20
     const val MAX_PARALLELISM = 16
 
-    fun write(input: InputStream, output: OutputStream, passphrase: CharArray, kdf: Argon2idKdf, random: Random = SecureRandom().asKotlinRandom()) {
+    fun write(input: InputStream, output: OutputStream, passphrase: CharArray, kdf: Argon2idKdf, random: Random = SecureRandom().asKotlinRandom()) =
+        write(output, passphrase, kdf, random) { input.copyTo(it) }
+
+    /** As above, for content too large to hold: [body] writes it into the encrypting stream. */
+    fun write(output: OutputStream, passphrase: CharArray, kdf: Argon2idKdf, random: Random = SecureRandom().asKotlinRandom(), body: (OutputStream) -> Unit) {
         require(passphrase.isNotEmpty()) { "backup passphrase is empty" }
         val salt = random.nextBytes(BackupHeader.SALT_LEN)
         val km = kdf.derive(passphrase, salt, 64)
@@ -74,7 +78,7 @@ object BackupArchive {
         val h = header.encode()
         output.write(h)
         try {
-            streaming(km).newEncryptingStream(NonClosing(output), h).use { input.copyTo(it) }
+            streaming(km).newEncryptingStream(NonClosing(output), h).use { body(it) }
         } finally { km.fill(0) }
         output.flush()
     }
@@ -107,6 +111,35 @@ object BackupArchive {
             streaming(km).newDecryptingStream(input, header.encode()).use { it.copyTo(output) }
         } catch (e: IOException) { throw BackupException.Corrupt(e) } catch (e: java.security.GeneralSecurityException) { throw BackupException.Corrupt(e) }
         finally { km.fill(0) }
+    }
+
+    /**
+     * Checks the passphrase and every segment to the end, keeping nothing, then returns a way to open the content
+     * again. Nothing of a wrong or damaged file is ever handed out, and nothing decrypted is written to disk.
+     */
+    fun verified(open: () -> InputStream, passphrase: CharArray): () -> InputStream {
+        var key: ByteArray? = null
+        var aad: ByteArray? = null
+        open().use { input ->
+            val header = readHeader(input)
+            val km = Argon2idKdf(header.kdfMemoryKiB, header.kdfIterations, header.kdfParallelism).derive(passphrase, header.salt, 64)
+            if (!MessageDigest.isEqual(keyCheck(km), header.keyCheck)) throw BackupException.WrongPassphrase()
+            try {
+                streaming(km).newDecryptingStream(input, header.encode()).use { it.copyTo(Discard) }
+            } catch (e: IOException) { throw BackupException.Corrupt(e) } catch (e: java.security.GeneralSecurityException) { throw BackupException.Corrupt(e) }
+            key = km
+            aad = header.encode()
+        }
+        return {
+            val input = open()
+            readHeader(input)
+            streaming(key!!).newDecryptingStream(input, aad!!)
+        }
+    }
+
+    private object Discard : OutputStream() {
+        override fun write(b: Int) = Unit
+        override fun write(b: ByteArray, off: Int, len: Int) = Unit
     }
 
     private fun streaming(km: ByteArray) = AesGcmHkdfStreaming(km.copyOfRange(0, 32), "HmacSha256", 32, SEGMENT_SIZE, 0)

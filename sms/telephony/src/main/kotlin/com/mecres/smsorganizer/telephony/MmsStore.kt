@@ -106,6 +106,13 @@ internal class MmsStore(private val context: Context) {
         return insert(values, parts, to.map { it to Mms.TO })
     }
 
+    /** A message from a backup, already read and never sent again. */
+    fun restore(box: Int, type: Int, members: Set<String>, dateSeconds: Long, parts: List<MmsPart>, addresses: List<Pair<String, Int>>): Long? =
+        insert(base(box, type, threadId(members.ifEmpty { setOf(UNKNOWN) }), dateSeconds, null, read = true), parts, addresses)
+
+    /** Our number on that SIM, if the phone knows it. */
+    fun ownNumberOf(subId: Int?): String? = ownNumber(subId)
+
     /** Rebuilt from the provider for the first send and every retry. */
     fun loadOutgoing(id: Long): SendReq? {
         val row = row(id) ?: return null
