@@ -1,6 +1,14 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
+import android.app.KeyguardManager
 import android.content.ActivityNotFoundException
+import android.view.WindowManager
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.core.content.ContextCompat
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -77,6 +85,7 @@ import com.mecres.smsorganizer.model.OtpAutoDelete
 import com.mecres.smsorganizer.model.ThemeMode
 import com.mecres.smsorganizer.telephony.Sims
 import com.mecres.core.telemetry.ConsentChoice
+import com.mecres.core.telemetry.TelemetryEvent
 import androidx.compose.runtime.remember
 import com.mecres.smsorganizer.notifications.SmsNotifier
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -131,12 +140,17 @@ class MainActivity : AppCompatActivity() {
     private val inbox: InboxViewModel by viewModels()
     @Inject lateinit var notifier: SmsNotifier
 
+    @Inject lateinit var lock: LockController
+    private lateinit var unlockPrompt: BiometricPrompt
+
     /** Set from composition so the role result can move the flow; read only on the main thread. */
     private var onRoleResult: (Boolean) -> Unit = {}
 
     private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         onboarding.onResume()
-        onRoleResult(DefaultSmsRole.isHeld(this))
+        val held = DefaultSmsRole.isHeld(this)
+        Analytics.track(if (held) TelemetryEvent.DEFAULT_SMS_SET else TelemetryEvent.DEFAULT_SMS_DECLINED)
+        onRoleResult(held)
     }
     private val organizer: OrganizerViewModel by viewModels()
     private val backup: BackupViewModel by viewModels()
@@ -147,6 +161,34 @@ class MainActivity : AppCompatActivity() {
 
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { inbox.onPhoto(it) }
     private val saveFile = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { inbox.saveTo(it) }
+
+    override fun onStart() {
+        super.onStart()
+        lock.onStart()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        lock.onStop(isChangingConfigurations)
+    }
+
+    /** Asks for the fingerprint or phone PIN. A phone with no screen lock has nothing to ask with. */
+    private fun authenticate(action: LockAction) {
+        lock.pending = action
+        if (getSystemService(KeyguardManager::class.java).isDeviceSecure) {
+            unlockPrompt.authenticate(
+                BiometricPrompt.PromptInfo.Builder()
+                    .setTitle(ResourceStrings(this).get(if (action == LockAction.OpenFinance) "set_fin_lock_short" else "set_app_lock"))
+                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                    .build(),
+            )
+        } else if (action is LockAction.Change && (action.settings.appLock || action.settings.financeLock)) {
+            lock.cancelled()
+            Toast.makeText(this, ResourceStrings(this).get("lock_need_screen_lock"), Toast.LENGTH_LONG).show()
+        } else {
+            lock.succeeded()
+        }
+    }
 
     override fun onResume() {
         super.onResume()
@@ -169,7 +211,13 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Created on every start of the activity, so an open prompt reaches the new one after rotation.
+        unlockPrompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = lock.succeeded()
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) = lock.cancelled()
+        })
         if (savedInstanceState == null) {
+            Analytics.track(TelemetryEvent.APP_OPENED)
             openThreadFrom(intent)
             intent.getStringExtra(OrganizerWork.EXTRA_TAB)?.let { requestedTab.value = it }
         }
@@ -188,6 +236,13 @@ class MainActivity : AppCompatActivity() {
                 val look by inbox.settings.settings.collectAsStateWithLifecycle()
                 val dark = isDark(look.theme)
                 SystemBarIcons(window, dark)
+                // With a lock on, the app's screens stay out of screenshots and the recent apps list.
+                SideEffect {
+                    val flag = WindowManager.LayoutParams.FLAG_SECURE
+                    if (look.appLock || look.financeLock) window.addFlags(flag) else window.clearFlags(flag)
+                }
+                val appLocked by lock.appLocked.collectAsStateWithLifecycle()
+                val saved = rememberSaveableStateHolder()
                 MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
                         var stage by rememberSaveable { mutableStateOf(if (prefs.done) Stage.MAIN else Stage.WELCOME) }
@@ -195,10 +250,15 @@ class MainActivity : AppCompatActivity() {
                         when (stage) {
                             Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = {}, logo = { MecresBrandMark() }) }
                             Stage.PERMISSIONS -> Insets {
-                                OnboardingPermissions(onboarding, onRequest = { r -> if (!handle(r)) stage = Stage.CANT_WORK_YET }, onFinish = { prefs.done = true; stage = Stage.MAIN })
+                                OnboardingPermissions(onboarding, onRequest = { r -> if (!handle(r)) stage = Stage.CANT_WORK_YET }, onFinish = { Analytics.track(TelemetryEvent.ONBOARDING_DONE); prefs.done = true; stage = Stage.MAIN })
                             }
                             Stage.CANT_WORK_YET -> Insets { OnboardingCantWorkYet(onRetry = { stage = Stage.PERMISSIONS; handle(SystemRequest.SmsRole) }, onClose = ::finish) }
-                            Stage.MAIN -> Main()
+                            Stage.MAIN -> if (appLocked) {
+                                Insets { LockScreen(str("lock_title")) { authenticate(LockAction.OpenApp) } }
+                            } else {
+                                // Keeps the open screen and scroll position while locked.
+                                saved.SaveableStateProvider("main") { Main() }
+                            }
                         }
                     }
                 }
@@ -327,6 +387,7 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
+        LaunchedEffect(tab) { if (tab != "finance") lock.leftFinance() }
         AdaptiveScaffold(
             destinations = listOf(
                 NavDestination("messages", str("nav_messages"), Icons.Filled.Sms),
@@ -340,12 +401,14 @@ class MainActivity : AppCompatActivity() {
                 "messages" -> {
                     val state by inbox.messages.collectAsStateWithLifecycle()
                     MessagesScreen(
-                        state, onFilter = inbox::onFilter, onSearch = { screen = "search" }, onMenu = { screen = "settings" }, onOpen = { inbox.open(it.threadId) },
+                        state, onFilter = inbox::onFilter, onSearch = { Analytics.track(TelemetryEvent.SEARCH_USED); screen = "search" }, onMenu = { screen = "settings" }, onOpen = { inbox.open(it.threadId) },
                         onMakeDefault = { handle(SystemRequest.SmsRole) }, listState = listState,
                         onNew = { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) },
                     )
                 }
-                else -> {
+                else -> if (tab == "finance" && settings.financeLock && !lock.financeOpen.collectAsStateWithLifecycle().value) {
+                    LockScreen(str("set_fin_lock_short")) { authenticate(LockAction.OpenFinance) }
+                } else {
                     val data by organizer.state.collectAsStateWithLifecycle()
                     val makeDefault: () -> Unit = { handle(SystemRequest.SmsRole) }
                     if (tab == "reminders") {
@@ -365,7 +428,9 @@ class MainActivity : AppCompatActivity() {
         val sims = remember { Sims.active(this) }
         SettingsScreen(
             settings, isXiaomiFamily = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco"),
-            onChange = inbox.settings::save,
+            onChange = { new ->
+                if (new.appLock != settings.appLock || new.financeLock != settings.financeLock) authenticate(LockAction.Change(new)) else inbox.settings.save(new)
+            },
             onOpen = { target ->
                 when (target) {
                     SettingsTarget.LANGUAGE -> openLanguageSettings()
@@ -385,7 +450,7 @@ class MainActivity : AppCompatActivity() {
             },
             simSlots = sims.associate { it.subId to it.slot },
             hidden = buildSet {
-                addAll(listOf("app_lock", "finance_lock", "household", "privacy_policy"))
+                addAll(listOf("household", "privacy_policy"))
                 if (Build.VERSION.SDK_INT < 33) add("language")
                 if (sims.size < 2) add("default_sim")
             },
@@ -433,9 +498,9 @@ class MainActivity : AppCompatActivity() {
         return try {
             if (r == SystemRequest.SmsRole) roleLauncher.launch(intent) else startActivity(intent)
             true
-        } catch (e: ActivityNotFoundException) {
+        } catch (e: ActivityNotFoundException) { ErrorReport.report("MainActivity.1", e);
             // A phone maker removed the screen: fall back to App info, which every phone has.
-            runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
+            reporting("MainActivity.2") { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) }
             r != SystemRequest.SmsRole
         }
     }
@@ -443,7 +508,7 @@ class MainActivity : AppCompatActivity() {
     /** Android 13+ has a per-app language screen. Older phones: TODO(M2) in-app picker (AppCompatDelegate). */
     private fun openLanguageSettings() {
         if (Build.VERSION.SDK_INT >= 33) {
-            runCatching { startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.parse("package:$packageName"))) }
+            reporting("MainActivity.3") { startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.parse("package:$packageName"))) }
         }
     }
 }

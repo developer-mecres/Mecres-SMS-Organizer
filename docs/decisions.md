@@ -44,3 +44,8 @@ None measured yet (no Android SDK on the machine that wrote this PR). Record eac
 - Database schema version 1 was changed in place: nothing had opened it before.
 - Budget, categories, UPI tagging, manual accounts and joint accounts are not shown yet.
 - Known limits: transfers between own accounts count as both money in and out; two equal payments within 10 minutes without a reference count once; US flight texts carry no date.
+
+## 2026-12-24
+
+- Version 1 has no family sharing (joint account). It is built in a later version; the Settings row stays hidden.
+- A device with USB debugging on, an emulator or a debug build is internal: its Sentry events use environment `internal` and its PostHog events carry `is_internal`.

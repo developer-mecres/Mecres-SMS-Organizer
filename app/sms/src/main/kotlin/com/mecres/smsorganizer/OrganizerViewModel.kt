@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.telemetry.TelemetryEvent
+import com.mecres.core.common.reporting
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -76,6 +78,7 @@ class OrganizerViewModel @Inject constructor(
 
     fun setDone(id: Long, kind: ReminderKind, done: Boolean) = write { db ->
         db.reminderDao().setStatus(id, if (!done) "OPEN" else if (kind == ReminderKind.BILL) "PAID" else "DONE")
+        if (done) Analytics.track(TelemetryEvent.REMINDER_MARKED_DONE)
     }
 
     fun add(title: String, date: LocalDate, amountMinor: Long?) = write { db ->
@@ -94,7 +97,7 @@ class OrganizerViewModel @Inject constructor(
     }
 
     private fun write(block: suspend (SmsDatabase) -> Unit) {
-        viewModelScope.launch { (database.open() as? DbState.Ready)?.let { runCatching { block(it.db) } } }
+        viewModelScope.launch { (database.open() as? DbState.Ready)?.let { reporting("OrganizerViewModel.1") { block(it.db) } } }
     }
 
     private fun content(db: SmsDatabase, base: OrganizerState): Flow<OrganizerState> {

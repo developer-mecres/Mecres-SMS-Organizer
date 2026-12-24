@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import android.content.ContentUris
 import android.content.Context
 import android.graphics.Bitmap
@@ -14,7 +16,7 @@ object MmsImages {
     private const val DEFAULT_LIMIT = 300 * 1024
 
     /** The carrier's size limit for a whole message, or a cautious default. */
-    fun maxMessageBytes(context: Context, subId: Int?): Int = runCatching {
+    fun maxMessageBytes(context: Context, subId: Int?): Int = reporting("MmsImages.1") {
         @Suppress("DEPRECATION")
         val manager = if (subId != null) android.telephony.SmsManager.getSmsManagerForSubscriptionId(subId) else android.telephony.SmsManager.getDefault()
         manager.carrierConfigValues.getInt("maxMessageSize").takeIf { it > 20_000 }
@@ -50,7 +52,7 @@ object MmsImages {
             if (scale < 1f) decoder.setTargetSize((width * scale).toInt().coerceAtLeast(1), (height * scale).toInt().coerceAtLeast(1))
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
         }
-    } catch (_: Throwable) { // hostile input: out of memory and decoder errors must not crash the app
+    } catch (error: Throwable) { ErrorReport.report("MmsImages.2", error); // hostile input: out of memory and decoder errors must not crash the app
         null
     }
 }

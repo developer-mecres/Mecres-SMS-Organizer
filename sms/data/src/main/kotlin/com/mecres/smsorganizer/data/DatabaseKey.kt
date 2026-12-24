@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.data
 
+import com.mecres.core.common.ErrorReport
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -55,7 +56,7 @@ object DatabaseKey {
                 init(Cipher.DECRYPT_MODE, wrapKey, GCMParameterSpec(128, bytes, 0, IV_LEN))
                 doFinal(bytes, IV_LEN, bytes.size - IV_LEN)
             }
-        } catch (e: GeneralSecurityException) { throw DatabaseKeyUnavailableException(e) }
+        } catch (e: GeneralSecurityException) { ErrorReport.report("DatabaseKey.1", e); throw DatabaseKeyUnavailableException(e) }
     }
 
     private fun keystoreKey(): SecretKey {
@@ -77,7 +78,7 @@ object DatabaseKey {
                 .openHelperFactory(SupportOpenHelperFactory(get(context)))
                 .build()
             // Room opens lazily: open now, so a bad key or file fails here and nothing broken is cached.
-            try { db.openHelper.writableDatabase } catch (e: Throwable) { db.close(); throw e }
+            try { db.openHelper.writableDatabase } catch (e: Throwable) { ErrorReport.report("DatabaseKey.2", e); db.close(); throw e }
             db.also { instance = it }
         }
     }

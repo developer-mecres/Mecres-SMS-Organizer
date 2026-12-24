@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.ErrorReport
 import android.content.Context
 import android.provider.Telephony.Sms
 import com.mecres.smsorganizer.data.AccountEntity
@@ -84,7 +85,7 @@ class Ingest @Inject constructor(
             extractor.extract(row.address, row.body, row.date, row.sent, now, zone, contacts.nameFor(row.address) != null)
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
+        } catch (e: Exception) { ErrorReport.report("Ingest.1", e);
             MessageFacts() // one odd message must not stop the rest
         }
         val finance = db.financeDao()

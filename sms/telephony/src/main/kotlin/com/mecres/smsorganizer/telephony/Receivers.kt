@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import android.app.Service
 import android.app.role.RoleManager
 import android.content.BroadcastReceiver
@@ -37,7 +39,7 @@ class SmsDeliverReceiver : BroadcastReceiver() {
         scope.launch {
             try {
                 withTimeout(9_000) {
-                    val blocked = runCatching { BlockedNumberContract.isBlocked(context, address) }.getOrDefault(false)
+                    val blocked = reporting("Receivers.1") { BlockedNumberContract.isBlocked(context, address) }.getOrDefault(false)
                     when (IngestPolicy.decide(DefaultSmsRole.isHeld(context), blocked)) {
                         IngestDecision.STORE -> IngestPipelineEntry.ingest(context, address, body, sentAt, subId)
                         IngestDecision.DROP, IngestDecision.IGNORE_NOT_DEFAULT -> Unit
@@ -45,7 +47,7 @@ class SmsDeliverReceiver : BroadcastReceiver() {
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Exception) { ErrorReport.report("Receivers.2", e);
                 // An uncaught error here would crash the app process. Nothing personal is logged (only the type).
                 Log.e("SmsDeliverReceiver", "ingest failed: ${e.javaClass.simpleName}")
             } finally {
@@ -70,7 +72,7 @@ class WapPushReceiver : BroadcastReceiver() {
                 withTimeout(9_000) { MmsTransport(context.applicationContext).onPush(data, subId) }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Exception) { ErrorReport.report("Receivers.3", e);
                 Log.e("WapPushReceiver", "push failed: ${e.javaClass.simpleName}")
             } finally {
                 pending?.finish()

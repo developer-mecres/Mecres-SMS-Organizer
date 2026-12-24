@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.notifications
 
+import com.mecres.core.common.reporting
 import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
@@ -37,7 +38,7 @@ class SmsNotifier @Inject constructor(
     fun install() {
         IngestPipelineEntry.onStored = { _, providerId, address, body, otp ->
             // Scheduled first: it must not depend on notifications being allowed.
-            if (otp != null) runCatching { OtpCleanup.schedule(context, providerId, otp, settings.settings.value.otpAutoDelete) }
+            if (otp != null) reporting("SmsNotifier.1") { OtpCleanup.schedule(context, providerId, otp, settings.settings.value.otpAutoDelete) }
             if (providerId > 0) OrganizerWork.read(context, newMessage = true)
             onStored(providerId, address, body, otp)
         }

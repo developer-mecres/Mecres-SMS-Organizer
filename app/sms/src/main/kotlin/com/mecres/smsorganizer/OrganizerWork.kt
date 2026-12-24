@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.common.reporting
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -39,7 +40,7 @@ private fun entry(context: Context) = EntryPointAccessors.fromApplication(contex
 object OrganizerWork {
     /** [newMessage]: a text may land while a run is under way, so another run is queued behind it. */
     fun read(context: Context, newMessage: Boolean = false) {
-        runCatching {
+        reporting("OrganizerWork.1") {
             WorkManager.getInstance(context).enqueueUniqueWork(
                 "ingest", if (newMessage) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<IngestWorker>().build(),
             )
@@ -47,7 +48,7 @@ object OrganizerWork {
     }
 
     fun scheduleDaily(context: Context, policy: ExistingWorkPolicy = ExistingWorkPolicy.KEEP) {
-        runCatching {
+        reporting("OrganizerWork.2") {
             val now = System.currentTimeMillis()
             val delay = ReminderSchedule.nextDailyRun(now, ZoneId.systemDefault()) - now
             WorkManager.getInstance(context).enqueueUniqueWork("reminders", policy, OneTimeWorkRequestBuilder<DailyReminderWorker>().setInitialDelay(delay, TimeUnit.MILLISECONDS).build())
@@ -93,7 +94,7 @@ object OrganizerWork {
 
 class IngestWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        runCatching {
+        reporting("OrganizerWork.3") {
             val entry = entry(applicationContext)
             entry.ingest().run()
             (entry.database().open() as? DbState.Ready)?.let { OrganizerWork.notifyDue(applicationContext, it.db, includeTomorrow = false) }
@@ -104,7 +105,7 @@ class IngestWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
 class DailyReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        runCatching {
+        reporting("OrganizerWork.4") {
             val entry = entry(applicationContext)
             entry.ingest().run()
             (entry.database().open() as? DbState.Ready)?.let { OrganizerWork.notifyDue(applicationContext, it.db, includeTomorrow = true) }

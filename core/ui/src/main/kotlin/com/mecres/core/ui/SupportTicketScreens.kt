@@ -1,5 +1,6 @@
 package com.mecres.core.ui
 
+import com.mecres.core.common.reporting
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,7 +30,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-private fun date(iso: String): String = runCatching {
+private fun date(iso: String): String = reporting("SupportTicketScreens.1") {
     OffsetDateTime.parse(iso).atZoneSameInstant(ZoneId.systemDefault())
         .format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
 }.getOrDefault("")

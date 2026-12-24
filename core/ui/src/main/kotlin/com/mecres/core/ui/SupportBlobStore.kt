@@ -1,5 +1,7 @@
 package com.mecres.core.ui
 
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -34,7 +36,7 @@ class SupportBlobStore(context: Context) : BlobStore {
     }
 
     /** Null when there is nothing, or it cannot be decrypted. */
-    override fun read(): String? = runCatching {
+    override fun read(): String? = reporting("SupportBlobStore.1") {
         val bytes = file.readFully()
         val cipher = Cipher.getInstance(TRANSFORM)
         cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, IV_BYTES))
@@ -43,7 +45,7 @@ class SupportBlobStore(context: Context) : BlobStore {
 
     /** A failed write keeps the old file; it never crashes the app. */
     override fun write(text: String) {
-        runCatching {
+        reporting("SupportBlobStore.2") {
             val cipher = Cipher.getInstance(TRANSFORM)
             cipher.init(Cipher.ENCRYPT_MODE, key())
             val bytes = cipher.iv + cipher.doFinal(text.toByteArray(Charsets.UTF_8))
@@ -51,7 +53,7 @@ class SupportBlobStore(context: Context) : BlobStore {
             try {
                 out.write(bytes)
                 file.finishWrite(out)
-            } catch (e: java.io.IOException) {
+            } catch (e: java.io.IOException) { ErrorReport.report("SupportBlobStore.3", e);
                 file.failWrite(out)
             }
         }

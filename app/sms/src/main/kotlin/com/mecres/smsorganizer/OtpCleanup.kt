@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.common.reporting
 import android.content.Context
 import android.provider.Telephony.Sms
 import androidx.work.CoroutineWorker
@@ -40,7 +41,7 @@ object OtpCleanup {
 
 class OtpCleanupWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        runCatching { OtpCleanup.delete(applicationContext, inputData.getLong("id", 0), inputData.getInt("code", 0)) }
+        reporting("OtpCleanup.1") { OtpCleanup.delete(applicationContext, inputData.getLong("id", 0), inputData.getInt("code", 0)) }
         return Result.success()
     }
 }

@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer.notifications
 
+import com.mecres.core.telemetry.TelemetryEvent
+import com.mecres.smsorganizer.Analytics
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.ClipData
@@ -20,6 +22,7 @@ class OtpCopyReceiver : BroadcastReceiver() {
         // Keeps the code out of the clipboard preview (ClipDescription.EXTRA_IS_SENSITIVE, API 33).
         clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+        Analytics.track(TelemetryEvent.OTP_COPIED, mapOf("via" to "notification"))
         context.getSystemService(NotificationManager::class.java).cancel(intent.getStringExtra(EXTRA_TAG), intent.getIntExtra(EXTRA_ID, 0))
         if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.otp_copied, Toast.LENGTH_SHORT).show()
     }

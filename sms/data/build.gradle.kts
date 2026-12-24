@@ -6,6 +6,7 @@ plugins {
 android { namespace = "com.mecres.smsorganizer.data" }
 room { schemaDirectory("$projectDir/schemas") }
 dependencies {
+    implementation(project(":core:common"))
     api(project(":sms:model"))
     api(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

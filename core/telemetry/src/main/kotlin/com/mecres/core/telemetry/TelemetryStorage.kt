@@ -1,5 +1,6 @@
 package com.mecres.core.telemetry
 
+import com.mecres.core.common.reporting
 import java.io.File
 
 /**
@@ -27,7 +28,7 @@ object TelemetryStorage {
      * Sharing switched off (or never allowed): events captured earlier and still waiting offline are deleted, so they
      * are not sent the next time sharing is on. Safe to call on every start. Returns false if something stayed.
      */
-    fun purge(dir: File): Boolean = runCatching {
+    fun purge(dir: File): Boolean = reporting("TelemetryStorage.1") {
         if (dir.exists()) dir.walkBottomUp().forEach { it.delete() }
         !dir.exists()
     }.getOrDefault(false) // never throws: a full or read-only disk must not crash start-up or the switch

@@ -1,9 +1,11 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.reporting
 import android.content.ContentValues
 import android.content.Context
 import android.provider.BlockedNumberContract.BlockedNumbers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 
 /** Bumped when a star or a block changes, so open lists reload (the message providers do not change then). */
 internal val marksChanged = MutableStateFlow(0)
@@ -15,25 +17,28 @@ class Stars(context: Context) {
     fun all(): Set<Long> = prefs.getStringSet("ids", emptySet()).orEmpty().mapNotNull { it.toLongOrNull() }.toSet()
 
     fun toggle(id: Long) {
-        val ids = all()
-        prefs.edit().putStringSet("ids", (if (id in ids) ids - id else ids + id).map(Long::toString).toSet()).apply()
-        marksChanged.value++
+        // Read and write as one step, for every instance: two quick taps must not lose a star.
+        synchronized(Stars::class.java) {
+            val ids = all()
+            prefs.edit().putStringSet("ids", (if (id in ids) ids - id else ids + id).map(Long::toString).toSet()).apply()
+        }
+        marksChanged.update { it + 1 }
     }
 }
 
 /** The system's blocked-number list, which the default SMS app may edit. Calls and texts share it. */
 class Blocking(private val context: Context) {
-    fun list(): List<String> = runCatching {
+    fun list(): List<String> = reporting("LocalMarks.1") {
         context.contentResolver.query(BlockedNumbers.CONTENT_URI, arrayOf(BlockedNumbers.COLUMN_ORIGINAL_NUMBER), null, null, null)
             ?.use { c -> buildList { while (c.moveToNext()) add(c.getString(0).orEmpty()) } }.orEmpty()
     }.getOrDefault(emptyList())
 
-    fun block(address: String): Boolean = runCatching {
+    fun block(address: String): Boolean = reporting("LocalMarks.2") {
         val values = ContentValues().apply { put(BlockedNumbers.COLUMN_ORIGINAL_NUMBER, address) }
         context.contentResolver.insert(BlockedNumbers.CONTENT_URI, values) != null
-    }.getOrDefault(false).also { marksChanged.value++ }
+    }.getOrDefault(false).also { marksChanged.update { it + 1 } }
 
-    fun unblock(address: String): Boolean = runCatching {
+    fun unblock(address: String): Boolean = reporting("LocalMarks.3") {
         context.contentResolver.delete(BlockedNumbers.CONTENT_URI, "${BlockedNumbers.COLUMN_ORIGINAL_NUMBER} = ?", arrayOf(address)) > 0
-    }.getOrDefault(false).also { marksChanged.value++ }
+    }.getOrDefault(false).also { marksChanged.update { it + 1 } }
 }

@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.common.ErrorReport
 import android.annotation.SuppressLint
 import android.content.Context
 import com.mecres.core.ui.StringLookup
@@ -19,6 +20,6 @@ class ResourceStrings(private val context: Context) : StringLookup {
         if (args.isEmpty()) return context.getString(id)
         // A translation with a broken placeholder must not crash the screen: show the text unformatted
         // (PlaceholderConsistencyTest stops such files at build time).
-        return try { context.getString(id, *args) } catch (e: java.util.IllegalFormatException) { context.getString(id) }
+        return try { context.getString(id, *args) } catch (e: java.util.IllegalFormatException) { ErrorReport.report("ResourceStrings.1", e); context.getString(id) }
     }
 }

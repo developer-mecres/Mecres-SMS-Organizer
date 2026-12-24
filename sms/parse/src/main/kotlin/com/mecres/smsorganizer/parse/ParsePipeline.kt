@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.parse
 
+import com.mecres.core.common.ErrorReport
 import com.mecres.smsorganizer.model.Category
 import com.mecres.smsorganizer.otp.OtpDetector
 import kotlinx.coroutines.CancellationException
@@ -153,9 +154,9 @@ class ParsePipeline(
         }
     } catch (e: CancellationException) {
         throw e
-    } catch (e: Exception) {
+    } catch (e: Exception) { ErrorReport.report("ParsePipeline.1", e);
         null
-    } catch (e: OutOfMemoryError) {
+    } catch (e: OutOfMemoryError) { ErrorReport.report("ParsePipeline.2", e);
         null // a large model on a low-RAM phone: rules and fallback still sort the message
     }
 

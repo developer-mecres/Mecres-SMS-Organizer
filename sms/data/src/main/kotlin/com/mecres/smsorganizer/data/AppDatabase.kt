@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.data
 
+import com.mecres.core.common.ErrorReport
 import android.content.Context
 import androidx.room.withTransaction
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -38,9 +39,9 @@ class AppDatabase(private val opener: () -> SmsDatabase, private val wipe: () ->
                 DbState.Ready(opener())
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: DatabaseKeyUnavailableException) {
+            } catch (e: DatabaseKeyUnavailableException) { ErrorReport.report("AppDatabase.1", e);
                 DbState.KeyLost
-            } catch (e: Throwable) { // includes a native library that does not load
+            } catch (e: Throwable) { ErrorReport.report("AppDatabase.2", e); // includes a native library that does not load
                 if (e.message.orEmpty().contains("not a database")) DbState.KeyLost else DbState.Failed
             }
         }.also { current.value = it }

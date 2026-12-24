@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.reporting
 import android.content.ContentValues
 import android.content.Context
 import android.database.ContentObserver
@@ -52,20 +53,20 @@ class InboxRepository @Inject constructor(
         if (!DefaultSmsRole.isHeld(context)) return@withContext 0
         val values = ContentValues().apply { put(Sms.READ, 1); put(Sms.SEEN, 1) }
         val uri = if (upToId < 0) Mms.URI else Sms.CONTENT_URI
-        runCatching {
+        reporting("InboxRepository.1") {
             context.contentResolver.update(uri, values, "${Sms.THREAD_ID} = ? AND ${Sms.READ} = 0 AND ${Sms._ID} <= ?", arrayOf("$threadId", "${abs(upToId)}"))
         }.getOrDefault(0)
     }
 
     /** [providerId] is negative for MMS. */
-    fun threadIdOf(providerId: Long): Long? = runCatching {
+    fun threadIdOf(providerId: Long): Long? = reporting("InboxRepository.2") {
         val uri = if (providerId < 0) Mms.URI else Sms.CONTENT_URI
         context.contentResolver.query(uri, arrayOf(Sms.THREAD_ID), "${Sms._ID} = ?", arrayOf("${abs(providerId)}"), null)
             ?.use { if (it.moveToFirst()) it.getLong(0) else null }
     }.getOrNull()
 
     fun isAwaitingDownload(providerId: Long): Boolean =
-        providerId < 0 && runCatching { MmsStore(context).row(-providerId)?.type == Mms.NOTIFICATION }.getOrDefault(false)
+        providerId < 0 && reporting("InboxRepository.3") { MmsStore(context).row(-providerId)?.type == Mms.NOTIFICATION }.getOrDefault(false)
 
     private class Row(
         val id: Long, val threadId: Long, val address: String, val body: String, val date: Long, val incoming: Boolean, val unread: Boolean,
@@ -84,7 +85,7 @@ class InboxRepository @Inject constructor(
     }.orEmpty()
 
     /** MMS rows without sender address. A phone without an MMS table still shows its texts. */
-    private fun mmsRows(and: String, args: Array<String>?): List<Row> = runCatching {
+    private fun mmsRows(and: String, args: Array<String>?): List<Row> = reporting("InboxRepository.4") {
         val where = "msg_box <> ${Mms.DRAFT} AND m_type IN (${Mms.SEND_REQ}, ${Mms.NOTIFICATION}, ${Mms.RETRIEVE_CONF})$and"
         val rows = context.contentResolver.query(Mms.URI, arrayOf("_id", "thread_id", "date", "msg_box", "read", "m_type", "st"), where, args, "date DESC")?.use { c ->
             buildList {
@@ -120,7 +121,7 @@ class InboxRepository @Inject constructor(
     }.getOrDefault(emptyList())
 
     /** Who is in each conversation that has more than one other person. */
-    private fun groups(): Map<Long, List<String>> = runCatching {
+    private fun groups(): Map<Long, List<String>> = reporting("InboxRepository.5") {
         val addresses = HashMap<String, String>()
         context.contentResolver.query(Uri.parse("content://mms-sms/canonical-addresses"), null, null, null, null)?.use { c ->
             while (c.moveToNext()) addresses["${c.getLong(c.getColumnIndexOrThrow("_id"))}"] = c.getString(c.getColumnIndexOrThrow("address")).orEmpty()
@@ -136,7 +137,7 @@ class InboxRepository @Inject constructor(
     }.getOrDefault(emptyMap())
 
     private fun mmsSender(id: Long): String =
-        runCatching { MmsStore(context).addresses(-id).firstOrNull { it.second == Mms.FROM || it.second == Mms.TO }?.first }.getOrNull().orEmpty()
+        reporting("InboxRepository.6") { MmsStore(context).addresses(-id).firstOrNull { it.second == Mms.FROM || it.second == Mms.TO }?.first }.getOrNull().orEmpty()
 
     private suspend fun loadInbox(): Inbox {
         val rows = (smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", null) + mmsRows("", null)).sortedByDescending { it.date }
@@ -171,7 +172,7 @@ class InboxRepository @Inject constructor(
     suspend fun search(query: String): List<SearchHit> = withContext(Dispatchers.IO) {
         val text = query.trim()
         if (text.length < 2 || !DefaultSmsRole.isHeld(context)) return@withContext emptyList()
-        runCatching {
+        reporting("InboxRepository.7") {
             val like = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
             val contactNumbers = contacts.suggest(text).map { it.number }
             val sms = smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT} AND (${Sms.BODY} LIKE ? ESCAPE '\\' OR ${Sms.ADDRESS} LIKE ? ESCAPE '\\')", arrayOf(like, like)).take(LIMIT)
@@ -216,7 +217,7 @@ class InboxRepository @Inject constructor(
     private fun <T> onChanges(empty: T, load: suspend () -> T): Flow<T> {
         // Registering an observer without read access can throw, so without the role there is nothing to watch.
         if (!DefaultSmsRole.isHeld(context)) return flow { emit(empty) }
-        return combine(changes(), marksChanged) { _, _ -> }.conflate().map { runCatching { load() }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it else empty } }
+        return combine(changes(), marksChanged) { _, _ -> }.conflate().map { reporting("InboxRepository.8") { load() }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it else empty } }
             .flowOn(Dispatchers.IO)
     }
 
@@ -226,7 +227,7 @@ class InboxRepository @Inject constructor(
         }
         context.contentResolver.registerContentObserver(Sms.CONTENT_URI, true, observer)
         // The MMS provider reports its changes here.
-        runCatching { context.contentResolver.registerContentObserver(Uri.parse("content://mms-sms/"), true, observer) }
+        reporting("InboxRepository.9") { context.contentResolver.registerContentObserver(Uri.parse("content://mms-sms/"), true, observer) }
         trySend(Unit)
         awaitClose { context.contentResolver.unregisterContentObserver(observer) }
     }.conflate()

@@ -72,4 +72,6 @@
     <string name="backup_wrong_pass">Wrong passphrase</string>
     <string name="backup_damaged">This file is damaged or is not a backup</string>
     <string name="backup_failed">That did not work. Nothing new was saved.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_need_screen_lock">Set a screen lock on this phone first</string>
 </resources>

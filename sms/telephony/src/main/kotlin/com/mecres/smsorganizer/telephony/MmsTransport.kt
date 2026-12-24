@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import android.app.Activity
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -53,7 +55,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
         if (!DefaultSmsRole.isHeld(context)) return@withContext
         val now = System.currentTimeMillis() / 1000
         val push = PduParser.parse(data, now) as? NotificationInd ?: return@withContext
-        if (push.from != null && runCatching { BlockedNumberContract.isBlocked(context, push.from) }.getOrDefault(false)) return@withContext
+        if (push.from != null && reporting("MmsTransport.1") { BlockedNumberContract.isBlocked(context, push.from) }.getOrDefault(false)) return@withContext
         val url = ContentLocation.sanitize(push.contentLocation) ?: return@withContext
         // Matching the address as well as the id: an id alone would let one sender suppress another's message.
         val seen = store.rows("ct_l = ? AND tr_id = ? AND date > ?", arrayOf(url, push.transactionId, "${now - WEEK}")).firstOrNull()
@@ -94,7 +96,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
             val (file, uri, token) = newFile(row.id)
             manager(row.subId).downloadMultimediaMessage(context, row.url, uri, null, pending(row.id, token, DOWNLOAD, attempt))
             return file.exists()
-        } catch (e: Exception) {
+        } catch (e: Exception) { ErrorReport.report("MmsTransport.2", e);
             Log.e(TAG, "download failed: ${e.javaClass.simpleName}")
             downloadFailed(row.id, Mms.DOWNLOAD_FAILED)
             return false
@@ -140,7 +142,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
 
     /** Tells the carrier the message arrived. Best effort. */
     private fun acknowledge(row: MmsStore.Row) {
-        runCatching {
+        reporting("MmsTransport.3") {
             val (file, uri, token) = newFile(0)
             file.writeBytes(PduComposer.acknowledge(row.transactionId))
             manager(row.subId).sendMultimediaMessage(context, uri, null, null, pending(0, token, SEND, 1))
@@ -173,7 +175,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
             val (file, uri, token) = newFile(row.id)
             file.writeBytes(PduComposer.compose(request))
             manager(row.subId).sendMultimediaMessage(context, uri, null, null, pending(row.id, token, SEND, attempt))
-        } catch (e: Exception) {
+        } catch (e: Exception) { ErrorReport.report("MmsTransport.4", e);
             Log.e(TAG, "send failed: ${e.javaClass.simpleName}")
             sendFailed(row.id)
         }
@@ -207,7 +209,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
     /** Attempts that never reported back (the phone restarted). */
     suspend fun failStale(): Unit = withContext(Dispatchers.IO) {
         if (!DefaultSmsRole.isHeld(context)) return@withContext
-        runCatching {
+        reporting("MmsTransport.5") {
             val before = "${System.currentTimeMillis() / 1000 - STALE_SECONDS}"
             store.rows("msg_box = ${Mms.OUTBOX} AND date < ?", arrayOf(before)).forEach { if (!inFlight(it.id)) sendFailed(it.id) }
             store.rows("m_type = ${Mms.NOTIFICATION} AND st IN (${Mms.AUTO_DOWNLOAD}, ${Mms.USER_DOWNLOAD}) AND date < ?", arrayOf(before))
@@ -250,14 +252,14 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
     private fun schedule(id: Long, attempt: Int) {
         val work = OneTimeWorkRequestBuilder<MmsRetryWorker>().setInitialDelay(SendRetry.backoffMillis(attempt), TimeUnit.MILLISECONDS)
             .setInputData(workDataOf(SendRetryWorker.ID to id, SendRetryWorker.ATTEMPT to attempt + 1)).build()
-        runCatching { WorkManager.getInstance(context).enqueueUniqueWork("mms-retry-$id", ExistingWorkPolicy.REPLACE, work) }
+        reporting("MmsTransport.6") { WorkManager.getInstance(context).enqueueUniqueWork("mms-retry-$id", ExistingWorkPolicy.REPLACE, work) }
     }
 
     /** Only failures where nothing can have reached the other side. */
     private fun transient(code: Int) =
         code == SmsManager.MMS_ERROR_UNABLE_CONNECT_MMS || code == SmsManager.MMS_ERROR_NO_DATA_NETWORK || code == SmsManager.MMS_ERROR_RETRY
 
-    private fun roaming(subId: Int?): Boolean = runCatching {
+    private fun roaming(subId: Int?): Boolean = reporting("MmsTransport.7") {
         val telephony = context.getSystemService(TelephonyManager::class.java)
         (if (subId != null) telephony?.createForSubscriptionId(subId) else telephony)?.isNetworkRoaming == true
     }.getOrDefault(false)

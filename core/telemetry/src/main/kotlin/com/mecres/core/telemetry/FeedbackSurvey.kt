@@ -1,5 +1,6 @@
 package com.mecres.core.telemetry
 
+import com.mecres.core.common.reporting
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -78,6 +79,7 @@ object FeedbackSurvey {
         append("],")
         responses.forEach { (q, v) -> append(""""${'$'}survey_response_$q":"${esc(v)}",""") }
         extra.forEach { (k, v) -> append(""""$k":"${esc(v)}",""") }
+        if (InternalDevice.marked) append(""""is_internal":true,"environment":"internal",""")
         append(""""app_version":"${esc(version)}","os_version":"${esc(os)}","platform":"android",""")
         append(""""${'$'}process_person_profile":false,"${'$'}geoip_disable":true}}""")
     }
@@ -96,7 +98,7 @@ object FeedbackSurvey {
 
     /** Blocking; call off the main thread. True when PostHog accepted it. */
     fun post(body: String): Boolean =
-        runCatching {
+        reporting("FeedbackSurvey.1") {
             val c = URL(URL_CAPTURE).openConnection() as HttpURLConnection
             try {
                 c.requestMethod = "POST"

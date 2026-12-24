@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.reporting
 import android.content.ContentValues
 import android.content.Context
 import android.provider.Telephony
@@ -27,11 +28,11 @@ object IngestPipelineEntry {
             if (subId != null) put(Telephony.Sms.SUBSCRIPTION_ID, subId)
         }
         // If the message cannot be stored it is still announced (id 0), never dropped silently.
-        val id = runCatching { context.contentResolver.insert(Telephony.Sms.Inbox.CONTENT_URI, values)?.lastPathSegment?.toLongOrNull() }.getOrNull() ?: 0L
+        val id = reporting("IngestPipelineEntry.1") { context.contentResolver.insert(Telephony.Sms.Inbox.CONTENT_URI, values)?.lastPathSegment?.toLongOrNull() }.getOrNull() ?: 0L
         onStored(context, id, address, body, OtpDetector.detect(body)?.code)
     }
 
-    private fun recentInbox(context: Context, now: Long): List<DuplicateDelivery.Recent> = runCatching {
+    private fun recentInbox(context: Context, now: Long): List<DuplicateDelivery.Recent> = reporting("IngestPipelineEntry.2") {
         context.contentResolver.query(
             Telephony.Sms.Inbox.CONTENT_URI,
             arrayOf(Telephony.Sms.ADDRESS, Telephony.Sms.BODY, Telephony.Sms.DATE_SENT, Telephony.Sms.DATE),

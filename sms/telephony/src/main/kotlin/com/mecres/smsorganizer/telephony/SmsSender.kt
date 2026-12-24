@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import android.app.PendingIntent
 import android.content.ContentUris
 import android.content.ContentValues
@@ -65,7 +67,7 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
             put(Sms.STATUS, Sms.STATUS_NONE)
             if (subId != null) put(Sms.SUBSCRIPTION_ID, subId)
         }
-        val id = runCatching { resolver.insert(Sms.CONTENT_URI, values)?.let(ContentUris::parseId) }.getOrNull() ?: return@withContext null
+        val id = reporting("SmsSender.1") { resolver.insert(Sms.CONTENT_URI, values)?.let(ContentUris::parseId) }.getOrNull() ?: return@withContext null
         transmit(id, to, body, subId, token, attempt = 1)
         id
     }
@@ -79,7 +81,7 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
         DefaultSmsRole.isHeld(context) && resend(id, Sms.MESSAGE_TYPE_QUEUED, null, attempt)
 
     private fun resend(id: Long, expectedType: Int, subId: Int?, attempt: Int): Boolean {
-        val row = runCatching {
+        val row = reporting("SmsSender.2") {
             resolver.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS, Sms.BODY, Sms.SUBSCRIPTION_ID), "${Sms._ID} = ?", arrayOf("$id"), null)
                 ?.use { c -> if (c.moveToFirst()) Triple(c.getString(0).orEmpty(), c.getString(1).orEmpty(), if (c.isNull(2)) null else c.getInt(2)) else null }
         }.getOrNull() ?: return false
@@ -105,7 +107,7 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
             // A delivery report is asked for the last part only.
             val delivered = ArrayList<PendingIntent?>(parts.indices.map { if (it == parts.lastIndex) pending(id, token, it, true, true, single, attempt) else null })
             manager.sendMultipartTextMessage(to, null, parts, sent, delivered)
-        } catch (e: Exception) {
+        } catch (e: Exception) { ErrorReport.report("SmsSender.3", e);
             Log.e(TAG, "send failed: ${e.javaClass.simpleName}")
             update(id, token, ContentValues().apply { put(Sms.TYPE, Sms.MESSAGE_TYPE_FAILED) })
         }
@@ -138,7 +140,7 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
             val work = OneTimeWorkRequestBuilder<SendRetryWorker>()
                 .setInitialDelay(SendRetry.backoffMillis(attempt), TimeUnit.MILLISECONDS)
                 .setInputData(workDataOf(SendRetryWorker.ID to id, SendRetryWorker.ATTEMPT to attempt + 1)).build()
-            runCatching { WorkManager.getInstance(context).enqueueUniqueWork("send-retry-$id", ExistingWorkPolicy.REPLACE, work) }
+            reporting("SmsSender.4") { WorkManager.getInstance(context).enqueueUniqueWork("send-retry-$id", ExistingWorkPolicy.REPLACE, work) }
                 .onFailure { update(id, token, ContentValues().apply { put(Sms.TYPE, Sms.MESSAGE_TYPE_FAILED) }) }
         }
     }
@@ -157,7 +159,7 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
     /** A send that never reported back (the phone restarted) is shown as not sent. */
     suspend fun failStale(): Unit = withContext(Dispatchers.IO) {
         if (!DefaultSmsRole.isHeld(context)) return@withContext
-        runCatching {
+        reporting("SmsSender.5") {
             resolver.update(
                 Sms.CONTENT_URI, ContentValues().apply { put(Sms.TYPE, Sms.MESSAGE_TYPE_FAILED) },
                 "${Sms.TYPE} = ${Sms.MESSAGE_TYPE_OUTBOX} AND ${Sms.DATE} < ?", arrayOf("${System.currentTimeMillis() - STALE_MILLIS}"),
@@ -165,7 +167,7 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
         }
     }
 
-    private fun update(id: Long, token: Long, values: ContentValues, and: String? = null): Int = runCatching {
+    private fun update(id: Long, token: Long, values: ContentValues, and: String? = null): Int = reporting("SmsSender.6") {
         resolver.update(Sms.CONTENT_URI, values, "${Sms._ID} = ? AND ${Sms.DATE} = ?" + (and?.let { " AND $it" } ?: ""), arrayOf("$id", "$token"))
     }.getOrDefault(0)
 

@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer.telephony
 
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -56,13 +58,13 @@ internal class MmsStore(private val context: Context) {
         }
     }.orEmpty()
 
-    fun threadId(members: Set<String>): Long = runCatching { Telephony.Threads.getOrCreateThreadId(context, members) }.getOrDefault(0L)
+    fun threadId(members: Set<String>): Long = reporting("MmsStore.1") { Telephony.Threads.getOrCreateThreadId(context, members) }.getOrDefault(0L)
 
     fun update(id: Long, values: ContentValues, where: String? = null): Int =
-        runCatching { resolver.update(Mms.message(id), values, where, null) }.getOrDefault(0)
+        reporting("MmsStore.2") { resolver.update(Mms.message(id), values, where, null) }.getOrDefault(0)
 
     fun delete(id: Long) {
-        runCatching { resolver.delete(Mms.message(id), null, null) }
+        reporting("MmsStore.3") { resolver.delete(Mms.message(id), null, null) }
     }
 
     fun insertNotification(n: NotificationInd, url: String, subId: Int?): Long? {
@@ -156,10 +158,10 @@ internal class MmsStore(private val context: Context) {
             // Only a write to the message row tells observers; this one comes after the parts and addresses.
             update(id, ContentValues().apply { put("thread_id", values.getAsLong("thread_id")) })
             return id
-        } catch (e: Exception) {
+        } catch (e: Exception) { ErrorReport.report("MmsStore.4", e);
             android.util.Log.e("MmsStore", "store failed: ${e.javaClass.simpleName}")
             id?.let(::delete)
-            runCatching { resolver.delete(partsOfTemporary, null, null) }
+            reporting("MmsStore.5") { resolver.delete(partsOfTemporary, null, null) }
             return null
         }
     }
@@ -180,7 +182,7 @@ internal class MmsStore(private val context: Context) {
         }
     }
 
-    private fun ownNumber(subId: Int?): String? = runCatching {
+    private fun ownNumber(subId: Int?): String? = reporting("MmsStore.6") {
         val telephony = context.getSystemService(TelephonyManager::class.java)
         @Suppress("DEPRECATION", "MissingPermission", "HardwareIds")
         (if (subId != null) telephony?.createForSubscriptionId(subId) else telephony)?.line1Number

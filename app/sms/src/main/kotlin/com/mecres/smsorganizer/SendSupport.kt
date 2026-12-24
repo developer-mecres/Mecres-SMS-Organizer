@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.telemetry.TelemetryEvent
+import com.mecres.core.common.reporting
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -64,7 +66,7 @@ class PhotoDraft(private val context: Context, private val saved: SavedStateHand
 
     suspend fun choose(source: Uri) {
         val copy = withContext(Dispatchers.IO) {
-            runCatching {
+            reporting("SendSupport.1") {
                 val target = File(context.cacheDir, "mms-draft").apply { mkdirs() }.resolve(UUID.randomUUID().toString())
                 val input = context.contentResolver.openInputStream(source) ?: error("unreadable")
                 input.use { i -> target.outputStream().use { o -> i.copyTo(o) } }
@@ -89,11 +91,11 @@ class PhotoDraft(private val context: Context, private val saved: SavedStateHand
  */
 class MessageSender(private val context: Context, private val sms: SmsSender, private val mms: MmsTransport) {
     suspend fun send(to: List<String>, text: String, photo: File?, subId: Int?, threadId: Long? = null): Long? {
-        if (photo == null && to.size == 1) return sms.send(to.single(), text, subId)
+        if (photo == null && to.size == 1) return sms.send(to.single(), text, subId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms")) }
         val image = photo?.let {
             val limit = MmsImages.maxMessageBytes(context, subId) - text.toByteArray().size - 5 * 1024
             withContext(Dispatchers.IO) { MmsImages.shrink(context, Uri.fromFile(it), limit) } ?: return null
         }
-        return mms.send(to, text, image, subId, threadId)?.let { -it }?.also { photo?.delete() }
+        return mms.send(to, text, image, subId, threadId)?.let { -it }?.also { photo?.delete(); Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms")) }
     }
 }

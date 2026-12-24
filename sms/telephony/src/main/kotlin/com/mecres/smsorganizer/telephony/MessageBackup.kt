@@ -18,6 +18,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -33,8 +35,11 @@ class MessageBackup @Inject constructor(
     /** Tests use a small one; the settings used are stored in the file. */
     var kdf = Argon2idKdf()
 
+    /** One export or restore at a time: two restores together would add every message twice. */
+    private val running = Mutex()
+
     /** Returns how many messages were written. Throws rather than writing a file with parts missing. */
-    suspend fun export(output: OutputStream, passphrase: CharArray): Int = withContext(Dispatchers.IO) {
+    suspend fun export(output: OutputStream, passphrase: CharArray): Int = running.withLock { withContext(Dispatchers.IO) {
         check(DefaultSmsRole.isHeld(context)) { "only the SMS app can read every message" }
         val stars = Stars(context).all()
         val messages = JSONArray()
@@ -58,13 +63,13 @@ class MessageBackup @Inject constructor(
         val json = JSONObject().put("messages", messages).put("reminders", reminders).toString().toByteArray()
         BackupArchive.write(json.inputStream(), output, passphrase, kdf)
         messages.length()
-    }
+    } }
 
     /**
      * Adds what is in the file and not already on the phone; returns the number of messages added. The whole file is
      * decrypted and checked before anything is written.
      */
-    suspend fun restore(input: InputStream, passphrase: CharArray): Int = withContext(Dispatchers.IO) {
+    suspend fun restore(input: InputStream, passphrase: CharArray): Int = running.withLock { withContext(Dispatchers.IO) {
         check(DefaultSmsRole.isHeld(context)) { "only the SMS app can write messages" }
         val plain = ByteArrayOutputStream()
         BackupArchive.read(input, plain, passphrase, kdf)
@@ -117,7 +122,7 @@ class MessageBackup @Inject constructor(
             }
         }
         added
-    }
+    } }
 
     private companion object {
         val KEPT_TYPES = "${Sms.TYPE} IN (${Sms.MESSAGE_TYPE_INBOX}, ${Sms.MESSAGE_TYPE_SENT}, ${Sms.MESSAGE_TYPE_FAILED})"

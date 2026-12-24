@@ -22,6 +22,12 @@ class TelemetryOfflineTest {
         cache.resolve("outbox/crash.envelope").writeText("{\"scrubbed\":true}")
     }
 
+    @Test fun testsNeverStartTheRealSdks() {
+        TelemetryInit.setChoice(ctx, ConsentChoice.ALLOWED)
+        assertThat(TelemetryInit.underTest).isTrue()
+        assertThat(io.sentry.Sentry.isEnabled()).isFalse()
+    }
+
     @Test fun switchingSharingOffDeletesEventsWaitingOffline() {
         bufferSomething()
         TelemetryInit.setChoice(ctx, ConsentChoice.DENIED)

@@ -1,6 +1,8 @@
 package com.mecres.smsorganizer
 
 import android.content.Context
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.telemetry.InternalDevice
 import com.mecres.core.telemetry.ConsentChoice
 import com.mecres.core.telemetry.ConsentRegion
 import com.mecres.core.telemetry.PiiScrubber
@@ -20,6 +22,7 @@ import java.util.concurrent.Executors
 object TelemetryInit {
     private const val PREFS = "telemetry"
     @Volatile private var postHogStarted = false
+    val underTest: Boolean = android.os.Build.FINGERPRINT == "robolectric"
 
     fun gate(context: Context): TelemetryGate {
         val tm = context.getSystemService(android.telephony.TelephonyManager::class.java)
@@ -56,10 +59,13 @@ object TelemetryInit {
             TelemetryStorage.purge(postHogQueue)
             return
         }
+        // Automated tests never start the real SDKs: nothing from a test may reach the dashboards.
+        if (underTest) return
         startPostHog(context, postHogQueue)
         if (BuildConfig.SENTRY_DSN.isBlank()) return
         SentryAndroid.init(context) { o ->
             o.dsn = BuildConfig.SENTRY_DSN
+            o.environment = if (InternalDevice.marked) "internal" else "production"
             // Offline: Sentry keeps scrubbed events here (beforeSend runs first) and sends them when back online.
             o.cacheDirPath = cache.absolutePath
             o.maxCacheItems = TelemetryStorage.MAX_CACHED_SENTRY_ENVELOPES
@@ -85,6 +91,18 @@ object TelemetryInit {
                 b
             }
         }
+    }
+
+    /** Sends one catalogue event, if consent allowed PostHog to start. Use [Analytics.track]. */
+    fun capture(name: String, properties: Map<String, Any>) {
+        if (postHogStarted) PostHog.capture(event = name, properties = properties)
+    }
+
+    /** Marks internal devices and connects caught errors to Sentry. Call before anything can fail. */
+    fun prepare(context: Context) {
+        val usb = android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.ADB_ENABLED, 0) == 1
+        InternalDevice.marked = InternalDevice.isInternal(BuildConfig.DEBUG, usb, android.os.Build.HARDWARE)
+        ErrorReport.setSink { io.sentry.Sentry.captureException(it) }
     }
 
     /** Starts PostHog (EU) once consent allows it. No identify(), no autocapture, no replay, no person profiles. */

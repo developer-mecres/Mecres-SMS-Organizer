@@ -16,7 +16,7 @@ class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
     private val state = MutableStateFlow(read())
     val settings: StateFlow<AppSettings> = state
 
-    fun save(value: AppSettings) {
+    @Synchronized fun save(value: AppSettings) {
         prefs.edit()
             .putString("theme", value.theme.name)
             .putString("density", value.density.name)
@@ -24,6 +24,8 @@ class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
             .putInt("sim", (value.defaultSim as? DefaultSim.Fixed)?.subscriptionId ?: -1)
             .putString("otp", value.otpAutoDelete.name)
             .putString("lock", value.lockScreenPreview.name)
+            .putBoolean("app_lock", value.appLock)
+            .putBoolean("finance_lock", value.financeLock)
             .apply()
         state.value = read()
     }
@@ -41,6 +43,8 @@ class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
             defaultSim = if (sim >= 0) DefaultSim.Fixed(sim) else DefaultSim.AskEveryTime,
             otpAutoDelete = read("otp", d.otpAutoDelete),
             lockScreenPreview = read("lock", d.lockScreenPreview),
+            appLock = prefs.getBoolean("app_lock", d.appLock),
+            financeLock = prefs.getBoolean("finance_lock", d.financeLock),
         )
     }
 }

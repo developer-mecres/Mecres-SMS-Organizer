@@ -11,6 +11,7 @@ class MecresSmsApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        TelemetryInit.prepare(this)
         notifier.install() // also covers a process started by the SMS receiver
         OrganizerWork.scheduleDaily(this)
         // Telemetry starts only after consent is known (TelemetryGate). See TelemetryInit.

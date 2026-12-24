@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.telemetry.TelemetryEvent
+import com.mecres.core.common.reporting
 import android.content.Context
 import android.net.Uri
 import android.widget.Toast
@@ -125,7 +127,7 @@ class InboxViewModel @Inject constructor(
         if (target == null) return
         viewModelScope.launch {
             val ok = withContext(Dispatchers.IO) {
-                runCatching {
+                reporting("InboxViewModel.1") {
                     val source = context.contentResolver.openInputStream(Uri.parse("content://mms/part/$partId")) ?: error("unreadable")
                     source.use { i -> context.contentResolver.openOutputStream(target)!!.use { o -> i.copyTo(o) } }
                 }.isSuccess
@@ -162,7 +164,7 @@ class InboxViewModel @Inject constructor(
         }
     }
 
-    fun onFilter(f: MessageFilter) { saved["filter"] = f.name }
+    fun onFilter(f: MessageFilter) { Analytics.track(TelemetryEvent.FILTER_TAPPED, mapOf("filter" to f.analyticsName)); saved["filter"] = f.name }
     fun open(threadId: Long) {
         if (saved.get<Long?>("thread") != threadId) {
             saved["reply"] = ""

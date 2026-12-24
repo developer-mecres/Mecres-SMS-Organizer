@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.common.reporting
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -71,7 +72,7 @@ import kotlinx.coroutines.launch
 
 fun moneyText(amountMinor: Long?, currency: String?): String? = if (amountMinor == null || currency == null) null else text(Money(amountMinor, currency))
 
-private fun text(m: Money): String = runCatching {
+private fun text(m: Money): String = reporting("OrganizerScreens.1") {
     NumberFormat.getCurrencyInstance().apply { this.currency = Currency.getInstance(m.currency) }.format(BigDecimal(m.toDecimalString()))
 }.getOrDefault("${m.currency} ${m.toDecimalString()}")
 

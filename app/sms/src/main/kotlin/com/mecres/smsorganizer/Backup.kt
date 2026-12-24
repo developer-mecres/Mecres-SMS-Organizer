@@ -1,5 +1,8 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.telemetry.TelemetryEvent
+import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
@@ -64,9 +67,9 @@ class BackupViewModel @Inject constructor(
     fun save(uri: Uri?) = run(uri, "backup_saved") { target, pass ->
         try {
             context.contentResolver.openOutputStream(target, "wt")!!.use { backup.export(it, pass) }
-        } catch (e: Exception) {
+        } catch (e: Exception) { ErrorReport.report("Backup.1", e);
             // A half-written file must not be left looking like a backup.
-            runCatching { android.provider.DocumentsContract.deleteDocument(context.contentResolver, target) }
+            reporting("Backup.2") { android.provider.DocumentsContract.deleteDocument(context.contentResolver, target) }
             throw e
         }
     }
@@ -82,16 +85,18 @@ class BackupViewModel @Inject constructor(
         state.value = BackupStatus(working = true)
         viewModelScope.launch {
             state.value = try {
-                BackupStatus(message = done, count = block(uri, pass))
+                val count = block(uri, pass)
+                if (done == "backup_saved") Analytics.track(TelemetryEvent.BACKUP_ENABLED)
+                BackupStatus(message = done, count = count)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: BackupException.WrongPassphrase) {
                 BackupStatus(message = "backup_wrong_pass")
-            } catch (e: BackupException) {
+            } catch (e: BackupException) { ErrorReport.report("Backup.3", e);
                 BackupStatus(message = "backup_damaged")
-            } catch (e: Exception) {
+            } catch (e: Exception) { ErrorReport.report("Backup.4", e);
                 BackupStatus(message = "backup_failed")
-            } catch (e: OutOfMemoryError) {
+            } catch (e: OutOfMemoryError) { ErrorReport.report("Backup.5", e);
                 BackupStatus(message = "backup_failed")
             } finally {
                 pass.fill(' ')

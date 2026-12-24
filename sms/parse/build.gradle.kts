@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 dependencies {
+    implementation(project(":core:common"))
     api(project(":sms:model"))
     api(project(":sms:otp"))
     implementation(libs.kotlinx.serialization.json)

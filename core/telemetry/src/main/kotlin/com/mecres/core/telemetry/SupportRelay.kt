@@ -1,5 +1,6 @@
 package com.mecres.core.telemetry
 
+import com.mecres.core.common.reporting
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
@@ -76,7 +77,7 @@ object SupportRelay {
 
     /** Blocking; call off the main thread. No automatic retry and no redirects. */
     val http = RelayHttp { path, body ->
-        runCatching {
+        reporting("SupportRelay.1") {
             val c = URL(RELAY_BASE + path).openConnection() as HttpURLConnection
             try {
                 c.requestMethod = "POST"
