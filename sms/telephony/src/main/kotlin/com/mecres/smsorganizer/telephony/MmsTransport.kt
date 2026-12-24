@@ -188,6 +188,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
         if (resultCode == Activity.RESULT_OK) {
             val conf = response?.let { PduParser.parse(it, 0) } as? SendConf
             if (conf != null && !conf.accepted) {
+                Log.w(TAG, "send refused by the carrier")
                 sendFailed(id)
             } else {
                 store.update(id, ContentValues().apply {
@@ -285,6 +286,8 @@ class MmsResultReceiver : BroadcastReceiver() {
         val token = data.pathSegments.getOrNull(0) ?: return
         val result = resultCode
         val attempt = intent.getIntExtra(SmsResultReceiver.ATTEMPT, 1)
+        // The only trace of why a send or download failed. Numbers and codes, never an address or any content.
+        Log.w(MmsTransport.TAG, "${data.pathSegments.getOrNull(1)} result=$result http=${intent.getIntExtra("android.telephony.extra.MMS_HTTP_STATUS", 0)} attempt=$attempt")
         val pending = goAsync()
         scope.launch {
             try {
