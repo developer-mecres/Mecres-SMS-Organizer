@@ -74,4 +74,16 @@
     <string name="backup_failed">That did not work. Nothing new was saved.</string>
     <string name="lock_unlock">Unlock</string>
     <string name="lock_need_screen_lock">Set a screen lock on this phone first</string>
+    <string name="fin_cat_groceries">Groceries</string>
+    <string name="fin_cat_shopping">Shopping</string>
+    <string name="fin_cat_transport">Transport and fuel</string>
+    <string name="fin_cat_bills">Bills and utilities</string>
+    <string name="fin_cat_entertainment">Entertainment</string>
+    <string name="fin_cat_health">Health</string>
+    <string name="fin_cat_travel">Travel</string>
+    <string name="fin_cat_other">Other</string>
+    <string name="fin_cat_transfer">Transfer (not counted)</string>
+    <string name="budget_overall">This month, all spending</string>
+    <string name="budget_remove">Remove limit</string>
+    <string name="budget_category">Category</string>
 </resources>

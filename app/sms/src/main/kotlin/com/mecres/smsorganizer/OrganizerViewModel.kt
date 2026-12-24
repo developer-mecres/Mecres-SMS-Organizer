@@ -1,5 +1,14 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.finance.Budget
+import com.mecres.smsorganizer.finance.BudgetEngine
+import com.mecres.smsorganizer.finance.BudgetScope
+import com.mecres.smsorganizer.finance.Categorizer
+import com.mecres.smsorganizer.finance.SpendCategory
+import com.mecres.smsorganizer.data.BudgetEntity
+import com.mecres.smsorganizer.data.MerchantEntity
+import com.mecres.smsorganizer.data.inTransaction
+import java.time.YearMonth
 import com.mecres.core.telemetry.TelemetryEvent
 import com.mecres.core.common.reporting
 import android.content.Context
@@ -41,7 +50,14 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class FinanceState(val overview: Overview, val txns: List<Txn>, val accountNames: Map<Long, String>)
+/** [txns] carry their category; [spending] is what counts against budgets. */
+data class FinanceState(
+    val overview: Overview,
+    val txns: List<Txn>,
+    val accountNames: Map<Long, String>,
+    val spending: List<Txn> = emptyList(),
+    val budgets: List<Budget> = emptyList(),
+)
 
 data class OrganizerState(
     val db: DbState? = null,
@@ -91,6 +107,29 @@ class OrganizerViewModel @Inject constructor(
         OrganizerWork.notifyDue(context, db, includeTomorrow = false)
     }
 
+    /** A monthly limit for one category, or for everything when [category] is null. A null or zero amount removes it. */
+    fun setLimit(category: SpendCategory?, currency: String, amountMinor: Long?) = write { db ->
+        db.inTransaction {
+            db.financeDao().deleteBudget(currency, category?.id ?: 0)
+            if (amountMinor != null && amountMinor > 0) {
+                db.financeDao().upsertBudget(
+                    BudgetEntity(
+                        scope = (if (category == null) BudgetScope.OVERALL else BudgetScope.CATEGORY).name, categoryId = category?.id,
+                        monthlyLimitMinor = amountMinor, currency = currency, alert80SentMonth = null, alert100SentMonth = null,
+                    ),
+                )
+            }
+        }
+        if (amountMinor != null) Analytics.track(TelemetryEvent.BUDGET_SET)
+    }
+
+    /** Remembered for every payment to the same name; a payment that names nobody is changed alone. */
+    fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
+        val key = Categorizer.merchantKey(txn)
+        if (key == null) db.financeDao().setTxnCategory(txn.id, category.id)
+        else db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
+    }
+
     /** The currency of an amount the user types. */
     val currency: String by lazy {
         runCatching { Currency.getInstance(Locale.Builder().setRegion(homeCountry(context)).build()).currencyCode }.getOrDefault("USD")
@@ -102,8 +141,9 @@ class OrganizerViewModel @Inject constructor(
 
     private fun content(db: SmsDatabase, base: OrganizerState): Flow<OrganizerState> {
         val zone = ZoneId.systemDefault()
-        val since = LocalDate.now(zone).minusDays(45).atStartOfDay(zone).toInstant().toEpochMilli()
-        return combine(db.reminderDao().open(), db.financeDao().accounts(), db.financeDao().balances(), db.financeDao().txns(since, Long.MAX_VALUE)) { reminders, accounts, balances, txns ->
+        val since = YearMonth.now(zone).minusMonths((BudgetEngine.MAX_MONTHS - 1).toLong()).atDay(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        val choices = combine(db.financeDao().budgets(), db.financeDao().merchants()) { b, m -> b to m }
+        val data = combine(db.reminderDao().open(), db.financeDao().accounts(), db.financeDao().balances(), db.financeDao().txns(since, Long.MAX_VALUE)) { reminders, accounts, balances, txns ->
             val items = reminders.map { r ->
                 Reminder(r.id, ReminderKind.valueOf(r.kind), r.title, LocalDate.ofEpochDay(r.dueDay), r.amountMinor?.let { a -> r.currency?.let { Money(a, it) } }, sourceMessageRef = r.sourceMessageRef)
             }
@@ -115,8 +155,19 @@ class OrganizerViewModel @Inject constructor(
                 reminders = ReminderSections.group(items, System.currentTimeMillis(), zone),
                 finance = FinanceState(
                     FinanceOverview.compute(shown, snapshots),
-                    txns.map { Txn(it.id, it.accountId, it.postedAt, Money(it.amountMinor, it.currency), Direction.valueOf(it.direction), it.merchantRaw, upiId = it.upiId) },
+                    txns.map { Txn(it.id, it.accountId, it.postedAt, Money(it.amountMinor, it.currency), Direction.valueOf(it.direction), it.merchantRaw, upiId = it.upiId, categoryId = it.categoryId) },
                     accounts.associate { it.id to if (it.last4.isEmpty()) it.institution else "${it.institution} ··${it.last4}" },
+                ),
+            )
+        }
+        return combine(data, choices) { state, (budgets, merchants) ->
+            val categorizer = Categorizer(merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap())
+            val txns = state.finance.txns.map { it.copy(categoryId = categorizer.categoryOf(it).id) }
+            state.copy(
+                finance = state.finance.copy(
+                    txns = txns,
+                    spending = categorizer.spending(txns),
+                    budgets = budgets.map { Budget(it.id, BudgetScope.valueOf(it.scope), it.categoryId, Money(it.monthlyLimitMinor, it.currency), it.alert80SentMonth?.let(YearMonth::parse), it.alert100SentMonth?.let(YearMonth::parse)) },
                 ),
             )
         }

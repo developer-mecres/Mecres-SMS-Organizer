@@ -1,5 +1,9 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.finance.SpendCategory
+import com.mecres.smsorganizer.finance.Txn
+import java.time.YearMonth
+import androidx.compose.foundation.clickable
 import com.mecres.core.common.reporting
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -217,7 +221,18 @@ fun NewReminderScreen(currency: String, onBack: () -> Unit, onSave: (String, Loc
 }
 
 @Composable
-fun FinanceScreen(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () -> Unit, onRebuild: () -> Unit) {
+fun FinanceScreen(
+    state: OrganizerState,
+    onMakeDefault: () -> Unit,
+    onRetry: () -> Unit,
+    onRebuild: () -> Unit,
+    currency: String = "USD",
+    onSetLimit: (SpendCategory?, String, Long?) -> Unit = { _, _, _ -> },
+    onSetCategory: (Txn, SpendCategory) -> Unit = { _, _ -> },
+) {
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    var editing by rememberSaveable { mutableStateOf<Long?>(null) }
+    var categorizing by rememberSaveable { mutableStateOf<Long?>(null) }
     var view by rememberSaveable { mutableStateOf("overview") }
     var range by rememberSaveable { mutableStateOf(RangeKind.THIS_MONTH) }
     Column(Modifier.fillMaxSize()) {
@@ -226,6 +241,17 @@ fun FinanceScreen(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () 
             FilterChip(view == "overview", { view = "overview" }, { Text(str("fin_overview")) })
             Spacer(Modifier.width(8.dp))
             FilterChip(view == "txns", { view = "txns" }, { Text(str("fin_recent_short")) }, modifier = Modifier.testTag("fin_txns"))
+            Spacer(Modifier.width(8.dp))
+            FilterChip(view == "budget", { view = "budget" }, { Text(str("fin_budget")) }, modifier = Modifier.testTag("fin_budget"))
+        }
+        // Budgets are per currency: the phone's own first, then any other the bank texts use.
+        val currencies = (listOf(currency) + state.finance.spending.map { it.money.currency } + state.finance.budgets.map { it.monthlyLimit.currency }).distinct()
+        val shownCurrency = picked?.takeIf { it in currencies } ?: currencies.first()
+        if (view == "budget" && currencies.size > 1) Row(Modifier.padding(horizontal = 16.dp)) {
+            currencies.forEach { c ->
+                FilterChip(c == shownCurrency, { picked = c }, { Text(c) })
+                Spacer(Modifier.width(8.dp))
+            }
         }
         if (view == "txns") Row(Modifier.padding(horizontal = 16.dp)) {
             FilterChip(range == RangeKind.THIS_WEEK, { range = RangeKind.THIS_WEEK }, { Text(str("fin_this_week")) })
@@ -235,7 +261,9 @@ fun FinanceScreen(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () 
         Problems(state, onMakeDefault, onRetry, onRebuild)
         val finance = state.finance
         LazyColumn(Modifier.weight(1f)) {
-            if (view == "overview") {
+            if (view == "budget") {
+                budgetRows(finance.spending, finance.budgets, shownCurrency, YearMonth.now(), ZoneId.systemDefault()) { editing = it?.id ?: 0L }
+            } else if (view == "overview") {
                 val o = finance.overview
                 if (state.db is DbState.Ready && o.rows.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
                 for ((key, totals) in listOf("fin_total_balance" to o.totalBankBalance, "fin_credit_left" to o.totalRemainingCredit, "fin_retirement" to o.totalRetirement)) {
@@ -267,11 +295,30 @@ fun FinanceScreen(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () 
                 items(inRange, key = { it.id }) { t ->
                     ListItem(
                         headlineContent = { Text(t.merchantRaw ?: t.upiId ?: finance.accountNames[t.accountId].orEmpty()) },
-                        supportingContent = { Text("${dateOf(t.postedAtMillis)} · ${finance.accountNames[t.accountId].orEmpty()}") },
+                        supportingContent = {
+                            val category = SpendCategory.of(t.categoryId)?.let { str("fin_cat_${it.key}") }
+                            Text(listOfNotNull(dateOf(t.postedAtMillis), finance.accountNames[t.accountId], category.takeIf { t.direction == Direction.OUT }).joinToString(" · "))
+                        },
+                        modifier = Modifier.testTag("txn_${t.id}").clickable(enabled = t.direction == Direction.OUT) { categorizing = t.id },
                         trailingContent = { Text((if (t.direction == Direction.IN) "+" else "−") + text(t.money), style = MaterialTheme.typography.titleMedium) },
                     )
                 }
             }
         }
+        if (view == "budget") {
+            Button(onClick = { editing = 0L }, modifier = Modifier.fillMaxWidth().padding(16.dp).testTag("edit_limits")) { Text(str("fin_edit_limits")) }
+        }
+    }
+    editing?.let { id ->
+        val category = SpendCategory.of(id)
+        val current = state.finance.budgets.firstOrNull { it.categoryId == category?.id && it.monthlyLimit.currency == (picked ?: currency) }?.monthlyLimit
+        LimitDialog(category, picked ?: currency, current, onSave = { onSetLimit(category, picked ?: currency, it); editing = null }, onDismiss = { editing = null })
+    }
+    categorizing?.let { id ->
+        val txn = state.finance.txns.firstOrNull { it.id == id }
+        if (txn != null) ChoiceDialog(
+            str("budget_category"), SpendCategory.entries.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
+            onPick = { onSetCategory(txn, SpendCategory.entries[it]); categorizing = null }, onDismiss = { categorizing = null },
+        )
     }
 }
