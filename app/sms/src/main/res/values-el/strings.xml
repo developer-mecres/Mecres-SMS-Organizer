@@ -453,4 +453,6 @@
     <string name="perm_said_on">Είπατε ότι είναι ενεργό</string>
     <string name="perm_please_check">Ελέγξτε</string>
     <string name="set_permissions">Άδειες</string>
+    <string name="mms_camera">Κάμερα</string>
+    <string name="mms_gallery">Συλλογή</string>
 </resources>

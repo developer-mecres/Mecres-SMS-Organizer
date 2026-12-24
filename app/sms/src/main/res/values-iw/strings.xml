@@ -454,4 +454,6 @@
     <string name="perm_said_on">סומן כמופעל</string>
     <string name="perm_please_check">כדאי לבדוק</string>
     <string name="set_permissions">הרשאות</string>
+    <string name="mms_camera">מצלמה</string>
+    <string name="mms_gallery">גלריה</string>
 </resources>

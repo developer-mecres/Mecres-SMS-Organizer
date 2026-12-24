@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.messages.megabytes
 import com.mecres.core.common.ErrorReport
 import com.mecres.core.common.reporting
 import android.content.ActivityNotFoundException
@@ -155,6 +156,7 @@ class MainActivity : AppCompatActivity() {
     private val requestedTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
+    private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) inbox.onPhoto(Uri.fromFile(CameraShot.file(this))) }
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { inbox.onPhoto(it) }
     private val saveFile = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { inbox.saveTo(it) }
 
@@ -265,7 +267,7 @@ class MainActivity : AppCompatActivity() {
             BackHandler(onBack = inbox::close)
             val reply by inbox.reply.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
             val sims by inbox.sims.pending.collectAsStateWithLifecycle()
-            val photo by inbox.photo.preview.collectAsStateWithLifecycle(null)
+            val draft by inbox.photo.preview.collectAsStateWithLifecycle(null)
             val photoFailed by inbox.photoFailed.collectAsStateWithLifecycle()
             val tooLarge = str("mms_too_large")
             val blockable = shown?.address?.takeIf { ',' !in it && it.isNotBlank() }
@@ -274,7 +276,8 @@ class MainActivity : AppCompatActivity() {
                     shown, onBack = inbox::close, reply = reply, onReply = inbox::onReply,
                     canReply = shown != null && inbox.canReply(shown),
                     onSend = { shown?.let(inbox::send) }, onRetry = inbox::retry,
-                    photo = photo, onRemovePhoto = inbox::removePhoto, notice = tooLarge.takeIf { photoFailed },
+                    photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = inbox::removePhoto,
+                    onCamera = { reporting("MainActivity.camera") { camera.launch(CameraShot.uri(this@MainActivity)) } }, notice = tooLarge.takeIf { photoFailed },
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
                     onBlock = blockable?.let { address -> { inbox.block(address) } },

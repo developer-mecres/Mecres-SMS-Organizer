@@ -454,4 +454,6 @@
     <string name="perm_said_on">Confermato da te</string>
     <string name="perm_please_check">Da controllare</string>
     <string name="set_permissions">Autorizzazioni</string>
+    <string name="mms_camera">Fotocamera</string>
+    <string name="mms_gallery">Galleria</string>
 </resources>

@@ -453,4 +453,6 @@
     <string name="perm_said_on">ਤੁਹਾਡੇ ਮੁਤਾਬਕ ਚਾਲੂ ਹੈ</string>
     <string name="perm_please_check">ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚੋ</string>
     <string name="set_permissions">ਇਜਾਜ਼ਤਾਂ</string>
+    <string name="mms_camera">ਕੈਮਰਾ</string>
+    <string name="mms_gallery">ਗੈਲਰੀ</string>
 </resources>

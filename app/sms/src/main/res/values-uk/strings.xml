@@ -455,4 +455,6 @@
     <string name="perm_said_on">Ви позначили, що ввімкнено</string>
     <string name="perm_please_check">Перевірте</string>
     <string name="set_permissions">Дозволи</string>
+    <string name="mms_camera">Камера</string>
+    <string name="mms_gallery">Галерея</string>
 </resources>

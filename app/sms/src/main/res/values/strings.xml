@@ -508,4 +508,6 @@
     <string name="perm_please_check">Please check</string>
     <!-- Settings section title -->
     <string name="set_permissions">Permissions</string>
+    <string name="mms_camera">Camera</string>
+    <string name="mms_gallery">Gallery</string>
 </resources>

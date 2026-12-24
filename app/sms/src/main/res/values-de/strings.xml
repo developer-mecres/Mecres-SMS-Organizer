@@ -453,4 +453,6 @@
     <string name="perm_said_on">Laut dir eingeschaltet</string>
     <string name="perm_please_check">Bitte prüfen</string>
     <string name="set_permissions">Berechtigungen</string>
+    <string name="mms_camera">Kamera</string>
+    <string name="mms_gallery">Galerie</string>
 </resources>

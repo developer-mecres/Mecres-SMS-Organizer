@@ -13,6 +13,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
@@ -69,6 +71,8 @@ fun ConversationScreen(
     onSend: () -> Unit = {},
     onRetry: (Long) -> Unit = {},
     photo: ImageBitmap? = null,
+    photoSize: String? = null,
+    onCamera: () -> Unit = {},
     onAttach: () -> Unit = {},
     onRemovePhoto: () -> Unit = {},
     /** Decodes a received or sent picture part, scaled to about this many pixels. */
@@ -135,7 +139,12 @@ fun ConversationScreen(
                                 }
                             }
                             when (m.sendState) {
-                                SendState.SENDING -> Text(str("msg_sending"), style = MaterialTheme.typography.labelSmall)
+                                // Android reports no upload progress for picture messages, so the bar only shows that it is going.
+                                SendState.SENDING -> Column {
+                                    val bytes = m.attachments.sumOf { it.sizeBytes }
+                                    Text(str("msg_sending") + if (bytes > 0) " · ${megabytes(bytes)}" else "", style = MaterialTheme.typography.labelSmall)
+                                    if (m.attachments.isNotEmpty()) LinearProgressIndicator(Modifier.width(120.dp).padding(top = 2.dp).testTag("progress_${m.id}"))
+                                }
                                 SendState.SENT -> Text(str("msg_sent"), style = MaterialTheme.typography.labelSmall)
                                 SendState.DELIVERED -> Text(str("msg_delivered"), style = MaterialTheme.typography.labelSmall)
                                 SendState.FAILED -> TextButton(onClick = { onRetry(m.id) }, modifier = Modifier.testTag("retry_${m.id}")) { Text(str("msg_not_sent"), color = colors.dangerInk) }
@@ -148,7 +157,7 @@ fun ConversationScreen(
         }
         }
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
-        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto)
+        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera)
         else if (state != null) Text(str("msg_cant_reply"), Modifier.fillMaxWidth().padding(16.dp).testTag("cant_reply"))
     }
     if (confirmBlock && onBlock != null) {

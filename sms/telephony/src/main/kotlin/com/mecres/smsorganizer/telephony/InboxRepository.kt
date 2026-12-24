@@ -2,6 +2,7 @@ package com.mecres.smsorganizer.telephony
 
 import com.mecres.core.common.reporting
 import android.content.ContentValues
+import android.content.ContentUris
 import android.content.Context
 import android.database.ContentObserver
 import android.net.Uri
@@ -215,10 +216,17 @@ class InboxRepository @Inject constructor(
             val sender = if (members != null && row.incoming) (if (row.id < 0) mmsSender(row.id) else row.address) else null
             ConversationMessage(
                 row.id, row.body, row.date, row.incoming, row.unread, row.incoming && sorter.isScam(sender ?: address, row.body, name != null), row.sendState,
-                sender?.let { contacts.nameFor(it) ?: it }, row.attachments, row.download, hidePhotos = row.incoming && !known, starred = row.id in stars,
+                sender?.let { contacts.nameFor(it) ?: it }, if (row.sendState == SendState.SENDING) sized(row.attachments) else row.attachments, row.download, hidePhotos = row.incoming && !known, starred = row.id in stars,
             )
         }
         return Conversation(threadId, address, name ?: address, messages)
+    }
+
+    private fun sized(attachments: List<Attachment>) = attachments.map { a ->
+        val bytes = reporting("InboxRepository.11") {
+            context.contentResolver.openAssetFileDescriptor(ContentUris.withAppendedId(Mms.PARTS, a.partId), "r")?.use { it.length }
+        }.getOrNull()
+        a.copy(sizeBytes = bytes?.coerceAtLeast(0) ?: 0)
     }
 
     private fun sendState(type: Int, status: Int): SendState? = when (type) {

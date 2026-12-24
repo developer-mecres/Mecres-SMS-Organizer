@@ -455,4 +455,6 @@
     <string name="perm_said_on">Oznaczone jako włączone</string>
     <string name="perm_please_check">Sprawdź</string>
     <string name="set_permissions">Uprawnienia</string>
+    <string name="mms_camera">Aparat</string>
+    <string name="mms_gallery">Galeria</string>
 </resources>

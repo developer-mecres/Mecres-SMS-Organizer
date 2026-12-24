@@ -452,4 +452,6 @@
     <string name="perm_said_on">Bạn cho biết đã bật</string>
     <string name="perm_please_check">Vui lòng kiểm tra</string>
     <string name="set_permissions">Quyền</string>
+    <string name="mms_camera">Máy ảnh</string>
+    <string name="mms_gallery">Thư viện</string>
 </resources>

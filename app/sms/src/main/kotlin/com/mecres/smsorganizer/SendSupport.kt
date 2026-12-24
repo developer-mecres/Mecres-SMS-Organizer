@@ -6,6 +6,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.core.content.FileProvider
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.SavedStateHandle
 import com.mecres.smsorganizer.telephony.MmsImages
@@ -55,12 +56,23 @@ class SimGate(private val context: Context, private val defaultSim: () -> Int? =
 /** Several people in one field, as typed or as a group conversation lists them. */
 fun recipientsOf(to: String): List<String> = to.split(',', ';').map { it.trim() }.filter { it.isNotEmpty() }
 
+data class PhotoPreview(val image: ImageBitmap, val bytes: Long)
+
+/** Where the camera app writes a new picture; it gets access to this one file only, for that one shot. */
+object CameraShot {
+    fun file(context: Context) = File(context.cacheDir, "camera").apply { mkdirs() }.resolve("shot.jpg")
+    fun uri(context: Context): Uri = FileProvider.getUriForFile(context, "${context.packageName}.mms", file(context))
+}
+
 /** A chosen photo, kept as our own copy so it survives rotation and process death. */
 class PhotoDraft(private val context: Context, private val saved: SavedStateHandle) {
     private val path = saved.getStateFlow<String?>("photo", null)
 
-    val preview: Flow<ImageBitmap?> = path.map { p -> p?.let { MmsImages.shrink(context, Uri.fromFile(File(it)), Int.MAX_VALUE) }?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }
-        .flowOn(Dispatchers.IO)
+    /** The photo and how many bytes of it will be sent. */
+    val preview: Flow<PhotoPreview?> = path.map { p ->
+        p?.let { MmsImages.shrink(context, Uri.fromFile(File(it)), MmsImages.maxMessageBytes(context, null) - 5 * 1024) }
+            ?.let { jpeg -> BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size)?.let { PhotoPreview(it.asImageBitmap(), jpeg.size.toLong()) } }
+    }.flowOn(Dispatchers.IO)
 
     val file: File? get() = path.value?.let(::File)?.takeIf { it.exists() }
 
@@ -73,6 +85,7 @@ class PhotoDraft(private val context: Context, private val saved: SavedStateHand
                 target.path
             }.getOrNull()
         }
+        if (source == Uri.fromFile(CameraShot.file(context))) CameraShot.file(context).delete()
         saved["photo"] = copy
     }
 

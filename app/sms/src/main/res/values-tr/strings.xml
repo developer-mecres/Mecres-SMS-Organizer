@@ -453,4 +453,6 @@
     <string name="perm_said_on">Açık olduğunu söyledin</string>
     <string name="perm_please_check">Kontrol et</string>
     <string name="set_permissions">İzinler</string>
+    <string name="mms_camera">Kamera</string>
+    <string name="mms_gallery">Galeri</string>
 </resources>

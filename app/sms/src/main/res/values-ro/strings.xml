@@ -454,4 +454,6 @@
     <string name="perm_said_on">Ai spus că e activată</string>
     <string name="perm_please_check">Verifică</string>
     <string name="set_permissions">Permisiuni</string>
+    <string name="mms_camera">Cameră</string>
+    <string name="mms_gallery">Galerie</string>
 </resources>

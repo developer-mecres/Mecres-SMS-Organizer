@@ -457,4 +457,6 @@
     <string name="perm_said_on">أكّدتَ أنه مفعّل</string>
     <string name="perm_please_check">يُرجى التحقق</string>
     <string name="set_permissions">الأذونات</string>
+    <string name="mms_camera">الكاميرا</string>
+    <string name="mms_gallery">المعرض</string>
 </resources>

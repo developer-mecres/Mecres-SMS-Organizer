@@ -452,4 +452,6 @@
     <string name="perm_said_on">你已確認開啟</string>
     <string name="perm_please_check">請檢查</string>
     <string name="set_permissions">權限</string>
+    <string name="mms_camera">相機</string>
+    <string name="mms_gallery">相簿</string>
 </resources>

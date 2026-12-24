@@ -453,4 +453,6 @@
     <string name="perm_said_on">Volgens jou staat het aan</string>
     <string name="perm_please_check">Controleer dit</string>
     <string name="set_permissions">Machtigingen</string>
+    <string name="mms_camera">Camera</string>
+    <string name="mms_gallery">Galerij</string>
 </resources>

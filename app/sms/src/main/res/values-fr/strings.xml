@@ -454,4 +454,6 @@
     <string name="perm_said_on">Vous avez indiqué que c\'est activé</string>
     <string name="perm_please_check">À vérifier</string>
     <string name="set_permissions">Autorisations</string>
+    <string name="mms_camera">Appareil photo</string>
+    <string name="mms_gallery">Galerie</string>
 </resources>

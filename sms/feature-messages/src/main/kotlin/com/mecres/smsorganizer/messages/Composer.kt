@@ -17,6 +17,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -30,9 +37,10 @@ import androidx.compose.ui.unit.dp
 import com.mecres.core.ui.str
 
 /**
- * Photo, text box and Send in one row. The text scrolls inside the box; Send stays beside it. A chosen photo takes
- * the place of the photo button (tap it to remove), so it adds no height.
+ * Attach button, text box and Send in one row. The text scrolls inside the box; Send stays beside it. Attach opens a
+ * sheet (camera or gallery). A chosen photo takes the button's place (tap it to remove), with its size above the row.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Composer(
     text: String,
@@ -42,10 +50,23 @@ fun Composer(
     photo: ImageBitmap? = null,
     onAttach: () -> Unit = {},
     onRemovePhoto: () -> Unit = {},
+    photoSize: String? = null,
+    onCamera: () -> Unit = {},
 ) {
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    if (choosing) ModalBottomSheet(onDismissRequest = { choosing = false }) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+            for ((tag, key, action) in listOf(Triple("attach_camera", "mms_camera", onCamera), Triple("attach_gallery", "mms_gallery", onAttach))) {
+                TextButton(onClick = { choosing = false; action() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag(tag)) { Text(str(key)) }
+            }
+        }
+    }
+    if (photo != null && photoSize != null) {
+        Text(photoSize, Modifier.padding(start = 16.dp).testTag("photo_size"), style = MaterialTheme.typography.labelMedium)
+    }
     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
         if (photo == null) {
-            IconButton(onClick = onAttach, modifier = Modifier.size(48.dp).testTag("attach")) { Icon(Icons.Filled.Add, contentDescription = str("mms_attach")) }
+            IconButton(onClick = { choosing = true }, modifier = Modifier.size(48.dp).testTag("attach")) { Icon(Icons.Filled.Add, contentDescription = str("mms_attach")) }
         } else {
             Image(
                 photo, contentDescription = str("mms_remove_photo"), contentScale = ContentScale.Crop,

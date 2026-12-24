@@ -453,4 +453,6 @@
     <string name="perm_said_on">আপনার কথায় চালু আছে</string>
     <string name="perm_please_check">দয়া করে দেখুন</string>
     <string name="set_permissions">অনুমতি</string>
+    <string name="mms_camera">ক্যামেরা</string>
+    <string name="mms_gallery">গ্যালারি</string>
 </resources>

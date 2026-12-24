@@ -67,7 +67,8 @@ data class ConversationMessage(
     val starred: Boolean = false,
 )
 
-data class Attachment(val partId: Long, val mime: String, val name: String) {
+/** [sizeBytes] is filled in only while the message is being sent; 0 otherwise. */
+data class Attachment(val partId: Long, val mime: String, val name: String, val sizeBytes: Long = 0) {
     val isImage: Boolean get() = mime in setOf("image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp")
 }
 

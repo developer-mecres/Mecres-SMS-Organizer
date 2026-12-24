@@ -453,4 +453,6 @@
     <string name="perm_said_on">Umesema imewashwa</string>
     <string name="perm_please_check">Tafadhali angalia</string>
     <string name="set_permissions">Ruhusa</string>
+    <string name="mms_camera">Kamera</string>
+    <string name="mms_gallery">Matunzio</string>
 </resources>

@@ -452,4 +452,6 @@
     <string name="perm_said_on">คุณบอกว่าเปิดแล้ว</string>
     <string name="perm_please_check">โปรดตรวจสอบ</string>
     <string name="set_permissions">สิทธิ์</string>
+    <string name="mms_camera">กล้อง</string>
+    <string name="mms_gallery">แกลเลอรี</string>
 </resources>

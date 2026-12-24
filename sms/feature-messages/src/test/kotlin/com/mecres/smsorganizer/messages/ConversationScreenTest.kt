@@ -13,6 +13,10 @@ import com.google.common.truth.Truth.assertThat
 import com.mecres.smsorganizer.model.Conversation
 import com.mecres.smsorganizer.model.ConversationMessage
 import com.mecres.smsorganizer.model.SendState
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.test.onNodeWithText
+import com.mecres.smsorganizer.model.Attachment
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,5 +65,34 @@ class ConversationScreenTest {
         compose.onNodeWithTag("cant_reply").assertExists()
         compose.onNodeWithTag("send").assertDoesNotExist()
         assertThat(retried).isEqualTo(3L)
+    }
+
+    @Test fun attachOffersCameraAndGallery() {
+        var camera = 0
+        var gallery = 0
+        compose.setContent { ConversationScreen(conversation(scam = false), {}, onCamera = { camera++ }, onAttach = { gallery++ }) }
+        compose.onNodeWithTag("attach").performClick()
+        compose.onNodeWithTag("attach_camera").performClick()
+        compose.onNodeWithTag("attach").performClick()
+        compose.onNodeWithTag("attach_gallery").performClick()
+        compose.waitForIdle()
+        assertThat(camera to gallery).isEqualTo(1 to 1)
+    }
+
+    @Test fun aChosenPhotoShowsItsSizeAndSendStaysVisible() {
+        compose.setContent {
+            Box(Modifier.requiredSize(360.dp, 260.dp)) {
+                ConversationScreen(conversation(scam = true), {}, photo = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).asImageBitmap(), photoSize = megabytes(241_172))
+            }
+        }
+        compose.onNodeWithTag("photo_size").assertIsDisplayed()
+        compose.onNodeWithTag("send").assertIsDisplayed()
+    }
+
+    @Test fun aPictureBeingSentShowsItsSizeAndAMovingBar() {
+        val sending = ConversationMessage(-5, "", 1_000, false, false, false, SendState.SENDING, attachments = listOf(Attachment(1, "image/jpeg", "a.jpg", 1_048_576)))
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(sending)), {}) }
+        compose.onNodeWithTag("progress_-5").assertExists()
+        compose.onNodeWithText(megabytes(1_048_576), substring = true).assertExists()
     }
 }

@@ -452,4 +452,6 @@
     <string name="perm_said_on">オンにしたと確認済み</string>
     <string name="perm_please_check">確認してください</string>
     <string name="set_permissions">権限</string>
+    <string name="mms_camera">カメラ</string>
+    <string name="mms_gallery">ギャラリー</string>
 </resources>
