@@ -50,4 +50,6 @@
     <string name="mms_not_downloaded">Message not downloaded</string>
     <string name="mms_too_large">This photo could not be sent.</string>
     <string name="mms_group_to">Group message to %1$d people</string>
+    <string name="msg_star">Star</string>
+    <string name="msg_unstar">Remove star</string>
 </resources>

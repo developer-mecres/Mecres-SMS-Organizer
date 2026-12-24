@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mecres.smsorganizer.messages.ComposeUiState
 import com.mecres.smsorganizer.model.ContactNumber
+import com.mecres.smsorganizer.model.DefaultSim
 import com.mecres.smsorganizer.telephony.ContactNames
 import com.mecres.smsorganizer.telephony.DefaultSmsRole
 import com.mecres.smsorganizer.telephony.InboxRepository
@@ -38,12 +39,13 @@ class ComposeViewModel @Inject constructor(
     mms: MmsTransport,
     private val repo: InboxRepository,
     private val saved: SavedStateHandle,
+    val settings: SettingsStore,
 ) : ViewModel() {
     /** Read directly by the text fields: a value that arrives late loses typed characters. */
     val to = saved.getStateFlow("to", "")
     val body = saved.getStateFlow("body", "")
     private val refresh = MutableStateFlow(0)
-    val sims = SimGate(context)
+    val sims = SimGate(context) { (settings.settings.value.defaultSim as? DefaultSim.Fixed)?.subscriptionId }
     private val sender = MessageSender(context, sms, mms)
     val photo = PhotoDraft(context, saved)
     private val failed = MutableStateFlow(false)

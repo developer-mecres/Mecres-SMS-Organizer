@@ -26,6 +26,7 @@ import com.mecres.core.designsystem.MecresTheme
 import com.mecres.core.ui.LocalStrings
 import com.mecres.smsorganizer.messages.ComposeScreen
 import com.mecres.smsorganizer.messages.SimDialog
+import com.mecres.smsorganizer.model.Density
 import com.mecres.smsorganizer.notifications.SmsNotifier
 import com.mecres.smsorganizer.telephony.DefaultSmsRole
 import dagger.hilt.android.AndroidEntryPoint
@@ -49,7 +50,10 @@ class ComposeActivity : AppCompatActivity() {
         val strings = ResourceStrings(this)
         setContent {
             CompositionLocalProvider(LocalStrings provides strings) {
-                MecresTheme {
+                val look by model.settings.settings.collectAsStateWithLifecycle()
+                val dark = isDark(look.theme)
+                SystemBarIcons(window, dark)
+                MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
                         val state by model.state.collectAsStateWithLifecycle()
                         val to by model.to.collectAsState(Dispatchers.Main.immediate)

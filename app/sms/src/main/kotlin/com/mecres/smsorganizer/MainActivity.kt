@@ -64,6 +64,20 @@ import com.mecres.core.ui.str
 import com.mecres.smsorganizer.messages.MessagesScreen
 import com.mecres.smsorganizer.messages.ConversationScreen
 import com.mecres.smsorganizer.messages.SimDialog
+import com.mecres.smsorganizer.messages.SearchScreen
+import com.mecres.smsorganizer.messages.BlockedScreen
+import com.mecres.smsorganizer.settings.SettingsScreen
+import com.mecres.smsorganizer.settings.SettingsTarget
+import com.mecres.smsorganizer.model.AppSettings
+import com.mecres.smsorganizer.model.DefaultSim
+import com.mecres.smsorganizer.model.Density
+import com.mecres.smsorganizer.model.LockScreenPreview
+import com.mecres.smsorganizer.model.MessageFilter
+import com.mecres.smsorganizer.model.OtpAutoDelete
+import com.mecres.smsorganizer.model.ThemeMode
+import com.mecres.smsorganizer.telephony.Sims
+import com.mecres.core.telemetry.ConsentChoice
+import androidx.compose.runtime.remember
 import com.mecres.smsorganizer.notifications.SmsNotifier
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -161,7 +175,10 @@ class MainActivity : AppCompatActivity() {
         }
         setContent {
             CompositionLocalProvider(LocalStrings provides strings) {
-                MecresTheme {
+                val look by inbox.settings.settings.collectAsStateWithLifecycle()
+                val dark = isDark(look.theme)
+                SystemBarIcons(window, dark)
+                MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
                         var stage by rememberSaveable { mutableStateOf(if (prefs.done) Stage.MAIN else Stage.WELCOME) }
                         SideEffect { onRoleResult = { held -> if (!held && stage == Stage.PERMISSIONS) stage = Stage.CANT_WORK_YET } }
@@ -205,6 +222,7 @@ class MainActivity : AppCompatActivity() {
             val photo by inbox.photo.preview.collectAsStateWithLifecycle(null)
             val photoFailed by inbox.photoFailed.collectAsStateWithLifecycle()
             val tooLarge = str("mms_too_large")
+            val blockable = shown?.address?.takeIf { ',' !in it && it.isNotBlank() }
             Insets {
                 ConversationScreen(
                     shown, onBack = inbox::close, reply = reply, onReply = inbox::onReply,
@@ -212,7 +230,8 @@ class MainActivity : AppCompatActivity() {
                     onSend = { shown?.let(inbox::send) }, onRetry = inbox::retry,
                     photo = photo, onRemovePhoto = inbox::removePhoto, notice = tooLarge.takeIf { photoFailed },
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                    loadImage = inbox::loadImage, onDownload = inbox::download,
+                    loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
+                    onBlock = blockable?.let { address -> { inbox.block(address) } },
                     onSave = { inbox.onSaveRequested(it); saveFile.launch(it.name) },
                 )
             }
@@ -221,10 +240,34 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
+        val settings by inbox.settings.settings.collectAsStateWithLifecycle()
+        if (screen == "settings" || screen == "blocked" || screen == "search") {
+            val back = { screen = if (screen == "blocked") "settings" else "main" }
+            BackHandler(onBack = back)
+            Insets {
+                when (screen) {
+                    "search" -> {
+                        val query by inbox.query.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
+                        val results by inbox.results.collectAsStateWithLifecycle()
+                        SearchScreen(query, results, onQuery = inbox::onQuery, onBack = back, onOpen = { inbox.open(it.threadId) })
+                    }
+                    "blocked" -> {
+                        val blocked by inbox.blocked.collectAsStateWithLifecycle()
+                        LaunchedEffect(Unit) { inbox.loadBlocked() }
+                        BlockedScreen(blocked, onBack = back, onUnblock = inbox::unblock)
+                    }
+                    else -> Column {
+                        TextButton(onClick = back) { Text(str("common_back")) }
+                        SettingsPane(settings, onOpenScreen = { screen = it })
+                    }
+                }
+            }
+            return
+        }
         if (screen != "main") {
             val back = {
                 screen = when (screen) {
-                    "help" -> "main"
+                    "help" -> "settings"
                     "ticket" -> "tickets"
                     else -> "help"
                 }
@@ -271,13 +314,74 @@ class MainActivity : AppCompatActivity() {
                 "messages" -> {
                     val state by inbox.messages.collectAsStateWithLifecycle()
                     MessagesScreen(
-                        state, onFilter = inbox::onFilter, onSearch = {}, onMenu = { screen = "help" }, onOpen = { inbox.open(it.threadId) },
+                        state, onFilter = inbox::onFilter, onSearch = { screen = "search" }, onMenu = { screen = "settings" }, onOpen = { inbox.open(it.threadId) },
                         onMakeDefault = { handle(SystemRequest.SmsRole) }, listState = listState,
                         onNew = { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) },
                     )
                 }
                 else -> Unit
             }
+        }
+    }
+
+    @androidx.compose.runtime.Composable
+    private fun SettingsPane(settings: AppSettings, onOpenScreen: (String) -> Unit) {
+        var picking by rememberSaveable { mutableStateOf<SettingsTarget?>(null) }
+        var share by remember { mutableStateOf(TelemetryInit.gate(this).switchOn) }
+        val sims = remember { Sims.active(this) }
+        SettingsScreen(
+            settings, isXiaomiFamily = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco"),
+            onChange = inbox.settings::save,
+            onOpen = { target ->
+                when (target) {
+                    SettingsTarget.LANGUAGE -> openLanguageSettings()
+                    SettingsTarget.BLOCKED -> onOpenScreen("blocked")
+                    SettingsTarget.HELP_AND_SUPPORT -> onOpenScreen("help")
+                    SettingsTarget.PERMISSION_BATTERY -> handle(if (Build.VERSION.SDK_INT >= 31) SystemRequest.BatteryAppDetails else SystemRequest.BatteryOptimizationList)
+                    SettingsTarget.PERMISSION_XIAOMI_AUTOSTART -> handle(SystemRequest.XiaomiAutostart)
+                    SettingsTarget.PERMISSION_XIAOMI_SHORTCUTS -> handle(SystemRequest.XiaomiPermissionEditor)
+                    else -> picking = target
+                }
+            },
+            shareUsage = share,
+            onShareUsage = { on ->
+                share = on
+                TelemetryInit.setChoice(this, if (on) ConsentChoice.ALLOWED else ConsentChoice.DENIED)
+            },
+            simSlots = sims.associate { it.subId to it.slot },
+            hidden = buildSet {
+                addAll(listOf("app_lock", "finance_lock", "household", "backup", "privacy_policy"))
+                if (Build.VERSION.SDK_INT < 33) add("language")
+                if (sims.size < 2) add("default_sim")
+            },
+        )
+        val save = inbox.settings::save
+        val choices: Pair<String, List<Triple<String, Boolean, AppSettings>>>? = when (picking) {
+            SettingsTarget.THEME -> "set_theme" to ThemeMode.entries.map {
+                Triple(str(when (it) { ThemeMode.FOLLOW_PHONE -> "set_theme_follow"; ThemeMode.DARK -> "set_theme_dark"; ThemeMode.LIGHT -> "set_theme_light" }), it == settings.theme, settings.copy(theme = it))
+            }
+            SettingsTarget.DENSITY -> "set_display_size" to Density.entries.map {
+                Triple(str(if (it == Density.COMFORTABLE) "set_comfortable" else "set_compact"), it == settings.density, settings.copy(density = it))
+            }
+            SettingsTarget.DEFAULT_FILTER -> "set_default_filter" to MessageFilter.entries.map {
+                Triple(str("chip_" + it.analyticsName), it == settings.defaultFilter, settings.copy(defaultFilter = it))
+            }
+            SettingsTarget.DEFAULT_SIM -> "set_sim_sending" to (
+                listOf(Triple(str("set_sim_ask"), settings.defaultSim == DefaultSim.AskEveryTime, settings.copy(defaultSim = DefaultSim.AskEveryTime))) +
+                    sims.map { Triple("${str("set_sim_n", it.slot + 1)} · ${it.name}", settings.defaultSim == DefaultSim.Fixed(it.subId), settings.copy(defaultSim = DefaultSim.Fixed(it.subId))) }
+                )
+            SettingsTarget.OTP_AUTO_DELETE -> "set_otp_delete" to OtpAutoDelete.entries.map {
+                val key = when (it) { OtpAutoDelete.OFF -> "common_off"; OtpAutoDelete.HOUR_1 -> "set_otp_delete_1h"; OtpAutoDelete.HOURS_24 -> "set_otp_delete_24h"; OtpAutoDelete.DAYS_7 -> "set_otp_delete_7d" }
+                Triple(str(key), it == settings.otpAutoDelete, settings.copy(otpAutoDelete = it))
+            }
+            SettingsTarget.LOCK_SCREEN -> "set_lock_previews" to LockScreenPreview.entries.map {
+                val key = when (it) { LockScreenPreview.SHOW_ALL -> "set_prev_all"; LockScreenPreview.HIDE_OTPS -> "set_prev_otp"; LockScreenPreview.HIDE_ALL -> "set_prev_none" }
+                Triple(str(key), it == settings.lockScreenPreview, settings.copy(lockScreenPreview = it))
+            }
+            else -> null
+        }
+        if (choices != null) {
+            ChoiceDialog(str(choices.first), choices.second.map { it.first to it.second }, onPick = { save(choices.second[it].third); picking = null }, onDismiss = { picking = null })
         }
     }
 

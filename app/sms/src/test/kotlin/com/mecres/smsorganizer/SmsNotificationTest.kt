@@ -48,7 +48,7 @@ class SmsNotificationTest {
 
     @Test fun cancelThreadRemovesItsNotification() {
         arrive("hi", null)
-        SmsNotifier(app, InboxFakes.repo(app), InboxFakes.contacts(app)).cancelThread(0L)
+        SmsNotifier(app, InboxFakes.repo(app), InboxFakes.contacts(app), SettingsStore(app)).cancelThread(0L)
         assertThat(shadowOf(manager).allNotifications).isEmpty()
     }
 

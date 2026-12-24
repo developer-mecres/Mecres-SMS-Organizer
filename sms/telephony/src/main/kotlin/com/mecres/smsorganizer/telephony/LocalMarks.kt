@@ -1,0 +1,39 @@
+package com.mecres.smsorganizer.telephony
+
+import android.content.ContentValues
+import android.content.Context
+import android.provider.BlockedNumberContract.BlockedNumbers
+import kotlinx.coroutines.flow.MutableStateFlow
+
+/** Bumped when a star or a block changes, so open lists reload (the message providers do not change then). */
+internal val marksChanged = MutableStateFlow(0)
+
+/** Starred messages, by the ids used in the app (negative for MMS). Ids only, no message content. */
+class Stars(context: Context) {
+    private val prefs = context.getSharedPreferences("stars", Context.MODE_PRIVATE)
+
+    fun all(): Set<Long> = prefs.getStringSet("ids", emptySet()).orEmpty().mapNotNull { it.toLongOrNull() }.toSet()
+
+    fun toggle(id: Long) {
+        val ids = all()
+        prefs.edit().putStringSet("ids", (if (id in ids) ids - id else ids + id).map(Long::toString).toSet()).apply()
+        marksChanged.value++
+    }
+}
+
+/** The system's blocked-number list, which the default SMS app may edit. Calls and texts share it. */
+class Blocking(private val context: Context) {
+    fun list(): List<String> = runCatching {
+        context.contentResolver.query(BlockedNumbers.CONTENT_URI, arrayOf(BlockedNumbers.COLUMN_ORIGINAL_NUMBER), null, null, null)
+            ?.use { c -> buildList { while (c.moveToNext()) add(c.getString(0).orEmpty()) } }.orEmpty()
+    }.getOrDefault(emptyList())
+
+    fun block(address: String): Boolean = runCatching {
+        val values = ContentValues().apply { put(BlockedNumbers.COLUMN_ORIGINAL_NUMBER, address) }
+        context.contentResolver.insert(BlockedNumbers.CONTENT_URI, values) != null
+    }.getOrDefault(false).also { marksChanged.value++ }
+
+    fun unblock(address: String): Boolean = runCatching {
+        context.contentResolver.delete(BlockedNumbers.CONTENT_URI, "${BlockedNumbers.COLUMN_ORIGINAL_NUMBER} = ?", arrayOf(address)) > 0
+    }.getOrDefault(false).also { marksChanged.value++ }
+}

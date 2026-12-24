@@ -14,6 +14,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -70,7 +76,11 @@ fun ConversationScreen(
     onSave: (Attachment) -> Unit = {},
     onDownload: (Long) -> Unit = {},
     notice: String? = null,
+    onStar: (Long) -> Unit = {},
+    /** Null hides the button (groups cannot be blocked as one). */
+    onBlock: (() -> Unit)? = null,
 ) {
+    var confirmBlock by remember { mutableStateOf(false) }
     val colors = LocalMecresColors.current
     val list = rememberLazyListState()
     var viewing by remember { mutableStateOf<Attachment?>(null) }
@@ -81,7 +91,8 @@ fun ConversationScreen(
         Column(Modifier.weight(1f).clipToBounds()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack, modifier = Modifier.testTag("conversation_back")) { Text(str("common_back")) }
-            Text(state?.title.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(state?.title.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            if (onBlock != null) TextButton(onClick = { confirmBlock = true }, modifier = Modifier.testTag("block")) { Text(str("scam_block_sender")) }
         }
         if (state?.messages?.any { it.isScam } == true) {
             Text(str("scam_warning"), Modifier.fillMaxWidth().background(colors.dangerBg).padding(12.dp).testTag("scam_banner"), color = colors.dangerInk)
@@ -112,7 +123,16 @@ fun ConversationScreen(
                                 }
                             }
                             if (m.body.isNotEmpty()) Text(m.body)
-                            Text(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(m.dateMillis)), style = MaterialTheme.typography.labelSmall)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(m.dateMillis)), style = MaterialTheme.typography.labelSmall)
+                                IconButton(onClick = { onStar(m.id) }, modifier = Modifier.testTag("star_${m.id}")) {
+                                    Icon(
+                                        Icons.Filled.Star, contentDescription = str(if (m.starred) "msg_unstar" else "msg_star"),
+                                        tint = if (m.starred) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
                             when (m.sendState) {
                                 SendState.SENDING -> Text(str("msg_sending"), style = MaterialTheme.typography.labelSmall)
                                 SendState.SENT -> Text(str("msg_sent"), style = MaterialTheme.typography.labelSmall)
@@ -129,6 +149,15 @@ fun ConversationScreen(
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
         if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto)
         else if (state != null) Text(str("msg_cant_reply"), Modifier.fillMaxWidth().padding(16.dp).testTag("cant_reply"))
+    }
+    if (confirmBlock && onBlock != null) {
+        AlertDialog(
+            onDismissRequest = { confirmBlock = false },
+            title = { Text(str("scam_block_sender")) },
+            text = { Text(state?.title.orEmpty()) },
+            confirmButton = { TextButton(onClick = { confirmBlock = false; onBlock() }, modifier = Modifier.testTag("block_confirm")) { Text(str("common_ok")) } },
+            dismissButton = { TextButton(onClick = { confirmBlock = false }) { Text(str("common_cancel")) } },
+        )
     }
     viewing?.let { PhotoViewer(it, loadImage, onSave = { onSave(it) }, onClose = { viewing = null }) }
 }

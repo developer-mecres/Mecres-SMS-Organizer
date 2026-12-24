@@ -1,0 +1,46 @@
+package com.mecres.smsorganizer
+
+import android.content.Context
+import com.mecres.smsorganizer.model.AppSettings
+import com.mecres.smsorganizer.model.DefaultSim
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+/** The settings that have an effect today. An unknown stored value means the default. */
+@Singleton
+class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val state = MutableStateFlow(read())
+    val settings: StateFlow<AppSettings> = state
+
+    fun save(value: AppSettings) {
+        prefs.edit()
+            .putString("theme", value.theme.name)
+            .putString("density", value.density.name)
+            .putString("filter", value.defaultFilter.name)
+            .putInt("sim", (value.defaultSim as? DefaultSim.Fixed)?.subscriptionId ?: -1)
+            .putString("otp", value.otpAutoDelete.name)
+            .putString("lock", value.lockScreenPreview.name)
+            .apply()
+        state.value = read()
+    }
+
+    private inline fun <reified T : Enum<T>> read(key: String, default: T): T =
+        enumValues<T>().firstOrNull { it.name == prefs.getString(key, null) } ?: default
+
+    private fun read(): AppSettings {
+        val d = AppSettings()
+        val sim = prefs.getInt("sim", -1)
+        return d.copy(
+            theme = read("theme", d.theme),
+            density = read("density", d.density),
+            defaultFilter = read("filter", d.defaultFilter),
+            defaultSim = if (sim >= 0) DefaultSim.Fixed(sim) else DefaultSim.AskEveryTime,
+            otpAutoDelete = read("otp", d.otpAutoDelete),
+            lockScreenPreview = read("lock", d.lockScreenPreview),
+        )
+    }
+}

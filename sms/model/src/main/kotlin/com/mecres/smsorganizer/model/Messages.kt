@@ -23,6 +23,8 @@ data class MessageSummary(
     val unread: Boolean,
 )
 
+data class SearchHit(val id: Long, val threadId: Long, val title: String, val snippet: String, val dateMillis: Long)
+
 /** Filter chips in the approved order (Arif). */
 enum class MessageFilter(val analyticsName: String) {
     ALL("all"), PERSONAL("personal"), TRANSACTIONS("transactions"), PROMOTIONS("promotions"), OTP("otp"),
@@ -62,6 +64,7 @@ data class ConversationMessage(
     val download: DownloadState? = null,
     /** From a stranger we never wrote to: photos are decoded only after a tap. */
     val hidePhotos: Boolean = false,
+    val starred: Boolean = false,
 )
 
 data class Attachment(val partId: Long, val mime: String, val name: String) {

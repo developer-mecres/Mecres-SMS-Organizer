@@ -14,6 +14,7 @@ import com.mecres.smsorganizer.model.ConversationMessage
 import com.mecres.smsorganizer.model.MessageId
 import com.mecres.smsorganizer.model.MessageKind
 import com.mecres.smsorganizer.model.MessageSummary
+import com.mecres.smsorganizer.model.SearchHit
 import com.mecres.smsorganizer.model.latestPerThread
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -23,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -140,6 +142,8 @@ class InboxRepository @Inject constructor(
         val rows = (smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", null) + mmsRows("", null)).sortedByDescending { it.date }
         val groups = groups()
         val names = HashMap<String, String>()
+        val stars = Stars(context).all()
+        val blocked = Blocking(context).list()
         val items = rows.groupBy { it.threadId }.map { (threadId, messages) ->
             val newest = messages.first()
             val members = groups[threadId]
@@ -155,12 +159,32 @@ class InboxRepository @Inject constructor(
             val sorted = incoming?.let { sorter.sort(it.id, address, it.body, name != null) }
             MessageSummary(
                 MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), threadId, address, sorted?.category ?: Category.PERSONAL,
-                isStarred = false, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = false, isOtp = sorted?.otpCode != null,
+                isStarred = messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && blocked.any { MmsStore.sameNumber(it, address) }, isOtp = sorted?.otpCode != null,
                 dateMillis = newest.date, snippet = newest.body.ifEmpty { if (newest.attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                 unread = messages.any { it.unread },
             )
         }
         return Inbox(latestPerThread(items), names)
+    }
+
+    /** Texts and picture-message texts containing [query], or from an address or contact containing it. Newest first. */
+    suspend fun search(query: String): List<SearchHit> = withContext(Dispatchers.IO) {
+        val text = query.trim()
+        if (text.length < 2 || !DefaultSmsRole.isHeld(context)) return@withContext emptyList()
+        runCatching {
+            val like = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+            val contactNumbers = contacts.suggest(text).map { it.number }
+            val sms = smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT} AND (${Sms.BODY} LIKE ? ESCAPE '\\' OR ${Sms.ADDRESS} LIKE ? ESCAPE '\\')", arrayOf(like, like)).take(LIMIT)
+            val fromContacts = contactNumbers.take(3).flatMap { number -> smsRows("${Sms.ADDRESS} = ?", arrayOf(number)).take(20) }
+            val partIds = context.contentResolver.query(Mms.PARTS, arrayOf("mid"), "ct = 'text/plain' AND text LIKE ? ESCAPE '\\'", arrayOf(like), null)
+                ?.use { c -> buildList { while (c.moveToNext() && size < LIMIT) add(c.getLong(0)) } }.orEmpty()
+            val mms = if (partIds.isEmpty()) emptyList() else mmsRows(" AND _id IN (${partIds.joinToString(",")})", null)
+            val groups = groups()
+            (sms + fromContacts + mms).distinctBy { it.id }.sortedByDescending { it.date }.take(LIMIT).map { row ->
+                val members = groups[row.threadId] ?: listOf(row.address.ifEmpty { mmsSender(row.id) })
+                SearchHit(row.id, row.threadId, members.joinToString(", ") { contacts.nameFor(it) ?: it }, row.body.take(SNIPPET), row.date)
+            }
+        }.getOrDefault(emptyList())
     }
 
     private fun loadConversation(threadId: Long): Conversation {
@@ -171,11 +195,12 @@ class InboxRepository @Inject constructor(
         val address = members?.joinToString(", ") ?: rows.firstOrNull { it.address.isNotEmpty() }?.address ?: rows.firstOrNull()?.let { mmsSender(it.id) }.orEmpty()
         val name = if (members != null) members.joinToString(", ") { contacts.nameFor(it) ?: it } else contacts.nameFor(address)
         val known = members != null || name != null || rows.any { !it.incoming }
+        val stars = Stars(context).all()
         val messages = rows.map { row ->
             val sender = if (members != null && row.incoming) (if (row.id < 0) mmsSender(row.id) else row.address) else null
             ConversationMessage(
                 row.id, row.body, row.date, row.incoming, row.unread, row.incoming && sorter.isScam(sender ?: address, row.body, name != null), row.sendState,
-                sender?.let { contacts.nameFor(it) ?: it }, row.attachments, row.download, hidePhotos = row.incoming && !known,
+                sender?.let { contacts.nameFor(it) ?: it }, row.attachments, row.download, hidePhotos = row.incoming && !known, starred = row.id in stars,
             )
         }
         return Conversation(threadId, address, name ?: address, messages)
@@ -191,7 +216,7 @@ class InboxRepository @Inject constructor(
     private fun <T> onChanges(empty: T, load: suspend () -> T): Flow<T> {
         // Registering an observer without read access can throw, so without the role there is nothing to watch.
         if (!DefaultSmsRole.isHeld(context)) return flow { emit(empty) }
-        return changes().map { runCatching { load() }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it else empty } }
+        return combine(changes(), marksChanged) { _, _ -> }.conflate().map { runCatching { load() }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it else empty } }
             .flowOn(Dispatchers.IO)
     }
 
@@ -208,6 +233,7 @@ class InboxRepository @Inject constructor(
 
     companion object {
         private const val SNIPPET = 160
+        private const val LIMIT = 100
         /** Snippet of a message that is only a picture or file. */
         const val PICTURE = "\uD83D\uDCF7"
     }

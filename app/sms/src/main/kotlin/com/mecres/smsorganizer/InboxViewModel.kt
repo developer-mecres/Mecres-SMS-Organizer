@@ -6,6 +6,12 @@ import android.widget.Toast
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.mecres.smsorganizer.model.Attachment
+import com.mecres.smsorganizer.model.DefaultSim
+import com.mecres.smsorganizer.model.SearchHit
+import com.mecres.smsorganizer.telephony.Blocking
+import com.mecres.smsorganizer.telephony.Stars
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.mapLatest
 import com.mecres.smsorganizer.telephony.MmsImages
 import com.mecres.smsorganizer.telephony.MmsTransport
 import kotlinx.coroutines.Dispatchers
@@ -45,9 +51,10 @@ class InboxViewModel @Inject constructor(
     private val sms: SmsSender,
     private val mms: MmsTransport,
     private val saved: SavedStateHandle,
+    val settings: SettingsStore,
 ) : ViewModel() {
     private val refresh = MutableStateFlow(0) // bumped on resume, so a newly granted SMS role is picked up
-    private val filter = saved.getStateFlow("filter", MessageFilter.DEFAULT.name)
+    private val filter = saved.getStateFlow("filter", settings.settings.value.defaultFilter.name)
     val openThreadId: StateFlow<Long?> = saved.getStateFlow<Long?>("thread", null)
 
     private val inbox = refresh.flatMapLatest {
@@ -66,7 +73,7 @@ class InboxViewModel @Inject constructor(
         .flatMapLatest { id -> if (id == null) flowOf(null) else repo.conversation(id) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    val sims = SimGate(context)
+    val sims = SimGate(context) { (settings.settings.value.defaultSim as? DefaultSim.Fixed)?.subscriptionId }
     /** The unsent reply of the open thread. */
     val reply: StateFlow<String> = saved.getStateFlow("reply", "")
     fun onReply(text: String) { saved["reply"] = text }
@@ -125,6 +132,33 @@ class InboxViewModel @Inject constructor(
             }
             val strings = ResourceStrings(context)
             Toast.makeText(context, strings.get(if (ok) "mms_saved" else "mms_save_failed"), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val query: StateFlow<String> = saved.getStateFlow("query", "")
+    fun onQuery(text: String) { saved["query"] = text }
+    val results: StateFlow<List<SearchHit>> = combine(query, refresh) { q, _ -> q }
+        .mapLatest { delay(200); repo.search(it) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun toggleStar(id: Long) = Stars(context).toggle(id)
+
+    private val blocking = Blocking(context)
+    private val blockedState = MutableStateFlow<List<String>>(emptyList())
+    val blocked: StateFlow<List<String>> = blockedState
+    fun loadBlocked() { viewModelScope.launch { blockedState.value = withContext(Dispatchers.IO) { blocking.list() } } }
+    fun unblock(address: String) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { blocking.unblock(address) }
+            loadBlocked()
+        }
+    }
+    fun block(address: String) {
+        viewModelScope.launch {
+            if (withContext(Dispatchers.IO) { blocking.block(address) }) {
+                Toast.makeText(context, ResourceStrings(context).get("toast_blocked"), Toast.LENGTH_LONG).show()
+                close()
+            }
         }
     }
 

@@ -28,6 +28,12 @@ class SettingsScreenTest {
         compose.onNodeWithTag("settings_permission_xiaomi_autostart").assertDoesNotExist()
     }
 
+    @Test fun unbuiltFeaturesShowNoRow() {
+        compose.setContent { SettingsScreen(AppSettings(), false, {}, {}, hidden = setOf("app_lock", "backup", "household")) }
+        for (tag in listOf("app_lock", "backup", "household")) compose.onNodeWithTag("settings_$tag").assertDoesNotExist()
+        compose.onNodeWithTag("settings_theme").assertExists()
+    }
+
     @Test fun hasTheCoreRows() {
         compose.setContent { SettingsScreen(AppSettings(), false, {}, {}) }
         for (tag in listOf("theme", "density", "language", "default_filter", "default_sim", "otp_auto_delete", "lock_screen", "app_lock", "finance_lock", "backup", "share_usage", "help_and_support", "privacy_policy")) {

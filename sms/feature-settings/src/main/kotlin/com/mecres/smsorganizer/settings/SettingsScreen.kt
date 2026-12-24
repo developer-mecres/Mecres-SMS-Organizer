@@ -44,47 +44,49 @@ fun SettingsScreen(
     onShareUsage: (Boolean) -> Unit = {},
     /** Active SIMs: subscription id -> slot index (0-based), from SubscriptionManager. */
     simSlots: Map<Int, Int> = emptyMap(),
+    /** Row tags of features this build does not have yet, so no row or switch does nothing. */
+    hidden: Set<String> = emptySet(),
 ) {
     // A plain scrolling Column (not lazy) so every row exists for tests and accessibility scanners.
     Column(Modifier.verticalScroll(rememberScrollState())) {
         section("set_appearance")
-        row("theme", "set_theme", themeKey(settings.theme)) { onOpen(SettingsTarget.THEME) }
-        row("density", "set_display_size", if (settings.density == Density.COMFORTABLE) "set_comfortable" else "set_compact") { onOpen(SettingsTarget.DENSITY) }
+        if ("theme" !in hidden) row("theme", "set_theme", themeKey(settings.theme)) { onOpen(SettingsTarget.THEME) }
+        if ("density" !in hidden) row("density", "set_display_size", if (settings.density == Density.COMFORTABLE) "set_comfortable" else "set_compact") { onOpen(SettingsTarget.DENSITY) }
         val lang = settings.languageTag?.let { AppLanguages.byTag(it) }
-        rowText("language", "set_language", lang?.nativeName ?: str("set_lang_follow")) { onOpen(SettingsTarget.LANGUAGE) }
+        if ("language" !in hidden) rowText("language", "set_language", lang?.nativeName ?: str("set_lang_follow")) { onOpen(SettingsTarget.LANGUAGE) }
 
         section("set_messages")
-        row("default_filter", "set_default_filter", "chip_" + settings.defaultFilter.analyticsName) { onOpen(SettingsTarget.DEFAULT_FILTER) }
+        if ("default_filter" !in hidden) row("default_filter", "set_default_filter", "chip_" + settings.defaultFilter.analyticsName) { onOpen(SettingsTarget.DEFAULT_FILTER) }
         // A fixed SIM that is no longer in the phone falls back to asking (SimChooser), so the row says so too.
         val slot = (settings.defaultSim as? DefaultSim.Fixed)?.let { simSlots[it.subscriptionId] }
-        rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
-        row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
+        if ("default_sim" !in hidden) rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
+        if ("blocked" !in hidden) row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
 
         section("set_otp")
-        row("otp_auto_delete", "set_otp_delete", otpKey(settings.otpAutoDelete)) { onOpen(SettingsTarget.OTP_AUTO_DELETE) }
+        if ("otp_auto_delete" !in hidden) row("otp_auto_delete", "set_otp_delete", otpKey(settings.otpAutoDelete)) { onOpen(SettingsTarget.OTP_AUTO_DELETE) }
 
         section("set_privacy_security")
-        row("lock_screen", "set_lock_previews", previewKey(settings.lockScreenPreview)) { onOpen(SettingsTarget.LOCK_SCREEN) }
-        toggle("app_lock", "set_app_lock", "set_app_lock_sub", settings.appLock) { onChange(settings.copy(appLock = it)) }
-        toggle("finance_lock", "set_fin_lock", "set_fin_lock_sub", settings.financeLock) { onChange(settings.copy(financeLock = it)) }
+        if ("lock_screen" !in hidden) row("lock_screen", "set_lock_previews", previewKey(settings.lockScreenPreview)) { onOpen(SettingsTarget.LOCK_SCREEN) }
+        if ("app_lock" !in hidden) toggle("app_lock", "set_app_lock", "set_app_lock_sub", settings.appLock) { onChange(settings.copy(appLock = it)) }
+        if ("finance_lock" !in hidden) toggle("finance_lock", "set_fin_lock", "set_fin_lock_sub", settings.financeLock) { onChange(settings.copy(financeLock = it)) }
 
         section("set_permissions")
-        row("permission_unrestricted_battery", "perm_battery", "perm_battery_why") { onOpen(SettingsTarget.PERMISSION_BATTERY) }
+        if ("permission_unrestricted_battery" !in hidden) row("permission_unrestricted_battery", "perm_battery", "perm_battery_why") { onOpen(SettingsTarget.PERMISSION_BATTERY) }
         if (isXiaomiFamily) {
-            row("permission_xiaomi_autostart", "perm_autostart", "perm_autostart_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_AUTOSTART) }
-            row("permission_xiaomi_home_shortcuts", "perm_shortcuts", "perm_shortcuts_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_SHORTCUTS) }
+            if ("permission_xiaomi_autostart" !in hidden) row("permission_xiaomi_autostart", "perm_autostart", "perm_autostart_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_AUTOSTART) }
+            if ("permission_xiaomi_home_shortcuts" !in hidden) row("permission_xiaomi_home_shortcuts", "perm_shortcuts", "perm_shortcuts_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_SHORTCUTS) }
         }
 
-        section("set_finance")
-        row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }
-        section("set_backup")
-        row("backup", "set_drive_backup", if (settings.backup.enabled) null else "set_drive_backup_off") { onOpen(SettingsTarget.BACKUP) }
+        if ("household" !in hidden) section("set_finance")
+        if ("household" !in hidden) row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }
+        if ("backup" !in hidden) section("set_backup")
+        if ("backup" !in hidden) row("backup", "set_drive_backup", if (settings.backup.enabled) null else "set_drive_backup_off") { onOpen(SettingsTarget.BACKUP) }
 
         section("set_privacy")
-        toggle("share_usage", "set_share_data", "set_share_data_sub", shareUsage, onShareUsage)
-        row("privacy_policy", "common_privacy_policy", "set_privacy_policy_sub") { onOpen(SettingsTarget.PRIVACY_POLICY) }
+        if ("share_usage" !in hidden) toggle("share_usage", "set_share_data", "set_share_data_sub", shareUsage, onShareUsage)
+        if ("privacy_policy" !in hidden) row("privacy_policy", "common_privacy_policy", "set_privacy_policy_sub") { onOpen(SettingsTarget.PRIVACY_POLICY) }
         section("set_about")
-        row("help_and_support", "common_help_support", "sup_help_sub") { onOpen(SettingsTarget.HELP_AND_SUPPORT) }
+        if ("help_and_support" !in hidden) row("help_and_support", "common_help_support", "sup_help_sub") { onOpen(SettingsTarget.HELP_AND_SUPPORT) }
     }
 }
 

@@ -11,7 +11,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.mecres.smsorganizer.MainActivity
 import com.mecres.smsorganizer.R
-import com.mecres.smsorganizer.model.AppSettings
+import com.mecres.smsorganizer.OtpCleanup
+import com.mecres.smsorganizer.SettingsStore
 import com.mecres.smsorganizer.otp.LockScreenText
 import com.mecres.smsorganizer.otp.PublicText
 import com.mecres.smsorganizer.telephony.ContactNames
@@ -27,12 +28,17 @@ class SmsNotifier @Inject constructor(
     @ApplicationContext private val context: Context,
     private val repo: InboxRepository,
     private val contacts: ContactNames,
+    private val settings: SettingsStore,
 ) {
     /** The conversation on screen, which is not notified. */
     @Volatile var visibleThreadId: Long? = null
 
     fun install() {
-        IngestPipelineEntry.onStored = { _, providerId, address, body, otp -> onStored(providerId, address, body, otp) }
+        IngestPipelineEntry.onStored = { _, providerId, address, body, otp ->
+            // Scheduled first: it must not depend on notifications being allowed.
+            if (otp != null) runCatching { OtpCleanup.schedule(context, providerId, otp, settings.settings.value.otpAutoDelete) }
+            onStored(providerId, address, body, otp)
+        }
     }
 
     @SuppressLint("MissingPermission") // areNotificationsEnabled() is false without POST_NOTIFICATIONS
@@ -55,7 +61,7 @@ class SmsNotifier @Inject constructor(
             .setContentIntent(PendingIntent.getActivity(context, threadId.toInt(), open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
             .setAutoCancel(true)
         // No settings screen yet, so this is the default (hide OTPs on the lock screen).
-        when (val public = LockScreenText.publicVersion(otpCode != null, sender, AppSettings().lockScreenPreview)) {
+        when (val public = LockScreenText.publicVersion(otpCode != null, sender, settings.settings.value.lockScreenPreview)) {
             PublicText.ShowFull -> builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             is PublicText.CodeFrom -> builder.hidden(context.getString(R.string.otp_lock_hidden, public.sender))
             PublicText.NewMessage -> builder.hidden(context.getString(R.string.new_message))

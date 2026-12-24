@@ -117,4 +117,21 @@ class InboxRepositoryTest {
         assertThat(items[1].category).isEqualTo(Category.OTP)
         assertThat(items[0].unread).isFalse()
     }
+
+    @Test fun searchFindsTextAndTreatsWildcardsAsText() = runBlocking {
+        holdRole()
+        add(1, 7, "50% off today")
+        add(2, 8, "500 rupees due")
+        assertThat(repo.search("50%").map { it.id }).containsExactly(1L)
+        assertThat(repo.search("RUPEES").map { it.id }).containsExactly(2L)
+        assertThat(repo.search("x")).isEmpty()
+    }
+
+    @Test fun aStarredMessageMarksItsThread() = runBlocking {
+        holdRole()
+        add(1, 7, "keep this")
+        Stars(ApplicationProvider.getApplicationContext()).toggle(1)
+        assertThat(repo.inbox().first().items.single().isStarred).isTrue()
+        assertThat(repo.conversation(7).first()!!.messages.single().starred).isTrue()
+    }
 }
