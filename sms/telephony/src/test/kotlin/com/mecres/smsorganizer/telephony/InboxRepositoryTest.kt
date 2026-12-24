@@ -11,6 +11,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.mecres.smsorganizer.model.Category
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Test
@@ -134,5 +136,16 @@ class InboxRepositoryTest {
         Stars(ApplicationProvider.getApplicationContext()).toggle(1)
         assertThat(repo.inbox().first().items.single().isStarred).isTrue()
         assertThat(repo.conversation(7).first()!!.messages.single().starred).isTrue()
+    }
+
+    @Test fun theNewestConversationsComeFirstThenAllOfThem() = runBlocking {
+        holdRole()
+        for (n in 1L..400L) add(n, thread = n, body = "text $n", address = "+1555${1000000 + n}")
+        val (quick, all) = repo.inbox().take(2).toList()
+        assertThat(quick.complete).isFalse()
+        assertThat(quick.items).hasSize(InboxRepository.FIRST_ROWS)
+        assertThat(quick.items.first().snippet).isEqualTo("text 400")
+        assertThat(all.complete).isTrue()
+        assertThat(all.items).hasSize(400)
     }
 }

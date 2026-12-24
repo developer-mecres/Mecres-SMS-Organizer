@@ -38,6 +38,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onEach
+import com.mecres.smsorganizer.telephony.Inbox
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -59,15 +61,16 @@ class InboxViewModel @Inject constructor(
     private val filter = saved.getStateFlow("filter", settings.settings.value.defaultFilter.name)
     val openThreadId: StateFlow<Long?> = saved.getStateFlow<Long?>("thread", null)
 
-    private val inbox = refresh.flatMapLatest {
-        val held = DefaultSmsRole.isHeld(context)
-        repo.inbox().map { held to it }
-    }
+    // Kept apart from the messages, so the screen knows at once, not after a long first load.
+    private val held = refresh.map { DefaultSmsRole.isHeld(context) }
+    private var loadedAll = false
+    private val inbox = refresh.flatMapLatest { repo.inbox(quickFirst = !loadedAll).onEach { if (it.complete) loadedAll = true } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Inbox())
 
-    val messages: StateFlow<MessagesUiState> = combine(inbox, filter) { (held, box), name ->
+    val messages: StateFlow<MessagesUiState> = combine(held, inbox, filter) { held, box, name ->
         MessagesUiState(
             filter = MessageFilter.valueOf(name), unread = MessageFilter.unreadCounts(box.items), items = box.items,
-            senderNames = box.senderNames, isDefaultSmsApp = held,
+            senderNames = box.senderNames, isDefaultSmsApp = held, loading = held && !box.complete,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MessagesUiState(isDefaultSmsApp = DefaultSmsRole.isHeld(context), loading = true))
 

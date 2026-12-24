@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -104,7 +105,9 @@ fun MessagesScreen(
         }
         val visible = remember(state.items, state.filter) { state.items.filter { state.filter.matches(it) } }
         if (visible.isEmpty()) {
-            if (!state.loading) {
+            if (state.loading) {
+                CircularProgressIndicator(Modifier.padding(24.dp).align(Alignment.CenterHorizontally).testTag("loading"))
+            } else {
                 Text(str("msg_empty_filter", str(state.filter.labelKey)), modifier = Modifier.padding(24.dp).testTag("empty"))
             }
         } else {

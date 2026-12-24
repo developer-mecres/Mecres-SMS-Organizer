@@ -27,12 +27,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
-data class Inbox(val items: List<MessageSummary> = emptyList(), val senderNames: Map<String, String> = emptyMap())
+/** [complete] is false while only the newest conversations have been read. */
+data class Inbox(val items: List<MessageSummary> = emptyList(), val senderNames: Map<String, String> = emptyMap(), val complete: Boolean = false)
 
 /** Reads the Telephony provider (the source of truth). Nothing is read without the default-SMS role. */
 @Singleton
@@ -41,7 +43,16 @@ class InboxRepository @Inject constructor(
     private val sorter: MessageSorter,
     private val contacts: ContactNames,
 ) {
-    fun inbox(): Flow<Inbox> = onChanges(Inbox()) { loadInbox() }
+    /**
+     * The conversations, kept up to date. With [quickFirst], the newest ones come at once, built from the last
+     * [FIRST_ROWS] messages, and the rest follow when the whole inbox has been read.
+     */
+    fun inbox(quickFirst: Boolean = true): Flow<Inbox> = flow {
+        if (quickFirst && DefaultSmsRole.isHeld(context)) {
+            reporting("InboxRepository.10") { loadInbox(FIRST_ROWS) }.getOrNull()?.let { emit(it) }
+        }
+        emitAll(onChanges(Inbox()) { loadInbox(Int.MAX_VALUE) })
+    }.flowOn(Dispatchers.IO)
 
     fun conversation(threadId: Long): Flow<Conversation?> = onChanges<Conversation?>(null) { loadConversation(threadId) }
 
@@ -73,11 +84,11 @@ class InboxRepository @Inject constructor(
         val sendState: SendState?, val attachments: List<Attachment> = emptyList(), val download: DownloadState? = null,
     )
 
-    private fun smsRows(where: String, args: Array<String>?): List<Row> = context.contentResolver.query(
+    private fun smsRows(where: String, args: Array<String>?, limit: Int = Int.MAX_VALUE): List<Row> = context.contentResolver.query(
         Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS), where, args, "${Sms.DATE} DESC",
     )?.use { c ->
         buildList {
-            while (c.moveToNext()) {
+            while (size < limit && c.moveToNext()) {
                 val incoming = c.getInt(5) == Sms.MESSAGE_TYPE_INBOX
                 add(Row(c.getLong(0), c.getLong(1), c.getString(2).orEmpty(), c.getString(3).orEmpty(), c.getLong(4), incoming, incoming && c.getInt(6) == 0, sendState(c.getInt(5), c.getInt(7))))
             }
@@ -85,11 +96,11 @@ class InboxRepository @Inject constructor(
     }.orEmpty()
 
     /** MMS rows without sender address. A phone without an MMS table still shows its texts. */
-    private fun mmsRows(and: String, args: Array<String>?): List<Row> = reporting("InboxRepository.4") {
+    private fun mmsRows(and: String, args: Array<String>?, limit: Int = Int.MAX_VALUE): List<Row> = reporting("InboxRepository.4") {
         val where = "msg_box <> ${Mms.DRAFT} AND m_type IN (${Mms.SEND_REQ}, ${Mms.NOTIFICATION}, ${Mms.RETRIEVE_CONF})$and"
         val rows = context.contentResolver.query(Mms.URI, arrayOf("_id", "thread_id", "date", "msg_box", "read", "m_type", "st"), where, args, "date DESC")?.use { c ->
             buildList {
-                while (c.moveToNext()) {
+                while (size < limit && c.moveToNext()) {
                     val download = if (c.getInt(5) != Mms.NOTIFICATION) null else when (c.getInt(6)) {
                         Mms.AUTO_DOWNLOAD -> continue // hidden until it succeeds or fails: its conversation is not known yet
                         Mms.USER_DOWNLOAD -> DownloadState.DOWNLOADING
@@ -139,8 +150,11 @@ class InboxRepository @Inject constructor(
     private fun mmsSender(id: Long): String =
         reporting("InboxRepository.6") { MmsStore(context).addresses(-id).firstOrNull { it.second == Mms.FROM || it.second == Mms.TO }?.first }.getOrNull().orEmpty()
 
-    private suspend fun loadInbox(): Inbox {
-        val rows = (smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", null) + mmsRows("", null)).sortedByDescending { it.date }
+    private suspend fun loadInbox(limit: Int): Inbox {
+        val texts = smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", null, limit)
+        val pictures = mmsRows("", null, limit)
+        val rows = (texts + pictures).sortedByDescending { it.date }.take(limit)
+        val complete = texts.size + pictures.size < limit || limit == Int.MAX_VALUE
         val groups = groups()
         val names = HashMap<String, String>()
         val stars = Stars(context).all()
@@ -165,7 +179,7 @@ class InboxRepository @Inject constructor(
                 unread = messages.any { it.unread },
             )
         }
-        return Inbox(latestPerThread(items), names)
+        return Inbox(latestPerThread(items), names, complete)
     }
 
     /** Texts and picture-message texts containing [query], or from an address or contact containing it. Newest first. */
@@ -235,6 +249,8 @@ class InboxRepository @Inject constructor(
     companion object {
         private const val SNIPPET = 160
         private const val LIMIT = 100
+        /** Enough for the first few screens. */
+        const val FIRST_ROWS = 300
         /** Snippet of a message that is only a picture or file. */
         const val PICTURE = "\uD83D\uDCF7"
     }

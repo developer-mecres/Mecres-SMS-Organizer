@@ -30,6 +30,17 @@ fun MecresTheme(
         LocalMecresColors provides c,
         LocalMecresDensity provides if (compact) MecresDensity.Compact else MecresDensity.Comfortable,
     ) {
-        MaterialTheme(colorScheme = scheme, content = content)
+        // Every slot Material falls back to (tonal buttons, dialogs, menus, bars), so nothing shows its stock colours.
+        MaterialTheme(
+            colorScheme = scheme.copy(
+                primaryContainer = c.navPill, onPrimaryContainer = c.ink, inversePrimary = c.bar,
+                secondary = c.primary, onSecondary = c.onPrimary, secondaryContainer = c.chipSelected.takeIf { !dark } ?: c.navPill, onSecondaryContainer = c.ink,
+                tertiary = c.primary, onTertiary = c.onPrimary, tertiaryContainer = c.navPill, onTertiaryContainer = c.ink,
+                surfaceTint = c.primary, outlineVariant = c.track, errorContainer = c.dangerBg, onErrorContainer = c.dangerInk,
+                surfaceContainerLowest = c.background, surfaceContainerLow = c.surface, surfaceContainer = c.nav,
+                surfaceContainerHigh = c.menu, surfaceContainerHighest = c.surface2,
+            ),
+            content = content,
+        )
     }
 }
