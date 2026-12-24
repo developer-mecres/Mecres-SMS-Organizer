@@ -46,6 +46,16 @@ interface FinanceDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertBalance(b: BalanceSnapshotEntity): Long
     @Query("DELETE FROM txn WHERE messageRef = :ref") suspend fun deleteTxnsOf(ref: String)
     @Query("DELETE FROM balance_snapshot WHERE messageRef = :ref") suspend fun deleteBalancesOf(ref: String)
+
+    @Query("SELECT * FROM budget ORDER BY id") fun budgets(): Flow<List<BudgetEntity>>
+    @Upsert suspend fun upsertBudget(b: BudgetEntity)
+    /** [categoryKey] is 0 for the overall budget. */
+    @Query("DELETE FROM budget WHERE currency = :currency AND IFNULL(categoryId, 0) = :categoryKey")
+    suspend fun deleteBudget(currency: String, categoryKey: Long)
+    @Query("SELECT * FROM merchant ORDER BY id") fun merchants(): Flow<List<MerchantEntity>>
+    /** One row per name: the newest choice replaces the old one. */
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putMerchant(m: MerchantEntity)
+    @Query("UPDATE txn SET categoryId = :categoryId WHERE id = :id") suspend fun setTxnCategory(id: Long, categoryId: Long)
 }
 
 @Dao
