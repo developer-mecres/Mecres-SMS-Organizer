@@ -38,6 +38,7 @@ class HostileTextSpeedTest {
         runBlocking { sorter.sort(0, "AD-HDFCBK", "warm up", false) }
         inputs.forEachIndexed { n, text ->
             val label = "input $n (${text.take(12)})"
+            timed("code $label") { com.mecres.smsorganizer.otp.OtpDetector.detect(text) }
             timed("links $label") { LinkPolicy.segments(text, true) }
             timed("sorting $label") { runBlocking { sorter.sort(n + 1L, "AD-HDFCBK", text, false) } }
             timed("facts $label") { facts.extract("AD-HDFCBK", text, 0, 0, 0, ZoneId.of("UTC"), false) }
