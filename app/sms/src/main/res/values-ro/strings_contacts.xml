@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Alege contacte</string>
+    <string name="compose_remove">Elimină %1$s</string>
+    <string name="compose_no_contacts">Niciun contact cu număr de telefon</string>
+    <string name="compose_contacts_denied">Permite accesul la contacte pentru a alege persoane.</string>
+</resources>

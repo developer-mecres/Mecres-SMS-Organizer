@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Pilih kontak</string>
+    <string name="compose_remove">Hapus %1$s</string>
+    <string name="compose_no_contacts">Tidak ada kontak dengan nomor telepon</string>
+    <string name="compose_contacts_denied">Izinkan akses ke kontak untuk memilih orang.</string>
+</resources>

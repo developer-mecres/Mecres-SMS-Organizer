@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">পরিচিতি বেছে নিন</string>
+    <string name="compose_remove">%1$s সরান</string>
+    <string name="compose_no_contacts">ফোন নম্বরসহ কোনো পরিচিতি নেই</string>
+    <string name="compose_contacts_denied">লোক বেছে নিতে পরিচিতিতে অ্যাক্সেস দিন।</string>
+</resources>

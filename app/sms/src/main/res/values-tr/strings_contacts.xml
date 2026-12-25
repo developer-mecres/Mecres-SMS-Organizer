@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Kişi seç</string>
+    <string name="compose_remove">%1$s kişisini kaldır</string>
+    <string name="compose_no_contacts">Telefon numarası olan kişi yok</string>
+    <string name="compose_contacts_denied">Kişi seçmek için kişilere erişime izin verin.</string>
+</resources>

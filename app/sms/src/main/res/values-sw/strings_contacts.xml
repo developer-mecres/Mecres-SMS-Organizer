@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Chagua anwani</string>
+    <string name="compose_remove">Ondoa %1$s</string>
+    <string name="compose_no_contacts">Hakuna anwani zenye nambari ya simu</string>
+    <string name="compose_contacts_denied">Ruhusu ufikiaji wa anwani ili uchague watu.</string>
+</resources>

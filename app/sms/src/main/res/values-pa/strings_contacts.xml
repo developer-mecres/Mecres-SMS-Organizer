@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">ਸੰਪਰਕ ਚੁਣੋ</string>
+    <string name="compose_remove">%1$s ਨੂੰ ਹਟਾਓ</string>
+    <string name="compose_no_contacts">ਫ਼ੋਨ ਨੰਬਰ ਵਾਲਾ ਕੋਈ ਸੰਪਰਕ ਨਹੀਂ</string>
+    <string name="compose_contacts_denied">ਲੋਕਾਂ ਨੂੰ ਚੁਣਨ ਲਈ ਸੰਪਰਕਾਂ ਤੱਕ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+</resources>

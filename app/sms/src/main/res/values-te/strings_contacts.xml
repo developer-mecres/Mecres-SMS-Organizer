@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">పరిచయాలను ఎంచుకోండి</string>
+    <string name="compose_remove">%1$s ను తీసివేయండి</string>
+    <string name="compose_no_contacts">ఫోన్ నంబర్ ఉన్న పరిచయాలు లేవు</string>
+    <string name="compose_contacts_denied">వ్యక్తులను ఎంచుకోవడానికి పరిచయాలకు యాక్సెస్‌ను అనుమతించండి.</string>
+</resources>

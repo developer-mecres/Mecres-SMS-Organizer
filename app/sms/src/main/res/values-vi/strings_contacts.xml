@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Chọn liên hệ</string>
+    <string name="compose_remove">Xóa %1$s</string>
+    <string name="compose_no_contacts">Không có liên hệ nào có số điện thoại</string>
+    <string name="compose_contacts_denied">Cho phép truy cập danh bạ để chọn người.</string>
+</resources>

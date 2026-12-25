@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">اختيار جهات الاتصال</string>
+    <string name="compose_remove">إزالة %1$s</string>
+    <string name="compose_no_contacts">لا توجد جهات اتصال لها رقم هاتف</string>
+    <string name="compose_contacts_denied">اسمح بالوصول إلى جهات الاتصال لاختيار الأشخاص.</string>
+</resources>

@@ -1,6 +1,8 @@
 package com.mecres.smsorganizer
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.net.Uri
 import com.mecres.smsorganizer.telephony.MmsTransport
@@ -8,6 +10,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mecres.smsorganizer.messages.ComposeUiState
+import com.mecres.smsorganizer.messages.ToField
 import com.mecres.smsorganizer.model.ContactNumber
 import com.mecres.smsorganizer.model.DefaultSim
 import com.mecres.smsorganizer.telephony.ContactNames
@@ -21,6 +24,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,10 +63,48 @@ class ComposeViewModel @Inject constructor(
     /** Set to the thread to open once the message is stored; 0 when it is unknown. */
     val sentThread: StateFlow<Long?> = saved.getStateFlow<Long?>("sent", null)
 
-    val state: StateFlow<ComposeUiState> = combine(to, body, to.mapLatest { contacts.suggest(it) }.flowOn(Dispatchers.IO), refresh) { t, b, found, _ ->
+    private val denied = MutableStateFlow(false)
+    private val book = MutableStateFlow<List<ContactNumber>?>(null)
+    /** Every contact while the picker is open, else null. */
+    val picker: StateFlow<List<ContactNumber>?> = book
+    private var loading: Job? = null
+
+    /** Suggestions for what is being typed, and names for the people already chosen. */
+    private val lookup = combine(to, refresh) { t, _ -> t }.mapLatest { t ->
+        val chosen = ToField.chosen(t)
+        val taken = chosen.map(ToField::key).toSet()
+        val found = contacts.suggest(ToField.draft(t).trim()).distinctBy { ToField.key(it.number) }.filter { ToField.key(it.number) !in taken }
+        val names = chosen.mapNotNull { number -> contacts.nameFor(number)?.let { number to it } }.toMap()
+        found to names
+    }.flowOn(Dispatchers.IO)
+
+    val state: StateFlow<ComposeUiState> = combine(to, body, lookup, refresh, denied) { t, b, (found, names), _, refused ->
         val people = recipientsOf(t)
-        ComposeUiState(t, b, found.filter { it.number != t }, allSendable(people), DefaultSmsRole.isHeld(context), people.size)
+        ComposeUiState(
+            t, b, found.filter { it.number != ToField.draft(t) }, allSendable(people), DefaultSmsRole.isHeld(context), people.size,
+            names = names, contactsDenied = refused,
+        )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ComposeUiState())
+
+    /** Contacts access was granted: read the list and show the picker. */
+    fun openPicker() {
+        denied.value = false
+        refresh.value++
+        loading?.cancel()
+        loading = viewModelScope.launch { book.value = withContext(Dispatchers.IO) { contacts.all() } }
+    }
+
+    fun closePicker() {
+        loading?.cancel()
+        book.value = null
+    }
+
+    fun onContactsDenied() { denied.value = true }
+
+    fun onPicked(numbers: List<String>) {
+        saved["to"] = ToField.select(to.value, book.value.orEmpty().map { it.number }, numbers)
+        closePicker()
+    }
 
     fun prefill(intent: Intent) {
         if (saved.get<Boolean>("filled") == true) return
@@ -72,9 +115,12 @@ class ComposeViewModel @Inject constructor(
     }
 
     fun onTo(value: String) { saved["to"] = value }
-    fun onPick(contact: ContactNumber) { saved["to"] = contact.number }
+    fun onPick(contact: ContactNumber) { saved["to"] = ToField.add(to.value, contact.number) }
     fun onBody(value: String) { saved["body"] = value }
-    fun onResume() { refresh.value++ }
+    fun onResume() {
+        if (context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) denied.value = false
+        refresh.value++
+    }
 
     private fun allSendable(people: List<String>): Boolean {
         val home = homeCountry(context)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Επιλογή επαφών</string>
+    <string name="compose_remove">Κατάργηση %1$s</string>
+    <string name="compose_no_contacts">Δεν υπάρχουν επαφές με αριθμό τηλεφώνου</string>
+    <string name="compose_contacts_denied">Επιτρέψτε την πρόσβαση στις επαφές για να επιλέξετε άτομα.</string>
+</resources>

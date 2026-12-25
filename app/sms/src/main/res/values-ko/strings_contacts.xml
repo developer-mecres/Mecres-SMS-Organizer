@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">연락처 선택</string>
+    <string name="compose_remove">%1$s 삭제</string>
+    <string name="compose_no_contacts">전화번호가 있는 연락처가 없습니다</string>
+    <string name="compose_contacts_denied">사람을 선택하려면 연락처 액세스를 허용하세요.</string>
+</resources>

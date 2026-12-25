@@ -46,6 +46,13 @@ class ContactNamesTest {
         assertThat(provider.queries).isEqualTo(1)
     }
 
+    @Test fun thePickerListsEveryNumberOnceAndNeedsPermission() {
+        Robolectric.buildContentProvider(FakeContactsProvider::class.java).create("com.android.contacts")
+        assertThat(ContactNames(app).all()).isEmpty()
+        shadowOf(app).grantPermissions(Manifest.permission.READ_CONTACTS)
+        assertThat(ContactNames(app).all().map { it.name }).containsExactly("Asha", "Operator").inOrder()
+    }
+
     @Test fun withoutPermissionNothingIsRead() {
         val provider = Robolectric.buildContentProvider(FakeContactsProvider::class.java).create("com.android.contacts").get()
         assertThat(ContactNames(app).nameFor("+919876543210")).isNull()

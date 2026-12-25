@@ -9,6 +9,8 @@ import com.mecres.core.common.reporting
 import android.net.Uri
 import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import android.view.WindowManager
 import androidx.compose.runtime.SideEffect
 import javax.inject.Inject
@@ -57,6 +59,21 @@ class ComposeActivity : AppCompatActivity() {
     private fun record() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) model.voice.start()
         else microphone.launch(Manifest.permission.RECORD_AUDIO)
+    }
+
+    private val contactsAccess = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) model.openPicker() else model.onContactsDenied()
+    }
+
+    private fun pickContacts() {
+        if (checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) model.openPicker()
+        else contactsAccess.launch(Manifest.permission.READ_CONTACTS)
+    }
+
+    private fun openAppSettings() {
+        reporting("ComposeActivity.settings") {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        }
     }
 
     private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) model.onPhoto(Uri.fromFile(CameraShot.file(this))) }
@@ -109,6 +126,8 @@ class ComposeActivity : AppCompatActivity() {
                         val voice = VoiceControls(voiceState, ::record, model.voice::stop, { model.voice.clear() }, model.voice::toggle, model.voice::cycleSpeed)
                         val draft by model.photo.preview.collectAsStateWithLifecycle(null)
                         val photoFailed by model.photoFailed.collectAsStateWithLifecycle()
+                        val picker by model.picker.collectAsStateWithLifecycle()
+                        BackHandler(enabled = picker != null) { model.closePicker() }
                         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                             ComposeScreen(
                                 state.copy(to = to, body = body), onBack = ::finish, onTo = model::onTo, onPick = model::onPick, onBody = model::onBody, onSend = model::send,
@@ -118,6 +137,8 @@ class ComposeActivity : AppCompatActivity() {
                     onCamera = { reporting("ComposeActivity.camera") { camera.launch(CameraShot.uri(this@ComposeActivity)) } },
                                 onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                                 notice = if (photoFailed) strings.get("mms_too_large") else null,
+                                picker = picker, onOpenPicker = ::pickContacts, onPicked = model::onPicked,
+                                onClosePicker = model::closePicker, onOpenSettings = ::openAppSettings,
                             )
                         }
                         sims?.let { list ->

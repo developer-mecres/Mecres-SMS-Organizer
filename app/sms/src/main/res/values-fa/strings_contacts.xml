@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">انتخاب مخاطبان</string>
+    <string name="compose_remove">حذف %1$s</string>
+    <string name="compose_no_contacts">مخاطبی با شماره تلفن وجود ندارد</string>
+    <string name="compose_contacts_denied">برای انتخاب افراد، دسترسی به مخاطبان را مجاز کنید.</string>
+</resources>

@@ -55,6 +55,21 @@ class ContactNames @Inject constructor(@ApplicationContext private val context: 
         return if (digits.length >= 9) digits.takeLast(9) else digits.ifEmpty { number }
     }
 
+    /** Every contact phone number by name, each number once, for the contact picker. Call off the main thread. */
+    fun all(): List<ContactNumber> {
+        if (!allowed()) return emptyList()
+        return reporting("ContactNames.3") {
+            context.contentResolver.query(Phone.CONTENT_URI, arrayOf(Phone.NUMBER, Phone.DISPLAY_NAME), null, null, "${Phone.DISPLAY_NAME} COLLATE LOCALIZED ASC")?.use { c ->
+                buildList {
+                    while (c.moveToNext()) {
+                        val number = c.getString(0).orEmpty()
+                        if (number.isNotBlank()) add(ContactNumber(c.getString(1).orEmpty().ifBlank { number }, number))
+                    }
+                }.distinctBy { key(it.number) }
+            }.orEmpty()
+        }.getOrDefault(emptyList())
+    }
+
     /** Phone numbers of contacts matching [query], for the New message screen. */
     fun suggest(query: String): List<ContactNumber> {
         if (query.isBlank() || !allowed()) return emptyList()

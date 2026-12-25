@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">เลือกผู้ติดต่อ</string>
+    <string name="compose_remove">นำ %1$s ออก</string>
+    <string name="compose_no_contacts">ไม่มีผู้ติดต่อที่มีหมายเลขโทรศัพท์</string>
+    <string name="compose_contacts_denied">อนุญาตให้เข้าถึงผู้ติดต่อเพื่อเลือกบุคคล</string>
+</resources>

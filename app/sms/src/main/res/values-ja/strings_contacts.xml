@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">連絡先を選択</string>
+    <string name="compose_remove">%1$sを削除</string>
+    <string name="compose_no_contacts">電話番号のある連絡先がありません</string>
+    <string name="compose_contacts_denied">宛先を選ぶには連絡先へのアクセスを許可してください。</string>
+</resources>
