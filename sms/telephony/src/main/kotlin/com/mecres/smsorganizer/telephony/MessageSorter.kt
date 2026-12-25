@@ -47,7 +47,7 @@ class MessageSorter @Inject constructor(@ApplicationContext private val context:
         val key = cache.key(address, body, isContact)
         return cache[key] ?: lock.withLock {
             cache[key]?.let { return@withLock it } // sorted while this caller waited
-            val result = pipeline.parse(IncomingText(SenderNormalizer.normalize(address, home), body.take(RULES_READ_CHARS), null))
+            val result = pipeline.parse(IncomingText(SenderNormalizer.normalize(address, home), body.take(RULES_READ_CHARS), null, isContact))
             Sorted(result.category, result.otpCode, isScam(address, body, isContact)).also { cache[key] = it }
         }
     }

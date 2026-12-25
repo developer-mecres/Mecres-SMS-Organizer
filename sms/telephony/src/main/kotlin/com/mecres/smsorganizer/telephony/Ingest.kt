@@ -92,7 +92,10 @@ class Ingest @Inject constructor(
         val reminders = db.reminderDao()
         finance.deleteTxnsOf(ref)
         finance.deleteBalancesOf(ref)
-        facts.account?.takeIf { facts.txn != null || facts.balance != null }?.let { a ->
+        // A card seen without any payment is kept only while nothing else is known about that bank.
+        facts.account?.takeUnless { a ->
+            facts.txn == null && facts.balance == null && a.type == AccountType.OTHER && finance.accountsOf(a.institution).isNotEmpty()
+        }?.let { a ->
             val accountId = accountId(db, a)
             listOfNotNull(facts.txn, *facts.moreTxns.toTypedArray()).forEach { t ->
                 val candidate = TxnCandidate(accountId, t.money, t.direction, t.postedAt, t.reference)
@@ -140,7 +143,7 @@ class Ingest @Inject constructor(
 
     companion object {
         /** Raise when rules or extraction change, so stored messages are read again. */
-        const val VERSION = 2 // 2: more bank texts, several payments in one
+        const val VERSION = 3 // 2: more bank texts, several payments in one; 3: accounts without a payment, long account numbers
         private const val HISTORY_DAYS = 550L
     }
 }

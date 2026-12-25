@@ -3,17 +3,21 @@
  "version": 1,
  "currency": "INR",
  "rules": [
-  {"id": "in.debit.axis", "kind": "DEBIT", "type": "DEBIT", "category": "TRANSACTIONS", "pattern": "(?i)\\bdebit\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+axis bank a/c\\s*[x*]*(?<last4>\\d{3,4})", "examples": [{"text": "Debit INR 250.00 Axis Bank A/c XX4321 05-11-26 10:15:00 NEFT/IR/SAMPLE Not You? SMS BLOCKALL", "expect": {"amount": "250.00", "account_last4": "4321"}}]},
-  {"id": "in.debit.hdfc.netbanking", "kind": "DEBIT", "type": "DEBIT", "category": "TRANSACTIONS", "pattern": "(?i)\\bpayment successful!\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) from a/c\\s*[x*]*(?<last4>\\d{3,4}) to (?<merchant>.+?) via HDFC Bank NetBanking", "examples": [{"text": "Payment Successful! Rs. 1200.00 from A/c **********4321 to SAMPLESTORE via HDFC Bank NetBanking. Not you?Call 18000000000", "expect": {"amount": "1200.00", "account_last4": "4321", "merchant": "SAMPLESTORE"}}]},
+  {"id": "in.credit.idfc.balance", "kind": "CREDIT", "type": "CREDIT", "category": "TRANSACTIONS", "pattern": "(?i)\\ba/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) is credited with (?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)(?:.{0,60}?\\bnew balance is (?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?", "examples": [{"text": "Your A/C XXXXX654321 is credited with INR 2,500.00 on 05/11/26 10:15. Your new balance is INR 7,500.00. Team IDFC FIRST Bank", "expect": {"amount": "2500.00", "account_last4": "4321", "balance": "7500.00"}}]},
+  {"id": "in.debit.hdfc.mandate", "kind": "UPI_DEBIT", "type": "UPI_DEBIT", "category": "TRANSACTIONS", "pattern": "(?i)\\bupi mandate:\\s*sent (?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) from HDFC Bank a/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) to (?<merchant>.{1,60}?) \\d{2}/\\d{2}/\\d{2}", "examples": [{"text": "UPI Mandate: Sent Rs.99.00 from HDFC Bank A/c 4321 To Sample Music 05/11/26 Ref 100000000004 Not You? Call 18000000000", "expect": {"amount": "99.00", "account_last4": "4321", "merchant": "Sample Music"}}]},
+  {"id": "in.withdrawal.hdfc.atm", "kind": "CARD_SPEND", "type": "CARD_SPEND", "category": "TRANSACTIONS", "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) withdrawn from HDFC Bank card\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) at (?<merchant>.{1,60}?) on \\d", "examples": [{"text": "Rs.2000 withdrawn from HDFC Bank Card x4321 at SAMPLE ROAD ATM on 2026-11-05:10:15:00 Avl bal: 5000.00.Not You? Call 18000000000", "expect": {"amount": "2000.00", "account_last4": "4321", "merchant": "SAMPLE ROAD ATM"}}]},
+  {"id": "in.balance.belowminimum", "kind": "BALANCE", "type": "BALANCE", "category": "TRANSACTIONS", "pattern": "(?i)\\bbal in .{1,30}?\\ba/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) has gone below minimum.{0,60}?\\byesterday's bal:\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)", "examples": [{"text": "UPDATE:Bal in HDFC Bank A/c XX4321 has gone below minimum limit of INR 5,000.00.Yesterday's bal:INR 750.25.Chat on WhatsApp Banking:https://bank.example/x", "expect": {"amount": "750.25", "account_last4": "4321"}}]},
+  {"id": "in.debit.axis", "kind": "DEBIT", "type": "DEBIT", "category": "TRANSACTIONS", "pattern": "(?i)\\bdebit\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+axis bank a/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)", "examples": [{"text": "Debit INR 250.00 Axis Bank A/c XX4321 05-11-26 10:15:00 NEFT/IR/SAMPLE Not You? SMS BLOCKALL", "expect": {"amount": "250.00", "account_last4": "4321"}}]},
+  {"id": "in.debit.hdfc.netbanking", "kind": "DEBIT", "type": "DEBIT", "category": "TRANSACTIONS", "pattern": "(?i)\\bpayment successful!\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) from a/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) to (?<merchant>.+?) via HDFC Bank NetBanking", "examples": [{"text": "Payment Successful! Rs. 1200.00 from A/c **********4321 to SAMPLESTORE via HDFC Bank NetBanking. Not you?Call 18000000000", "expect": {"amount": "1200.00", "account_last4": "4321", "merchant": "SAMPLESTORE"}}]},
   {"id": "in.card.spend.hdfc", "kind": "CARD_SPEND", "type": "CARD_SPEND", "category": "TRANSACTIONS", "pattern": "(?i)\\bspent\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) from HDFC Bank card\\s*[x*]*(?<last4>\\d{4}) at (?<merchant>.+?) on \\d", "examples": [{"text": "Spent Rs.150 From HDFC Bank Card x4321 At SAMPLE CAFE On 2026-11-05:10:15:00 Bal Rs.5000.00 Not You? Call 18000000000", "expect": {"amount": "150.00", "account_last4": "4321", "merchant": "SAMPLE CAFE"}}]},
-  {"id": "in.credit.hdfc.deposit", "kind": "CREDIT", "type": "CREDIT", "category": "TRANSACTIONS", "pattern": "(?i)\\bupdate!\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) deposited in HDFC Bank a/c\\s*[x*]*(?<last4>\\d{3,4}).*?(?:\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))", "examples": [{"text": "Update! INR 5,000.00 deposited in HDFC Bank A/c XX4321 on 05-NOV-26 for NEFT Cr-SAMPLE.Avl bal INR 7,500.00. Cheque deposits are subject to clearing", "expect": {"amount": "5000.00", "account_last4": "4321", "balance": "7500.00"}}]},
-  {"id": "in.credit.account.no", "kind": "CREDIT", "type": "CREDIT", "category": "TRANSACTIONS", "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) credited to your a/c no\\.?\\s*[x*]*(?<last4>\\d{3,4})", "examples": [{"text": "Dear Customer, INR 900.00 credited to your A/c No XX4321 on 05/11/2026 through NEFT with UTR SAMPLE123-SBI", "expect": {"amount": "900.00", "account_last4": "4321"}}]},
+  {"id": "in.credit.hdfc.deposit", "kind": "CREDIT", "type": "CREDIT", "category": "TRANSACTIONS", "pattern": "(?i)\\bupdate!\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) deposited in HDFC Bank a/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d).*?(?:\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))", "examples": [{"text": "Update! INR 5,000.00 deposited in HDFC Bank A/c XX4321 on 05-NOV-26 for NEFT Cr-SAMPLE.Avl bal INR 7,500.00. Cheque deposits are subject to clearing", "expect": {"amount": "5000.00", "account_last4": "4321", "balance": "7500.00"}}]},
+  {"id": "in.credit.account.no", "kind": "CREDIT", "type": "CREDIT", "category": "TRANSACTIONS", "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) credited to your a/c no\\.?\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)", "examples": [{"text": "Dear Customer, INR 900.00 credited to your A/c No XX4321 on 05/11/2026 through NEFT with UTR SAMPLE123-SBI", "expect": {"amount": "900.00", "account_last4": "4321"}}]},
   {
    "id": "in.upi.sent.hdfc",
    "kind": "UPI_DEBIT",
    "type": "UPI_DEBIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?is)\\bsent\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+from\\s+HDFC Bank\\s+a/c\\s*[x*]*(?<last4>\\d{3,4})\\s+to\\s+(?<merchant>.+?)\\s+on\\s+\\d{2}/\\d{2}/\\d{2}",
+   "pattern": "(?is)\\bsent\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+from\\s+HDFC Bank\\s+a/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)\\s+to\\s+(?<merchant>.+?)\\s+on\\s+\\d{2}/\\d{2}/\\d{2}",
    "examples": [
     {
      "text": "Sent Rs.45.00\nFrom HDFC Bank A/C *1234\nTo Test Store\nOn 01/12/26\nRef 100000000001\nNot You?\nCall 18000000000/SMS BLOCK UPI to 7000000000",
@@ -30,7 +34,7 @@
    "kind": "DEBIT",
    "type": "DEBIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?i)\\ba/c\\s*[x*]*(?<last4>\\d{3,4})\\s+debited by\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+on\\s+\\S+;\\s*(?<merchant>.+?)\\s+credited\\.",
+   "pattern": "(?i)\\ba/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)\\s+debited by\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+on\\s+\\S+;\\s*(?<merchant>.+?)\\s+credited\\.",
    "examples": [
     {
      "text": "Your A/c XX4321 debited by Rs. 120.50 on 01/12/26; TEST DAIRY credited. RRN 100000000002. Available balance Rs. 9,000.00. Team IDFC FIRST Bank",
@@ -47,7 +51,7 @@
    "kind": "CREDIT",
    "type": "CREDIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?is)\\bcredit alert!\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+credited to\\s+HDFC Bank\\s+a/c\\s*[x*]*(?<last4>\\d{3,4})",
+   "pattern": "(?is)\\bcredit alert!\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+credited to\\s+HDFC Bank\\s+a/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)",
    "examples": [
     {
      "text": "Credit Alert!\nRs.500.00 credited to HDFC Bank A/c XX1234 on 01-12-26 from VPA someone@okbank (UPI 100000000003)",
@@ -63,7 +67,7 @@
    "kind": "BALANCE",
    "type": "BALANCE",
    "category": "TRANSACTIONS",
-   "pattern": "(?is)\\bavailable bal in\\s+.+?\\ba/c\\s*[x*]*(?<last4>\\d{3,4})\\s+as on\\s+yesterday:\\S+\\s+is\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)",
+   "pattern": "(?is)\\bavailable bal in\\s+.+?\\ba/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)\\s+as on\\s+yesterday:\\S+\\s+is\\s+(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)",
    "examples": [
     {
      "text": "Available Bal in HDFC Bank A/c XX1234 as on yesterday:30-NOV-26 is INR 1,234.56. Cheques are subject to clearing.",
@@ -94,7 +98,7 @@
    "kind": "UPI_DEBIT",
    "type": "UPI_DEBIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+debited from (?:a/c|ac|acct)\\s*[x*]*(?<last4>\\d{3,4}).*?\\bvpa\\s+(?<upi>[a-z0-9.\\-_]+@[a-z0-9]+)(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+debited from (?:a/c|ac|acct)\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d).*?\\bvpa\\s+(?<upi>[a-z0-9.\\-_]+@[a-z0-9]+)(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
    "examples": [
     {
      "text": "Rs.1,250.00 debited from A/c XX1234 on 12-12-26 to VPA swiggy@icici. Avl Bal Rs.10,000.00. Not you? Call 18002586161 -HDFC Bank",
@@ -112,7 +116,7 @@
    "kind": "UPI_DEBIT",
    "type": "UPI_DEBIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) sent from .*?\\b(?:a/?c|acct)\\s*[x*]*(?<last4>\\d{3,4}) to (?<upi>[a-z0-9.\\-_]+@[a-z0-9]+)",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) sent from .*?\\b(?:a/?c|acct)\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) to (?<upi>[a-z0-9.\\-_]+@[a-z0-9]+)",
    "examples": [
     {
      "text": "Rs 2,100.00 sent from Kotak Bank AC X3344 to bigbasket@ybl on 17-12-26. UPI Ref 635512349876",
@@ -129,7 +133,7 @@
    "kind": "UPI_DEBIT",
    "type": "UPI_DEBIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?i)a/c\\s*[x*]*(?<last4>\\d{3,4}) debited by\\s*(?:(?:rs\\.?|inr|₹)\\s?)?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) on date \\S+ trf to (?<merchant>.+?) ref\\s?no",
+   "pattern": "(?i)a/c\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) debited by\\s*(?:(?:rs\\.?|inr|₹)\\s?)?(?<amount>[\\d,]+(?:\\.\\d{1,2})?) on date \\S+ trf to (?<merchant>.+?) ref\\s?no",
    "examples": [
     {
      "text": "Dear UPI user A/C X4521 debited by 340.0 on date 14Dec26 trf to RAMESH KIRANA Refno 634512987654. If not u? call 1800111109. -SBI",
@@ -146,7 +150,7 @@
    "kind": "DEBIT",
    "type": "DEBIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+(?:has been |is )?debited from (?:your )?(?:a/c|ac|acct|account)\\s*(?:no\\.?\\s*)?[x*]*(?<last4>\\d{3,4})(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+(?:has been |is )?debited from (?:your )?(?:a/c|ac|acct|account)\\s*(?:no\\.?\\s*)?[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
    "examples": [
     {
      "text": "Rs.500.00 debited from A/c XX4455 on 10-12-26. Avl Bal Rs.2,000.00",
@@ -163,7 +167,7 @@
    "kind": "CREDIT",
    "type": "CREDIT",
    "category": "TRANSACTIONS",
-   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+(?:has been |is )?credited to (?:your )?(?:a/c|ac|acct|account)\\s*[x*]*(?<last4>\\d{3,4})(?:.*?\\bfrom (?<merchant>[^.]+?)\\.)?(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
+   "pattern": "(?i)(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+(?:has been |is )?credited to (?:your )?(?:a/c|ac|acct|account)\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d)(?:.*?\\bfrom (?<merchant>[^.]+?)\\.)?(?:.*?\\bavl\\.? bal\\.?:?\\s*(?:rs\\.?|inr|₹)\\s?(?<balance>[\\d,]+(?:\\.\\d{1,2})?))?",
    "examples": [
     {
      "text": "INR 5,000.00 credited to Acct XX7788 on 15-Dec-26 by NEFT from ACME PVT LTD. Avl Bal INR 62,410.50",
@@ -199,7 +203,7 @@
    "kind": "BALANCE",
    "type": "BALANCE",
    "category": "TRANSACTIONS",
-   "pattern": "(?i)\\bavailable balance in (?:a/c|ac|acct|account)\\s*[x*]*(?<last4>\\d{3,4}) is\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)",
+   "pattern": "(?i)\\bavailable balance in (?:a/c|ac|acct|account)\\s*[x*]*\\d{0,14}?(?<last4>\\d{3,4})(?!\\d) is\\s*(?:rs\\.?|inr|₹)\\s?(?<amount>[\\d,]+(?:\\.\\d{1,2})?)",
    "examples": [
     {
      "text": "Available balance in A/c XX1234 is Rs.18,450.25 as on 18-12-26",
