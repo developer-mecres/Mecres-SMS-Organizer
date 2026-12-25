@@ -90,4 +90,17 @@ class IngestTest {
         assertThat(run()).isFalse()
         assertThat(txns()).isEmpty()
     }
+
+    @Test fun anAccountIsKeptEvenWithoutAPayment() {
+        add(1, "VM-CBSSBI-S", "Your a/c no. XXXXX654321 is made operative as per your request.")
+        run(); run()
+        assertThat(accounts().map { it.institution to it.last4 }).containsExactly("SBI" to "4321")
+        assertThat(txns()).isEmpty()
+    }
+
+    @Test fun aCardNoticeAddsNothingWhenTheBankIsKnown() {
+        add(1, "VM-HDFCBK-T", debit); add(2, "VM-HDFCBK-S", "Your HDFC Bank Debit Card 9876 was issued and will reach you soon.")
+        run()
+        assertThat(accounts().map { it.last4 }).containsExactly("1234")
+    }
 }

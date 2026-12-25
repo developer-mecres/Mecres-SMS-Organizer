@@ -74,4 +74,31 @@ class FactExtractorTest {
         assertThat(read("VM-HDFCBK-T", "Spent Rs.150 From HDFC Bank Card x4321 At SAMPLE CAFE On 2026-11-05:10:15:00 Bal Rs.5000.00").balance).isNull()
 
     @Test fun oneTimeCodesGiveNothing() = assertThat(read("VM-HDFCBK-T", "123456 is your OTP for Rs.45.00. Do not share it.").isOtp).isTrue()
+
+    @Test fun aBankNoticeWithoutMoneyStillNamesTheAccount() {
+        val sbi = read("VM-CBSSBI-S", "Your a/c no. XXXXX654321 is made operative as per your request.")
+        assertThat(sbi.account!!.institution).isEqualTo("SBI")
+        assertThat(sbi.account!!.last4).isEqualTo("4321")
+        assertThat(sbi.txn).isNull()
+        assertThat(sbi.balance).isNull()
+        val us = read("55001", "Fidelity Investments Security Debit card activated Card # ...1111 Account # ...4321 Didn't do this? Call 800-555-0100", "US")
+        assertThat(us.account!!.last4).isEqualTo("4321")
+        assertThat(us.account!!.currency).isEqualTo("USD")
+        assertThat(read("VM-IDFCFB-S", "PIN for your IDFC FIRST Bank Credit Card XX4321 has not been set.").account!!.type).isEqualTo(AccountType.CREDIT)
+        assertThat(read("55001", "FreeMsg: TD Bank Fraud Dept. Did you attempt \$20.00 at SHOP with card x4321? Reply YES or NO.", "US").account!!.type).isEqualTo(AccountType.OTHER)
+    }
+
+    @Test fun phoneNumbersAndUnknownSendersAreNotAccounts() {
+        assertThat(read("55001", "Chase: Questions about your account? Call 800-555-0100", "US").account).isNull()
+        assertThat(read("55001", "Chase: For your account 800-555-0100", "US").account).isNull()
+        assertThat(read("55001", "Sample School: payment from account ending in 4321", "US").account).isNull()
+        assertThat(read("+919812345678", "Your a/c XX4321 is dormant").account).isNull()
+    }
+
+    @Test fun aLongAccountNumberKeepsItsLastDigitsAndNewBalance() {
+        val f = read("AX-IDFCFB-S", "Your A/C XXXXX654321 is credited with INR 2,500.00 on 05/11/26 10:15. Your new balance is INR 7,500.00. Team IDFC FIRST Bank")
+        assertThat(f.account!!.last4).isEqualTo("4321")
+        assertThat(f.txn!!.direction).isEqualTo(Direction.IN)
+        assertThat(f.balance!!.available!!.amountMinor).isEqualTo(750_000)
+    }
 }

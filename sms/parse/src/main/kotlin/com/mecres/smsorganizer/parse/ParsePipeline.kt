@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 
-data class IncomingText(val sender: NormalizedSender, val body: String, val language: String?)
+data class IncomingText(val sender: NormalizedSender, val body: String, val language: String?, val isContact: Boolean = false)
 
 data class Classification(val category: Category, val confidence: Float, val scamScore: Float = 0f)
 
@@ -113,8 +113,16 @@ class ParsePipeline(
         val userRule = userRules.find(msg.sender)
         if (userRule != null) return result(userRule.category, 1f, ParseSource.USER_RULE)
 
-        val pack = packs.forCountry(msg.sender.country ?: homeCountry) ?: packs.forCountry(homeCountry)
+        // A US bank texting a phone with a foreign SIM still comes from a short code.
+        val american = msg.sender.kind == SenderKind.SHORT_CODE && Institutions.american(body) != null
+        val country = if (american) "US" else msg.sender.country ?: homeCountry
+        val pack = packs.forCountry(country) ?: packs.forCountry(homeCountry)
         pack?.firstMatch(body)?.let { m ->
+            // These rules look for one word, so the whole text is weighed. Not cached: the answer also depends on the sender.
+            if (m.rule.kind in WEAK_KINDS) {
+                val category = weigh(msg, m.rule.kind)
+                return result(category, WEAK_CONFIDENCE, ParseSource.RULE_PACK, m.extraction().takeIf { category == m.rule.category })
+            }
             val ex = m.extraction()
             templates.put(generalize(hash, m.rule.category, PACK_CONFIDENCE, TemplateSource.PACK, ex, body))
             return result(m.rule.category, PACK_CONFIDENCE, ParseSource.RULE_PACK, ex)
@@ -161,17 +169,49 @@ class ParsePipeline(
     }
 
     private fun fallback(msg: IncomingText, hash: String): ParseResult {
-        val s = msg.sender
-        val (cat, conf) = when {
-            s.dlt?.type == DltType.PROMOTIONAL -> Category.PROMOTIONS to 0.7f
-            s.dlt?.type == DltType.GOVERNMENT -> Category.GOVERNMENT to 0.7f
-            PROMO_HINT.containsMatchIn(msg.body) -> Category.PROMOTIONS to 0.6f
-            // Businesses also text from phone numbers; an opt-out line means it is not from a person.
-            s.kind == SenderKind.PHONE && !OPT_OUT_HINT.containsMatchIn(msg.body) -> Category.PERSONAL to 0.6f
-            else -> Category.SERVICES to 0.5f
-        }
-        return ParseResult(cat, conf, ParseSource.REGEX_FALLBACK, null, hash, askUser = false)
+        val category = weigh(msg, null)
+        val confidence = if (msg.sender.dlt?.type == DltType.PROMOTIONAL || msg.sender.dlt?.type == DltType.GOVERNMENT) 0.7f else WEAK_CONFIDENCE
+        return ParseResult(category, confidence, ParseSource.REGEX_FALLBACK, null, hash, askUser = false)
     }
+
+    /** The category of a text no money or booking rule recognised. [hint] is the one-word rule that matched, if any. */
+    private fun weigh(msg: IncomingText, hint: RuleKind?): Category {
+        val sender = msg.sender
+        // The Indian operator checked these headers.
+        when (sender.dlt?.type) {
+            DltType.PROMOTIONAL -> return Category.PROMOTIONS
+            DltType.GOVERNMENT -> return Category.GOVERNMENT
+            else -> Unit
+        }
+        val score = IntentScorer.score(msg.body)
+        val optOut = IntentScorer.hasOptOut(msg.body)
+        if (sender.kind == SenderKind.PHONE) {
+            // People also write "sale", "appointment" and "refund".
+            if (msg.isContact && !optOut) return Category.PERSONAL
+            if (!IntentScorer.looksAutomatic(msg.body)) {
+                return if (score.intent == Intent.PROMOTIONAL && score.promotional >= CLEARLY_PROMOTIONAL) Category.PROMOTIONS else Category.PERSONAL
+            }
+        }
+        return when (score.intent) {
+            Intent.PROMOTIONAL -> Category.PROMOTIONS
+            Intent.TRANSACTIONAL -> when {
+                hint == RuleKind.GOVERNMENT && sender.kind != SenderKind.DLT_HEADER -> Category.GOVERNMENT
+                hint == RuleKind.DELIVERY -> Category.SERVICES
+                score.aboutMoney || bankOf(msg) != null -> Category.TRANSACTIONS
+                else -> Category.SERVICES
+            }
+            Intent.UNCLEAR -> when {
+                hint == RuleKind.PROMOTION -> Category.PROMOTIONS
+                hint == RuleKind.GOVERNMENT -> if (optOut) Category.PROMOTIONS else Category.GOVERNMENT
+                hint == RuleKind.DELIVERY -> Category.SERVICES
+                PROMO_HINT.containsMatchIn(msg.body) -> Category.PROMOTIONS
+                sender.kind == SenderKind.PHONE && !optOut -> Category.PERSONAL
+                else -> Category.SERVICES
+            }
+        }
+    }
+
+    private fun bankOf(msg: IncomingText): String? = Institutions.find(msg.sender, msg.body) ?: Institutions.american(msg.body)
 
     private fun generalize(hash: String, cat: Category, conf: Float, src: TemplateSource, ex: Extraction, body: String): TemplateRule {
         val ph = TemplateFingerprint.placeholders(body)
@@ -213,7 +253,7 @@ class ParsePipeline(
     }
 
     companion object {
-        const val PARSER_VERSION = 1
+        const val PARSER_VERSION = 2
         const val TEMPLATE_CONFIDENCE = 0.9f
         const val PACK_CONFIDENCE = 0.95f
         const val LLM_CONFIDENCE = 0.9f
@@ -223,7 +263,10 @@ class ParsePipeline(
         const val EXTRACT_TIMEOUT_MS = 4_000L
         private val EXTRACT_CATEGORIES = setOf(Category.TRANSACTIONS, Category.SERVICES)
         private val DATE_FIELDS = setOf("due_date", "travel_date")
-        private val OPT_OUT_HINT = Regex("""(?i)\b(?:reply|text|txt) stop\b|\bopt out\b|\bunsubscribe\b|\bstop to (?:end|unsubscribe|opt)""")
+        private val WEAK_KINDS = setOf(RuleKind.PROMOTION, RuleKind.GOVERNMENT, RuleKind.DELIVERY)
+        private const val WEAK_CONFIDENCE = 0.6f
+        /** Two kinds of advert phrases: enough even when nothing else shows that a program wrote it. */
+        private const val CLEARLY_PROMOTIONAL = 6
         private val PROMO_HINT = Regex("""(?i)\b\d+% off\b|\bshop now\b|\bsale\b|\boffer\b|\bt&c""")
     }
 }

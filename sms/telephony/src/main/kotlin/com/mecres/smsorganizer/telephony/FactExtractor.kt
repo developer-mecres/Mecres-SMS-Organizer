@@ -63,9 +63,11 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
             if (pnr != null) return MessageFacts(cancelledKey = bookingKey(pnr))
         }
         if (bank != null) severalCharges(body, bank, country, receivedAt, sentAt)?.let { return it }
-        val match = (packs.forCountry(country) ?: packs.forCountry(home))?.firstMatch(body) ?: return MessageFacts()
+        val match = (packs.forCountry(country) ?: packs.forCountry(home))?.firstMatch(body)
+        val held = bank?.let { AccountMention.find(body, it, country) }
+        if (match == null) return MessageFacts(account = held)
         val e = match.extraction()
-        val facts = MessageFacts(category = match.rule.category.name)
+        val facts = MessageFacts(account = held, category = match.rule.category.name)
         val currency = e.currency ?: return facts
         fun money(text: String?) = text?.let { AmountParser.parseNumber(it, currency) }
 
@@ -146,6 +148,6 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val CHARGES = Regex("""(?i)\bdebit card - (\d{4}) charges made .*? for ((?:\$[\d,]+(?:\.\d{2})?(?:,\s*|\s+and\s+)?)+)""")
         val DOLLARS = Regex("""\$([\d,]+(?:\.\d{2})?)""")
         val PNR = Regex("""(?i)\b(?:pnr|booking reference|confirmation)[\s.:#-]*(?=[a-z0-9]*\d)([a-z0-9]{6,10})\b""")
-        val AS_ON_YESTERDAY = Regex("""(?i)\bas on yesterday\b""")
+        val AS_ON_YESTERDAY = Regex("""(?i)\bas on yesterday\b|\byesterday's bal\b""")
     }
 }

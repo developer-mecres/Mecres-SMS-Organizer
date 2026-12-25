@@ -38,7 +38,7 @@ class MessageSorter @Inject constructor(@ApplicationContext private val context:
 
     suspend fun sort(id: Long, address: String, body: String, isContact: Boolean): Sorted =
         cache[id to isContact] ?: lock.withLock {
-            val result = pipeline.parse(IncomingText(SenderNormalizer.normalize(address, home), body.take(RULES_READ_CHARS), null))
+            val result = pipeline.parse(IncomingText(SenderNormalizer.normalize(address, home), body.take(RULES_READ_CHARS), null, isContact))
             Sorted(result.category, result.otpCode, isScam(address, body, isContact)).also { cache[id to isContact] = it }
         }
 
