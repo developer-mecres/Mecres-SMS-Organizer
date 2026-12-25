@@ -463,4 +463,6 @@
     <string name="voice_play">Odtwórz</string>
     <string name="voice_pause">Wstrzymaj</string>
     <string name="voice_discard">Usuń</string>
+    <string name="react_sends">Wysyła im SMS-a</string>
+    <string name="react_copy">Kopiuj</string>
 </resources>

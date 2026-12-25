@@ -1,5 +1,8 @@
 package com.mecres.smsorganizer.messages
 
+import com.mecres.smsorganizer.model.REACTIONS
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
@@ -127,6 +130,24 @@ class ConversationScreenTest {
         compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}, voice = VoiceControls(VoiceState(), onToggle = { played = it })) }
         compose.onNodeWithTag("play_4").performClick()
         assertThat(played).isEqualTo(4L)
+    }
+
+
+    @Test fun aLongPressOffersReactionsAndSaysThatItTexts() {
+        var reacted = ""
+        val message = ConversationMessage(5, "see you", 1_000, true, false, false)
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}, onReact = { id, emoji -> reacted = "$id $emoji" }, reactionSends = true) }
+        compose.onNodeWithTag("bubble_5").performTouchInput { longClick(Offset(centerX, 20f)) }
+        compose.onNodeWithTag("react_note").assertExists()
+        compose.onNodeWithTag("copy").assertExists()
+        compose.onNodeWithTag("react_0").performClick()
+        assertThat(reacted).isEqualTo("5 ${REACTIONS[0]}")
+    }
+
+    @Test fun aReactionShowsOnItsMessage() {
+        val message = ConversationMessage(5, "see you", 1_000, true, false, false, reaction = REACTIONS[1])
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}) }
+        compose.onNodeWithTag("reaction_5", useUnmergedTree = true).assertExists()
     }
 
 }

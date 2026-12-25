@@ -26,6 +26,19 @@ class Stars(context: Context) {
     }
 }
 
+/** The emoji put on messages, by the ids used in the app. Kept on this phone; the message itself is not changed. */
+class Reactions(context: Context) {
+    private val prefs = context.getSharedPreferences("reactions", Context.MODE_PRIVATE)
+
+    fun all(): Map<Long, String> = prefs.all.mapNotNull { (id, emoji) -> id.toLongOrNull()?.let { it to (emoji as? String ?: return@mapNotNull null) } }.toMap()
+
+    /** A null [emoji] removes it. */
+    fun set(id: Long, emoji: String?) {
+        prefs.edit().apply { if (emoji == null) remove("$id") else putString("$id", emoji) }.apply()
+        marksChanged.update { it + 1 }
+    }
+}
+
 /** The system's blocked-number list, which the default SMS app may edit. Calls and texts share it. */
 class Blocking(private val context: Context) {
     fun list(): List<String> = reporting("LocalMarks.1") {

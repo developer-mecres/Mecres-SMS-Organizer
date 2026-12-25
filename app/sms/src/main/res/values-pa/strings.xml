@@ -461,4 +461,6 @@
     <string name="voice_play">ਚਲਾਓ</string>
     <string name="voice_pause">ਰੋਕੋ</string>
     <string name="voice_discard">ਮਿਟਾਓ</string>
+    <string name="react_sends">ਉਹਨਾਂ ਨੂੰ ਇੱਕ ਟੈਕਸਟ ਭੇਜਿਆ ਜਾਵੇਗਾ</string>
+    <string name="react_copy">ਕਾਪੀ ਕਰੋ</string>
 </resources>

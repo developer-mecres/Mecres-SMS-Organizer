@@ -461,4 +461,6 @@
     <string name="voice_play">ಪ್ಲೇ ಮಾಡಿ</string>
     <string name="voice_pause">ವಿರಾಮ</string>
     <string name="voice_discard">ಅಳಿಸಿ</string>
+    <string name="react_sends">ಅವರಿಗೆ ಪಠ್ಯ ಸಂದೇಶ ಕಳುಹಿಸುತ್ತದೆ</string>
+    <string name="react_copy">ನಕಲಿಸಿ</string>
 </resources>

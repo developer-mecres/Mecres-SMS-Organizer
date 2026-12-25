@@ -1,5 +1,9 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.parse.SenderNormalizer
+import com.mecres.smsorganizer.parse.SenderKind
+import com.mecres.smsorganizer.model.reactionText
+import com.mecres.smsorganizer.telephony.Reactions
 import com.mecres.core.telemetry.TelemetryEvent
 import com.mecres.core.common.reporting
 import android.content.Context
@@ -153,6 +157,34 @@ class InboxViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun toggleStar(id: Long) = Stars(context).toggle(id)
+
+    /**
+     * Whether reacting also texts the other side. Never to short codes (a text to one can be charged at a premium),
+     * names that cannot be answered, or a conversation that looks like a scam.
+     */
+    fun reactionSends(c: Conversation): Boolean {
+        val home = homeCountry(context)
+        val people = recipientsOf(c.address)
+        return people.isNotEmpty() && c.messages.none { it.isScam } &&
+            people.all { Recipients.sendable(it, home) != null && SenderNormalizer.normalize(it, home).kind == SenderKind.PHONE }
+    }
+
+    /** Puts [emoji] on a message, or takes it off if it is already there. */
+    fun react(c: Conversation, messageId: Long, emoji: String) {
+        val message = c.messages.firstOrNull { it.id == messageId } ?: return
+        val reactions = Reactions(context)
+        if (message.reaction == emoji || !message.incoming || !reactionSends(c)) {
+            reactions.set(messageId, emoji.takeIf { it != message.reaction })
+            return
+        }
+        sims.run { subId ->
+            reactions.set(messageId, emoji)
+            val quoted = message.body.ifEmpty { if (message.attachments.any { it.isAudio }) "\uD83C\uDFA4" else "\uD83D\uDCF7" }
+            viewModelScope.launch {
+                if (sender.send(recipientsOf(c.address), reactionText(emoji, quoted), null, subId, c.threadId) == null) reactions.set(messageId, message.reaction)
+            }
+        }
+    }
 
     private val blocking = Blocking(context)
     private val blockedState = MutableStateFlow<List<String>>(emptyList())

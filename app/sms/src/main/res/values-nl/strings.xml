@@ -461,4 +461,6 @@
     <string name="voice_play">Afspelen</string>
     <string name="voice_pause">Pauzeren</string>
     <string name="voice_discard">Verwijderen</string>
+    <string name="react_sends">Stuurt ze een sms</string>
+    <string name="react_copy">Kopiëren</string>
 </resources>

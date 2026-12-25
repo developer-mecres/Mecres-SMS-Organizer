@@ -460,4 +460,6 @@
     <string name="voice_play">Main</string>
     <string name="voice_pause">Jeda</string>
     <string name="voice_discard">Padam</string>
+    <string name="react_sends">Menghantar teks kepada mereka</string>
+    <string name="react_copy">Salin</string>
 </resources>

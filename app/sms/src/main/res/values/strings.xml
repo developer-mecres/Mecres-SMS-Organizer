@@ -516,4 +516,6 @@
     <string name="voice_play">Play</string>
     <string name="voice_pause">Pause</string>
     <string name="voice_discard">Delete</string>
+    <string name="react_sends">Sends them a text</string>
+    <string name="react_copy">Copy</string>
 </resources>

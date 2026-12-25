@@ -212,11 +212,12 @@ class InboxRepository @Inject constructor(
         val name = if (members != null) members.joinToString(", ") { contacts.nameFor(it) ?: it } else contacts.nameFor(address)
         val known = members != null || name != null || rows.any { !it.incoming }
         val stars = Stars(context).all()
+        val reactions = Reactions(context).all()
         val messages = rows.map { row ->
             val sender = if (members != null && row.incoming) (if (row.id < 0) mmsSender(row.id) else row.address) else null
             ConversationMessage(
                 row.id, row.body, row.date, row.incoming, row.unread, row.incoming && sorter.isScam(sender ?: address, row.body, name != null), row.sendState,
-                sender?.let { contacts.nameFor(it) ?: it }, if (row.sendState == SendState.SENDING) sized(row.attachments) else row.attachments, row.download, hidePhotos = row.incoming && !known, starred = row.id in stars,
+                sender?.let { contacts.nameFor(it) ?: it }, if (row.sendState == SendState.SENDING) sized(row.attachments) else row.attachments, row.download, hidePhotos = row.incoming && !known, starred = row.id in stars, reaction = reactions[row.id],
             )
         }
         return Conversation(threadId, address, name ?: address, messages)

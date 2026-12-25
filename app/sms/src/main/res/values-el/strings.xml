@@ -461,4 +461,6 @@
     <string name="voice_play">Αναπαραγωγή</string>
     <string name="voice_pause">Παύση</string>
     <string name="voice_discard">Διαγραφή</string>
+    <string name="react_sends">Στέλνει ένα SMS</string>
+    <string name="react_copy">Αντιγραφή</string>
 </resources>

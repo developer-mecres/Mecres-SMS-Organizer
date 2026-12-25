@@ -460,4 +460,6 @@
     <string name="voice_play">播放</string>
     <string name="voice_pause">暂停</string>
     <string name="voice_discard">删除</string>
+    <string name="react_sends">会给对方发送一条短信</string>
+    <string name="react_copy">复制</string>
 </resources>

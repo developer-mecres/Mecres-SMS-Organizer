@@ -460,4 +460,6 @@
     <string name="voice_play">Putar</string>
     <string name="voice_pause">Jeda</string>
     <string name="voice_discard">Hapus</string>
+    <string name="react_sends">Mengirim SMS ke mereka</string>
+    <string name="react_copy">Salin</string>
 </resources>

@@ -461,4 +461,6 @@
     <string name="voice_play">இயக்கு</string>
     <string name="voice_pause">இடைநிறுத்து</string>
     <string name="voice_discard">நீக்கு</string>
+    <string name="react_sends">அவர்களுக்கு ஒரு குறுஞ்செய்தி அனுப்பப்படும்</string>
+    <string name="react_copy">நகலெடு</string>
 </resources>

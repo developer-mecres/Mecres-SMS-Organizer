@@ -462,4 +462,6 @@
     <string name="voice_play">Lire</string>
     <string name="voice_pause">Pause</string>
     <string name="voice_discard">Supprimer</string>
+    <string name="react_sends">Leur envoie un SMS</string>
+    <string name="react_copy">Copier</string>
 </resources>

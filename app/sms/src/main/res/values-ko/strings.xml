@@ -460,4 +460,6 @@
     <string name="voice_play">재생</string>
     <string name="voice_pause">일시중지</string>
     <string name="voice_discard">삭제</string>
+    <string name="react_sends">상대방에게 문자를 보냅니다</string>
+    <string name="react_copy">복사</string>
 </resources>

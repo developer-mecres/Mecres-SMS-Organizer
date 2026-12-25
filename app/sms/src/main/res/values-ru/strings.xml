@@ -463,4 +463,6 @@
     <string name="voice_play">Воспроизвести</string>
     <string name="voice_pause">Пауза</string>
     <string name="voice_discard">Удалить</string>
+    <string name="react_sends">Им будет отправлено SMS</string>
+    <string name="react_copy">Копировать</string>
 </resources>

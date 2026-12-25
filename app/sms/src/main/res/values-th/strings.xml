@@ -460,4 +460,6 @@
     <string name="voice_play">เล่น</string>
     <string name="voice_pause">หยุดชั่วคราว</string>
     <string name="voice_discard">ลบ</string>
+    <string name="react_sends">ส่ง SMS ถึงอีกฝ่าย</string>
+    <string name="react_copy">คัดลอก</string>
 </resources>

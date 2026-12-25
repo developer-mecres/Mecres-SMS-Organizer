@@ -461,4 +461,6 @@
     <string name="voice_play">I-play</string>
     <string name="voice_pause">I-pause</string>
     <string name="voice_discard">Burahin</string>
+    <string name="react_sends">Magpapadala ng text sa kanila</string>
+    <string name="react_copy">Kopyahin</string>
 </resources>

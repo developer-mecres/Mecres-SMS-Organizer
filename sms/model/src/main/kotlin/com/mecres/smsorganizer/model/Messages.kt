@@ -65,6 +65,8 @@ data class ConversationMessage(
     /** From a stranger we never wrote to: photos are decoded only after a tap. */
     val hidePhotos: Boolean = false,
     val starred: Boolean = false,
+    /** The emoji this person put on the message. */
+    val reaction: String? = null,
 )
 
 /** [sizeBytes] is filled in only while the message is being sent; 0 otherwise. */

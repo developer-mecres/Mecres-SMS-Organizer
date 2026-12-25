@@ -461,4 +461,6 @@
     <string name="voice_play">चलाएं</string>
     <string name="voice_pause">रोकें</string>
     <string name="voice_discard">मिटाएं</string>
+    <string name="react_sends">उन्हें एक टेक्स्ट भेजा जाएगा</string>
+    <string name="react_copy">कॉपी करें</string>
 </resources>

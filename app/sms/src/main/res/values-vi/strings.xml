@@ -460,4 +460,6 @@
     <string name="voice_play">Phát</string>
     <string name="voice_pause">Tạm dừng</string>
     <string name="voice_discard">Xóa</string>
+    <string name="react_sends">Gửi tin nhắn cho họ</string>
+    <string name="react_copy">Sao chép</string>
 </resources>

@@ -462,4 +462,6 @@
     <string name="voice_play">הפעלה</string>
     <string name="voice_pause">השהיה</string>
     <string name="voice_discard">מחיקה</string>
+    <string name="react_sends">שולח אליהם הודעת טקסט</string>
+    <string name="react_copy">העתקה</string>
 </resources>

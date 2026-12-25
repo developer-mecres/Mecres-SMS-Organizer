@@ -461,4 +461,6 @@
     <string name="voice_play">চালান</string>
     <string name="voice_pause">বিরতি</string>
     <string name="voice_discard">মুছুন</string>
+    <string name="react_sends">তাঁদের একটি টেক্সট পাঠানো হবে</string>
+    <string name="react_copy">কপি করুন</string>
 </resources>

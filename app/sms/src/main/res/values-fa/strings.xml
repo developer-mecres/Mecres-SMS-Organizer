@@ -461,4 +461,6 @@
     <string name="voice_play">پخش</string>
     <string name="voice_pause">مکث</string>
     <string name="voice_discard">حذف</string>
+    <string name="react_sends">یک پیامک برایشان ارسال می‌شود</string>
+    <string name="react_copy">کپی</string>
 </resources>

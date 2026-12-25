@@ -462,4 +462,6 @@
     <string name="voice_play">Redare</string>
     <string name="voice_pause">Pauză</string>
     <string name="voice_discard">Ștergeți</string>
+    <string name="react_sends">Le trimite un SMS</string>
+    <string name="react_copy">Copiați</string>
 </resources>

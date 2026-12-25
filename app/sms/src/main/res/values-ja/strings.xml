@@ -460,4 +460,6 @@
     <string name="voice_play">再生</string>
     <string name="voice_pause">一時停止</string>
     <string name="voice_discard">削除</string>
+    <string name="react_sends">相手にSMSを送信します</string>
+    <string name="react_copy">コピー</string>
 </resources>

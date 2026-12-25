@@ -1,5 +1,13 @@
 package com.mecres.smsorganizer.messages
 
+import com.mecres.smsorganizer.model.REACTIONS
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +68,7 @@ import java.util.Date
  * One thread, newest at the bottom, with the reply box. Links are handled by [MessageBody]. Send is measured first, so
  * the banner and messages shrink, never the button (also with the keyboard open and large text).
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ConversationScreen(
     state: Conversation?,
@@ -82,6 +90,9 @@ fun ConversationScreen(
     onDownload: (Long) -> Unit = {},
     notice: String? = null,
     onStar: (Long) -> Unit = {},
+    onReact: (messageId: Long, emoji: String) -> Unit = { _, _ -> },
+    /** True when a reaction to a received message is also texted, which the picker then says. */
+    reactionSends: Boolean = false,
     /** Null hides the button (groups cannot be blocked as one). */
     onBlock: (() -> Unit)? = null,
     onOpenLink: (url: String, scam: Boolean) -> Unit = { _, _ -> },
@@ -103,15 +114,33 @@ fun ConversationScreen(
         if (state?.messages?.any { it.isScam } == true) {
             Text(str("scam_warning"), Modifier.fillMaxWidth().background(colors.dangerBg).padding(12.dp).testTag("scam_banner"), color = colors.dangerInk)
         }
-        SelectionContainer(Modifier.weight(1f)) {
+        Box(Modifier.weight(1f)) {
             LazyColumn(Modifier.fillMaxSize(), state = list, reverseLayout = true, verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
                 items(state?.messages.orEmpty(), key = { it.id }) { m ->
                     Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp), contentAlignment = if (m.incoming) Alignment.CenterStart else Alignment.CenterEnd) {
+                        var picking by rememberSaveable { mutableStateOf(false) }
+                        val clipboard = LocalClipboardManager.current
                         Column(
                             Modifier.widthIn(max = 480.dp)
                                 .background(if (m.incoming) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(16.dp))
+                                // Long press: react or copy. A screen reader offers it as the long-click action.
+                                .combinedClickable(onClick = {}, onLongClick = { picking = true })
                                 .padding(12.dp).testTag("bubble_${m.id}"),
                         ) {
+                            DropdownMenu(expanded = picking, onDismissRequest = { picking = false }) {
+                                Row(Modifier.padding(horizontal = 4.dp)) {
+                                    for ((index, emoji) in REACTIONS.withIndex()) {
+                                        TextButton(
+                                            onClick = { picking = false; onReact(m.id, emoji) }, contentPadding = PaddingValues(0.dp),
+                                            modifier = Modifier.width(48.dp).testTag("react_$index"),
+                                        ) { Text(emoji, style = MaterialTheme.typography.titleLarge) }
+                                    }
+                                }
+                                if (reactionSends && m.incoming) Text(str("react_sends"), Modifier.padding(horizontal = 16.dp).testTag("react_note"), style = MaterialTheme.typography.labelSmall)
+                                if (m.body.isNotEmpty()) {
+                                    DropdownMenuItem(text = { Text(str("react_copy")) }, onClick = { picking = false; clipboard.setText(AnnotatedString(m.body)) }, modifier = Modifier.testTag("copy"))
+                                }
+                            }
                             m.sender?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
                             when (m.download) {
                                 null -> Unit
@@ -124,7 +153,7 @@ fun ConversationScreen(
                             for (attachment in m.attachments) {
                                 if (attachment.isAudio && voice != null) AudioRow(attachment.partId, voice)
                                 if (attachment.isImage) {
-                                    Photo(attachment, m.hidePhotos, loadImage) { viewing = attachment }
+                                    Photo(attachment, m.hidePhotos, loadImage, onLongPress = { picking = true }) { viewing = attachment }
                                 } else {
                                     TextButton(onClick = { onSave(attachment) }) { Text("${str("common_save")}: ${attachment.name}") }
                                 }
@@ -140,6 +169,7 @@ fun ConversationScreen(
                                     )
                                 }
                             }
+                            m.reaction?.let { Text(it, Modifier.testTag("reaction_${m.id}"), style = MaterialTheme.typography.titleMedium) }
                             when (m.sendState) {
                                 // Android reports no upload progress for picture messages, so the bar only shows that it is going.
                                 SendState.SENDING -> Column {
@@ -175,8 +205,9 @@ fun ConversationScreen(
 }
 
 /** A picture in a bubble. From a stranger it is not even decoded until tapped. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Photo(attachment: Attachment, hidden: Boolean, load: suspend (Attachment, Int) -> ImageBitmap?, onOpen: () -> Unit) {
+private fun Photo(attachment: Attachment, hidden: Boolean, load: suspend (Attachment, Int) -> ImageBitmap?, onLongPress: () -> Unit, onOpen: () -> Unit) {
     var shown by rememberSaveable(attachment.partId) { mutableStateOf(!hidden) }
     if (!shown) {
         TextButton(onClick = { shown = true }, modifier = Modifier.testTag("show_photo_${attachment.partId}")) { Text(str("mms_show_photo")) }
@@ -185,7 +216,7 @@ private fun Photo(attachment: Attachment, hidden: Boolean, load: suspend (Attach
     val image by produceState<Result<ImageBitmap?>?>(null, attachment.partId) { value = Result.success(load(attachment, 720)) }
     val bitmap = image?.getOrNull()
     if (bitmap != null) {
-        Image(bitmap, contentDescription = str("msg_photo"), modifier = Modifier.heightIn(max = 240.dp).clickable(role = Role.Button, onClick = onOpen).testTag("photo_${attachment.partId}"))
+        Image(bitmap, contentDescription = str("msg_photo"), modifier = Modifier.heightIn(max = 240.dp).combinedClickable(role = Role.Button, onLongClick = onLongPress, onClick = onOpen).testTag("photo_${attachment.partId}"))
     } else if (image != null) {
         Text(str("mms_photo_failed"))
     }

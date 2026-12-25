@@ -461,4 +461,6 @@
     <string name="voice_play">Oynat</string>
     <string name="voice_pause">Duraklat</string>
     <string name="voice_discard">Sil</string>
+    <string name="react_sends">Onlara bir SMS gönderir</string>
+    <string name="react_copy">Kopyala</string>
 </resources>

@@ -465,4 +465,6 @@
     <string name="voice_play">تشغيل</string>
     <string name="voice_pause">إيقاف مؤقت</string>
     <string name="voice_discard">حذف</string>
+    <string name="react_sends">يرسل إليهم رسالة نصية</string>
+    <string name="react_copy">نسخ</string>
 </resources>

@@ -297,6 +297,7 @@ class MainActivity : AppCompatActivity() {
                     onCamera = { reporting("MainActivity.camera") { camera.launch(CameraShot.uri(this@MainActivity)) } }, notice = tooLarge.takeIf { photoFailed },
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
+                    onReact = { id, emoji -> shown?.let { inbox.react(it, id, emoji) } }, reactionSends = shown?.let(inbox::reactionSends) == true,
                     onBlock = blockable?.let { address -> { inbox.block(address) } },
                     onOpenLink = { url, scam ->
                         if (scam) Analytics.track(TelemetryEvent.SCAM_LINK_OPENED_ANYWAY)
