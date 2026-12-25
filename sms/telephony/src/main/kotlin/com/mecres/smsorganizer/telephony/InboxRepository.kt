@@ -160,6 +160,7 @@ class InboxRepository @Inject constructor(
         val names = HashMap<String, String>()
         val stars = Stars(context).all()
         val blocked = Blocking(context).list()
+        val chosen = SenderCategories(context)
         val items = rows.groupBy { it.threadId }.map { (threadId, messages) ->
             val newest = messages.first()
             val members = groups[threadId]
@@ -174,7 +175,7 @@ class InboxRepository @Inject constructor(
             val incoming = messages.firstOrNull { it.incoming && it.download == null }
             val sorted = incoming?.let { sorter.sort(it.id, address, it.body, name != null) }
             MessageSummary(
-                MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), threadId, address, sorted?.category ?: Category.PERSONAL,
+                MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), threadId, address, chosen.of(address) ?: sorted?.category ?: Category.PERSONAL,
                 isStarred = messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && blocked.any { MmsStore.sameNumber(it, address) }, isOtp = sorted?.otpCode != null,
                 dateMillis = newest.date, snippet = newest.body.ifEmpty { if (newest.attachments.any { it.isAudio }) VOICE else if (newest.attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                 unread = messages.any { it.unread },

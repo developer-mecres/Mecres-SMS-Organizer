@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Năm nay</string>
+    <string name="fin_all_time">Mọi thời gian</string>
+    <string name="fin_spending_by_category">Chi tiêu theo danh mục</string>
+    <string name="sort_automatic">Tự động</string>
+    <string name="choice_stays_note">Lựa chọn của bạn chỉ lưu trên điện thoại này trừ khi bạn sao lưu.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">今年</string>
+    <string name="fin_all_time">全部时间</string>
+    <string name="fin_spending_by_category">按类别支出</string>
+    <string name="sort_automatic">自动</string>
+    <string name="choice_stays_note">除非您备份，否则您的选择只保存在本机。</string>
+</resources>

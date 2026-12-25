@@ -3,7 +3,7 @@ package com.mecres.smsorganizer
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
 import java.time.YearMonth
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import com.mecres.core.common.reporting
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,9 +57,9 @@ import com.mecres.core.common.Money
 import com.mecres.core.ui.StringLookup
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.data.DbState
-import com.mecres.smsorganizer.finance.Direction
 import com.mecres.smsorganizer.finance.RangeKind
 import com.mecres.smsorganizer.finance.RecentTransactions
+import com.mecres.smsorganizer.finance.SpendBreakdown
 import com.mecres.smsorganizer.parse.AmountParser
 import com.mecres.smsorganizer.reminders.Reminder
 import com.mecres.smsorganizer.reminders.ReminderKind
@@ -81,7 +81,7 @@ private fun text(m: Money): String = reporting("OrganizerScreens.1") {
 }.getOrDefault("${m.currency} ${m.toDecimalString()}")
 
 fun dayText(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
-private fun dateOf(millis: Long) = dayText(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay())
+internal fun dateOf(millis: Long) = dayText(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay())
 
 fun reminderTitle(strings: StringLookup, kind: String, title: String): String = when (kind) {
     ReminderKind.TRAIN.name -> strings.get("rem_train", title)
@@ -233,6 +233,7 @@ fun FinanceScreen(
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
     var categorizing by rememberSaveable { mutableStateOf<Long?>(null) }
+    var openBar by rememberSaveable { mutableStateOf<String?>(null) }
     var view by rememberSaveable { mutableStateOf("overview") }
     var range by rememberSaveable { mutableStateOf(RangeKind.THIS_MONTH) }
     Column(Modifier.fillMaxSize()) {
@@ -253,10 +254,12 @@ fun FinanceScreen(
                 Spacer(Modifier.width(8.dp))
             }
         }
-        if (view == "txns") Row(Modifier.padding(horizontal = 16.dp)) {
-            FilterChip(range == RangeKind.THIS_WEEK, { range = RangeKind.THIS_WEEK }, { Text(str("fin_this_week")) })
-            Spacer(Modifier.width(8.dp))
-            FilterChip(range == RangeKind.THIS_MONTH, { range = RangeKind.THIS_MONTH }, { Text(str("fin_this_month")) })
+        if (view != "budget") Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+            val periods = listOf(RangeKind.THIS_WEEK to "fin_this_week", RangeKind.THIS_MONTH to "fin_this_month", RangeKind.THIS_YEAR to "fin_this_year", RangeKind.ALL_TIME to "fin_all_time")
+            for ((kind, key) in periods) {
+                FilterChip(range == kind, { range = kind }, { Text(str(key)) }, modifier = Modifier.testTag("period_${kind.name}"))
+                Spacer(Modifier.width(8.dp))
+            }
         }
         Problems(state, onMakeDefault, onRetry, onRebuild)
         val finance = state.finance
@@ -278,6 +281,10 @@ fun FinanceScreen(
                         trailingContent = { Text((latest?.available ?: latest?.limitRemaining)?.let(::text).orEmpty(), style = MaterialTheme.typography.titleMedium) },
                     )
                 }
+                val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
+                for (code in finance.spending.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()) {
+                    spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }) { categorizing = it }
+                }
             } else {
                 val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
                 val inRange = finance.txns.filter { it.postedAtMillis in period }
@@ -292,17 +299,7 @@ fun FinanceScreen(
                         )
                     }
                 }
-                items(inRange, key = { it.id }) { t ->
-                    ListItem(
-                        headlineContent = { Text(t.merchantRaw ?: t.upiId ?: finance.accountNames[t.accountId].orEmpty()) },
-                        supportingContent = {
-                            val category = SpendCategory.of(t.categoryId)?.let { str("fin_cat_${it.key}") }
-                            Text(listOfNotNull(dateOf(t.postedAtMillis), finance.accountNames[t.accountId], category.takeIf { t.direction == Direction.OUT }).joinToString(" · "))
-                        },
-                        modifier = Modifier.testTag("txn_${t.id}").clickable(enabled = t.direction == Direction.OUT) { categorizing = t.id },
-                        trailingContent = { Text((if (t.direction == Direction.IN) "+" else "−") + text(t.money), style = MaterialTheme.typography.titleMedium) },
-                    )
-                }
+                items(inRange, key = { it.id }) { t -> TxnRow(t, finance.accountNames) { categorizing = t.id } }
             }
         }
         if (view == "budget") {
@@ -319,6 +316,7 @@ fun FinanceScreen(
         if (txn != null) ChoiceDialog(
             str("budget_category"), SpendCategory.entries.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
             onPick = { onSetCategory(txn, SpendCategory.entries[it]); categorizing = null }, onDismiss = { categorizing = null },
+            note = str("choice_stays_note"),
         )
     }
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">اس سال</string>
+    <string name="fin_all_time">تمام وقت</string>
+    <string name="fin_spending_by_category">زمرے کے لحاظ سے خرچ</string>
+    <string name="sort_automatic">خودکار</string>
+    <string name="choice_stays_note">بیک اپ نہ لینے تک آپ کے انتخاب اسی فون پر رہتے ہیں۔</string>
+</resources>

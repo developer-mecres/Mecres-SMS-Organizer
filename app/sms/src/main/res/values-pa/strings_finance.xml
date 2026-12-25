@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ਇਸ ਸਾਲ</string>
+    <string name="fin_all_time">ਸਾਰਾ ਸਮਾਂ</string>
+    <string name="fin_spending_by_category">ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਖਰਚ</string>
+    <string name="sort_automatic">ਆਪਣੇ-ਆਪ</string>
+    <string name="choice_stays_note">ਬੈਕਅੱਪ ਨਾ ਲੈਣ ਤੱਕ ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ ਇਸੇ ਫ਼ੋਨ \'ਤੇ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+</resources>

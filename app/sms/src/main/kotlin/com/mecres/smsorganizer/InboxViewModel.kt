@@ -15,6 +15,8 @@ import com.mecres.smsorganizer.model.Attachment
 import com.mecres.smsorganizer.model.DefaultSim
 import com.mecres.smsorganizer.model.SearchHit
 import com.mecres.smsorganizer.telephony.Blocking
+import com.mecres.smsorganizer.telephony.SenderCategories
+import com.mecres.smsorganizer.model.Category
 import com.mecres.smsorganizer.telephony.Stars
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.mapLatest
@@ -157,6 +159,11 @@ class InboxViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun toggleStar(id: Long) = Stars(context).toggle(id)
+
+    private val senderCategories = SenderCategories(context)
+    fun senderCategory(address: String): Category? = senderCategories.of(address)
+    /** A null [category] goes back to the automatic sorting. */
+    fun setSenderCategory(address: String, category: Category?) = senderCategories.set(address, category)
 
     /**
      * Whether reacting also texts the other side. Never to short codes (a text to one can be charged at a premium),

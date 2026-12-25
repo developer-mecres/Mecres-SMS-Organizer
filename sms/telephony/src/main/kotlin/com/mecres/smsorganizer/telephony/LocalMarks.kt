@@ -1,6 +1,8 @@
 package com.mecres.smsorganizer.telephony
 
 import com.mecres.core.common.reporting
+import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.parse.SenderNormalizer
 import android.content.ContentValues
 import android.content.Context
 import android.provider.BlockedNumberContract.BlockedNumbers
@@ -37,6 +39,38 @@ class Reactions(context: Context) {
         prefs.edit().apply { if (emoji == null) remove("$id") else putString("$id", emoji) }.apply()
         marksChanged.update { it + 1 }
     }
+}
+
+/**
+ * The category the user chose for a sender, which wins over the automatic sorting. Kept on this phone; the encrypted
+ * backup carries it to another one. A bank that writes from several headers of one name counts as one sender.
+ */
+class SenderCategories(context: Context) {
+    private val prefs = context.getSharedPreferences("sender_categories", Context.MODE_PRIVATE)
+    private val home by lazy { homeCountry(context) }
+
+    private fun key(address: String) = SenderNormalizer.normalize(address, home).addressNorm
+
+    fun of(address: String): Category? = prefs.getString(key(address), null)?.let(::named)
+
+    /** Everything chosen, by sender key; what a backup holds. */
+    fun all(): Map<String, Category> = prefs.all.mapNotNull { (key, name) -> (name as? String)?.let(::named)?.let { key to it } }.toMap()
+
+    /** A null [category] removes the choice. */
+    fun set(address: String, category: Category?) {
+        prefs.edit().apply { if (category == null) remove(key(address)) else putString(key(address), category.name) }.apply()
+        marksChanged.update { it + 1 }
+    }
+
+    /** A choice from a backup; one already made on this phone is newer and stays. */
+    fun restore(senderKey: String, name: String) {
+        val category = named(name) ?: return
+        if (senderKey.isBlank() || prefs.contains(senderKey)) return
+        prefs.edit().putString(senderKey, category.name).apply()
+        marksChanged.update { it + 1 }
+    }
+
+    private fun named(name: String) = Category.entries.firstOrNull { it.name == name }
 }
 
 /** The system's blocked-number list, which the default SMS app may edit. Calls and texts share it. */

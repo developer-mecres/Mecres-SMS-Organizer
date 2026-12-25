@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">今年</string>
+    <string name="fin_all_time">所有時間</string>
+    <string name="fin_spending_by_category">依類別支出</string>
+    <string name="sort_automatic">自動</string>
+    <string name="choice_stays_note">除非您備份，否則您的選擇只會保存在這支手機上。</string>
+</resources>

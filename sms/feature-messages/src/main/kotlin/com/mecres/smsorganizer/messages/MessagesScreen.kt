@@ -1,7 +1,8 @@
 package com.mecres.smsorganizer.messages
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,6 +64,7 @@ val MessageFilter.labelKey: String get() = "chip_" + analyticsName
  * Messages tab (mockup + Arif's screenshot): big "Messages" title, search and three-dot icons, pill chips with red
  * unread dots, list. New message is a floating button bottom-right (Arif approved it, 2026-12-24).
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MessagesScreen(
     state: MessagesUiState,
@@ -73,6 +75,7 @@ fun MessagesScreen(
     onMakeDefault: () -> Unit = {},
     listState: LazyListState = rememberLazyListState(),
     onNew: () -> Unit = {},
+    onLongPress: (MessageSummary) -> Unit = {},
 ) {
     val density = LocalMecresDensity.current
     Box(Modifier.fillMaxSize()) {
@@ -133,7 +136,7 @@ fun MessagesScreen(
                         },
                         trailingContent = if (m.unread) ({ Box(Modifier.size(8.dp).background(LocalMecresColors.current.unreadDot, CircleShape).testTag("row_dot_${m.id.providerId}")) }) else null,
                         colors = ListItemDefaults.colors(containerColor = if (index % 2 == 1) LocalMecresColors.current.rowAlt else MaterialTheme.colorScheme.background),
-                        modifier = Modifier.clickable(role = Role.Button) { onOpen(m) }.testTag("message_${m.id.providerId}"),
+                        modifier = Modifier.combinedClickable(role = Role.Button, onLongClick = { onLongPress(m) }) { onOpen(m) }.testTag("message_${m.id.providerId}"),
                     )
                 }
             }

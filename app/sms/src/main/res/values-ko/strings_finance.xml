@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">올해</string>
+    <string name="fin_all_time">전체 기간</string>
+    <string name="fin_spending_by_category">카테고리별 지출</string>
+    <string name="sort_automatic">자동</string>
+    <string name="choice_stays_note">백업하지 않으면 선택한 내용은 이 휴대전화에만 남습니다.</string>
+</resources>

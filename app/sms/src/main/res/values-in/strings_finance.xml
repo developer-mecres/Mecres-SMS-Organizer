@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Tahun ini</string>
+    <string name="fin_all_time">Sepanjang waktu</string>
+    <string name="fin_spending_by_category">Pengeluaran per kategori</string>
+    <string name="sort_automatic">Otomatis</string>
+    <string name="choice_stays_note">Pilihan Anda tetap di ponsel ini kecuali Anda mencadangkannya.</string>
+</resources>

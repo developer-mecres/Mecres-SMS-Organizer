@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Dit jaar</string>
+    <string name="fin_all_time">Alle tijd</string>
+    <string name="fin_spending_by_category">Uitgaven per categorie</string>
+    <string name="sort_automatic">Automatisch</string>
+    <string name="choice_stays_note">Je keuzes blijven op deze telefoon, tenzij je een back-up maakt.</string>
+</resources>

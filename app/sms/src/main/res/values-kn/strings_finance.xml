@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ಈ ವರ್ಷ</string>
+    <string name="fin_all_time">ಎಲ್ಲಾ ಸಮಯ</string>
+    <string name="fin_spending_by_category">ವರ್ಗವಾರು ಖರ್ಚು</string>
+    <string name="sort_automatic">ಸ್ವಯಂಚಾಲಿತ</string>
+    <string name="choice_stays_note">ನೀವು ಬ್ಯಾಕಪ್ ಮಾಡದ ಹೊರತು ನಿಮ್ಮ ಆಯ್ಕೆಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.</string>
+</resources>
