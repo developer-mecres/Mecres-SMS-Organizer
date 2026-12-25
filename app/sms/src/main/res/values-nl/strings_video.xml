@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Houd ingedrukt om een videobericht op te nemen</string>
+    <string name="video_fits">Er passen ongeveer %d seconden in een bericht</string>
+    <string name="video_play">Videobericht afspelen</string>
+    <string name="video_show">Video tonen</string>
+    <string name="video_camera_needed">Sta de camera toe voor foto\'s en videoberichten</string>
+    <string name="video_to_video">Overschakelen naar videobericht</string>
+    <string name="video_to_voice">Overschakelen naar spraakbericht</string>
+</resources>

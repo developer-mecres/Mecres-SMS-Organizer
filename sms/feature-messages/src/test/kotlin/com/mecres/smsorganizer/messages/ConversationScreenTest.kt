@@ -124,6 +124,40 @@ class ConversationScreenTest {
         assertThat(events).containsExactly("play -1", "speed", "discard", "send").inOrder()
     }
 
+    @Test fun aShortTapSwitchesToVideoAndHoldingThenFilms() {
+        val events = mutableListOf<String>()
+        val voice = VoiceControls(VoiceState(), { events += "talk" }, { events += "stop $it" }, video = VideoControls(onStart = { events += "film" }))
+        compose.setContent { ConversationScreen(conversation(scam = false), {}, voice = voice) }
+        compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(50); up() }
+        compose.waitForIdle()
+        assertThat(events).isEmpty()
+        compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(1_000); up() }
+        compose.waitForIdle()
+        assertThat(events).containsExactly("film", "stop true").inOrder()
+    }
+
+    @Test fun anUnsentVideoMessageShowsItsSizeAndCanBeDeletedAndSent() {
+        val events = mutableListOf<String>()
+        val note = VoiceNote(12, 157_286, video = true, path = "/none.mp4")
+        val voice = VoiceControls(VoiceState(draft = note), onDiscard = { events += "discard" }, video = VideoControls())
+        compose.setContent { ConversationScreen(conversation(scam = false), {}, voice = voice, onSend = { events += "send" }) }
+        compose.onNodeWithTag("video_-1").assertExists()
+        compose.onNodeWithTag("voice_size").assertIsDisplayed()
+        compose.onNodeWithTag("voice_discard").performClick()
+        compose.onNodeWithTag("send").assertIsDisplayed().performClick()
+        assertThat(events).containsExactly("discard", "send").inOrder()
+    }
+
+    @Test fun aReceivedVideoMessageIsRoundWithASpeedButton() {
+        var speed = 0
+        val message = ConversationMessage(-9, "", 1_000, true, false, false, attachments = listOf(Attachment(4, "video/mp4", "v.mp4")))
+        val voice = VoiceControls(VoiceState(), onSpeed = { speed++ }, video = VideoControls())
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}, voice = voice) }
+        compose.onNodeWithTag("video_4").assertExists()
+        compose.onNodeWithTag("speed_4").performClick()
+        assertThat(speed).isEqualTo(1)
+    }
+
     @Test fun aReceivedVoiceMessageHasAPlayer() {
         var played = 0L
         val message = ConversationMessage(-9, "", 1_000, true, false, false, attachments = listOf(Attachment(4, "audio/amr", "a.amr")))

@@ -237,7 +237,7 @@ class InboxRepository @Inject constructor(
                 MessageSummary(
                     MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, chosen.of(address) ?: sorted?.category ?: Category.PERSONAL,
                     isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = sorted?.isOtp == true,
-                    dateMillis = newest.date, snippet = textOf(newest).orEmpty().ifEmpty { if (attachments.any { it.isAudio }) VOICE else if (attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
+                    dateMillis = newest.date, snippet = textOf(newest).orEmpty().ifEmpty { if (attachments.any { it.isAudio }) VOICE else if (attachments.any { it.isVideo }) "\uD83C\uDFA5" else if (attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                     unread = thread.messages.any { it.unread },
                 )
             }.also { finished = true }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tekan lama untuk merakam mesej video</string>
+    <string name="video_fits">Kira-kira %d saat muat dalam satu mesej</string>
+    <string name="video_play">Mainkan mesej video</string>
+    <string name="video_show">Tunjukkan video</string>
+    <string name="video_camera_needed">Benarkan kamera untuk foto dan mesej video</string>
+    <string name="video_to_video">Tukar ke mesej video</string>
+    <string name="video_to_voice">Tukar ke mesej suara</string>
+</resources>

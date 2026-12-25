@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Pindutin nang matagal para mag-record ng video message</string>
+    <string name="video_fits">Mga %d segundo ang kasya sa isang mensahe</string>
+    <string name="video_play">I-play ang video message</string>
+    <string name="video_show">Ipakita ang video</string>
+    <string name="video_camera_needed">Payagan ang camera para sa mga larawan at video message</string>
+    <string name="video_to_video">Lumipat sa video message</string>
+    <string name="video_to_voice">Lumipat sa voice message</string>
+</resources>

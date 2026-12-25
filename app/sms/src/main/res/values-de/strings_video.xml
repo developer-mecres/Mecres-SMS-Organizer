@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Zum Aufnehmen einer Videonachricht gedrückt halten</string>
+    <string name="video_fits">Etwa %d Sekunden passen in eine Nachricht</string>
+    <string name="video_play">Videonachricht abspielen</string>
+    <string name="video_show">Video anzeigen</string>
+    <string name="video_camera_needed">Erlaube die Kamera für Fotos und Videonachrichten</string>
+    <string name="video_to_video">Zur Videonachricht wechseln</string>
+    <string name="video_to_voice">Zur Sprachnachricht wechseln</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Nhấn giữ để quay tin nhắn video</string>
+    <string name="video_fits">Một tin nhắn chứa được khoảng %d giây</string>
+    <string name="video_play">Phát tin nhắn video</string>
+    <string name="video_show">Hiện video</string>
+    <string name="video_camera_needed">Cho phép máy ảnh để chụp ảnh và gửi tin nhắn video</string>
+    <string name="video_to_video">Chuyển sang tin nhắn video</string>
+    <string name="video_to_voice">Chuyển sang tin nhắn thoại</string>
+</resources>

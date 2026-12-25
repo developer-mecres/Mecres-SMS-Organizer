@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Görüntülü mesaj kaydetmek için basılı tutun</string>
+    <string name="video_fits">Bir mesaja yaklaşık %d saniye sığar</string>
+    <string name="video_play">Görüntülü mesajı oynat</string>
+    <string name="video_show">Videoyu göster</string>
+    <string name="video_camera_needed">Fotoğraf ve görüntülü mesaj için kameraya izin verin</string>
+    <string name="video_to_video">Görüntülü mesaja geç</string>
+    <string name="video_to_voice">Sesli mesaja geç</string>
+</resources>

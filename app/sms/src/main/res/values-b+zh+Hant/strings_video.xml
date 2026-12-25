@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">按住以錄製影片訊息</string>
+    <string name="video_fits">一則訊息約可容納 %d 秒</string>
+    <string name="video_play">播放影片訊息</string>
+    <string name="video_show">顯示影片</string>
+    <string name="video_camera_needed">請允許使用相機以拍攝相片和影片訊息</string>
+    <string name="video_to_video">切換為影片訊息</string>
+    <string name="video_to_voice">切換為語音訊息</string>
+</resources>

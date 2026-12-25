@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Ține apăsat pentru un mesaj video</string>
+    <string name="video_fits">Într-un mesaj încap cam %d secunde</string>
+    <string name="video_play">Redă mesajul video</string>
+    <string name="video_show">Arată videoclipul</string>
+    <string name="video_camera_needed">Permite camera pentru fotografii și mesaje video</string>
+    <string name="video_to_video">Treci la mesaj video</string>
+    <string name="video_to_voice">Treci la mesaj vocal</string>
+</resources>

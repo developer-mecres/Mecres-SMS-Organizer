@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">לחיצה ארוכה להקלטת הודעת וידאו</string>
+    <string name="video_fits">בהודעה אחת נכנסות כ-%d שניות</string>
+    <string name="video_play">הפעלת הודעת וידאו</string>
+    <string name="video_show">הצגת הסרטון</string>
+    <string name="video_camera_needed">יש לאשר את המצלמה לתמונות ולהודעות וידאו</string>
+    <string name="video_to_video">מעבר להודעת וידאו</string>
+    <string name="video_to_voice">מעבר להודעה קולית</string>
+</resources>

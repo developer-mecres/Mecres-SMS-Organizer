@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">กดค้างเพื่ออัดข้อความวิดีโอ</string>
+    <string name="video_fits">หนึ่งข้อความใส่ได้ประมาณ %d วินาที</string>
+    <string name="video_play">เล่นข้อความวิดีโอ</string>
+    <string name="video_show">แสดงวิดีโอ</string>
+    <string name="video_camera_needed">อนุญาตกล้องสำหรับรูปภาพและข้อความวิดีโอ</string>
+    <string name="video_to_video">เปลี่ยนเป็นข้อความวิดีโอ</string>
+    <string name="video_to_voice">เปลี่ยนเป็นข้อความเสียง</string>
+</resources>

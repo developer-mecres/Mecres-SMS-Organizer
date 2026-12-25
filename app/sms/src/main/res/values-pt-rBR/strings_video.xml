@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Toque e segure para gravar uma mensagem de vídeo</string>
+    <string name="video_fits">Cabem cerca de %d segundos em uma mensagem</string>
+    <string name="video_play">Reproduzir mensagem de vídeo</string>
+    <string name="video_show">Mostrar vídeo</string>
+    <string name="video_camera_needed">Permita a câmera para fotos e mensagens de vídeo</string>
+    <string name="video_to_video">Mudar para mensagem de vídeo</string>
+    <string name="video_to_voice">Mudar para mensagem de voz</string>
+</resources>

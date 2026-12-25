@@ -7,6 +7,8 @@ import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
+import android.view.Surface
+import android.view.WindowManager
 import androidx.lifecycle.SavedStateHandle
 import com.mecres.core.common.reporting
 import com.mecres.smsorganizer.messages.VoiceNote
@@ -25,7 +27,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * Records one voice message at a time and plays one at a time. The unsent note is kept in [saved], so it survives
+ * Records one voice or video message at a time and plays one at a time. The unsent note is kept in [saved], so it survives
  * rotation and process death. All entry points are synchronized: the recorder calls back on its own.
  */
 class VoiceController(
@@ -44,43 +46,68 @@ class VoiceController(
     private var ticking: Job? = null
     private var player: MediaPlayer? = null
     private var following: Job? = null
+    private var camera: VideoNoteCamera? = null
 
     val file: File? get() = saved.get<String>(PATH)?.let(::File)?.takeIf { it.exists() }
 
-    private fun savedNote(): VoiceNote? = file?.let { VoiceNote(saved.get<Int>(SECONDS) ?: 0, it.length()) }
+    private fun savedNote(): VoiceNote? = file?.let { VoiceNote(saved.get<Int>(SECONDS) ?: 0, it.length(), it.extension == "mp4", it.path) }
 
-    @Synchronized fun start() {
+    @Synchronized fun start() = record(video = false)
+
+    /** A round video message. The caller has checked the camera and microphone permissions. */
+    @Synchronized fun startVideo() = record(video = true)
+
+    /** The square on screen that shows what is being filmed. */
+    @Synchronized fun preview(surface: Surface?, side: Int) {
+        camera?.preview(surface, side)
+    }
+
+    private fun record(video: Boolean) {
         if (recorder != null) return
         stopPlaying()
         val directory = File(context.cacheDir, "voice").apply { mkdirs() }
         directory.listFiles().orEmpty().filter { it != file }.forEach { it.delete() }
-        val output = File(directory, "${UUID.randomUUID()}.m4a")
+        val output = File(directory, "${UUID.randomUUID()}.${if (video) "mp4" else "m4a"}")
         @Suppress("DEPRECATION")
         val made = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(context) else MediaRecorder()
+        // What one picture message may carry, less room for its headers.
+        val room = (MmsImages.maxMessageBytes(context, null) - 8 * 1024).toLong()
+        var filming: VideoNoteCamera? = null
         reporting("VoiceController.record") {
             made.setAudioSource(MediaRecorder.AudioSource.MIC)
+            if (video) made.setVideoSource(MediaRecorder.VideoSource.SURFACE)
             made.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             made.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
             made.setAudioChannels(1)
-            made.setAudioSamplingRate(22_050)
-            made.setAudioEncodingBitRate(BIT_RATE)
+            made.setAudioSamplingRate(if (video) 16_000 else 22_050)
+            made.setAudioEncodingBitRate(if (video) VIDEO_AUDIO_BIT_RATE else BIT_RATE)
+            if (video) {
+                made.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
+                made.setVideoSize(VideoNoteCamera.SIDE, VideoNoteCamera.SIDE)
+                made.setVideoFrameRate(VideoNoteCamera.FRAMES_PER_SECOND)
+                made.setVideoEncodingBitRate(VIDEO_BIT_RATE)
+            }
             made.setMaxDuration(MAX_SECONDS * 1000)
-            // What one picture message may carry, less room for its headers.
-            made.setMaxFileSize((MmsImages.maxMessageBytes(context, null) - 8 * 1024).toLong())
+            made.setMaxFileSize(room)
             output.createNewFile()
             made.setOutputFile(output.path)
             made.setOnInfoListener { _, _, _ -> stop(keep = true) } // the length or size limit was reached
             made.prepare()
+            if (video) filming = VideoNoteCamera(context, made.surface, displayDegrees()) { scope.launch { stop(keep = false) } }
             made.start()
+            filming?.start()
         }.onFailure {
+            filming?.close()
             made.release()
             output.delete()
             return
         }
         recorder = made
         target = output
+        camera = filming
         startedAt = SystemClock.elapsedRealtime()
-        live.update { it.copy(recordingSeconds = 0) }
+        val fits = if (video) (room * 8 / (VIDEO_BIT_RATE + VIDEO_AUDIO_BIT_RATE)).toInt().coerceIn(1, MAX_SECONDS) else null
+        live.update { it.copy(recordingSeconds = 0, videoFits = fits) }
         ticking = scope.launch {
             while (true) {
                 delay(500)
@@ -95,6 +122,8 @@ class VoiceController(
         val output = target ?: return
         recorder = null
         ticking?.cancel()
+        camera?.close() // before the recorder stops, so nothing draws into a closed encoder
+        camera = null
         val millis = SystemClock.elapsedRealtime() - startedAt
         val long = millis >= MIN_MILLIS
         // stop() throws when nothing was captured, which is expected for a tap.
@@ -106,7 +135,7 @@ class VoiceController(
         } else {
             output.delete()
         }
-        live.update { it.copy(recordingSeconds = null, draft = savedNote()) }
+        live.update { it.copy(recordingSeconds = null, videoFits = null, draft = savedNote()) }
     }
 
     /** Forgets the unsent note; the file is deleted unless it is about to be sent. */
@@ -126,7 +155,8 @@ class VoiceController(
 
     val seconds: Int get() = saved.get<Int>(SECONDS) ?: 0
 
-    @Synchronized fun toggle(id: Long) {
+    /** [surface] is where a video message is shown; null for sound only. */
+    @Synchronized fun toggle(id: Long, surface: Surface? = null) {
         val current = player
         if (current != null && live.value.playing == id) {
             stopPlaying()
@@ -138,6 +168,7 @@ class VoiceController(
         val made = MediaPlayer()
         reporting("VoiceController.play") {
             made.setDataSource(context, source)
+            if (surface != null) made.setSurface(surface)
             made.setOnPreparedListener { ready -> synchronized(this) { if (player === ready) play(ready) } }
             made.setOnCompletionListener { done -> synchronized(this) { if (player === done) stopPlaying() } }
             // A damaged or unsupported recording must not leave the button stuck on "playing".
@@ -147,6 +178,11 @@ class VoiceController(
             made.prepareAsync()
         }.onFailure { stopPlaying() }
     }
+
+    private fun displayDegrees(): Int = reporting("VoiceController.rotation") {
+        @Suppress("DEPRECATION")
+        context.getSystemService(WindowManager::class.java).defaultDisplay.rotation * 90
+    }.getOrDefault(0)
 
     private fun speed() = (chosenSpeed.value ?: settings.settings.value.voiceSpeed)
 
@@ -190,6 +226,9 @@ class VoiceController(
         const val PATH = "voice"
         const val SECONDS = "voice_seconds"
         const val BIT_RATE = 24_000
+        // As low as stays recognisable: a 300 KB message then holds about half a minute.
+        const val VIDEO_BIT_RATE = 64_000
+        const val VIDEO_AUDIO_BIT_RATE = 16_000
         const val MAX_SECONDS = 60
         const val MIN_MILLIS = 700L
     }

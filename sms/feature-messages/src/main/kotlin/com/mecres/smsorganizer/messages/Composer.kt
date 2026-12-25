@@ -67,6 +67,9 @@ fun Composer(
     if (photo != null && photoSize != null) {
         Text(photoSize, Modifier.padding(start = 16.dp).testTag("photo_size"), style = MaterialTheme.typography.labelMedium)
     }
+    val fits = voice?.state?.videoFits
+    if (voice != null && recording != null && fits != null) VideoRecording(voice, fits)
+    if (voice != null && note != null && note.video) VideoDraftPreview(note, voice)
     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
         if (recording != null || note != null) {
             // One thing at a time: no photo can be added to a voice message.
@@ -84,7 +87,7 @@ fun Composer(
                 Modifier.weight(1f).align(Alignment.CenterVertically).padding(horizontal = 12.dp).testTag("recording"),
             )
             voice != null && note != null -> Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                AudioRow(VoiceState.DRAFT, voice)
+                if (!note.video) AudioRow(VoiceState.DRAFT, voice)
                 Text("${clock(note.seconds)}\n${megabytes(note.bytes)}", Modifier.weight(1f).testTag("voice_size"), style = MaterialTheme.typography.labelSmall)
                 TextButton(onClick = voice.onDiscard, modifier = Modifier.testTag("voice_discard")) { Text(str("voice_discard")) }
             }

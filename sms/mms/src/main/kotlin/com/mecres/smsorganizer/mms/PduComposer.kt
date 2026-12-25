@@ -57,6 +57,7 @@ object PduComposer {
         append("<smil><head><layout><root-layout/><region id=\"Image\" fit=\"meet\"/><region id=\"Text\"/></layout></head><body><par dur=\"5000ms\">")
         for (part in parts) {
             when {
+                part.contentType.startsWith("video/") -> append("<video src=\"${part.name}\" region=\"Image\"/>")
                 part.contentType.startsWith("audio/") -> append("<audio src=\"${part.name}\"/>")
                 part.contentType.startsWith("image/") -> append("<img src=\"${part.name}\" region=\"Image\"/>")
                 else -> append("<text src=\"${part.name}\" region=\"Text\"/>")

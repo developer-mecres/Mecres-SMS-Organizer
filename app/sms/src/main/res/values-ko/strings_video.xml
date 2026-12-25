@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">길게 눌러 영상 메시지 녹화</string>
+    <string name="video_fits">메시지 하나에 약 %d초가 들어갑니다</string>
+    <string name="video_play">영상 메시지 재생</string>
+    <string name="video_show">영상 보기</string>
+    <string name="video_camera_needed">사진과 영상 메시지를 위해 카메라를 허용하세요</string>
+    <string name="video_to_video">영상 메시지로 전환</string>
+    <string name="video_to_voice">음성 메시지로 전환</string>
+</resources>

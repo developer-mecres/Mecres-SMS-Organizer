@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">వీడియో సందేశం రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి</string>
+    <string name="video_fits">ఒక సందేశంలో సుమారు %d సెకన్లు పడతాయి</string>
+    <string name="video_play">వీడియో సందేశాన్ని ప్లే చేయండి</string>
+    <string name="video_show">వీడియో చూపించు</string>
+    <string name="video_camera_needed">ఫోటోలు, వీడియో సందేశాల కోసం కెమెరాను అనుమతించండి</string>
+    <string name="video_to_video">వీడియో సందేశానికి మారండి</string>
+    <string name="video_to_voice">వాయిస్ సందేశానికి మారండి</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Maintenez pour enregistrer un message vidéo</string>
+    <string name="video_fits">Environ %d secondes tiennent dans un message</string>
+    <string name="video_play">Lire le message vidéo</string>
+    <string name="video_show">Afficher la vidéo</string>
+    <string name="video_camera_needed">Autorisez l\'appareil photo pour les photos et messages vidéo</string>
+    <string name="video_to_video">Passer au message vidéo</string>
+    <string name="video_to_voice">Passer au message vocal</string>
+</resources>
