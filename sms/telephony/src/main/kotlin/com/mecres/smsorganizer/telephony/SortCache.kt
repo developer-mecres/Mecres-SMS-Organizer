@@ -1,12 +1,13 @@
 package com.mecres.smsorganizer.telephony
 
-import android.util.AtomicFile
 import com.mecres.core.common.reporting
 import com.mecres.smsorganizer.model.Category
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.File
 import java.nio.ByteBuffer
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.concurrent.ConcurrentHashMap
@@ -61,26 +62,25 @@ internal class SortCache(private val file: File, private val stamp: String) {
     }
 
     private fun write(entries: Map<Long, Byte>) {
-        val target = AtomicFile(file)
-        val stream = target.startWrite()
+        // Written beside the file and moved over it, so a kill half way leaves the old file whole.
+        val next = File(file.path + ".new")
         try {
-            val out = DataOutputStream(stream.buffered())
-            out.writeInt(FORMAT)
-            out.writeUTF(stamp)
-            out.write(state.salt)
-            out.writeInt(minOf(entries.size, MAX))
-            entries.entries.take(MAX).forEach { (key, value) -> out.writeLong(key); out.writeByte(value.toInt()) }
-            out.flush()
-            target.finishWrite(stream)
-        } catch (e: Exception) {
-            target.failWrite(stream)
-            throw e
+            DataOutputStream(next.outputStream().buffered()).use { out ->
+                out.writeInt(FORMAT)
+                out.writeUTF(stamp)
+                out.write(state.salt)
+                out.writeInt(minOf(entries.size, MAX))
+                entries.entries.take(MAX).forEach { (key, value) -> out.writeLong(key); out.writeByte(value.toInt()) }
+            }
+            Files.move(next.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            next.delete() // gone already after a successful move
         }
     }
 
     private fun read(): State? {
         if (!file.exists()) return null
-        return DataInputStream(AtomicFile(file).openRead().buffered()).use { input ->
+        return DataInputStream(file.inputStream().buffered()).use { input ->
             if (input.readInt() != FORMAT || input.readUTF() != stamp) return@use null
             val salt = ByteArray(SALT).also(input::readFully)
             val count = input.readInt()

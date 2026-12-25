@@ -150,8 +150,7 @@ class OrganizerViewModel @Inject constructor(
                 Reminder(r.id, ReminderKind.valueOf(r.kind), r.title, LocalDate.ofEpochDay(r.dueDay), r.amountMinor?.let { a -> r.currency?.let { Money(a, it) } }, sourceMessageRef = r.sourceMessageRef)
             }
             val snapshots = balances.map { BalanceSnapshot(it.accountId, it.asOf, it.availableMinor?.let { a -> Money(a, it.currency) }, it.limitRemainingMinor?.let { a -> Money(a, it.currency) }) }
-            val withBalance = snapshots.mapTo(HashSet()) { it.accountId }
-            val shown = accounts.filter { it.id in withBalance }
+            val shown = accounts
                 .map { Account(it.id, it.institution, AccountType.valueOf(it.type), it.last4.ifEmpty { null }, it.currency, it.country) }
             base.copy(
                 reminders = ReminderSections.group(items, System.currentTimeMillis(), zone),
