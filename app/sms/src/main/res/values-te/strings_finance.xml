@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ఈ సంవత్సరం</string>
+    <string name="fin_all_time">మొత్తం కాలం</string>
+    <string name="fin_spending_by_category">వర్గం వారీగా ఖర్చు</string>
+    <string name="sort_automatic">ఆటోమేటిక్</string>
+    <string name="choice_stays_note">మీరు బ్యాకప్ చేయకపోతే మీ ఎంపికలు ఈ ఫోన్‌లోనే ఉంటాయి.</string>
+</resources>

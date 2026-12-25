@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Этот год</string>
+    <string name="fin_all_time">Всё время</string>
+    <string name="fin_spending_by_category">Расходы по категориям</string>
+    <string name="sort_automatic">Автоматически</string>
+    <string name="choice_stays_note">Ваш выбор остаётся на этом телефоне, пока вы не сделаете резервную копию.</string>
+</resources>

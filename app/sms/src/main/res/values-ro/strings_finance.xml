@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Anul acesta</string>
+    <string name="fin_all_time">Tot timpul</string>
+    <string name="fin_spending_by_category">Cheltuieli pe categorii</string>
+    <string name="sort_automatic">Automat</string>
+    <string name="choice_stays_note">Alegerile dvs. rămân pe acest telefon dacă nu faceți o copie de rezervă.</string>
+</resources>

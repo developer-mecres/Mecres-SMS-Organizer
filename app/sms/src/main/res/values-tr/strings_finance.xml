@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Bu yıl</string>
+    <string name="fin_all_time">Tüm zamanlar</string>
+    <string name="fin_spending_by_category">Kategoriye göre harcama</string>
+    <string name="sort_automatic">Otomatik</string>
+    <string name="choice_stays_note">Yedeklemediğiniz sürece seçimleriniz bu telefonda kalır.</string>
+</resources>

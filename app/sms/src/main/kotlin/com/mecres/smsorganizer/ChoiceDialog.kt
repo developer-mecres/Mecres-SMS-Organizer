@@ -41,12 +41,13 @@ fun SystemBarIcons(window: android.view.Window, dark: Boolean) {
 
 /** One choice from a list. The rows scroll; Cancel stays pinned. */
 @Composable
-fun ChoiceDialog(title: String, options: List<Pair<String, Boolean>>, onPick: (Int) -> Unit, onDismiss: () -> Unit) {
+fun ChoiceDialog(title: String, options: List<Pair<String, Boolean>>, onPick: (Int) -> Unit, onDismiss: () -> Unit, note: String? = null) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
+                if (note != null) Text(note, style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
                 options.forEachIndexed { index, (label, selected) ->
                     Row(
                         Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton) { onPick(index) }.padding(vertical = 12.dp).testTag("choice_$index"),

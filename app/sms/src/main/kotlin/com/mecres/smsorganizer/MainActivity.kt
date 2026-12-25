@@ -423,10 +423,18 @@ class MainActivity : AppCompatActivity() {
             when (tab) {
                 "messages" -> {
                     val state by inbox.messages.collectAsStateWithLifecycle()
+                    var sorting by remember { mutableStateOf<com.mecres.smsorganizer.model.MessageSummary?>(null) }
+                    sorting?.let { m ->
+                        SenderCategoryDialog(
+                            state.senderNames[m.address] ?: m.address, inbox.senderCategory(m.address),
+                            onPick = { inbox.setSenderCategory(m.address, it); sorting = null }, onDismiss = { sorting = null },
+                        )
+                    }
                     MessagesScreen(
                         state, onFilter = inbox::onFilter, onSearch = { Analytics.track(TelemetryEvent.SEARCH_USED); screen = "search" }, onMenu = { screen = "settings" }, onOpen = { inbox.open(it.threadId) },
                         onMakeDefault = { handle(SystemRequest.SmsRole) }, listState = listState,
                         onNew = { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) },
+                        onLongPress = { sorting = it },
                     )
                 }
                 else -> if (tab == "finance" && settings.financeLock && !lock.financeOpen.collectAsStateWithLifecycle().value) {

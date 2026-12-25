@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">השנה</string>
+    <string name="fin_all_time">כל הזמן</string>
+    <string name="fin_spending_by_category">הוצאות לפי קטגוריה</string>
+    <string name="sort_automatic">אוטומטי</string>
+    <string name="choice_stays_note">הבחירות שלך נשארות בטלפון הזה אלא אם תגבה אותו.</string>
+</resources>

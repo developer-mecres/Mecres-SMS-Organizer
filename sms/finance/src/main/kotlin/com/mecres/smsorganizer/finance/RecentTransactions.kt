@@ -6,7 +6,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.TemporalAdjusters
 
-enum class RangeKind { THIS_WEEK, THIS_MONTH, CUSTOM }
+enum class RangeKind { THIS_WEEK, THIS_MONTH, THIS_YEAR, ALL_TIME, CUSTOM }
 
 object DateRange { val DEFAULT = RangeKind.THIS_MONTH }
 
@@ -22,6 +22,8 @@ object RecentTransactions {
     fun range(kind: RangeKind, today: LocalDate, zone: ZoneId): TimeRange = when (kind) {
         RangeKind.THIS_WEEK -> custom(today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)), today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)), zone)
         RangeKind.THIS_MONTH -> custom(today.withDayOfMonth(1), today.with(TemporalAdjusters.lastDayOfMonth()), zone)
+        RangeKind.THIS_YEAR -> custom(today.withDayOfYear(1), today.with(TemporalAdjusters.lastDayOfYear()), zone)
+        RangeKind.ALL_TIME -> TimeRange(Long.MIN_VALUE, Long.MAX_VALUE)
         RangeKind.CUSTOM -> throw IllegalArgumentException("use custom(from, to, zone)")
     }
 

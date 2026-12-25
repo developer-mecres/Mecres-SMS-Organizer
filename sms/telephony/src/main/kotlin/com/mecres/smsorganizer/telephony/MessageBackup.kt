@@ -76,9 +76,11 @@ class MessageBackup @Inject constructor(
         db.financeDao().merchants().first().forEach { m ->
             merchants.put(JSONObject().put("name", m.nameNorm).put("display", m.display).put("category", m.categoryId))
         }
+        val senders = JSONObject()
+        SenderCategories(context).all().forEach { (sender, category) -> senders.put(sender, category.name) }
         val pictures = MmsBackup(context)
         val mms = pictures.list(stars, MmsStore(context)::ownNumberOf)
-        val json = JSONObject().put("messages", messages).put("mms", mms.messages).put("reminders", reminders).put("budgets", budgets).put("merchants", merchants).toString().toByteArray()
+        val json = JSONObject().put("messages", messages).put("mms", mms.messages).put("reminders", reminders).put("budgets", budgets).put("merchants", merchants).put("senders", senders).toString().toByteArray()
         BackupArchive.write(output, passphrase, kdf) { plain ->
             ZipOutputStream(plain).use { zip ->
                 zip.setLevel(Deflater.BEST_SPEED)
@@ -158,6 +160,11 @@ class MessageBackup @Inject constructor(
             }
         }
         restoreBudgets(db, root)
+        // Files made before sender choices existed have none.
+        root.optJSONObject("senders")?.let { senders ->
+            val chosen = SenderCategories(context)
+            senders.keys().forEach { chosen.restore(it, senders.optString(it)) }
+        }
         return added
     }
 

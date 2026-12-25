@@ -20,7 +20,7 @@ enum class SpendCategory(val id: Long, val key: String) {
  */
 class Categorizer(private val choices: Map<String, Long> = emptyMap()) {
     fun categoryOf(t: Txn): SpendCategory =
-        SpendCategory.of(merchantKey(t)?.let(choices::get))
+        SpendCategory.of(merchantKey(t)?.let(choices::get) ?: choices[paymentKey(t)].takeIf { merchantKey(t) == null })
             ?: SpendCategory.of(t.categoryId)
             ?: SpendCategory.of(known.resolve(t.copy(categoryId = null)).categoryId)
             ?: SpendCategory.OTHER
@@ -32,6 +32,12 @@ class Categorizer(private val choices: Map<String, Long> = emptyMap()) {
     }
 
     companion object {
+        /**
+         * What a choice for one payment that names nobody is remembered under. Built from the bank's own facts, not the
+         * row id, so it still fits after the database is rebuilt or restored on another phone.
+         */
+        fun paymentKey(t: Txn): String = "txn:${t.postedAtMillis}|${t.money.amountMinor}|${t.money.currency}"
+
         /** What a choice is remembered under; null when the bank text names nobody. */
         fun merchantKey(t: Txn): String? = (t.merchantRaw?.takeIf { it.isNotBlank() } ?: t.upiId)
             ?.trim()?.lowercase()?.replace(Regex("\\s+"), " ")?.takeIf { it.isNotEmpty() }

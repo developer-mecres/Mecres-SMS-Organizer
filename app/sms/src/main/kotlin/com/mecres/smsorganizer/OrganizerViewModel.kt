@@ -1,7 +1,6 @@
 package com.mecres.smsorganizer
 
 import com.mecres.smsorganizer.finance.Budget
-import com.mecres.smsorganizer.finance.BudgetEngine
 import com.mecres.smsorganizer.finance.BudgetScope
 import com.mecres.smsorganizer.finance.Categorizer
 import com.mecres.smsorganizer.finance.SpendCategory
@@ -124,11 +123,13 @@ class OrganizerViewModel @Inject constructor(
         BudgetAlerts.check(context, db)
     }
 
-    /** Remembered for every payment to the same name; a payment that names nobody is changed alone. */
+    /**
+     * Remembered for every payment to the same name; a payment that names nobody is changed alone. Both are kept in the
+     * merchant table, which the encrypted backup carries to another phone.
+     */
     fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
-        val key = Categorizer.merchantKey(txn)
-        if (key == null) db.financeDao().setTxnCategory(txn.id, category.id)
-        else db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
+        val key = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
+        db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
     }
 
     /** The currency of an amount the user types. */
@@ -142,7 +143,7 @@ class OrganizerViewModel @Inject constructor(
 
     private fun content(db: SmsDatabase, base: OrganizerState): Flow<OrganizerState> {
         val zone = ZoneId.systemDefault()
-        val since = YearMonth.now(zone).minusMonths((BudgetEngine.MAX_MONTHS - 1).toLong()).atDay(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        val since = 0L // "All time" needs every payment; budgets cut their own months
         val choices = combine(db.financeDao().budgets(), db.financeDao().merchants()) { b, m -> b to m }
         val data = combine(db.reminderDao().open(), db.financeDao().accounts(), db.financeDao().balances(), db.financeDao().txns(since, Long.MAX_VALUE)) { reminders, accounts, balances, txns ->
             val items = reminders.map { r ->

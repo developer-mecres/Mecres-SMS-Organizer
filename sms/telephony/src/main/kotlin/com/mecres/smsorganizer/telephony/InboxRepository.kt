@@ -216,6 +216,7 @@ class InboxRepository @Inject constructor(
         val read = SystemClock.elapsedRealtime()
         val names = HashMap<String, String>()
         val stars = Stars(context).all()
+        val chosen = SenderCategories(context)
         var finished = false
         val items = try {
             threads.map { thread ->
@@ -234,7 +235,7 @@ class InboxRepository @Inject constructor(
                 val sorted = thread.incoming?.let { row -> textOf(row)?.let { sorter.sort(row.id, address, it, name != null) } }
                 val attachments = pictureParts[newest.id]?.attachments.orEmpty()
                 MessageSummary(
-                    MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, sorted?.category ?: Category.PERSONAL,
+                    MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, chosen.of(address) ?: sorted?.category ?: Category.PERSONAL,
                     isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = sorted?.isOtp == true,
                     dateMillis = newest.date, snippet = textOf(newest).orEmpty().ifEmpty { if (attachments.any { it.isAudio }) VOICE else if (attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                     unread = thread.messages.any { it.unread },
