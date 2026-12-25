@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tieni premuto per registrare un videomessaggio</string>
+    <string name="video_fits">In un messaggio entrano circa %d secondi</string>
+    <string name="video_play">Riproduci videomessaggio</string>
+    <string name="video_show">Mostra video</string>
+    <string name="video_camera_needed">Consenti la fotocamera per foto e videomessaggi</string>
+    <string name="video_to_video">Passa al videomessaggio</string>
+    <string name="video_to_voice">Passa al messaggio vocale</string>
+</resources>

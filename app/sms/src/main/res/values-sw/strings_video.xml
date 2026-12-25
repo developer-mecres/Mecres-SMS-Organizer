@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Shikilia ili kurekodi ujumbe wa video</string>
+    <string name="video_fits">Takriban sekunde %d zinatoshea katika ujumbe mmoja</string>
+    <string name="video_play">Cheza ujumbe wa video</string>
+    <string name="video_show">Onyesha video</string>
+    <string name="video_camera_needed">Ruhusu kamera kwa picha na ujumbe wa video</string>
+    <string name="video_to_video">Badili hadi ujumbe wa video</string>
+    <string name="video_to_voice">Badili hadi ujumbe wa sauti</string>
+</resources>

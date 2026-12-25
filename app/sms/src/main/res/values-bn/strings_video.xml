@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ভিডিও মেসেজ রেকর্ড করতে ধরে রাখুন</string>
+    <string name="video_fits">একটি মেসেজে প্রায় %d সেকেন্ড ধরে</string>
+    <string name="video_play">ভিডিও মেসেজ চালান</string>
+    <string name="video_show">ভিডিও দেখান</string>
+    <string name="video_camera_needed">ছবি ও ভিডিও মেসেজের জন্য ক্যামেরার অনুমতি দিন</string>
+    <string name="video_to_video">ভিডিও মেসেজে যান</string>
+    <string name="video_to_voice">ভয়েস মেসেজে যান</string>
+</resources>

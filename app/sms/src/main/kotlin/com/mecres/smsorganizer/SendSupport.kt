@@ -113,6 +113,7 @@ class MessageSender(private val context: Context, private val sms: SmsSender, pr
             if (note.length() > MmsImages.maxMessageBytes(context, subId) - text.toByteArray().size - 5 * 1024) return null
             withContext(Dispatchers.IO) { reporting("SendSupport.2") { note.readBytes() }.getOrNull() } ?: return null
         }
-        return mms.send(to, text, image, subId, threadId, audio)?.let { -it }?.also { photo?.delete(); voice?.delete(); Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms")) }
+        val film = voice?.extension == "mp4"
+        return mms.send(to, text, image, subId, threadId, audio.takeUnless { film }, audio.takeIf { film })?.let { -it }?.also { photo?.delete(); voice?.delete(); Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms")) }
     }
 }

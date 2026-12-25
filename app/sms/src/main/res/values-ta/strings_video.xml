@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">வீடியோ செய்தியைப் பதிவுசெய்ய அழுத்திப் பிடிக்கவும்</string>
+    <string name="video_fits">ஒரு செய்தியில் சுமார் %d வினாடிகள் அடங்கும்</string>
+    <string name="video_play">வீடியோ செய்தியை இயக்கு</string>
+    <string name="video_show">வீடியோவைக் காட்டு</string>
+    <string name="video_camera_needed">படங்கள் மற்றும் வீடியோ செய்திகளுக்குக் கேமராவை அனுமதிக்கவும்</string>
+    <string name="video_to_video">வீடியோ செய்திக்கு மாறு</string>
+    <string name="video_to_voice">குரல் செய்திக்கு மாறு</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Przytrzymaj, aby nagrać wiadomość wideo</string>
+    <string name="video_fits">W jednej wiadomości mieści się około %d s</string>
+    <string name="video_play">Odtwórz wiadomość wideo</string>
+    <string name="video_show">Pokaż film</string>
+    <string name="video_camera_needed">Zezwól na aparat, aby robić zdjęcia i nagrywać wiadomości wideo</string>
+    <string name="video_to_video">Przełącz na wiadomość wideo</string>
+    <string name="video_to_voice">Przełącz na wiadomość głosową</string>
+</resources>

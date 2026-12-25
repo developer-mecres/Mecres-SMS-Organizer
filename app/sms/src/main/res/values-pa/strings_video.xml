@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ਵੀਡੀਓ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਕਰਨ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ</string>
+    <string name="video_fits">ਇੱਕ ਸੁਨੇਹੇ ਵਿੱਚ ਲਗਭਗ %d ਸਕਿੰਟ ਆਉਂਦੇ ਹਨ</string>
+    <string name="video_play">ਵੀਡੀਓ ਸੁਨੇਹਾ ਚਲਾਓ</string>
+    <string name="video_show">ਵੀਡੀਓ ਦਿਖਾਓ</string>
+    <string name="video_camera_needed">ਫੋਟੋਆਂ ਅਤੇ ਵੀਡੀਓ ਸੁਨੇਹਿਆਂ ਲਈ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="video_to_video">ਵੀਡੀਓ ਸੁਨੇਹੇ \'ਤੇ ਜਾਓ</string>
+    <string name="video_to_voice">ਆਵਾਜ਼ੀ ਸੁਨੇਹੇ \'ਤੇ ਜਾਓ</string>
+</resources>

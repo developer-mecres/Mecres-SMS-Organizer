@@ -1,6 +1,7 @@
 package com.mecres.smsorganizer
 
 import com.mecres.smsorganizer.messages.VoiceState
+import com.mecres.smsorganizer.messages.VideoControls
 import com.mecres.smsorganizer.messages.VoiceControls
 import android.content.pm.PackageManager
 import android.Manifest
@@ -169,6 +170,32 @@ class MainActivity : AppCompatActivity() {
         else microphone.launch(Manifest.permission.RECORD_AUDIO)
     }
 
+    /** Declaring CAMERA for video messages means the camera app may only be opened once it is granted. */
+    private val cameraForPhoto = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) takePhoto() else cameraRefused()
+    }
+
+    /** Asked the first time a video message is held; the next hold records. */
+    private val cameraForVideo = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        if (granted.values.any { !it }) cameraRefused()
+    }
+
+    private fun cameraRefused() = android.widget.Toast.makeText(this, R.string.video_camera_needed, android.widget.Toast.LENGTH_LONG).show()
+
+    private fun takePhoto() {
+        reporting("MainActivity.camera") { camera.launch(CameraShot.uri(this)) }
+    }
+
+    private fun photo() {
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) takePhoto()
+        else cameraForPhoto.launch(Manifest.permission.CAMERA)
+    }
+
+    private fun film() {
+        val missing = listOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO).filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (missing.isEmpty()) inbox.voice.startVideo() else cameraForVideo.launch(missing.toTypedArray())
+    }
+
     private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) inbox.onPhoto(Uri.fromFile(CameraShot.file(this))) }
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { inbox.onPhoto(it) }
     private val saveFile = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { inbox.saveTo(it) }
@@ -282,7 +309,7 @@ class MainActivity : AppCompatActivity() {
             val reply by inbox.reply.collectAsState(kotlinx.coroutines.Dispatchers.Main.immediate)
             val sims by inbox.sims.pending.collectAsStateWithLifecycle()
             val voiceState by inbox.voice.state.collectAsStateWithLifecycle(VoiceState())
-            val voice = VoiceControls(voiceState, ::record, inbox.voice::stop, { inbox.voice.clear() }, inbox.voice::toggle, inbox.voice::cycleSpeed)
+            val voice = VoiceControls(voiceState, ::record, inbox.voice::stop, { inbox.voice.clear() }, { inbox.voice.toggle(it) }, inbox.voice::cycleSpeed, VideoControls(::film, inbox.voice::preview, inbox.voice::toggle))
             val draft by inbox.photo.preview.collectAsStateWithLifecycle(null)
             val photoFailed by inbox.photoFailed.collectAsStateWithLifecycle()
             val tooLarge = str("mms_too_large")
@@ -294,7 +321,7 @@ class MainActivity : AppCompatActivity() {
                     onSend = { shown?.let(inbox::send) }, onRetry = inbox::retry,
                     photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = inbox::removePhoto,
                     voice = voice,
-                    onCamera = { reporting("MainActivity.camera") { camera.launch(CameraShot.uri(this@MainActivity)) } }, notice = tooLarge.takeIf { photoFailed },
+                    onCamera = ::photo, notice = tooLarge.takeIf { photoFailed },
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
                     onReact = { id, emoji -> shown?.let { inbox.react(it, id, emoji) } }, reactionSends = shown?.let(inbox::reactionSends) == true,

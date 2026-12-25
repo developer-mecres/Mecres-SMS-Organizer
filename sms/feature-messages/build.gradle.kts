@@ -5,6 +5,7 @@ plugins {
 android { namespace = "com.mecres.smsorganizer.messages" }
 dependencies {
     implementation(project(":sms:scam"))
+    implementation(project(":core:common"))
     implementation(project(":core:ui"))
     implementation(project(":core:l10n"))
     implementation(project(":sms:model"))

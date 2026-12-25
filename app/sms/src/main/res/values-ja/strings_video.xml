@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">長押しでビデオメッセージを録画</string>
+    <string name="video_fits">1件のメッセージに約%d秒入ります</string>
+    <string name="video_play">ビデオメッセージを再生</string>
+    <string name="video_show">動画を表示</string>
+    <string name="video_camera_needed">写真とビデオメッセージにはカメラを許可してください</string>
+    <string name="video_to_video">ビデオメッセージに切り替え</string>
+    <string name="video_to_voice">ボイスメッセージに切り替え</string>
+</resources>

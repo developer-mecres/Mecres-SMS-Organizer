@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ویڈیو پیغام ریکارڈ کرنے کے لیے دبائے رکھیں</string>
+    <string name="video_fits">ایک پیغام میں تقریباً %d سیکنڈ آتے ہیں</string>
+    <string name="video_play">ویڈیو پیغام چلائیں</string>
+    <string name="video_show">ویڈیو دکھائیں</string>
+    <string name="video_camera_needed">تصاویر اور ویڈیو پیغامات کے لیے کیمرے کی اجازت دیں</string>
+    <string name="video_to_video">ویڈیو پیغام پر جائیں</string>
+    <string name="video_to_voice">صوتی پیغام پر جائیں</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Удерживайте, чтобы записать видеосообщение</string>
+    <string name="video_fits">В одно сообщение помещается около %d с</string>
+    <string name="video_play">Воспроизвести видеосообщение</string>
+    <string name="video_show">Показать видео</string>
+    <string name="video_camera_needed">Разрешите камеру для фото и видеосообщений</string>
+    <string name="video_to_video">Переключить на видеосообщение</string>
+    <string name="video_to_voice">Переключить на голосовое сообщение</string>
+</resources>

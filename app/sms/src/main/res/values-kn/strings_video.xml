@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ</string>
+    <string name="video_fits">ಒಂದು ಸಂದೇಶದಲ್ಲಿ ಸುಮಾರು %d ಸೆಕೆಂಡುಗಳು ಹಿಡಿಯುತ್ತವೆ</string>
+    <string name="video_play">ವೀಡಿಯೊ ಸಂದೇಶ ಪ್ಲೇ ಮಾಡಿ</string>
+    <string name="video_show">ವೀಡಿಯೊ ತೋರಿಸಿ</string>
+    <string name="video_camera_needed">ಫೋಟೋ ಮತ್ತು ವೀಡಿಯೊ ಸಂದೇಶಗಳಿಗೆ ಕ್ಯಾಮೆರಾ ಅನುಮತಿಸಿ</string>
+    <string name="video_to_video">ವೀಡಿಯೊ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ</string>
+    <string name="video_to_voice">ಧ್ವನಿ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ</string>
+</resources>

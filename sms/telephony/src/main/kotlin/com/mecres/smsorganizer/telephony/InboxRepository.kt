@@ -176,7 +176,7 @@ class InboxRepository @Inject constructor(
             MessageSummary(
                 MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), threadId, address, sorted?.category ?: Category.PERSONAL,
                 isStarred = messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && blocked.any { MmsStore.sameNumber(it, address) }, isOtp = sorted?.otpCode != null,
-                dateMillis = newest.date, snippet = newest.body.ifEmpty { if (newest.attachments.any { it.isAudio }) VOICE else if (newest.attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
+                dateMillis = newest.date, snippet = newest.body.ifEmpty { if (newest.attachments.any { it.isAudio }) VOICE else if (newest.attachments.any { it.isVideo }) "\uD83C\uDFA5" else if (newest.attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                 unread = messages.any { it.unread },
             )
         }

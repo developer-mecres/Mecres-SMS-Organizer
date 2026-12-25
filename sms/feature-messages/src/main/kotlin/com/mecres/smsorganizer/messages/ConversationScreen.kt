@@ -152,6 +152,7 @@ fun ConversationScreen(
                             }
                             for (attachment in m.attachments) {
                                 if (attachment.isAudio && voice != null) AudioRow(attachment.partId, voice)
+                                if (attachment.isVideo && voice?.video != null) VideoMessage(attachment.partId, m.hidePhotos, voice) { picking = true }
                                 if (attachment.isImage) {
                                     Photo(attachment, m.hidePhotos, loadImage, onLongPress = { picking = true }) { viewing = attachment }
                                 } else {

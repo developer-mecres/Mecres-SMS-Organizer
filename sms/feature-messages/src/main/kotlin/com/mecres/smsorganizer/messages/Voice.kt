@@ -13,7 +13,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import android.view.Surface
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.mecres.core.ui.str
 
 /** A recorded voice message that has not been sent yet. */
-data class VoiceNote(val seconds: Int, val bytes: Long)
+data class VoiceNote(val seconds: Int, val bytes: Long, val video: Boolean = false, val path: String? = null)
 
 /** What the recorder and player are doing. [playing] is an attachment's part id, or [DRAFT] for the unsent note. */
 data class VoiceState(
@@ -37,6 +44,8 @@ data class VoiceState(
     val playing: Long? = null,
     val progress: Float = 0f,
     val speed: String = "1.5x",
+    /** Set while filming: how many seconds fit in one message. */
+    val videoFits: Int? = null,
 ) {
     companion object { const val DRAFT = -1L }
 }
@@ -49,18 +58,32 @@ class VoiceControls(
     val onDiscard: () -> Unit = {},
     val onToggle: (Long) -> Unit = {},
     val onSpeed: () -> Unit = {},
+    /** Null where video messages are not offered. */
+    val video: VideoControls? = null,
+)
+
+/** [onPreview] hands over the on-screen square while filming; [onPlay] plays a video message into a surface. */
+class VideoControls(
+    val onStart: () -> Unit = {},
+    val onPreview: (Surface?, side: Int) -> Unit = { _, _ -> },
+    val onPlay: (id: Long, Surface) -> Unit = { _, _ -> },
 )
 
 fun clock(seconds: Int) = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
 
 /**
+ * With video offered, a short tap switches between microphone and camera, as in WhatsApp.
+ *
  * Hold to record, let go to keep, slide off to throw away. A screen reader cannot hold, so its click starts and then
  * stops instead.
  */
 @Composable
 internal fun MicButton(voice: VoiceControls) {
     val current by rememberUpdatedState(voice)
-    val label = str("voice_record")
+    var filming by rememberSaveable { mutableStateOf(false) }
+    val video = filming && voice.video != null
+    val label = str(if (video) "video_record" else "voice_record")
+    val switch = str(if (video) "video_to_voice" else "video_to_video")
     val recording = voice.state.recordingSeconds != null
     Box(
         Modifier.size(48.dp).background(if (recording) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface, CircleShape)
@@ -68,17 +91,32 @@ internal fun MicButton(voice: VoiceControls) {
             .semantics {
                 contentDescription = label
                 role = Role.Button
-                onClick { if (current.state.recordingSeconds == null) current.onStart() else current.onStop(true); true }
+                onClick {
+                    val film = current.video?.takeIf { filming }
+                    if (current.state.recordingSeconds != null) current.onStop(true) else if (film != null) film.onStart() else current.onStart()
+                    true
+                }
+                if (voice.video != null && !recording) customActions = listOf(CustomAccessibilityAction(switch) { filming = !filming; true })
             }
             .pointerInput(Unit) {
-                detectTapGestures(onPress = {
-                    current.onStart()
+                detectTapGestures(onPress = press@{
+                    if (current.video != null) {
+                        val quick = withTimeoutOrNull(TAP_MILLIS) { tryAwaitRelease() }
+                        if (quick != null) {
+                            if (quick) filming = !filming
+                            return@press
+                        }
+                    }
+                    val film = current.video?.takeIf { filming }
+                    if (film != null) film.onStart() else current.onStart()
                     current.onStop(tryAwaitRelease())
                 })
             },
         contentAlignment = Alignment.Center,
-    ) { Text("\uD83C\uDFA4") }
+    ) { Text(if (video) "\uD83C\uDFA5" else "\uD83C\uDFA4") }
 }
+
+private const val TAP_MILLIS = 250L
 
 /** Play or pause, how far it has got, and the speed (tap to change). */
 @Composable

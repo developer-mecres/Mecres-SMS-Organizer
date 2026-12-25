@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">اضغط مطولاً لتسجيل رسالة فيديو</string>
+    <string name="video_fits">تتسع الرسالة الواحدة لنحو %d ثانية</string>
+    <string name="video_play">تشغيل رسالة الفيديو</string>
+    <string name="video_show">عرض الفيديو</string>
+    <string name="video_camera_needed">اسمح باستخدام الكاميرا لالتقاط الصور ورسائل الفيديو</string>
+    <string name="video_to_video">التبديل إلى رسالة فيديو</string>
+    <string name="video_to_voice">التبديل إلى رسالة صوتية</string>
+</resources>

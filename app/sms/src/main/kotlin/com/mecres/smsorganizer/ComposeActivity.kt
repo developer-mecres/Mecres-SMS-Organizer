@@ -1,6 +1,7 @@
 package com.mecres.smsorganizer
 
 import com.mecres.smsorganizer.messages.VoiceState
+import com.mecres.smsorganizer.messages.VideoControls
 import com.mecres.smsorganizer.messages.VoiceControls
 import android.content.pm.PackageManager
 import android.Manifest
@@ -59,6 +60,32 @@ class ComposeActivity : AppCompatActivity() {
         else microphone.launch(Manifest.permission.RECORD_AUDIO)
     }
 
+    /** Declaring CAMERA for video messages means the camera app may only be opened once it is granted. */
+    private val cameraForPhoto = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) takePhoto() else cameraRefused()
+    }
+
+    /** Asked the first time a video message is held; the next hold records. */
+    private val cameraForVideo = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        if (granted.values.any { !it }) cameraRefused()
+    }
+
+    private fun cameraRefused() = android.widget.Toast.makeText(this, R.string.video_camera_needed, android.widget.Toast.LENGTH_LONG).show()
+
+    private fun takePhoto() {
+        reporting("ComposeActivity.camera") { camera.launch(CameraShot.uri(this)) }
+    }
+
+    private fun photo() {
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) takePhoto()
+        else cameraForPhoto.launch(Manifest.permission.CAMERA)
+    }
+
+    private fun film() {
+        val missing = listOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO).filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (missing.isEmpty()) model.voice.startVideo() else cameraForVideo.launch(missing.toTypedArray())
+    }
+
     private val camera = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken -> if (taken) model.onPhoto(Uri.fromFile(CameraShot.file(this))) }
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { model.onPhoto(it) }
 
@@ -106,7 +133,7 @@ class ComposeActivity : AppCompatActivity() {
                         val sent by model.sentThread.collectAsStateWithLifecycle()
                         LaunchedEffect(sent) { sent?.let(::openThread) }
                         val voiceState by model.voice.state.collectAsStateWithLifecycle(VoiceState())
-                        val voice = VoiceControls(voiceState, ::record, model.voice::stop, { model.voice.clear() }, model.voice::toggle, model.voice::cycleSpeed)
+                        val voice = VoiceControls(voiceState, ::record, model.voice::stop, { model.voice.clear() }, { model.voice.toggle(it) }, model.voice::cycleSpeed, VideoControls(::film, model.voice::preview, model.voice::toggle))
                         val draft by model.photo.preview.collectAsStateWithLifecycle(null)
                         val photoFailed by model.photoFailed.collectAsStateWithLifecycle()
                         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -115,7 +142,7 @@ class ComposeActivity : AppCompatActivity() {
                                 onMakeDefault = { DefaultSmsRole.requestIntent(this@ComposeActivity)?.let(roleLauncher::launch) },
                                 photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = model::removePhoto,
                     voice = voice,
-                    onCamera = { reporting("ComposeActivity.camera") { camera.launch(CameraShot.uri(this@ComposeActivity)) } },
+                    onCamera = ::photo,
                                 onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                                 notice = if (photoFailed) strings.get("mms_too_large") else null,
                             )

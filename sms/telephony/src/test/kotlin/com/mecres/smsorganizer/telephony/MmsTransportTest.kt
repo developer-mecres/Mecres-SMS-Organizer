@@ -142,6 +142,16 @@ class MmsTransportTest {
         assertThat(runCatching { androidx.core.content.FileProvider.getUriForFile(ctx, "${ctx.packageName}.mms", outside) }.isFailure).isTrue()
     }
 
+    @Test fun aVideoMessageIsStoredAndSentAsVideo() = runBlocking {
+        val id = transport.send(listOf("+15550101"), "", null, 1, video = byteArrayOf(1, 2, 3))!!
+        val request = MmsStore(ctx).loadOutgoing(id)!!
+        assertThat(request.parts.single().contentType).isEqualTo("video/mp4")
+        assertThat(request.parts.single().name).endsWith(".mp4")
+        val pdu = String(PduComposer.compose(request), Charsets.ISO_8859_1)
+        assertThat(pdu).contains("<video src=")
+        assertThat(pdu).doesNotContain("<text src=")
+    }
+
     @Test fun aVoiceMessageIsStoredAndSentAsAudio() = runBlocking {
         val id = transport.send(listOf("+15550101"), "", null, 1, voice = byteArrayOf(1, 2, 3))!!
         val request = MmsStore(ctx).loadOutgoing(id)!!
