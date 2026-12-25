@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -23,6 +27,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mecres.core.ui.SubHeader
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.SearchHit
 import java.text.DateFormat
@@ -34,7 +39,7 @@ fun SearchScreen(query: String, results: List<SearchHit>, onQuery: (String) -> U
     LaunchedEffect(Unit) { focus.requestFocus() }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack, modifier = Modifier.testTag("search_back")) { Text(str("common_back")) }
+            IconButton(onClick = onBack, modifier = Modifier.testTag("search_back")) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = str("common_back")) }
             OutlinedTextField(query, onQuery, Modifier.weight(1f).focusRequester(focus).testTag("search_field"), placeholder = { Text(str("search_hint")) }, singleLine = true)
         }
         if (results.isEmpty()) {
@@ -57,10 +62,7 @@ fun SearchScreen(query: String, results: List<SearchHit>, onQuery: (String) -> U
 @Composable
 fun BlockedScreen(blocked: List<String>, onBack: () -> Unit, onUnblock: (String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack, modifier = Modifier.testTag("blocked_back")) { Text(str("common_back")) }
-            Text(str("set_blocked"))
-        }
+        SubHeader(str("set_blocked"), onBack, Modifier.testTag("blocked_back"))
         if (blocked.isEmpty()) Text(str("blocked_empty"), Modifier.padding(24.dp))
         LazyColumn(Modifier.weight(1f)) {
             items(blocked) { address ->

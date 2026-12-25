@@ -3,7 +3,19 @@ package com.mecres.smsorganizer
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
 import java.time.YearMonth
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.Flight
+import androidx.compose.material.icons.filled.Receipt
+import androidx.compose.material.icons.filled.Train
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import com.mecres.core.designsystem.LocalMecresColors
 import com.mecres.core.common.reporting
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -113,8 +125,9 @@ private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: 
 }
 
 @Composable
-private fun Heading(text: String) =
-    Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp))
+private fun Heading(text: String, overdue: Boolean = false) =
+    Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.ExtraBold,
+        color = if (overdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(22.dp, 14.dp, 22.dp, 6.dp))
 
 @Composable
 fun RemindersScreen(
@@ -132,23 +145,31 @@ fun RemindersScreen(
     val undo = str("common_undo")
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            Text(str("nav_reminders"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(16.dp))
+            Text(str("nav_reminders"), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(18.dp, 14.dp, 16.dp, 8.dp))
             Problems(state, onMakeDefault, onRetry, onRebuild)
             val sections = listOf("rem_overdue" to state.reminders.overdue, "rem_today" to state.reminders.today, "rem_upcoming" to state.reminders.upcoming)
             if (state.db is DbState.Ready && sections.all { it.second.isEmpty() }) Text(str("rem_empty"), Modifier.padding(16.dp))
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 96.dp)) {
                 for ((key, list) in sections) {
                     if (list.isEmpty()) continue
-                    item(key) { Heading(str("rem_section_count", str(key), list.size)) }
+                    item(key) { Heading(str("rem_section_count", str(key), list.size), overdue = key == "rem_overdue") }
                     items(list, key = { it.id }) { r ->
                         val title = when (r.kind) {
                             ReminderKind.TRAIN -> str("rem_train", r.title)
                             ReminderKind.FLIGHT -> str("rem_flight", r.title)
                             else -> r.title
                         }
+                        val late = key == "rem_overdue"
                         ListItem(
-                            headlineContent = { Text(title) },
-                            supportingContent = { Text(listOfNotNull(dayText(r.dueDate.toEpochDay()), r.amount?.let(::text)).joinToString(" · ")) },
+                            modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp).clip(MaterialTheme.shapes.medium)
+                                .then(if (late) Modifier.border(1.5.dp, MaterialTheme.colorScheme.error, MaterialTheme.shapes.medium) else Modifier),
+                            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                            leadingContent = { ReminderIcon(r.kind, late) },
+                            headlineContent = { Text(title, fontWeight = FontWeight.Bold) },
+                            supportingContent = {
+                                Text(listOfNotNull(dayText(r.dueDate.toEpochDay()), r.amount?.let(::text)).joinToString(" · "),
+                                    color = if (late) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                            },
                             trailingContent = {
                                 OutlinedButton(
                                     onClick = {
@@ -168,10 +189,26 @@ fun RemindersScreen(
         }
         Column(Modifier.align(Alignment.BottomEnd).padding(16.dp), horizontalAlignment = Alignment.End) {
             if (state.db is DbState.Ready) ExtendedFloatingActionButton(
+                containerColor = LocalMecresColors.current.fab, contentColor = LocalMecresColors.current.fabInk,
                 onClick = onAdd, icon = { Icon(Icons.Filled.Add, null) }, text = { Text(str("rem_add")) }, modifier = Modifier.testTag("add_reminder"),
             )
             SnackbarHost(snackbar)
         }
+    }
+}
+
+/** The rounded icon tile at the start of a reminder card. */
+@Composable
+private fun ReminderIcon(kind: ReminderKind, late: Boolean) {
+    val c = LocalMecresColors.current
+    val icon = when (kind) {
+        ReminderKind.TRAIN -> Icons.Filled.Train
+        ReminderKind.FLIGHT -> Icons.Filled.Flight
+        ReminderKind.BILL -> Icons.Filled.Receipt
+        else -> Icons.Filled.Event
+    }
+    Box(Modifier.size(44.dp).background(if (late) c.dangerBg else c.tint, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
+        Icon(icon, null, tint = if (late) c.danger else c.primary)
     }
 }
 

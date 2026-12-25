@@ -31,9 +31,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalanceWallet
-import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.Sms
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Schedule
+import com.mecres.core.ui.SubHeader
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -337,7 +338,7 @@ class MainActivity : AppCompatActivity() {
                         BlockedScreen(blocked, onBack = back, onUnblock = inbox::unblock)
                     }
                     else -> Column {
-                        TextButton(onClick = back) { Text(str("common_back")) }
+                        SubHeader(str("common_settings"), back)
                         SettingsPane(settings, onOpenScreen = { screen = it })
                     }
                 }
@@ -361,7 +362,7 @@ class MainActivity : AppCompatActivity() {
             BackHandler(onBack = back)
             Insets {
                 Column {
-                    TextButton(onClick = back) { Text(str("common_back")) }
+                    SubHeader(if (screen == "help") str("common_help_support") else "", back)
                     when (screen) {
                         "help" -> {
                             LaunchedEffect(Unit) { support.refresh() }
@@ -395,9 +396,9 @@ class MainActivity : AppCompatActivity() {
         )
         AdaptiveScaffold(
             destinations = listOf(
-                NavDestination("messages", str("nav_messages"), Icons.Filled.Sms),
-                NavDestination("reminders", str("nav_reminders"), Icons.Filled.Alarm),
-                NavDestination("finance", str("nav_finance"), Icons.Filled.AccountBalanceWallet),
+                NavDestination("messages", str("nav_messages"), Icons.Outlined.ChatBubbleOutline),
+                NavDestination("reminders", str("nav_reminders"), Icons.Outlined.Schedule),
+                NavDestination("finance", str("nav_finance"), Icons.Outlined.AccountBalanceWallet),
             ),
             selected = tab,
             onSelect = { tab = it },

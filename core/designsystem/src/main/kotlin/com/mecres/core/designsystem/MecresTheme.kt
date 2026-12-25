@@ -1,6 +1,12 @@
 package com.mecres.core.designsystem
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -34,13 +40,31 @@ fun MecresTheme(
         MaterialTheme(
             colorScheme = scheme.copy(
                 primaryContainer = c.navPill, onPrimaryContainer = c.ink, inversePrimary = c.bar,
-                secondary = c.primary, onSecondary = c.onPrimary, secondaryContainer = c.chipSelected.takeIf { !dark } ?: c.navPill, onSecondaryContainer = c.ink,
+                secondary = c.primary, onSecondary = c.onPrimary, secondaryContainer = c.chipSelected, onSecondaryContainer = c.chipSelectedInk,
                 tertiary = c.primary, onTertiary = c.onPrimary, tertiaryContainer = c.navPill, onTertiaryContainer = c.ink,
                 surfaceTint = c.primary, outlineVariant = c.track, errorContainer = c.dangerBg, onErrorContainer = c.dangerInk,
                 surfaceContainerLowest = c.background, surfaceContainerLow = c.surface, surfaceContainer = c.nav,
                 surfaceContainerHigh = c.menu, surfaceContainerHighest = c.surface2,
             ),
+            shapes = MecresShapes,
+            typography = MecresTypography,
             content = content,
         )
     }
+}
+
+/** Mockup corners: pill chips, 14dp fields, 18dp cards and extended button, 26dp dialogs and sheets. */
+private val MecresShapes = Shapes(
+    extraSmall = RoundedCornerShape(14.dp), small = RoundedCornerShape(percent = 50), medium = RoundedCornerShape(18.dp),
+    large = RoundedCornerShape(18.dp), extraLarge = RoundedCornerShape(26.dp),
+)
+
+/** Mockup headings are medium weight and slightly tight. */
+private val MecresTypography = Typography().let { t ->
+    t.copy(
+        headlineLarge = t.headlineLarge.copy(fontWeight = FontWeight.Medium, letterSpacing = (-0.5).sp),
+        headlineMedium = t.headlineMedium.copy(fontWeight = FontWeight.Medium, letterSpacing = (-0.5).sp),
+        headlineSmall = t.headlineSmall.copy(fontWeight = FontWeight.SemiBold),
+        titleLarge = t.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+    )
 }
