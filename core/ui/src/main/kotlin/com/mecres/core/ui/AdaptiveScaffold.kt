@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationRailItemDefaults
+import com.mecres.core.designsystem.LocalMecresColors
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
@@ -47,12 +50,12 @@ fun AdaptiveScaffold(
     when (layout.navigation) {
         NavigationKind.BOTTOM_BAR -> Scaffold(bottomBar = {
             NavigationBar(Modifier.testTag("nav_bottom")) {
-                destinations.forEach { d -> NavigationBarItem(selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }
+                destinations.forEach { d -> NavigationBarItem(colors = barColors(), selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }
             }
         }) { padding -> Box(Modifier.padding(padding).testTag("content")) { content(layout.panes) } }
         NavigationKind.RAIL -> Row(Modifier.fillMaxSize()) {
             NavigationRail(Modifier.testTag("nav_rail")) {
-                destinations.forEach { d -> NavigationRailItem(selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }
+                destinations.forEach { d -> NavigationRailItem(colors = railColors(), selected = d.key == selected, onClick = { onSelect(d.key) }, icon = { Icon(d.icon, null) }, label = { Text(d.label) }) }
             }
             Box(Modifier.weight(1f).fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)).testTag("content")) {
                 content(layout.panes)
@@ -68,4 +71,15 @@ fun AdaptiveScaffold(
             }
         }
     }
+}
+
+/** Mockup bottom bar: lilac pill behind the chosen icon, chosen text in full ink, the rest dimmed. */
+@Composable
+private fun barColors() = LocalMecresColors.current.let {
+    NavigationBarItemDefaults.colors(selectedIconColor = it.ink, selectedTextColor = it.ink, indicatorColor = it.navPill, unselectedIconColor = it.ink2, unselectedTextColor = it.ink2)
+}
+
+@Composable
+private fun railColors() = LocalMecresColors.current.let {
+    NavigationRailItemDefaults.colors(selectedIconColor = it.ink, selectedTextColor = it.ink, indicatorColor = it.navPill, unselectedIconColor = it.ink2, unselectedTextColor = it.ink2)
 }

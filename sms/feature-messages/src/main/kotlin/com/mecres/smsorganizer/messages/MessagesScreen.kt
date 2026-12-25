@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,6 +24,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -39,13 +42,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.mecres.core.designsystem.LocalMecresColors
 import com.mecres.core.designsystem.LocalMecresDensity
+import com.mecres.core.designsystem.MecresDensity
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.MessageFilter
 import com.mecres.smsorganizer.model.MessageSummary
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 data class MessagesUiState(
     val filter: MessageFilter = MessageFilter.DEFAULT,
@@ -77,7 +86,7 @@ fun MessagesScreen(
     val density = LocalMecresDensity.current
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(16.dp, 12.dp, 4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(18.dp, 14.dp, 6.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(str("nav_messages"), fontSize = density.titleSize, style = MaterialTheme.typography.headlineLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("title"))
             IconButton(onClick = onSearch, modifier = Modifier.testTag("search")) { Icon(Icons.Filled.Search, contentDescription = str("common_search")) }
             IconButton(onClick = onMenu, modifier = Modifier.testTag("overflow")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
@@ -92,13 +101,14 @@ fun MessagesScreen(
             for (f in MessageFilter.entries) {
                 Box {
                     FilterChip(
+                        shape = CircleShape,
                         selected = state.filter == f,
                         onClick = { onFilter(f) },
                         label = { Text(str(f.labelKey), fontSize = density.chipTextSize) },
-                        modifier = Modifier.testTag("chip_${f.analyticsName}"),
+                        modifier = Modifier.heightIn(min = density.chipHeight).testTag("chip_${f.analyticsName}"),
                     )
                     if ((state.unread[f] ?: 0) > 0) {
-                        Box(Modifier.align(Alignment.TopEnd).size(8.dp).background(LocalMecresColors.current.unreadDot, CircleShape).testTag("dot_${f.analyticsName}"))
+                        Box(Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 6.dp).size(8.dp).background(LocalMecresColors.current.unreadDot, CircleShape).testTag("dot_${f.analyticsName}"))
                     }
                 }
             }
@@ -121,18 +131,30 @@ fun MessagesScreen(
             }
             LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 88.dp)) {
                 itemsIndexed(visible, key = { _, it -> "${it.id.kind}:${it.id.providerId}" }) { index, m ->
+                    val name = state.senderNames[m.address] ?: m.address
                     ListItem(
+                        leadingContent = { Avatar(name, m.isScam) },
                         headlineContent = {
-                            Text(state.senderNames[m.address] ?: m.address, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (m.unread) FontWeight.Bold else null)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(name, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = density.bodySize,
+                                    fontWeight = if (m.unread) FontWeight.Bold else FontWeight.SemiBold, color = if (m.isScam) LocalMecresColors.current.danger else LocalMecresColors.current.ink)
+                                Text(rowTime(m.dateMillis), maxLines = 1, fontSize = density.captionSize, fontWeight = if (m.unread) FontWeight.Bold else null,
+                                    color = if (m.unread) LocalMecresColors.current.primary else LocalMecresColors.current.ink2)
+                            }
                         },
                         supportingContent = {
                             Column {
-                                Text(m.snippet, maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = if (m.unread) FontWeight.Bold else null)
-                                if (m.isScam) Text(str("scam_warning"), color = LocalMecresColors.current.dangerInk)
+                                Text(m.snippet, maxLines = if (density == MecresDensity.Compact) 1 else 2, overflow = TextOverflow.Ellipsis, fontSize = density.secondarySize,
+                                    fontWeight = if (m.unread) FontWeight.Bold else null, color = if (m.unread) LocalMecresColors.current.ink else LocalMecresColors.current.ink2)
+                                if (m.isScam) Text(str("scam_warning"), color = LocalMecresColors.current.danger, fontWeight = FontWeight.Bold, fontSize = density.secondarySize)
                             }
                         },
                         trailingContent = if (m.unread) ({ Box(Modifier.size(8.dp).background(LocalMecresColors.current.unreadDot, CircleShape).testTag("row_dot_${m.id.providerId}")) }) else null,
-                        colors = ListItemDefaults.colors(containerColor = if (index % 2 == 1) LocalMecresColors.current.rowAlt else MaterialTheme.colorScheme.background),
+                        colors = ListItemDefaults.colors(containerColor = when {
+                            m.isScam -> LocalMecresColors.current.dangerBg
+                            index % 2 == 1 -> LocalMecresColors.current.rowAlt
+                            else -> MaterialTheme.colorScheme.background
+                        }),
                         modifier = Modifier.clickable(role = Role.Button) { onOpen(m) }.testTag("message_${m.id.providerId}"),
                     )
                 }
@@ -140,9 +162,32 @@ fun MessagesScreen(
         }
     }
     if (state.isDefaultSmsApp) {
-        FloatingActionButton(onClick = onNew, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag("new_message")) {
+        FloatingActionButton(onClick = onNew, shape = CircleShape, containerColor = LocalMecresColors.current.fab, contentColor = LocalMecresColors.current.fabInk, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag("new_message")) {
             Icon(Icons.Filled.Edit, contentDescription = str("new_message"))
         }
     }
     }
+}
+
+/** The sender's initial in a circle; a person for bare numbers, a warning for scams. Decorative, so not read aloud. */
+@Composable
+private fun Avatar(name: String, scam: Boolean) {
+    val c = LocalMecresColors.current
+    val size = LocalMecresDensity.current.avatar
+    Box(Modifier.size(size).background(if (scam) c.dangerBg else c.tint, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        val initial = name.firstOrNull()?.takeIf { it.isLetter() }
+        when {
+            scam -> Icon(Icons.Filled.Warning, null, tint = c.danger)
+            initial != null -> Text(initial.uppercase(), color = c.primary, fontWeight = FontWeight.Bold)
+            else -> Icon(Icons.Filled.Person, null, tint = c.primary)
+        }
+    }
+}
+
+/** The time for today's messages, otherwise the day. */
+private fun rowTime(millis: Long): String {
+    val then = Date(millis)
+    val day = SimpleDateFormat("yyyyMMdd", Locale.US)
+    return if (day.format(then) == day.format(Date())) DateFormat.getTimeInstance(DateFormat.SHORT).format(then)
+    else SimpleDateFormat("d MMM", Locale.getDefault()).format(then)
 }

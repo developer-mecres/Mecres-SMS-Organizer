@@ -4,7 +4,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -48,46 +53,66 @@ fun SettingsScreen(
     hidden: Set<String> = emptySet(),
 ) {
     // A plain scrolling Column (not lazy) so every row exists for tests and accessibility scanners.
-    Column(Modifier.verticalScroll(rememberScrollState())) {
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
         section("set_appearance")
-        if ("theme" !in hidden) row("theme", "set_theme", themeKey(settings.theme)) { onOpen(SettingsTarget.THEME) }
-        if ("density" !in hidden) row("density", "set_display_size", if (settings.density == Density.COMFORTABLE) "set_comfortable" else "set_compact") { onOpen(SettingsTarget.DENSITY) }
-        val lang = settings.languageTag?.let { AppLanguages.byTag(it) }
-        if ("language" !in hidden) rowText("language", "set_language", lang?.nativeName ?: str("set_lang_follow")) { onOpen(SettingsTarget.LANGUAGE) }
+        Group {
+            if ("theme" !in hidden) row("theme", "set_theme", themeKey(settings.theme)) { onOpen(SettingsTarget.THEME) }
+            if ("density" !in hidden) row("density", "set_display_size", if (settings.density == Density.COMFORTABLE) "set_comfortable" else "set_compact") { onOpen(SettingsTarget.DENSITY) }
+            val lang = settings.languageTag?.let { AppLanguages.byTag(it) }
+            if ("language" !in hidden) rowText("language", "set_language", lang?.nativeName ?: str("set_lang_follow")) { onOpen(SettingsTarget.LANGUAGE) }
+        }
 
         section("set_messages")
-        if ("default_filter" !in hidden) row("default_filter", "set_default_filter", "chip_" + settings.defaultFilter.analyticsName) { onOpen(SettingsTarget.DEFAULT_FILTER) }
-        // A fixed SIM that is no longer in the phone falls back to asking (SimChooser), so the row says so too.
-        val slot = (settings.defaultSim as? DefaultSim.Fixed)?.let { simSlots[it.subscriptionId] }
-        if ("default_sim" !in hidden) rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
-        if ("voice_speed" !in hidden) rowText("voice_speed", "set_voice_speed", settings.voiceSpeed.label) { onOpen(SettingsTarget.VOICE_SPEED) }
-        if ("blocked" !in hidden) row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
+        Group {
+            if ("default_filter" !in hidden) row("default_filter", "set_default_filter", "chip_" + settings.defaultFilter.analyticsName) { onOpen(SettingsTarget.DEFAULT_FILTER) }
+            // A fixed SIM that is no longer in the phone falls back to asking (SimChooser), so the row says so too.
+            val slot = (settings.defaultSim as? DefaultSim.Fixed)?.let { simSlots[it.subscriptionId] }
+            if ("default_sim" !in hidden) rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
+            if ("voice_speed" !in hidden) rowText("voice_speed", "set_voice_speed", settings.voiceSpeed.label) { onOpen(SettingsTarget.VOICE_SPEED) }
+            if ("blocked" !in hidden) row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
+        }
 
         section("set_otp")
-        if ("otp_auto_delete" !in hidden) row("otp_auto_delete", "set_otp_delete", otpKey(settings.otpAutoDelete)) { onOpen(SettingsTarget.OTP_AUTO_DELETE) }
+        Group {
+            if ("otp_auto_delete" !in hidden) row("otp_auto_delete", "set_otp_delete", otpKey(settings.otpAutoDelete)) { onOpen(SettingsTarget.OTP_AUTO_DELETE) }
+        }
 
         section("set_privacy_security")
-        if ("lock_screen" !in hidden) row("lock_screen", "set_lock_previews", previewKey(settings.lockScreenPreview)) { onOpen(SettingsTarget.LOCK_SCREEN) }
-        if ("app_lock" !in hidden) toggle("app_lock", "set_app_lock", "set_app_lock_sub", settings.appLock) { onChange(settings.copy(appLock = it)) }
-        if ("finance_lock" !in hidden) toggle("finance_lock", "set_fin_lock", "set_fin_lock_sub", settings.financeLock) { onChange(settings.copy(financeLock = it)) }
+        Group {
+            if ("lock_screen" !in hidden) row("lock_screen", "set_lock_previews", previewKey(settings.lockScreenPreview)) { onOpen(SettingsTarget.LOCK_SCREEN) }
+            if ("app_lock" !in hidden) toggle("app_lock", "set_app_lock", "set_app_lock_sub", settings.appLock) { onChange(settings.copy(appLock = it)) }
+            if ("finance_lock" !in hidden) toggle("finance_lock", "set_fin_lock", "set_fin_lock_sub", settings.financeLock) { onChange(settings.copy(financeLock = it)) }
+        }
 
         section("set_permissions")
-        if ("permission_unrestricted_battery" !in hidden) row("permission_unrestricted_battery", "perm_battery", "perm_battery_why") { onOpen(SettingsTarget.PERMISSION_BATTERY) }
-        if (isXiaomiFamily) {
-            if ("permission_xiaomi_autostart" !in hidden) row("permission_xiaomi_autostart", "perm_autostart", "perm_autostart_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_AUTOSTART) }
-            if ("permission_xiaomi_home_shortcuts" !in hidden) row("permission_xiaomi_home_shortcuts", "perm_shortcuts", "perm_shortcuts_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_SHORTCUTS) }
+        Group {
+            if ("permission_unrestricted_battery" !in hidden) row("permission_unrestricted_battery", "perm_battery", "perm_battery_why") { onOpen(SettingsTarget.PERMISSION_BATTERY) }
+            if (isXiaomiFamily) {
+                if ("permission_xiaomi_autostart" !in hidden) row("permission_xiaomi_autostart", "perm_autostart", "perm_autostart_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_AUTOSTART) }
+                if ("permission_xiaomi_home_shortcuts" !in hidden) row("permission_xiaomi_home_shortcuts", "perm_shortcuts", "perm_shortcuts_why") { onOpen(SettingsTarget.PERMISSION_XIAOMI_SHORTCUTS) }
+            }
         }
 
         if ("household" !in hidden) section("set_finance")
-        if ("household" !in hidden) row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }
+        if ("household" !in hidden) Group {
+            row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }
+        }
+
         if ("backup" !in hidden) section("set_backup")
-        if ("backup" !in hidden) row("backup", "backup_title", null) { onOpen(SettingsTarget.BACKUP) }
+        if ("backup" !in hidden) Group {
+            row("backup", "backup_title", null) { onOpen(SettingsTarget.BACKUP) }
+        }
 
         section("set_privacy")
-        if ("share_usage" !in hidden) toggle("share_usage", "set_share_data", "set_share_data_sub", shareUsage, onShareUsage)
-        if ("privacy_policy" !in hidden) row("privacy_policy", "common_privacy_policy", "set_privacy_policy_sub") { onOpen(SettingsTarget.PRIVACY_POLICY) }
+        Group {
+            if ("share_usage" !in hidden) toggle("share_usage", "set_share_data", "set_share_data_sub", shareUsage, onShareUsage)
+            if ("privacy_policy" !in hidden) row("privacy_policy", "common_privacy_policy", "set_privacy_policy_sub") { onOpen(SettingsTarget.PRIVACY_POLICY) }
+        }
+
         section("set_about")
-        if ("help_and_support" !in hidden) row("help_and_support", "common_help_support", "sup_help_sub") { onOpen(SettingsTarget.HELP_AND_SUPPORT) }
+        Group {
+            if ("help_and_support" !in hidden) row("help_and_support", "common_help_support", "sup_help_sub") { onOpen(SettingsTarget.HELP_AND_SUPPORT) }
+        }
     }
 }
 
@@ -97,7 +122,14 @@ private fun previewKey(p: LockScreenPreview) = when (p) { LockScreenPreview.SHOW
 
 @Composable
 private fun section(key: String) {
-    Text(str(key), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(16.dp, 20.dp, 16.dp, 4.dp))
+    Text(str(key).uppercase(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.ExtraBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(22.dp, 14.dp, 22.dp, 6.dp))
+}
+
+/** The rows of one section, on a rounded card. */
+@Composable
+private fun Group(rows: @Composable () -> Unit) {
+    Column(Modifier.padding(horizontal = 12.dp).clip(MaterialTheme.shapes.medium)) { rows() }
 }
 
 @Composable
@@ -108,6 +140,7 @@ private fun rowText(tag: String, title: String, subText: String?, onClick: () ->
     ListItem(
         headlineContent = { Text(str(title)) },
         supportingContent = subText?.let { { Text(it, modifier = Modifier.testTag("settings_${tag}_value")) } },
+        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
         modifier = Modifier.testTag("settings_$tag").clickable(onClick = onClick),
     )
 }
