@@ -5,8 +5,11 @@ import android.content.ContentValues
 import android.content.ContentUris
 import android.content.Context
 import android.database.ContentObserver
+import android.database.Cursor
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.Telephony.Sms
+import android.util.Log
 import com.mecres.smsorganizer.model.Attachment
 import com.mecres.smsorganizer.model.DownloadState
 import com.mecres.smsorganizer.model.Category
@@ -23,6 +26,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -85,21 +92,44 @@ class InboxRepository @Inject constructor(
         val sendState: SendState?, val attachments: List<Attachment> = emptyList(), val download: DownloadState? = null,
     )
 
-    private fun smsRows(where: String, args: Array<String>?, limit: Int = Int.MAX_VALUE): List<Row> = context.contentResolver.query(
-        Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS), where, args, "${Sms.DATE} DESC",
-    )?.use { c ->
-        buildList {
-            while (size < limit && c.moveToNext()) {
-                val incoming = c.getInt(5) == Sms.MESSAGE_TYPE_INBOX
-                add(Row(c.getLong(0), c.getLong(1), c.getString(2).orEmpty(), c.getString(3).orEmpty(), c.getLong(4), incoming, incoming && c.getInt(6) == 0, sendState(c.getInt(5), c.getInt(7))))
-            }
+    private fun smsRows(where: String, args: Array<String>?, limit: Int = Int.MAX_VALUE, withBody: Boolean = true): List<Row> {
+        val newestFirst = "${Sms.DATE} DESC"
+        // Without LIMIT the provider walks every message to count them, however few are read here.
+        val cursor = if (limit == Int.MAX_VALUE) smsCursor(where, args, newestFirst, withBody) else {
+            // A phone maker's provider may refuse LIMIT.
+            reporting("InboxRepository.12") { smsCursor(where, args, "$newestFirst LIMIT $limit", withBody) }.getOrElse { smsCursor(where, args, newestFirst, withBody) }
         }
-    }.orEmpty()
+        return cursor?.use { c ->
+            buildList {
+                while (size < limit && c.moveToNext()) {
+                    val incoming = c.getInt(4) == Sms.MESSAGE_TYPE_INBOX
+                    add(Row(c.getLong(0), c.getLong(1), c.getString(2).orEmpty(), if (withBody) c.getString(7).orEmpty() else "", c.getLong(3), incoming, incoming && c.getInt(5) == 0, sendState(c.getInt(4), c.getInt(6))))
+                }
+            }
+        }.orEmpty()
+    }
 
-    /** MMS rows without sender address. A phone without an MMS table still shows its texts. */
-    private fun mmsRows(and: String, args: Array<String>?, limit: Int = Int.MAX_VALUE): List<Row> = reporting("InboxRepository.4") {
+    private fun smsCursor(where: String, args: Array<String>?, order: String, withBody: Boolean): Cursor? {
+        val columns = listOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS) + if (withBody) listOf(Sms.BODY) else emptyList()
+        return context.contentResolver.query(Sms.CONTENT_URI, columns.toTypedArray(), where, args, order)
+    }
+
+    private fun smsBodies(ids: List<Long>): Map<Long, String> {
+        val bodies = HashMap<Long, String>()
+        for (chunk in ids.chunked(500)) {
+            context.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.BODY), "${Sms._ID} IN (${chunk.joinToString(",")})", null, null)
+                ?.use { c -> while (c.moveToNext()) bodies[c.getLong(0)] = c.getString(1).orEmpty() }
+        }
+        return bodies
+    }
+
+    /** MMS rows without sender address. */
+    private fun mmsRows(and: String, args: Array<String>?): List<Row> = withParts(mmsHeaders(and, args))
+
+    /** MMS rows without text or attachments. A phone without an MMS table still shows its texts. */
+    private fun mmsHeaders(and: String, args: Array<String>?, limit: Int = Int.MAX_VALUE): List<Row> = reporting("InboxRepository.4") {
         val where = "msg_box <> ${Mms.DRAFT} AND m_type IN (${Mms.SEND_REQ}, ${Mms.NOTIFICATION}, ${Mms.RETRIEVE_CONF})$and"
-        val rows = context.contentResolver.query(Mms.URI, arrayOf("_id", "thread_id", "date", "msg_box", "read", "m_type", "st"), where, args, "date DESC")?.use { c ->
+        context.contentResolver.query(Mms.URI, arrayOf("_id", "thread_id", "date", "msg_box", "read", "m_type", "st"), where, args, "date DESC")?.use { c ->
             buildList {
                 while (size < limit && c.moveToNext()) {
                     val download = if (c.getInt(5) != Mms.NOTIFICATION) null else when (c.getInt(6)) {
@@ -115,6 +145,9 @@ class InboxRepository @Inject constructor(
                 }
             }
         }.orEmpty()
+    }.getOrDefault(emptyList())
+
+    private fun withParts(rows: List<Row>): List<Row> = reporting("InboxRepository.13") {
         val texts = HashMap<Long, StringBuilder>()
         val files = HashMap<Long, MutableList<Attachment>>()
         for (chunk in rows.map { -it.id }.chunked(500)) {
@@ -130,10 +163,10 @@ class InboxRepository @Inject constructor(
             }
         }
         rows.map { Row(it.id, it.threadId, "", texts[it.id]?.toString().orEmpty(), it.date, it.incoming, it.unread, it.sendState, files[it.id].orEmpty(), it.download) }
-    }.getOrDefault(emptyList())
+    }.getOrDefault(rows)
 
-    /** Who is in each conversation that has more than one other person. */
-    private fun groups(): Map<Long, List<String>> = reporting("InboxRepository.5") {
+    /** The other people in each conversation. */
+    private fun recipients(): Map<Long, List<String>> = reporting("InboxRepository.5") {
         val addresses = HashMap<String, String>()
         context.contentResolver.query(Uri.parse("content://mms-sms/canonical-addresses"), null, null, null, null)?.use { c ->
             while (c.moveToNext()) addresses["${c.getLong(c.getColumnIndexOrThrow("_id"))}"] = c.getString(c.getColumnIndexOrThrow("address")).orEmpty()
@@ -142,7 +175,7 @@ class InboxRepository @Inject constructor(
         context.contentResolver.query(Uri.parse("content://mms-sms/conversations?simple=true"), arrayOf("_id", "recipient_ids"), null, null, null)?.use { c ->
             while (c.moveToNext()) {
                 val members = c.getString(1).orEmpty().split(' ').mapNotNull { addresses[it] }
-                if (members.size > 1) result[c.getLong(0)] = members
+                if (members.isNotEmpty()) result[c.getLong(0)] = members
             }
         }
         result
@@ -151,36 +184,69 @@ class InboxRepository @Inject constructor(
     private fun mmsSender(id: Long): String =
         reporting("InboxRepository.6") { MmsStore(context).addresses(-id).firstOrNull { it.second == Mms.FROM || it.second == Mms.TO }?.first }.getOrNull().orEmpty()
 
-    private suspend fun loadInbox(limit: Int): Inbox {
-        val texts = smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", null, limit)
-        val pictures = mmsRows("", null, limit)
+    /** One conversation: its [newest] message is shown, and its newest [incoming] one decides the category. */
+    private class ThreadRows(val id: Long, val messages: List<Row>, val newest: Row, val incoming: Row?)
+
+    /**
+     * The different sources are read side by side. In a full reading only two messages of each conversation need their
+     * text and picture parts, so the rest are read without them.
+     */
+    private suspend fun loadInbox(limit: Int): Inbox = coroutineScope {
+        val started = SystemClock.elapsedRealtime()
+        val quick = limit != Int.MAX_VALUE
+        val reading = async { smsRows("${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", null, limit, withBody = quick) }
+        val readingPictures = async { mmsHeaders("", null, limit) }
+        val readingRecipients = async { recipients() }
+        val readingBlocked = async { BlockedNumbersIndex(Blocking(context).list()) }
+        launch { contacts.preload() }
+        launch { sorter.prepare() }
+        val texts = reading.await()
+        val pictures = readingPictures.await()
         val rows = (texts + pictures).sortedByDescending { it.date }.take(limit)
-        val complete = texts.size + pictures.size < limit || limit == Int.MAX_VALUE
-        val groups = groups()
+        val complete = !quick || texts.size + pictures.size < limit
+        val threads = rows.groupBy { it.threadId }.map { (id, messages) -> ThreadRows(id, messages, messages.first(), messages.firstOrNull { it.incoming && it.download == null }) }
+        val needed = threads.flatMap { listOfNotNull(it.newest, it.incoming) }.distinct()
+        val readingBodies = async { if (quick) emptyMap<Long, String>() else smsBodies(needed.filter { it.id > 0 }.map { it.id }) }
+        val pictureParts = withParts(needed.filter { it.id < 0 }).associateBy { it.id }
+        val bodies = readingBodies.await()
+        // Null when the message was deleted meanwhile; that change starts another reading.
+        fun textOf(row: Row): String? = if (row.id < 0) pictureParts[row.id]?.body else if (quick) row.body else bodies[row.id]
+        val recipients = readingRecipients.await()
+        val blocked = readingBlocked.await()
+        val read = SystemClock.elapsedRealtime()
         val names = HashMap<String, String>()
         val stars = Stars(context).all()
-        val blocked = Blocking(context).list()
-        val items = rows.groupBy { it.threadId }.map { (threadId, messages) ->
-            val newest = messages.first()
-            val members = groups[threadId]
-            // An SMS row knows its address; for an MMS-only conversation it is looked up.
-            val address = members?.joinToString(", ") ?: messages.firstOrNull { it.address.isNotEmpty() }?.address ?: mmsSender(newest.id)
-            val name = if (members != null) {
-                members.joinToString(", ") { contacts.nameFor(it) ?: it }.also { names[address] = it }
-            } else {
-                contacts.nameFor(address)?.also { names[address] = it }
-            }
-            // Category, scam and OTP come from the newest incoming message; a thread we only wrote to is personal.
-            val incoming = messages.firstOrNull { it.incoming && it.download == null }
-            val sorted = incoming?.let { sorter.sort(it.id, address, it.body, name != null) }
-            MessageSummary(
-                MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), threadId, address, sorted?.category ?: Category.PERSONAL,
-                isStarred = messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && blocked.any { MmsStore.sameNumber(it, address) }, isOtp = sorted?.otpCode != null,
-                dateMillis = newest.date, snippet = newest.body.ifEmpty { if (newest.attachments.any { it.isAudio }) VOICE else if (newest.attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
-                unread = messages.any { it.unread },
-            )
+        var finished = false
+        val items = try {
+            threads.map { thread ->
+                ensureActive()
+                val newest = thread.newest
+                val members = recipients[thread.id]?.takeIf { it.size > 1 }
+                // An SMS row knows its address; for an MMS-only conversation it comes from the conversation.
+                val address = members?.joinToString(", ") ?: thread.messages.firstOrNull { it.address.isNotEmpty() }?.address
+                    ?: recipients[thread.id]?.singleOrNull()?.ifEmpty { null } ?: mmsSender(newest.id)
+                val name = if (members != null) {
+                    members.joinToString(", ") { contacts.nameFor(it) ?: it }.also { names[address] = it }
+                } else {
+                    contacts.nameFor(address)?.also { names[address] = it }
+                }
+                // Category, scam and OTP come from the newest incoming message; a thread we only wrote to is personal.
+                val sorted = thread.incoming?.let { row -> textOf(row)?.let { sorter.sort(row.id, address, it, name != null) } }
+                val attachments = pictureParts[newest.id]?.attachments.orEmpty()
+                MessageSummary(
+                    MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, sorted?.category ?: Category.PERSONAL,
+                    isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = sorted?.isOtp == true,
+                    dateMillis = newest.date, snippet = textOf(newest).orEmpty().ifEmpty { if (attachments.any { it.isAudio }) VOICE else if (attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
+                    unread = thread.messages.any { it.unread },
+                )
+            }.also { finished = true }
+        } finally {
+            // Also when stopped half way, so the next reading continues from there.
+            sorter.save(complete = finished && !quick)
         }
-        return Inbox(latestPerThread(items), names, complete)
+        // Counts and times only, for measuring on a phone: adb logcat -s InboxLoad
+        Log.i("InboxLoad", "${if (quick) "first" else "full"}: ${rows.size} messages, ${items.size} conversations, read ${read - started} ms, sorted ${SystemClock.elapsedRealtime() - read} ms")
+        Inbox(latestPerThread(items), names, complete)
     }
 
     /** Texts and picture-message texts containing [query], or from an address or contact containing it. Newest first. */
@@ -195,9 +261,9 @@ class InboxRepository @Inject constructor(
             val partIds = context.contentResolver.query(Mms.PARTS, arrayOf("mid"), "ct = 'text/plain' AND text LIKE ? ESCAPE '\\'", arrayOf(like), null)
                 ?.use { c -> buildList { while (c.moveToNext() && size < LIMIT) add(c.getLong(0)) } }.orEmpty()
             val mms = if (partIds.isEmpty()) emptyList() else mmsRows(" AND _id IN (${partIds.joinToString(",")})", null)
-            val groups = groups()
+            val recipients = recipients()
             (sms + fromContacts + mms).distinctBy { it.id }.sortedByDescending { it.date }.take(LIMIT).map { row ->
-                val members = groups[row.threadId] ?: listOf(row.address.ifEmpty { mmsSender(row.id) })
+                val members = recipients[row.threadId]?.takeIf { it.size > 1 } ?: listOf(row.address.ifEmpty { mmsSender(row.id) })
                 SearchHit(row.id, row.threadId, members.joinToString(", ") { contacts.nameFor(it) ?: it }, row.body.take(SNIPPET), row.date)
             }
         }.getOrDefault(emptyList())
@@ -207,7 +273,7 @@ class InboxRepository @Inject constructor(
         val inThread = arrayOf("$threadId")
         val rows = (smsRows("${Sms.THREAD_ID} = ? AND ${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", inThread) + mmsRows(" AND thread_id = ?", inThread))
             .sortedByDescending { it.date }
-        val members = groups()[threadId]
+        val members = recipients()[threadId]?.takeIf { it.size > 1 }
         val address = members?.joinToString(", ") ?: rows.firstOrNull { it.address.isNotEmpty() }?.address ?: rows.firstOrNull()?.let { mmsSender(it.id) }.orEmpty()
         val name = if (members != null) members.joinToString(", ") { contacts.nameFor(it) ?: it } else contacts.nameFor(address)
         val known = members != null || name != null || rows.any { !it.incoming }
@@ -258,8 +324,8 @@ class InboxRepository @Inject constructor(
     companion object {
         private const val SNIPPET = 160
         private const val LIMIT = 100
-        /** Enough for the first few screens. */
-        const val FIRST_ROWS = 300
+        /** Enough to fill the first screen or two; the rest follows. */
+        const val FIRST_ROWS = 100
         /** Snippet of a message that is only a picture or file. */
         const val VOICE = "\uD83C\uDFA4"
         const val PICTURE = "\uD83D\uDCF7"

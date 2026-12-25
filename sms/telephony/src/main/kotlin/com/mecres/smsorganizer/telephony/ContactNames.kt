@@ -28,6 +28,9 @@ class ContactNames @Inject constructor(@ApplicationContext private val context: 
         return (book ?: load())?.get(key(address))
     }
 
+    /** Reads the address book ahead of the first [nameFor]. Blocking. */
+    fun preload() { if (book == null && allowed()) load() }
+
     private fun allowed() = context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
 
     @Synchronized private fun load(): Map<String, String>? = book ?: reporting("ContactNames.1") {

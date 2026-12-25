@@ -39,6 +39,16 @@ class Reactions(context: Context) {
     }
 }
 
+/** Blocked numbers prepared for many look-ups; matches the same numbers as [MmsStore.sameNumber]. */
+internal class BlockedNumbersIndex(numbers: List<String>) {
+    private val exact = numbers.toHashSet()
+    private val endings = numbers.mapNotNullTo(HashSet<String>()) { ending(it) }
+
+    operator fun contains(address: String): Boolean = exact.isNotEmpty() && (address in exact || ending(address)?.let(endings::contains) == true)
+
+    private fun ending(number: String): String? = number.filter(Char::isDigit).takeIf { it.length >= 7 }?.takeLast(10)
+}
+
 /** The system's blocked-number list, which the default SMS app may edit. Calls and texts share it. */
 class Blocking(private val context: Context) {
     fun list(): List<String> = reporting("LocalMarks.1") {

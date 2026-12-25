@@ -64,6 +64,15 @@ class TelemetryOfflineTest {
         assertThat(cache.exists()).isFalse()
     }
 
+    /** PostHog starts after the first screen, on the same thread: an event from before that waits its turn. */
+    @Test fun usageEventsQueueBehindTheStart() {
+        val queued = mutableListOf<Runnable>()
+        TelemetryInit.sdkExecutor = java.util.concurrent.Executor { queued += it }
+        TelemetryInit.capture("app_opened", emptyMap())
+        assertThat(queued).hasSize(1)
+        queued.single().run() // PostHog was never started in a test, so nothing is sent
+    }
+
     @Test fun aRefusingExecutorNeverCrashesTheSwitch() {
         TelemetryInit.sdkExecutor = java.util.concurrent.Executor { throw java.util.concurrent.RejectedExecutionException() }
         TelemetryInit.setChoice(ctx, ConsentChoice.DENIED)

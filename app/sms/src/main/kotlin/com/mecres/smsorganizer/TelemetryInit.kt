@@ -2,6 +2,7 @@ package com.mecres.smsorganizer
 
 import android.content.Context
 import com.mecres.core.common.ErrorReport
+import com.mecres.core.common.reporting
 import com.mecres.core.telemetry.InternalDevice
 import com.mecres.core.telemetry.ConsentChoice
 import com.mecres.core.telemetry.ConsentRegion
@@ -47,7 +48,11 @@ object TelemetryInit {
         runCatching { sdkExecutor.execute { runCatching { applyCurrentConsent(app) } } }
     }
 
-    fun applyCurrentConsent(context: Context) {
+    /**
+     * With [postHogLater] (app start) PostHog starts on [sdkExecutor], so the first screen does not wait for it.
+     * Sentry always starts at once: a crash during the start must be reported.
+     */
+    fun applyCurrentConsent(context: Context, postHogLater: Boolean = false) {
         val cache = TelemetryStorage.sentryDir(context.noBackupFilesDir)
         val postHogQueue = TelemetryStorage.postHogDir(context.noBackupFilesDir)
         if (!TelemetryStorage.keepBuffered(gate(context))) {
@@ -61,7 +66,12 @@ object TelemetryInit {
         }
         // Automated tests never start the real SDKs: nothing from a test may reach the dashboards.
         if (underTest) return
-        startPostHog(context, postHogQueue)
+        if (postHogLater) {
+            val app = context.applicationContext
+            reporting("TelemetryInit.1") { sdkExecutor.execute { reporting("TelemetryInit.2") { startPostHog(app, postHogQueue) } } }
+        } else {
+            startPostHog(context, postHogQueue)
+        }
         if (BuildConfig.SENTRY_DSN.isBlank()) return
         SentryAndroid.init(context) { o ->
             o.dsn = BuildConfig.SENTRY_DSN
@@ -95,7 +105,8 @@ object TelemetryInit {
 
     /** Sends one catalogue event, if consent allowed PostHog to start. Use [Analytics.track]. */
     fun capture(name: String, properties: Map<String, Any>) {
-        if (postHogStarted) PostHog.capture(event = name, properties = properties)
+        // On the thread that starts PostHog, so an event of the first moments waits for the start.
+        sdkExecutor.execute { reporting("TelemetryInit.3") { if (postHogStarted) PostHog.capture(event = name, properties = properties) } }
     }
 
     /** Marks internal devices and connects caught errors to Sentry. Call before anything can fail. */
