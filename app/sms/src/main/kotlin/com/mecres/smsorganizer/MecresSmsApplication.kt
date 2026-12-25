@@ -15,6 +15,6 @@ class MecresSmsApplication : Application() {
         notifier.install() // also covers a process started by the SMS receiver
         OrganizerWork.scheduleDaily(this)
         // Telemetry starts only after consent is known (TelemetryGate). See TelemetryInit.
-        TelemetryInit.applyCurrentConsent(this)
+        TelemetryInit.applyCurrentConsent(this, postHogLater = true)
     }
 }

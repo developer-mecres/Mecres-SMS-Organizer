@@ -28,9 +28,11 @@ class FakeSmsProvider : ContentProvider() {
             execSQL("CREATE TABLE sms (_id INTEGER PRIMARY KEY, thread_id INTEGER, address TEXT, body TEXT, date INTEGER, read INTEGER, seen INTEGER, type INTEGER, status INTEGER, error_code INTEGER, sub_id INTEGER, date_sent INTEGER DEFAULT 0)")
         }
     }
+    var refuseLimit = false
     override fun onCreate() = true
     fun clear() { db.delete("sms", null, null) }
     override fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): Cursor {
+        require(!refuseLimit || "LIMIT" !in sort.orEmpty()) { "Invalid token LIMIT" }
         val where = listOfNotNull(selection?.let { "($it)" }, "type = 1".takeIf { uri.path == "/inbox" }).joinToString(" AND ")
         return db.query("sms", projection, where.ifEmpty { null }, args, null, null, sort)
     }
@@ -147,5 +149,42 @@ class InboxRepositoryTest {
         assertThat(quick.items.first().snippet).isEqualTo("text 400")
         assertThat(all.complete).isTrue()
         assertThat(all.items).hasSize(400)
+        assertThat(all.items.map { it.snippet }).isEqualTo((400 downTo 1).map { "text $it" }) // texts are read apart from the rows
+    }
+
+    @Test fun aProviderThatRefusesLimitStillGivesTheFirstConversations() = runBlocking {
+        holdRole()
+        provider.refuseLimit = true
+        for (n in 1L..150L) add(n, thread = n, body = "text $n", address = "+1555${1000000 + n}")
+        val quick = repo.inbox().first()
+        assertThat(quick.items).hasSize(InboxRepository.FIRST_ROWS)
+        assertThat(quick.items.first().snippet).isEqualTo("text 150")
+    }
+
+    @Test fun afterARestartTheListIsSortedTheSame() = runBlocking {
+        holdRole()
+        add(1, 7, "123456 is your OTP for login. Do not share it.")
+        add(2, 8, "hello there")
+        fun view(inbox: Inbox) = inbox.items.map { listOf(it.category, it.isOtp, it.isScam) }
+        val before = repo.inbox().take(2).toList().last()
+        val restarted = InboxRepository(ctx, MessageSorter(ctx), ContactNames(ctx)).inbox().take(2).toList().last()
+        assertThat(view(restarted)).isEqualTo(view(before))
+        assertThat(restarted.items.last().isOtp).isTrue()
+    }
+
+    /** Android gives the id of a deleted message to the next one. */
+    @Test fun aNewTextWithAnOldIdIsSortedByItsOwnContent() = runBlocking {
+        val sorter = MessageSorter(ctx)
+        assertThat(sorter.sort(1, "AD-HDFCBK", "123456 is your OTP for login. Do not share it.", false).isOtp).isTrue()
+        assertThat(sorter.sort(1, "+15550100", "see you at dinner", false).isOtp).isFalse()
+    }
+
+    @Test fun blockedNumbersMatchLikeOneByOne() {
+        val blocked = listOf("+91 98765 43210", "12345", "VM-SPAM")
+        val index = BlockedNumbersIndex(blocked)
+        for (address in listOf("9876543210", "+919876543210", "12345", "54321", "VM-SPAM", "AD-SPAM", "", "9876543211")) {
+            assertThat(address in index).isEqualTo(blocked.any { MmsStore.sameNumber(it, address) })
+        }
+        assertThat("" in BlockedNumbersIndex(emptyList())).isFalse()
     }
 }

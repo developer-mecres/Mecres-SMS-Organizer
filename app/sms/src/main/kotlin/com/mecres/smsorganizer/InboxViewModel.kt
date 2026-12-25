@@ -6,7 +6,9 @@ import com.mecres.smsorganizer.model.reactionText
 import com.mecres.smsorganizer.telephony.Reactions
 import com.mecres.core.telemetry.TelemetryEvent
 import com.mecres.core.common.reporting
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.ui.graphics.ImageBitmap
@@ -22,6 +24,7 @@ import com.mecres.smsorganizer.telephony.MmsImages
 import com.mecres.smsorganizer.telephony.MmsTransport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -42,6 +45,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import com.mecres.smsorganizer.telephony.Inbox
 import kotlinx.coroutines.flow.flatMapLatest
@@ -68,8 +73,16 @@ class InboxViewModel @Inject constructor(
     // Kept apart from the messages, so the screen knows at once, not after a long first load.
     private val held = refresh.map { DefaultSmsRole.isHeld(context) }
     private var loadedAll = false
-    private val inbox = refresh.flatMapLatest { repo.inbox(quickFirst = !loadedAll).onEach { if (it.complete) loadedAll = true } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Inbox())
+    private var loadFailed = false
+    /** What the inbox reading depends on. The reading follows new messages by itself, so coming back to the app does not start it again. */
+    private val access = refresh.map { DefaultSmsRole.isHeld(context) to (context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) }
+        .distinctUntilChanged { old, new -> !loadFailed && old == new }
+    private val inbox = access.flatMapLatest {
+        repo.inbox(quickFirst = !loadedAll).onEach {
+            loadedAll = it.complete
+            loadFailed = !it.complete && it.items.isEmpty()
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Inbox())
 
     val messages: StateFlow<MessagesUiState> = combine(held, inbox, filter) { held, box, name ->
         MessagesUiState(
@@ -77,6 +90,15 @@ class InboxViewModel @Inject constructor(
             senderNames = box.senderNames, isDefaultSmsApp = held, loading = held && !box.complete,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MessagesUiState(isDefaultSmsApp = DefaultSmsRole.isHeld(context), loading = true))
+
+    /**
+     * Returns when the list is loaded, or after [LOAD_WAIT_MS]. Heavy work that can wait (opening the encrypted
+     * database, reading texts for Finance) uses this, so it does not compete with the first screen. Starts the loading.
+     */
+    suspend fun awaitLoaded() {
+        if (openThreadId.value != null) return // a conversation is on screen, not the list
+        withTimeoutOrNull(LOAD_WAIT_MS) { messages.first { !it.loading } }
+    }
 
     val conversation: StateFlow<Conversation?> = combine(openThreadId, refresh) { id, _ -> id }
         .flatMapLatest { id -> if (id == null) flowOf(null) else repo.conversation(id) }
@@ -220,6 +242,7 @@ class InboxViewModel @Inject constructor(
         saved["thread"] = null
     }
     override fun onCleared() = voice.release()
+    private companion object { const val LOAD_WAIT_MS = 10_000L }
     fun onResume() {
         refresh.value++
         viewModelScope.launch {

@@ -188,7 +188,10 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         onboarding.onResume() // rows done in system settings turn Done on return
         inbox.onResume()
-        organizer.onResume()
+        lifecycleScope.launch {
+            inbox.awaitLoaded()
+            organizer.onResume()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -387,7 +390,21 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
-        LaunchedEffect(tab) { if (tab != "finance") lock.leftFinance() }
+        // While the first conversations load. Forgotten after that, so the list never goes back to the splash screen.
+        var splash by remember { mutableStateOf(true) }
+        if (splash && tab == "messages") {
+            val state by inbox.messages.collectAsStateWithLifecycle()
+            if (showSplash(state)) {
+                LaunchedEffect(Unit) { delay(SPLASH_MAX_MS); splash = false }
+                Insets { SplashScreen() }
+                return
+            }
+            SideEffect { splash = false }
+        }
+        LaunchedEffect(tab) {
+            if (tab != "finance") lock.leftFinance()
+            if (tab != "messages") organizer.onResume() // needed now, not after the messages have loaded
+        }
         var askConsent by rememberSaveable { mutableStateOf(TelemetryInit.gate(this).showOptInCard) }
         if (askConsent) ConsentCard(
             onChoice = { share -> TelemetryInit.setChoice(this, if (share) ConsentChoice.ALLOWED else ConsentChoice.DENIED); askConsent = false },
