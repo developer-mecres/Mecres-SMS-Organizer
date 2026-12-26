@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Mesajele cu imagini nu funcționează la acest operator. Poți încerca sau partaja altfel.</string>
+    <string name="mms_group_texts">MMS nu funcționează la acest operator, așa că mesajele de grup pleacă drept SMS-uri separate.</string>
+</resources>

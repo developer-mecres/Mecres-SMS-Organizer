@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.telephony.MmsHealth
 import com.mecres.smsorganizer.messages.VoiceState
 import com.mecres.smsorganizer.messages.VideoControls
 import com.mecres.smsorganizer.messages.VoiceControls
@@ -363,6 +364,13 @@ class MainActivity : AppCompatActivity() {
             val draft by inbox.photo.preview.collectAsStateWithLifecycle(null)
             val photoFailed by inbox.photoFailed.collectAsStateWithLifecycle()
             val tooLarge = str("mms_too_large")
+            val mmsKey = remember(shown, draft != null, voiceState) {
+                mmsNotice(
+                    MmsHealth(this@MainActivity).notWorking(null), group = shown?.address?.contains(',') == true,
+                    attaching = draft != null || voiceState.draft != null, conversation = shown,
+                )
+            }
+            val mmsText = mmsKey?.let { str(it) }
             val blockable = shown?.address?.takeIf { ',' !in it && it.isNotBlank() }
             Insets {
                 ConversationScreen(
@@ -371,7 +379,7 @@ class MainActivity : AppCompatActivity() {
                     onSend = { ifDefault { shown?.let(inbox::send) } }, onRetry = { id -> ifDefault { inbox.retry(id) } },
                     photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = inbox::removePhoto,
                     voice = voice,
-                    onCamera = ::photo, notice = tooLarge.takeIf { photoFailed },
+                    onCamera = ::photo, notice = tooLarge.takeIf { photoFailed } ?: mmsText,
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
                     onReact = { id, emoji -> shown?.let { inbox.react(it, id, emoji) } }, reactionSends = shown?.let(inbox::reactionSends) == true,

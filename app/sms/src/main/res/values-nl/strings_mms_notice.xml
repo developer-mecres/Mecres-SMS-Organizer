@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Afbeeldingsberichten werken niet bij deze provider. Je kunt het proberen of anders delen.</string>
+    <string name="mms_group_texts">MMS werkt niet bij deze provider, dus groepsberichten gaan als aparte sms\'jes.</string>
+</resources>

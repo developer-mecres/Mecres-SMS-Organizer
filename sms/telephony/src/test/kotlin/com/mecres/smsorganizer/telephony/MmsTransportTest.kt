@@ -67,6 +67,23 @@ class MmsTransportTest {
         return file.nameWithoutExtension.substringBefore('-').toLong() to file.nameWithoutExtension.substringAfter('-')
     }
 
+    @Test fun aGroupTextThatCannotConnectGoesToEachPersonAndShowsOnce(): Unit = runBlocking {
+        val id = transport.send(listOf("+15550101", "+15550102"), "dinner?", null, 1)!!
+        val (_, token) = attempt()
+        val fallback = transport.onSent(id, token, SendRetry.MAX_ATTEMPTS, SmsManager.MMS_ERROR_UNABLE_CONNECT_MMS, null)!!
+        assertThat(fallback.to).containsExactly("+15550101", "+15550102")
+        assertThat(fallback.text).isEqualTo("dinner?")
+        assertThat(MmsHealth(ctx).notWorking(fallback.subId)).isTrue()
+        transport.sendSeparately(fallback, SmsSender(ctx))
+        assertThat(MmsStore(ctx).row(id)).isNull()
+    }
+
+    @Test fun aPictureIsNeverTurnedIntoTexts(): Unit = runBlocking {
+        val id = transport.send(listOf("+15550101", "+15550102"), "look", byteArrayOf(1, 2, 3), 1)!!
+        val (_, token) = attempt()
+        assertThat(transport.onSent(id, token, SendRetry.MAX_ATTEMPTS, SmsManager.MMS_ERROR_UNABLE_CONNECT_MMS, null)).isNull()
+    }
+
     @Test fun aPushIsStoredOnceDownloadedAndFiledUnderTheGroup() = runBlocking {
         var announced = 0L
         IngestPipelineEntry.onStored = { _, id, _, _, _ -> announced = id }

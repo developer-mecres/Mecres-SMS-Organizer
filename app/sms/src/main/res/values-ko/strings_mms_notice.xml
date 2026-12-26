@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">이 통신사에서는 사진 메시지가 작동하지 않습니다. 그래도 시도하거나 다른 방법으로 공유하세요.</string>
+    <string name="mms_group_texts">이 통신사에서는 MMS가 작동하지 않아 그룹 메시지가 개별 문자로 전송됩니다.</string>
+</resources>

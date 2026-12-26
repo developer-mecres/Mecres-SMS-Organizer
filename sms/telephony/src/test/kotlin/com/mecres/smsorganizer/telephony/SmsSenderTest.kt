@@ -48,6 +48,20 @@ class SmsSenderTest {
         assertThat(radio.lastSentMultipartTextMessageParams).isNull()
     }
 
+    @Test fun aGroupTextGoesToEachPersonInOneConversation(): Unit = runBlocking {
+        holdRole()
+        sender.sendToEach(listOf("+15550101", "+15550102", "+15550101"), "dinner?", 1, 77)
+        val rows = ctx.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS, Sms.THREAD_ID), null, null, null)!!
+            .use { c -> buildList { while (c.moveToNext()) add(c.getString(0) to c.getLong(1)) } }
+        assertThat(rows).containsExactly("+15550101" to 77L, "+15550102" to 77L)
+    }
+
+    @Test fun aGroupTextWithOneBadAddressSendsNothing(): Unit = runBlocking {
+        holdRole()
+        assertThat(sender.sendToEach(listOf("+15550101", "Bank"), "hi", 1, 77)).isNull()
+        assertThat(radio.lastSentMultipartTextMessageParams).isNull()
+    }
+
     @Test fun aLongTextIsStoredAsOutboxAndSentInAllParts() {
         holdRole()
         val body = "x".repeat(400)

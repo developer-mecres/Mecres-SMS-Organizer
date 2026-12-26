@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.smsorganizer.telephony.MmsHealth
 import com.mecres.smsorganizer.messages.VoiceState
 import com.mecres.smsorganizer.messages.VideoControls
 import com.mecres.smsorganizer.messages.VoiceControls
@@ -163,7 +164,10 @@ class ComposeActivity : AppCompatActivity() {
                     voice = voice,
                     onCamera = ::photo,
                                 onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                                notice = if (photoFailed) strings.get("mms_too_large") else null,
+                                notice = if (photoFailed) strings.get("mms_too_large") else mmsNotice(
+                                    MmsHealth(this@ComposeActivity).notWorking(null), group = recipientsOf(to).size > 1,
+                                    attaching = draft != null || voiceState.draft != null,
+                                )?.let(strings::get),
                                 picker = picker, onOpenPicker = ::pickContacts, onPicked = model::onPicked,
                                 onClosePicker = model::closePicker, onOpenSettings = ::openAppSettings,
                             )

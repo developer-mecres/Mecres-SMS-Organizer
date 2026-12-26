@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.core.content.FileProvider
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.SavedStateHandle
+import com.mecres.smsorganizer.telephony.MmsHealth
 import com.mecres.smsorganizer.telephony.MmsImages
 import com.mecres.smsorganizer.telephony.MmsTransport
 import com.mecres.smsorganizer.telephony.SmsSender
@@ -105,6 +106,9 @@ class PhotoDraft(private val context: Context, private val saved: SavedStateHand
 class MessageSender(private val context: Context, private val sms: SmsSender, private val mms: MmsTransport) {
     suspend fun send(to: List<String>, text: String, photo: File?, subId: Int?, threadId: Long? = null, voice: File? = null): Long? {
         if (photo == null && voice == null && to.size == 1) return sms.send(to.single(), text, subId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms")) }
+        // Picture messaging has not been getting through here: a group text goes to each person instead.
+        if (photo == null && voice == null && MmsHealth(context).notWorking(subId))
+            return sms.sendToEach(to, text, subId, threadId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms_group")) }
         val image = photo?.let {
             val limit = MmsImages.maxMessageBytes(context, subId) - text.toByteArray().size - 5 * 1024
             withContext(Dispatchers.IO) { MmsImages.shrink(context, Uri.fromFile(it), limit) } ?: return null

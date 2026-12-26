@@ -181,16 +181,20 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
         }
     }
 
-    internal fun onSent(id: Long, token: String, attempt: Int, resultCode: Int, response: ByteArray?) {
-        val file = claim(id, token) ?: return
+    /** A group text that could not go as one message, to be sent to each person instead. */
+    internal data class Separately(val id: Long, val to: List<String>, val text: String, val subId: Int?, val threadId: Long)
+
+    internal fun onSent(id: Long, token: String, attempt: Int, resultCode: Int, response: ByteArray?): Separately? {
+        val file = claim(id, token) ?: return null
         file.delete()
-        if (id == 0L) return // an acknowledgement
+        if (id == 0L) return null // an acknowledgement
         if (resultCode == Activity.RESULT_OK) {
             val conf = response?.let { PduParser.parse(it, 0) } as? SendConf
             if (conf != null && !conf.accepted) {
                 Log.w(TAG, "send refused by the carrier")
                 sendFailed(id)
             } else {
+                MmsHealth(context).worked(store.row(id)?.subId)
                 store.update(id, ContentValues().apply {
                     put("msg_box", Mms.SENT)
                     conf?.messageId?.let { put("m_id", it) }
@@ -200,7 +204,26 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
             schedule(id, attempt)
         } else {
             sendFailed(id)
+            // Nothing reached the carrier, so sending it another way cannot deliver it twice.
+            if (transient(resultCode) || resultCode == MMS_DISABLED_BY_CARRIER) {
+                val row = store.row(id) ?: return null
+                MmsHealth(context).failed(row.subId)
+                return separately(row)
+            }
         }
+        return null
+    }
+
+    private fun separately(row: MmsStore.Row): Separately? = reporting("MmsTransport.8") {
+        val request = store.loadOutgoing(row.id) ?: return@reporting null
+        if (request.to.size < 2 || request.parts.any { it.contentType != "text/plain" && it.contentType != "application/smil" }) return@reporting null
+        val text = request.parts.filter { it.contentType == "text/plain" }.joinToString("\n") { it.text() }
+        Separately(row.id, request.to, text, row.subId, row.threadId).takeIf { text.isNotBlank() }
+    }.getOrNull()
+
+    /** Sends the group text to each person and drops the failed group message, which the new ones replace. */
+    internal suspend fun sendSeparately(message: Separately, sms: SmsSender) {
+        if (sms.sendToEach(message.to, message.text, message.subId, message.threadId) != null) store.delete(message.id)
     }
 
     private fun sendFailed(id: Long) {
@@ -273,6 +296,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
         const val TAG = "MmsTransport"
         const val SEND = "send"
         const val DOWNLOAD = "download"
+        const val MMS_DISABLED_BY_CARRIER = 12 // SmsManager.MMS_ERROR_MMS_DISABLED_BY_CARRIER, API 35
         const val WEEK = 7 * 24 * 3600L
         const val STALE_SECONDS = 15 * 60L
     }
@@ -296,6 +320,7 @@ class MmsResultReceiver : BroadcastReceiver() {
                     transport.onDownloaded(id, token, attempt, result, intent.getIntExtra("android.telephony.extra.MMS_HTTP_STATUS", 0))
                 } else {
                     transport.onSent(id, token, attempt, result, intent.getByteArrayExtra(SmsManager.EXTRA_MMS_DATA))
+                        ?.let { transport.sendSeparately(it, SmsSender(context.applicationContext)) }
                 }
             } finally {
                 pending?.finish()

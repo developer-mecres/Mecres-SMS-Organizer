@@ -53,7 +53,7 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
     private val resolver get() = context.contentResolver
 
     /** Returns the stored row id, or null when nothing was stored or sent. */
-    suspend fun send(address: String, body: String, subId: Int?): Long? = withContext(NonCancellable + Dispatchers.IO) {
+    suspend fun send(address: String, body: String, subId: Int?, threadId: Long? = null): Long? = withContext(NonCancellable + Dispatchers.IO) {
         val to = Recipients.sendable(address, homeCountry(context))
         if (to == null || body.isBlank() || !DefaultSmsRole.isHeld(context)) return@withContext null
         val token = System.currentTimeMillis()
@@ -66,10 +66,24 @@ class SmsSender @Inject constructor(@ApplicationContext private val context: Con
             put(Sms.SEEN, 1)
             put(Sms.STATUS, Sms.STATUS_NONE)
             if (subId != null) put(Sms.SUBSCRIPTION_ID, subId)
+            if (threadId != null && threadId > 0) put(Sms.THREAD_ID, threadId)
         }
         val id = reporting("SmsSender.1") { resolver.insert(Sms.CONTENT_URI, values)?.let(ContentUris::parseId) }.getOrNull() ?: return@withContext null
         transmit(id, to, body, subId, token, attempt = 1)
         id
+    }
+
+    /**
+     * One text to each person, all kept in the group's conversation. Nothing is sent when any address cannot be
+     * texted. Null when nothing was stored.
+     */
+    suspend fun sendToEach(to: List<String>, body: String, subId: Int?, threadId: Long?): Long? = withContext(NonCancellable + Dispatchers.IO) {
+        val home = homeCountry(context)
+        val numbers = to.map { Recipients.sendable(it, home) ?: return@withContext null }.distinct()
+        if (numbers.isEmpty() || body.isBlank() || !DefaultSmsRole.isHeld(context)) return@withContext null
+        val thread = threadId?.takeIf { it > 0 }
+            ?: reporting("SmsSender.7") { android.provider.Telephony.Threads.getOrCreateThreadId(context, numbers.toSet()) }.getOrNull()
+        numbers.mapNotNull { send(it, body, subId, thread) }.lastOrNull()
     }
 
     /** "Not sent, tap to retry". Only one of two racing calls claims the row. */

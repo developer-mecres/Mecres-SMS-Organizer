@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">આ કેરિયર સાથે ફોટો સંદેશ કામ કરતા નથી. છતાં પ્રયાસ કરી શકો, અથવા બીજી રીતે શેર કરો.</string>
+    <string name="mms_group_texts">આ કેરિયર સાથે MMS કામ કરતું નથી, તેથી ગ્રૂપ સંદેશ અલગ SMS તરીકે જાય છે.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">இந்த நிறுவனத்தில் படச் செய்திகள் வேலை செய்யவில்லை. முயன்று பார்க்கலாம், அல்லது வேறு வழியில் பகிரவும்.</string>
+    <string name="mms_group_texts">இந்த நிறுவனத்தில் MMS வேலை செய்யவில்லை, எனவே குழுச் செய்திகள் தனித்தனி SMS ஆகச் செல்லும்.</string>
+</resources>

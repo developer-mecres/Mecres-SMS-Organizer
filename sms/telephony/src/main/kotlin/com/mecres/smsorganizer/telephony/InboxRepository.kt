@@ -270,6 +270,27 @@ class InboxRepository @Inject constructor(
         }.getOrDefault(emptyList())
     }
 
+    /**
+     * A group text sent to each person is one row each; it is shown once, with the worst state among them, so a
+     * failed one can still be retried.
+     */
+    private fun oneBubblePerGroupText(messages: List<ConversationMessage>): List<ConversationMessage> {
+        val shown = ArrayList<ConversationMessage>(messages.size)
+        for (m in messages) {
+            val last = shown.lastOrNull()
+            val copy = last != null && !m.incoming && !last.incoming && m.id > 0 && last.id > 0 && m.body == last.body && abs(last.dateMillis - m.dateMillis) < 3_000
+            if (!copy) shown.add(m) else if (worse(m.sendState) > worse(last!!.sendState)) shown[shown.lastIndex] = m
+        }
+        return shown
+    }
+
+    private fun worse(state: SendState?) = when (state) {
+        SendState.FAILED -> 3
+        SendState.SENDING -> 2
+        SendState.SENT -> 1
+        else -> 0
+    }
+
     private fun loadConversation(threadId: Long): Conversation {
         val inThread = arrayOf("$threadId")
         val rows = (smsRows("${Sms.THREAD_ID} = ? AND ${Sms.TYPE} <> ${Sms.MESSAGE_TYPE_DRAFT}", inThread) + mmsRows(" AND thread_id = ?", inThread))
@@ -287,7 +308,7 @@ class InboxRepository @Inject constructor(
                 sender?.let { contacts.nameFor(it) ?: it }, if (row.sendState == SendState.SENDING) sized(row.attachments) else row.attachments, row.download, hidePhotos = row.incoming && !known, starred = row.id in stars, reaction = reactions[row.id],
             )
         }
-        return Conversation(threadId, address, name ?: address, messages)
+        return Conversation(threadId, address, name ?: address, if (members != null) oneBubblePerGroupText(messages) else messages)
     }
 
     private fun sized(attachments: List<Attachment>) = attachments.map { a ->

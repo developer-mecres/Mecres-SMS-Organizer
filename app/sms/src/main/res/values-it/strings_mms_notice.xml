@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">I messaggi con immagini non funzionano con questo operatore. Puoi provare o condividere in altro modo.</string>
+    <string name="mms_group_texts">Gli MMS non funzionano con questo operatore, quindi i messaggi di gruppo partono come SMS separati.</string>
+</resources>
