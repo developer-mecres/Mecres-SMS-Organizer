@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Tất cả</string>
+    <string name="account_credit">Tiền vào</string>
+    <string name="account_debit">Tiền ra</string>
+</resources>

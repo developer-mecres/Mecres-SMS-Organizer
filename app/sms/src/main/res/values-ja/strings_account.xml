@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">すべて</string>
+    <string name="account_credit">入金</string>
+    <string name="account_debit">出金</string>
+</resources>

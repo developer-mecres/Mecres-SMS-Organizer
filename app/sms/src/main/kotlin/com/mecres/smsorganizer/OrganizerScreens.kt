@@ -3,6 +3,7 @@ package com.mecres.smsorganizer
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
 import java.time.YearMonth
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -274,7 +275,14 @@ fun FinanceScreen(
     var openBar by rememberSaveable { mutableStateOf<String?>(null) }
     var view by rememberSaveable { mutableStateOf("overview") }
     var range by rememberSaveable { mutableStateOf(RangeKind.THIS_MONTH) }
+    var account by rememberSaveable { mutableStateOf<Long?>(null) }
     Column(Modifier.fillMaxSize()) {
+        // An account that is gone (for example after a database rebuild) falls back to the overview.
+        val opened = account?.takeIf { it in state.finance.accountNames }
+        if (opened != null) {
+            BackHandler { account = null }
+            AccountScreen(opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f))
+        } else {
         Text(str("nav_finance"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(16.dp))
         Row(Modifier.padding(horizontal = 16.dp)) {
             FilterChip(view == "overview", { view = "overview" }, { Text(str("fin_overview")) })
@@ -292,15 +300,15 @@ fun FinanceScreen(
                 Spacer(Modifier.width(8.dp))
             }
         }
-        if (view != "budget") Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            val periods = listOf(RangeKind.THIS_WEEK to "fin_this_week", RangeKind.THIS_MONTH to "fin_this_month", RangeKind.THIS_YEAR to "fin_this_year", RangeKind.ALL_TIME to "fin_all_time")
-            for ((kind, key) in periods) {
-                FilterChip(range == kind, { range = kind }, { Text(str(key)) }, modifier = Modifier.testTag("period_${kind.name}"))
-                Spacer(Modifier.width(8.dp))
-            }
-        }
+        if (view != "budget") PeriodChips(range) { range = it }
         Problems(state, onMakeDefault, onRetry, onRebuild)
         val finance = state.finance
+        // Pinned above the overview: every account's credit and debit for the chosen period.
+        if (view == "overview" && finance.overview.rows.isNotEmpty()) {
+            val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
+            val codes = finance.txns.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()
+            PeriodTotals(finance.txns, period, codes.ifEmpty { listOf(currency) })
+        }
         LazyColumn(Modifier.weight(1f)) {
             if (view == "budget") {
                 budgetRows(finance.spending, finance.budgets, shownCurrency, YearMonth.now(), ZoneId.systemDefault()) { editing = it?.id ?: 0L }
@@ -314,6 +322,7 @@ fun FinanceScreen(
                 items(o.rows, key = { it.account.id }) { row ->
                     val latest = row.latest
                     ListItem(
+                        modifier = Modifier.clickable { account = row.account.id }.testTag("account_${row.account.id}"),
                         headlineContent = { Text(finance.accountNames[row.account.id].orEmpty()) },
                         supportingContent = latest?.let { { Text(str("fin_as_of", dateOf(it.asOfMillis))) } },
                         trailingContent = { Text((latest?.available ?: latest?.limitRemaining)?.let(::text).orEmpty(), style = MaterialTheme.typography.titleMedium) },
@@ -342,6 +351,7 @@ fun FinanceScreen(
         }
         if (view == "budget") {
             Button(onClick = { editing = 0L }, modifier = Modifier.fillMaxWidth().padding(16.dp).testTag("edit_limits")) { Text(str("fin_edit_limits")) }
+        }
         }
     }
     editing?.let { id ->

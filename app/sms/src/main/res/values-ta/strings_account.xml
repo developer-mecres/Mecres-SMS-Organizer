@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">அனைத்தும்</string>
+    <string name="account_credit">வரவு</string>
+    <string name="account_debit">பற்று</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">전체</string>
+    <string name="account_credit">입금</string>
+    <string name="account_debit">출금</string>
+</resources>

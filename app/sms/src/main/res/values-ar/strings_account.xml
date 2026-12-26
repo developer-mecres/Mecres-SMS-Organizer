@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">الكل</string>
+    <string name="account_credit">إيداع</string>
+    <string name="account_debit">سحب</string>
+</resources>

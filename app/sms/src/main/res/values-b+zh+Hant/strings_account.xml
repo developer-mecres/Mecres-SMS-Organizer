@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">全部</string>
+    <string name="account_credit">收入</string>
+    <string name="account_debit">支出</string>
+</resources>

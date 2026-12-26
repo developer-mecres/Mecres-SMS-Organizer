@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">सर्व</string>
+    <string name="account_credit">जमा</string>
+    <string name="account_debit">डेबिट</string>
+</resources>

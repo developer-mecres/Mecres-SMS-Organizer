@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Wszystko</string>
+    <string name="account_credit">Wpływy</string>
+    <string name="account_debit">Wydatki</string>
+</resources>

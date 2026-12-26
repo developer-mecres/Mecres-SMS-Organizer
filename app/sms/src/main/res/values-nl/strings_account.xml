@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Alles</string>
+    <string name="account_credit">Bij</string>
+    <string name="account_debit">Af</string>
+</resources>

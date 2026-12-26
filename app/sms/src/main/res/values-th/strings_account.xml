@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ทั้งหมด</string>
+    <string name="account_credit">เงินเข้า</string>
+    <string name="account_debit">เงินออก</string>
+</resources>
