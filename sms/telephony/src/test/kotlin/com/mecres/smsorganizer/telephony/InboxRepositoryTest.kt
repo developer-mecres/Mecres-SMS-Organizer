@@ -78,6 +78,13 @@ class InboxRepositoryTest {
         assertThat(items[1].category).isEqualTo(Category.OTP)
     }
 
+    @Test fun aDeviceCheckTextWeSentIsAServiceMessage() = runBlocking {
+        holdRole()
+        add(1, 7, "HDFCUPI XtXIxBiQngQT8td3AAAABBBBCCCC0%2FnEOv4aTr9", type = 2)
+        add(2, 8, "see you at five", type = 2, address = "+15550101")
+        assertThat(repo.inbox().first().items.map { it.category }).containsExactly(Category.PERSONAL, Category.SERVICES).inOrder()
+    }
+
     @Test fun nullAddressAndBodyDoNotFail() = runBlocking {
         holdRole()
         add(1, 7, null, address = null)

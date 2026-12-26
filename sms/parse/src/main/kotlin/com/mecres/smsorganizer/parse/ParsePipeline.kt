@@ -183,6 +183,7 @@ class ParsePipeline(
             DltType.GOVERNMENT -> return Category.GOVERNMENT
             else -> Unit
         }
+        if (!msg.isContact && MachineText.matches(msg.body)) return Category.SERVICES
         val score = IntentScorer.score(msg.body)
         val optOut = IntentScorer.hasOptOut(msg.body)
         if (sender.kind == SenderKind.PHONE) {

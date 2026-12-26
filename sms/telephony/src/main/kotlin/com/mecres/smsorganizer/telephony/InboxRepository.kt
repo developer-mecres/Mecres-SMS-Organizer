@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.provider.Telephony.Sms
 import android.util.Log
+import com.mecres.smsorganizer.parse.MachineText
 import com.mecres.smsorganizer.model.Attachment
 import com.mecres.smsorganizer.model.DownloadState
 import com.mecres.smsorganizer.model.Category
@@ -231,11 +232,13 @@ class InboxRepository @Inject constructor(
                 } else {
                     contacts.nameFor(address)?.also { names[address] = it }
                 }
-                // Category, scam and OTP come from the newest incoming message; a thread we only wrote to is personal.
+                // Category, scam and OTP come from the newest incoming message; a thread we only wrote to is personal,
+                // unless an app wrote it (device checks sent to a bank).
                 val sorted = thread.incoming?.let { row -> textOf(row)?.let { sorter.sort(row.id, address, it, name != null) } }
+                val unanswered = if (name == null && MachineText.matches(textOf(newest).orEmpty())) Category.SERVICES else Category.PERSONAL
                 val attachments = pictureParts[newest.id]?.attachments.orEmpty()
                 MessageSummary(
-                    MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, chosen.of(address) ?: sorted?.category ?: Category.PERSONAL,
+                    MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, chosen.of(address) ?: sorted?.category ?: unanswered,
                     isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = sorted?.isOtp == true,
                     dateMillis = newest.date, snippet = textOf(newest).orEmpty().ifEmpty { if (attachments.any { it.isAudio }) VOICE else if (attachments.any { it.isVideo }) "\uD83C\uDFA5" else if (attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                     unread = thread.messages.any { it.unread },
