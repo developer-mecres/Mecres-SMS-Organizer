@@ -28,7 +28,7 @@ class LinkAndConsentTest {
     @Test fun aScamLinkOpensOnlyAfterTheWarning() {
         val opened = mutableListOf<Pair<String, Boolean>>()
         val message = ConversationMessage(7, "Your account is blocked. Update KYC at bit.ly/abc", 0, incoming = true, unread = false, isScam = true)
-        show { ConversationScreen(Conversation(1, "5550100", "5550100", listOf(message)), onBack = {}, onOpenLink = { u, s -> opened.add(u to s) }) }
+        show { ConversationScreen(Conversation(1, "5550100", "5550100", listOf(message)), onOpenLink = { u, s -> opened.add(u to s) }) }
         compose.onNodeWithTag("open_anyway_7").performClick()
         compose.onNodeWithTag("keep_safe").performClick()
         assertThat(opened).isEmpty()

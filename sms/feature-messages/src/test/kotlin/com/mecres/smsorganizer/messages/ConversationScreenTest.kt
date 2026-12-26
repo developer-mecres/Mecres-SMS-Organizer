@@ -34,17 +34,37 @@ class ConversationScreenTest {
         7, "+15550100", "Asha", List(40) { ConversationMessage(40L - it, "message ${40 - it}", 1_000, true, false, scam && it == 0) },
     )
 
-    @Test fun backStaysVisibleOverALongThreadWithTheNewestShown() {
-        var back = 0
-        compose.setContent { ConversationScreen(conversation(scam = false), onBack = { back++ }) }
+    @Test fun topBarHasCallAndKeepsBlockInTheMenu() {
+        var called = 0
+        var blocked = 0
+        compose.setContent { ConversationScreen(conversation(scam = false), onCall = { called++ }, onBlock = { blocked++ }) }
         compose.onNodeWithTag("bubble_40").assertIsDisplayed()
-        compose.onNodeWithTag("conversation_back").assertIsDisplayed().performClick()
-        compose.onNodeWithTag("scam_banner").assertDoesNotExist()
-        assertThat(back).isEqualTo(1)
+        compose.onNodeWithTag("conversation_back").assertDoesNotExist()
+        compose.onNodeWithTag("block").assertDoesNotExist()
+        compose.onNodeWithTag("call").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("conversation_more").performClick()
+        compose.onNodeWithTag("block").performClick()
+        compose.onNodeWithTag("block_confirm").performClick()
+        assertThat(called).isEqualTo(1)
+        assertThat(blocked).isEqualTo(1)
+    }
+
+    @Test fun groupHasNeitherCallNorMenu() {
+        compose.setContent { ConversationScreen(conversation(scam = false)) }
+        compose.onNodeWithTag("call").assertDoesNotExist()
+        compose.onNodeWithTag("conversation_more").assertDoesNotExist()
+    }
+
+    @Test fun onlyPhoneNumbersCanBeCalled() {
+        assertThat(isCallable("+91 98765-43210")).isTrue()
+        assertThat(isCallable("(555) 010-0100")).isTrue()
+        assertThat(isCallable("VM-HDFCBK")).isFalse()
+        assertThat(isCallable("5550100,5550101")).isFalse()
+        assertThat(isCallable("")).isFalse()
     }
 
     @Test fun scamThreadShowsTheWarning() {
-        compose.setContent { ConversationScreen(conversation(scam = true), onBack = {}) }
+        compose.setContent { ConversationScreen(conversation(scam = true)) }
         compose.onNodeWithTag("scam_banner").assertIsDisplayed()
     }
 
@@ -52,7 +72,7 @@ class ConversationScreenTest {
         var sent = 0
         compose.setContent {
             Box(Modifier.requiredSize(360.dp, 260.dp).testTag("window")) {
-                ConversationScreen(conversation(scam = true), {}, reply = "line\n".repeat(10), onSend = { sent++ })
+                ConversationScreen(conversation(scam = true), reply = "line\n".repeat(10), onSend = { sent++ })
             }
         }
         compose.onNodeWithTag("send").assertIsDisplayed().performClick()
@@ -64,7 +84,7 @@ class ConversationScreenTest {
     @Test fun aFailedMessageOffersRetryAndASenderNameCannotBeAnswered() {
         var retried = 0L
         val failed = Conversation(7, "VM-HDFCBK", "Bank", listOf(ConversationMessage(3, "x", 1_000, false, false, false, SendState.FAILED)))
-        compose.setContent { ConversationScreen(failed, {}, canReply = false, onRetry = { retried = it }) }
+        compose.setContent { ConversationScreen(failed, canReply = false, onRetry = { retried = it }) }
         compose.onNodeWithTag("retry_3").performClick()
         compose.onNodeWithTag("cant_reply").assertExists()
         compose.onNodeWithTag("send").assertDoesNotExist()
@@ -74,7 +94,7 @@ class ConversationScreenTest {
     @Test fun attachOffersCameraAndGallery() {
         var camera = 0
         var gallery = 0
-        compose.setContent { ConversationScreen(conversation(scam = false), {}, onCamera = { camera++ }, onAttach = { gallery++ }) }
+        compose.setContent { ConversationScreen(conversation(scam = false), onCamera = { camera++ }, onAttach = { gallery++ }) }
         compose.onNodeWithTag("attach").performClick()
         compose.onNodeWithTag("attach_camera").performClick()
         compose.onNodeWithTag("attach").performClick()
@@ -86,7 +106,7 @@ class ConversationScreenTest {
     @Test fun aChosenPhotoShowsItsSizeAndSendStaysVisible() {
         compose.setContent {
             Box(Modifier.requiredSize(360.dp, 260.dp)) {
-                ConversationScreen(conversation(scam = true), {}, photo = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).asImageBitmap(), photoSize = megabytes(241_172))
+                ConversationScreen(conversation(scam = true), photo = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).asImageBitmap(), photoSize = megabytes(241_172))
             }
         }
         compose.onNodeWithTag("photo_size").assertIsDisplayed()
@@ -95,7 +115,7 @@ class ConversationScreenTest {
 
     @Test fun aPictureBeingSentShowsItsSizeAndAMovingBar() {
         val sending = ConversationMessage(-5, "", 1_000, false, false, false, SendState.SENDING, attachments = listOf(Attachment(1, "image/jpeg", "a.jpg", 1_048_576)))
-        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(sending)), {}) }
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(sending))) }
         compose.onNodeWithTag("progress_-5").assertExists()
         compose.onNodeWithText(megabytes(1_048_576), substring = true).assertExists()
     }
@@ -103,7 +123,7 @@ class ConversationScreenTest {
     @Test fun holdingTheMicrophoneRecordsAndLettingGoKeepsIt() {
         val events = mutableListOf<String>()
         compose.setContent {
-            ConversationScreen(conversation(scam = false), {}, voice = VoiceControls(VoiceState(), { events += "start" }, { events += "stop $it" }), onSend = { events += "send" })
+            ConversationScreen(conversation(scam = false), voice = VoiceControls(VoiceState(), { events += "start" }, { events += "stop $it" }), onSend = { events += "send" })
         }
         compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(1_000); up() }
         compose.waitForIdle()
@@ -113,7 +133,7 @@ class ConversationScreenTest {
     @Test fun slidingLeftThrowsTheRecordingAwayAndSlidingUpLocksIt() {
         val events = mutableListOf<String>()
         val voice = VoiceControls(VoiceState(), { events += "start" }, { events += "stop $it" })
-        compose.setContent { ConversationScreen(conversation(scam = false), {}, voice = voice, onSend = { events += "send" }) }
+        compose.setContent { ConversationScreen(conversation(scam = false), voice = voice, onSend = { events += "send" }) }
         compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(500); moveBy(androidx.compose.ui.geometry.Offset(-600f, 0f)); up() }
         compose.waitForIdle()
         assertThat(events).containsExactly("start", "stop false").inOrder()
@@ -127,7 +147,7 @@ class ConversationScreenTest {
         val events = mutableListOf<String>()
         val voice = VoiceControls(VoiceState(draft = VoiceNote(7, 21_000)), onDiscard = { events += "discard" }, onToggle = { events += "play $it" }, onSpeed = { events += "speed" })
         compose.setContent {
-            Box(Modifier.requiredSize(360.dp, 260.dp)) { ConversationScreen(conversation(scam = false), {}, voice = voice, onSend = { events += "send" }) }
+            Box(Modifier.requiredSize(360.dp, 260.dp)) { ConversationScreen(conversation(scam = false), voice = voice, onSend = { events += "send" }) }
         }
         compose.onNodeWithTag("voice_size").assertIsDisplayed()
         compose.onNodeWithTag("play_-1").performClick()
@@ -140,7 +160,7 @@ class ConversationScreenTest {
     @Test fun aShortTapSwitchesToVideoAndHoldingThenFilms() {
         val events = mutableListOf<String>()
         val voice = VoiceControls(VoiceState(), { events += "talk" }, { events += "stop $it" }, video = VideoControls(onStart = { events += "film" }))
-        compose.setContent { ConversationScreen(conversation(scam = false), {}, voice = voice) }
+        compose.setContent { ConversationScreen(conversation(scam = false), voice = voice) }
         compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(50); up() }
         compose.waitForIdle()
         assertThat(events).isEmpty()
@@ -153,7 +173,7 @@ class ConversationScreenTest {
         val events = mutableListOf<String>()
         val note = VoiceNote(12, 157_286, video = true, path = "/none.mp4")
         val voice = VoiceControls(VoiceState(draft = note), onDiscard = { events += "discard" }, video = VideoControls())
-        compose.setContent { ConversationScreen(conversation(scam = false), {}, voice = voice, onSend = { events += "send" }) }
+        compose.setContent { ConversationScreen(conversation(scam = false), voice = voice, onSend = { events += "send" }) }
         compose.onNodeWithTag("video_-1").assertExists()
         compose.onNodeWithTag("voice_size").assertIsDisplayed()
         compose.onNodeWithTag("voice_discard").performClick()
@@ -165,7 +185,7 @@ class ConversationScreenTest {
         var speed = 0
         val message = ConversationMessage(-9, "", 1_000, true, false, false, attachments = listOf(Attachment(4, "video/mp4", "v.mp4")))
         val voice = VoiceControls(VoiceState(), onSpeed = { speed++ }, video = VideoControls())
-        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}, voice = voice) }
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), voice = voice) }
         compose.onNodeWithTag("video_4").assertExists()
         compose.onNodeWithTag("speed_4").performClick()
         assertThat(speed).isEqualTo(1)
@@ -174,7 +194,7 @@ class ConversationScreenTest {
     @Test fun aReceivedVoiceMessageHasAPlayer() {
         var played = 0L
         val message = ConversationMessage(-9, "", 1_000, true, false, false, attachments = listOf(Attachment(4, "audio/amr", "a.amr")))
-        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}, voice = VoiceControls(VoiceState(), onToggle = { played = it })) }
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), voice = VoiceControls(VoiceState(), onToggle = { played = it })) }
         compose.onNodeWithTag("play_4").performClick()
         assertThat(played).isEqualTo(4L)
     }
@@ -183,7 +203,7 @@ class ConversationScreenTest {
     @Test fun aLongPressOffersReactionsAndSaysThatItTexts() {
         var reacted = ""
         val message = ConversationMessage(5, "see you", 1_000, true, false, false)
-        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}, onReact = { id, emoji -> reacted = "$id $emoji" }, reactionSends = true) }
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), onReact = { id, emoji -> reacted = "$id $emoji" }, reactionSends = true) }
         compose.onNodeWithTag("bubble_5").performTouchInput { longClick(Offset(centerX, 20f)) }
         compose.onNodeWithTag("react_note").assertExists()
         compose.onNodeWithTag("copy").assertExists()
@@ -193,7 +213,7 @@ class ConversationScreenTest {
 
     @Test fun aReactionShowsOnItsMessage() {
         val message = ConversationMessage(5, "see you", 1_000, true, false, false, reaction = REACTIONS[1])
-        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message)), {}) }
+        compose.setContent { ConversationScreen(Conversation(7, "+15550100", "Asha", listOf(message))) }
         compose.onNodeWithTag("reaction_5", useUnmergedTree = true).assertExists()
     }
 

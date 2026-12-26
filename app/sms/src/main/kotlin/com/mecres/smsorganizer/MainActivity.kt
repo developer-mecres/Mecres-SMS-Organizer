@@ -76,6 +76,7 @@ import com.mecres.core.ui.NavDestination
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.messages.MessagesScreen
 import com.mecres.smsorganizer.messages.ConversationScreen
+import com.mecres.smsorganizer.messages.isCallable
 import com.mecres.smsorganizer.messages.SimDialog
 import com.mecres.smsorganizer.messages.SearchScreen
 import com.mecres.smsorganizer.messages.BlockedScreen
@@ -374,7 +375,7 @@ class MainActivity : AppCompatActivity() {
             val blockable = shown?.address?.takeIf { ',' !in it && it.isNotBlank() }
             Insets {
                 ConversationScreen(
-                    shown, onBack = inbox::close, reply = reply, onReply = inbox::onReply,
+                    shown, reply = reply, onReply = inbox::onReply,
                     canReply = shown != null && inbox.canReply(shown),
                     onSend = { ifDefault { shown?.let(inbox::send) } }, onRetry = { id -> ifDefault { inbox.retry(id) } },
                     photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = inbox::removePhoto,
@@ -384,6 +385,10 @@ class MainActivity : AppCompatActivity() {
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
                     onReact = { id, emoji -> shown?.let { inbox.react(it, id, emoji) } }, reactionSends = shown?.let(inbox::reactionSends) == true,
                     onBlock = blockable?.takeIf { DefaultSmsRole.isHeld(this@MainActivity) }?.let { address -> { inbox.block(address) } },
+                    onCall = shown?.address?.takeIf(::isCallable)?.let { number ->
+                        // Opens the dialler with the number filled in; the user places the call.
+                        { reporting("MainActivity.call") { startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))) } }
+                    },
                     onOpenLink = { url, scam ->
                         if (scam) Analytics.track(TelemetryEvent.SCAM_LINK_OPENED_ANYWAY)
                         // In a browser, never inside the app; the address was checked by LinkPolicy.

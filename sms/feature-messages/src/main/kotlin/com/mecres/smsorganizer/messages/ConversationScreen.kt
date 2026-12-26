@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -72,7 +74,6 @@ import java.util.Date
 @Composable
 fun ConversationScreen(
     state: Conversation?,
-    onBack: () -> Unit,
     reply: String = "",
     onReply: (String) -> Unit = {},
     canReply: Boolean = true,
@@ -93,8 +94,10 @@ fun ConversationScreen(
     onReact: (messageId: Long, emoji: String) -> Unit = { _, _ -> },
     /** True when a reaction to a received message is also texted, which the picker then says. */
     reactionSends: Boolean = false,
-    /** Null hides the button (groups cannot be blocked as one). */
+    /** Null hides the menu entry (groups cannot be blocked as one). */
     onBlock: (() -> Unit)? = null,
+    /** Null hides the call icon (groups, and senders that are not a phone number). */
+    onCall: (() -> Unit)? = null,
     onOpenLink: (url: String, scam: Boolean) -> Unit = { _, _ -> },
 ) {
     var confirmBlock by remember { mutableStateOf(false) }
@@ -106,10 +109,16 @@ fun ConversationScreen(
     LaunchedEffect(newest?.id) { if (newest != null && !newest.incoming) list.scrollToItem(0) }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).clipToBounds()) {
-        Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack, modifier = Modifier.testTag("conversation_back")) { Text(str("common_back")) }
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(state?.title.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-            if (onBlock != null) TextButton(onClick = { confirmBlock = true }, modifier = Modifier.testTag("block")) { Text(str("scam_block_sender")) }
+            if (onCall != null) IconButton(onClick = onCall, modifier = Modifier.testTag("call")) { Icon(Icons.Filled.Call, contentDescription = str("msg_call")) }
+            if (onBlock != null) Box {
+                var menu by remember { mutableStateOf(false) }
+                IconButton(onClick = { menu = true }, modifier = Modifier.testTag("conversation_more")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(text = { Text(str("scam_block_sender")) }, onClick = { menu = false; confirmBlock = true }, modifier = Modifier.testTag("block"))
+                }
+            }
         }
         if (state?.messages?.any { it.isScam } == true) {
             Text(str("scam_warning"), Modifier.fillMaxWidth().background(colors.dangerBg).padding(12.dp).testTag("scam_banner"), color = colors.dangerInk)
@@ -204,6 +213,9 @@ fun ConversationScreen(
     }
     viewing?.let { PhotoViewer(it, loadImage, onSave = { onSave(it) }, onClose = { viewing = null }) }
 }
+
+/** True when [address] is a phone number the dialler can take, not a named sender ID or a group. */
+fun isCallable(address: String): Boolean = address.count { it.isDigit() } >= 3 && address.all { it.isDigit() || it in "+ -()" }
 
 /** A picture in a bubble. From a stranger it is not even decoded until tapped. */
 @OptIn(ExperimentalFoundationApi::class)
