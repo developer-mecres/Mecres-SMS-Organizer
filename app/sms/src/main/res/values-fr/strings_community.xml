@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Aider chacun à classer les dépenses</string>
-    <string name="set_share_categories_sub">Seuls le nom du commerçant, le type de paiement et la catégorie sont partagés. Jamais le montant, les données bancaires, votre numéro ou vos informations personnelles.</string>
+    <string name="set_share_categories">Classez vos dépenses automatiquement, grâce à la communauté</string>
+    <string name="set_share_categories_sub">Les paiements reçoivent automatiquement une catégorie (Repas, Voyages…) selon les choix d’autres utilisateurs pour le même commerce. En échange, quand vous en classez un, seuls le nom du commerce ou du bénéficiaire, son identifiant de paiement, le type de paiement (UPI, par ex.) et la catégorie sont partagés. Jamais les montants, données bancaires ou de carte, votre numéro ni vos messages.</string>
     <string name="community_refresh">Actualiser</string>
     <string name="community_failed">Mise à jour impossible. Vérifiez la connexion.</string>
 </resources>

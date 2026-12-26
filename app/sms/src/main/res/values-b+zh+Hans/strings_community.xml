@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">帮助大家了解消费类别</string>
-    <string name="set_share_categories_sub">仅分享商家名称、支付方式和类别。绝不分享金额、银行或账户信息、您的电话号码及个人信息。</string>
+    <string name="set_share_categories">借助大家的力量，自动归类支出</string>
+    <string name="set_share_categories_sub">根据其他用户为同一商家所选的类别，您的付款会自动归为餐饮、出行等。作为回馈，当您标记一笔付款时，仅分享商家或收款方名称、其收款 ID、支付方式（如 UPI）和类别。绝不分享金额、银行或银行卡信息、您的电话号码或短信。</string>
     <string name="community_refresh">立即刷新</string>
     <string name="community_failed">无法更新，请检查网络连接。</string>
 </resources>

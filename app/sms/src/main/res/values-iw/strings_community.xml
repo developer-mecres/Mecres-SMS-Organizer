@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">עזרו לכולם ללמוד קטגוריות הוצאה</string>
-    <string name="set_share_categories_sub">משותפים רק שם העסק, סוג התשלום והקטגוריה. לעולם לא הסכום, פרטי בנק או חשבון, מספר הטלפון או מידע אישי.</string>
+    <string name="set_share_categories">מיון אוטומטי של הוצאות, בעזרת הקהילה</string>
+    <string name="set_share_categories_sub">תשלומים מקבלים אוטומטית קטגוריה, כמו אוכל או נסיעות, לפי מה שמשתמשים אחרים בחרו לאותו בית עסק. בתמורה, כשאתם מסווגים תשלום, משותפים רק שם העסק או המקבל, מזהה התשלום שלו, סוג התשלום (כמו UPI) והקטגוריה. לעולם לא סכומים, פרטי בנק או כרטיס, מספר הטלפון או ההודעות.</string>
     <string name="community_refresh">רענון עכשיו</string>
     <string name="community_failed">העדכון נכשל. בדקו את החיבור.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Ayuda a todos a conocer las categorías de gasto</string>
-    <string name="set_share_categories_sub">Solo se comparten el comercio, el tipo de pago y la categoría. Nunca el importe, datos del banco o la cuenta, tu teléfono ni información personal.</string>
+    <string name="set_share_categories">Clasifica tus gastos solos, con ayuda de la comunidad</string>
+    <string name="set_share_categories_sub">Los pagos reciben automáticamente una categoría como Comida o Viajes según lo que otros usuarios eligieron para el mismo comercio. A cambio, cuando etiquetas uno, solo se comparten el nombre del comercio o beneficiario, su ID de pago, el tipo de pago (como UPI) y la categoría. Nunca importes, datos bancarios o de tarjeta, tu número ni tus mensajes.</string>
     <string name="community_refresh">Actualizar ahora</string>
     <string name="community_failed">No se pudo actualizar. Revisa la conexión.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">協助大家了解消費類別</string>
-    <string name="set_share_categories_sub">僅分享商家名稱、付款方式和類別。絕不分享金額、銀行或帳戶資料、您的電話號碼及個人資訊。</string>
+    <string name="set_share_categories">借助大家的力量，自動分類支出</string>
+    <string name="set_share_categories_sub">依其他使用者為同一商家選擇的類別，您的付款會自動歸為餐飲、交通等。作為回饋，當您標記一筆付款時，僅分享商家或收款方名稱、其收款 ID、付款方式（如 UPI）和類別。絕不分享金額、銀行或卡片資料、您的電話號碼或訊息。</string>
     <string name="community_refresh">立即重新整理</string>
     <string name="community_failed">無法更新，請檢查網路連線。</string>
 </resources>

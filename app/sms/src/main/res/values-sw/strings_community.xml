@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Saidia kila mtu kujua aina za matumizi</string>
-    <string name="set_share_categories_sub">Jina la duka, aina ya malipo na kundi pekee ndivyo vinashirikiwa. Kiasi, taarifa za benki au akaunti, nambari yako ya simu na taarifa binafsi hazishirikiwi kamwe.</string>
+    <string name="set_share_categories">Panga matumizi kiotomatiki, kwa msaada wa jamii</string>
+    <string name="set_share_categories_sub">Malipo hupata aina kama Chakula au Safari kiotomatiki, kulingana na walichochagua wengine kwa duka hilo. Kwa upande wako, ukiyapa aina, ni jina la duka au mlipwaji, kitambulisho chake cha malipo, njia ya malipo (kama UPI) na aina pekee vinavyoshirikiwa. Kamwe si kiasi, taarifa za benki au kadi, nambari yako ya simu wala ujumbe.</string>
     <string name="community_refresh">Onyesha upya sasa</string>
     <string name="community_failed">Haikuweza kusasisha. Angalia muunganisho.</string>
 </resources>

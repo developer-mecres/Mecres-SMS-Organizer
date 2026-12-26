@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">سب کو خرچ کے زمرے جاننے میں مدد دیں</string>
-    <string name="set_share_categories_sub">صرف دکان کا نام، ادائیگی کی قسم اور زمرہ شیئر ہوتا ہے۔ رقم، بینک یا اکاؤنٹ کی تفصیل، آپ کا فون نمبر اور ذاتی معلومات کبھی شیئر نہیں ہوتیں۔</string>
+    <string name="set_share_categories">کمیونٹی کی مدد سے اخراجات خودکار ترتیب دیں</string>
+    <string name="set_share_categories_sub">اسی دکان کے لیے دوسرے صارفین کی پسند کی بنیاد پر ادائیگی کو کھانا یا سفر جیسا زمرہ خود مل جاتا ہے۔ بدلے میں، جب آپ زمرہ دیتے ہیں تو صرف دکان یا وصول کنندہ کا نام، اس کی پیمنٹ ID، ادائیگی کی قسم (جیسے UPI) اور زمرہ شیئر ہوتا ہے۔ رقم، بینک یا کارڈ کی تفصیل، فون نمبر یا پیغامات کبھی نہیں۔</string>
     <string name="community_refresh">ابھی ریفریش کریں</string>
     <string name="community_failed">اپ ڈیٹ نہ ہو سکی۔ کنکشن چیک کریں۔</string>
 </resources>

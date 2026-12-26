@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">બધાને ખર્ચની શ્રેણી જાણવામાં મદદ કરો</string>
-    <string name="set_share_categories_sub">ફક્ત દુકાનનું નામ, ચુકવણીનો પ્રકાર અને શ્રેણી શેર થાય છે. રકમ, બેંક કે ખાતાની વિગત, તમારો ફોન નંબર અને અંગત માહિતી ક્યારેય શેર થતી નથી.</string>
+    <string name="set_share_categories">સમુદાયની મદદથી ખર્ચ આપમેળે ગોઠવો</string>
+    <string name="set_share_categories_sub">એ જ દુકાન માટે બીજા વપરાશકર્તાઓએ પસંદ કરેલી શ્રેણી પ્રમાણે ચુકવણીને ભોજન કે મુસાફરી જેવી શ્રેણી આપમેળે મળે છે. બદલામાં, તમે શ્રેણી આપો ત્યારે માત્ર દુકાન કે મેળવનારનું નામ, તેનું પેમેન્ટ ID, ચુકવણીનો પ્રકાર (જેમ કે UPI) અને શ્રેણી શેર થાય છે. રકમ, બેંક કે કાર્ડની વિગતો, ફોન નંબર કે સંદેશા ક્યારેય નહીં.</string>
     <string name="community_refresh">હમણાં રિફ્રેશ કરો</string>
     <string name="community_failed">અપડેટ ન થયું. કનેક્શન તપાસો.</string>
 </resources>

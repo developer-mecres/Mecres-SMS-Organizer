@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Allen helfen, Ausgabenkategorien zu lernen</string>
-    <string name="set_share_categories_sub">Geteilt werden nur Händlername, Zahlungsart und Kategorie. Betrag, Bank- oder Kontodaten, deine Telefonnummer und persönliche Daten werden nie geteilt.</string>
+    <string name="set_share_categories">Ausgaben automatisch sortieren – mit der Community</string>
+    <string name="set_share_categories_sub">Zahlungen erhalten automatisch eine Kategorie wie Essen oder Reisen, je nachdem, was andere für dasselbe Geschäft gewählt haben. Im Gegenzug wird beim Zuordnen nur der Name des Geschäfts oder Empfängers, dessen Zahlungs-ID, die Zahlungsart (z. B. UPI) und die Kategorie geteilt. Nie Beträge, Bank- oder Kartendaten, Telefonnummer oder Nachrichten.</string>
     <string name="community_refresh">Jetzt aktualisieren</string>
     <string name="community_failed">Aktualisierung fehlgeschlagen. Prüfe die Verbindung.</string>
 </resources>

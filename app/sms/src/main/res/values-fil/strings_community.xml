@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Tulungan ang lahat na matuto ng kategorya ng gastos</string>
-    <string name="set_share_categories_sub">Pangalan ng tindahan, uri ng bayad at kategorya lang ang ibinabahagi. Hindi kailanman ang halaga, detalye ng bangko o account, numero mo o personal na impormasyon.</string>
+    <string name="set_share_categories">Awtomatikong ayusin ang gastos, sa tulong ng komunidad</string>
+    <string name="set_share_categories_sub">Awtomatikong nabibigyan ng kategorya ang bayad, gaya ng Pagkain o Biyahe, batay sa pinili ng iba para sa parehong tindahan. Kapalit nito, kapag nag-tag ka, ang pangalan lang ng tindahan o binayaran, payment ID nito, uri ng bayad (gaya ng UPI) at kategorya ang ibinabahagi. Hindi kailanman ang halaga, detalye ng bangko o card, numero mo o mga mensahe.</string>
     <string name="community_refresh">I-refresh ngayon</string>
     <string name="community_failed">Hindi na-update. Tingnan ang koneksyon.</string>
 </resources>

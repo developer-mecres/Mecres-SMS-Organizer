@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">به همه کمک کنید دسته خرج‌ها را بشناسند</string>
-    <string name="set_share_categories_sub">فقط نام فروشگاه، نوع پرداخت و دسته به اشتراک گذاشته می‌شود. مبلغ، اطلاعات بانک یا حساب، شماره تلفن و اطلاعات شخصی هرگز فرستاده نمی‌شود.</string>
+    <string name="set_share_categories">دسته‌بندی خودکار هزینه‌ها با کمک جمع</string>
+    <string name="set_share_categories_sub">پرداخت‌ها بر پایه انتخاب کاربران دیگر برای همان فروشگاه، خودکار دسته‌ای مانند خوراک یا سفر می‌گیرند. در مقابل، وقتی پرداختی را دسته‌بندی می‌کنید فقط نام فروشگاه یا گیرنده، شناسه پرداخت آن، نوع پرداخت (مانند UPI) و دسته به اشتراک گذاشته می‌شود. هرگز مبلغ، اطلاعات بانک یا کارت، شماره تلفن یا پیام‌ها.</string>
     <string name="community_refresh">اکنون تازه‌سازی</string>
     <string name="community_failed">به‌روزرسانی نشد. اتصال را بررسی کنید.</string>
 </resources>

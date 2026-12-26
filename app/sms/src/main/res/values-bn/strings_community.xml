@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">সবাইকে খরচের বিভাগ জানতে সাহায্য করুন</string>
-    <string name="set_share_categories_sub">শুধু দোকানের নাম, পেমেন্টের ধরন ও বিভাগ শেয়ার হয়। টাকার পরিমাণ, ব্যাংক বা অ্যাকাউন্টের তথ্য, আপনার ফোন নম্বর ও ব্যক্তিগত তথ্য কখনও শেয়ার হয় না।</string>
+    <string name="set_share_categories">সবার সহায়তায় খরচ নিজে থেকেই সাজান</string>
+    <string name="set_share_categories_sub">একই দোকানের জন্য অন্য ব্যবহারকারীরা যা বেছেছেন, তার ভিত্তিতে পেমেন্ট নিজে থেকেই খাবার বা যাতায়াতের মতো বিভাগ পায়। বিনিময়ে, আপনি বিভাগ দিলে শুধু দোকান বা প্রাপকের নাম, পেমেন্ট ID, পেমেন্টের ধরন (যেমন UPI) ও বিভাগ শেয়ার হয়। টাকার অঙ্ক, ব্যাংক বা কার্ডের তথ্য, ফোন নম্বর বা বার্তা কখনোই নয়।</string>
     <string name="community_refresh">এখনই রিফ্রেশ করুন</string>
     <string name="community_failed">আপডেট করা যায়নি। সংযোগ দেখুন।</string>
 </resources>

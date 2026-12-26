@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Help iedereen uitgavencategorieën te leren</string>
-    <string name="set_share_categories_sub">Alleen winkelnaam, betaaltype en categorie worden gedeeld. Nooit het bedrag, bank- of rekeninggegevens, je telefoonnummer of persoonlijke gegevens.</string>
+    <string name="set_share_categories">Uitgaven automatisch indelen, met hulp van de community</string>
+    <string name="set_share_categories_sub">Betalingen krijgen automatisch een categorie, zoals Eten of Reizen, op basis van wat anderen voor dezelfde winkel kozen. In ruil wordt bij het indelen alleen de naam van de winkel of ontvanger, diens betaal-ID, het betaaltype (zoals UPI) en de categorie gedeeld. Nooit bedragen, bank- of kaartgegevens, je nummer of berichten.</string>
     <string name="community_refresh">Nu vernieuwen</string>
     <string name="community_failed">Bijwerken mislukt. Controleer de verbinding.</string>
 </resources>

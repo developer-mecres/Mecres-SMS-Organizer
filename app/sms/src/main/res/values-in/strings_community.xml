@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Bantu semua orang mengenali kategori pengeluaran</string>
-    <string name="set_share_categories_sub">Hanya nama toko, jenis pembayaran, dan kategori yang dibagikan. Jumlah, data bank atau rekening, nomor telepon, dan informasi pribadi tidak pernah dibagikan.</string>
+    <string name="set_share_categories">Kategorikan pengeluaran otomatis, dibantu komunitas</string>
+    <string name="set_share_categories_sub">Pembayaran otomatis mendapat kategori seperti Makanan atau Perjalanan, berdasarkan pilihan pengguna lain untuk toko yang sama. Sebagai gantinya, saat Anda memberi kategori, hanya nama toko atau penerima, ID pembayarannya, jenis pembayaran (misalnya UPI), dan kategori yang dibagikan. Jumlah uang, data bank atau kartu, nomor telepon, dan pesan tidak pernah dibagikan.</string>
     <string name="community_refresh">Segarkan sekarang</string>
     <string name="community_failed">Gagal memperbarui. Periksa koneksi.</string>
 </resources>

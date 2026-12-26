@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Pomóż wszystkim poznać kategorie wydatków</string>
-    <string name="set_share_categories_sub">Udostępniane są tylko nazwa sklepu, typ płatności i kategoria. Nigdy kwota, dane banku lub konta, numer telefonu ani dane osobowe.</string>
+    <string name="set_share_categories">Automatyczne kategorie wydatków z pomocą społeczności</string>
+    <string name="set_share_categories_sub">Płatności same dostają kategorię, np. Jedzenie czy Podróże, na podstawie wyborów innych osób dla tego samego sklepu. W zamian, gdy oznaczysz płatność, udostępniane są tylko nazwa sklepu lub odbiorcy, jego identyfikator płatności, rodzaj płatności (np. UPI) i kategoria. Nigdy kwoty, dane banku lub karty, numer telefonu ani wiadomości.</string>
     <string name="community_refresh">Odśwież teraz</string>
     <string name="community_failed">Nie udało się zaktualizować. Sprawdź połączenie.</string>
 </resources>

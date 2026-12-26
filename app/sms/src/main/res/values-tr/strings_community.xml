@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Herkesin harcama kategorilerini öğrenmesine yardım et</string>
-    <string name="set_share_categories_sub">Yalnızca mağaza adı, ödeme türü ve kategori paylaşılır. Tutar, banka veya hesap bilgileri, telefon numaranız ve kişisel bilgiler asla paylaşılmaz.</string>
+    <string name="set_share_categories">Topluluk desteğiyle harcamalar otomatik sınıflansın</string>
+    <string name="set_share_categories_sub">Ödemeler, başkalarının aynı işyeri için seçtiğine göre Yemek veya Seyahat gibi bir kategoriyi otomatik alır. Karşılığında, bir ödemeyi etiketlediğinizde yalnızca işyeri veya alıcı adı, ödeme kimliği, ödeme türü (UPI gibi) ve kategori paylaşılır. Tutarlar, banka veya kart bilgileri, numaranız ya da mesajlarınız asla paylaşılmaz.</string>
     <string name="community_refresh">Şimdi yenile</string>
     <string name="community_failed">Güncellenemedi. Bağlantınızı kontrol edin.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Aiuta tutti a classificare le spese</string>
-    <string name="set_share_categories_sub">Si condividono solo nome del negozio, tipo di pagamento e categoria. Mai importo, dati bancari, il tuo numero o informazioni personali.</string>
+    <string name="set_share_categories">Spese ordinate in automatico, con l’aiuto della community</string>
+    <string name="set_share_categories_sub">I pagamenti ricevono in automatico una categoria, come Cibo o Viaggi, in base a ciò che altri hanno scelto per lo stesso negozio. In cambio, quando ne categorizzi uno, vengono condivisi solo il nome del negozio o beneficiario, il suo ID di pagamento, il tipo di pagamento (es. UPI) e la categoria. Mai importi, dati bancari o della carta, il tuo numero o i messaggi.</string>
     <string name="community_refresh">Aggiorna ora</string>
     <string name="community_failed">Aggiornamento non riuscito. Controlla la connessione.</string>
 </resources>

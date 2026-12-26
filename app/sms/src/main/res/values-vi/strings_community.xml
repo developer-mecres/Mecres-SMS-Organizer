@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">Giúp mọi người nhận biết danh mục chi tiêu</string>
-    <string name="set_share_categories_sub">Chỉ chia sẻ tên cửa hàng, loại thanh toán và danh mục. Không bao giờ chia sẻ số tiền, thông tin ngân hàng hay tài khoản, số điện thoại và thông tin cá nhân.</string>
+    <string name="set_share_categories">Tự động phân loại chi tiêu nhờ cộng đồng</string>
+    <string name="set_share_categories_sub">Khoản thanh toán tự nhận danh mục như Ăn uống hay Đi lại, dựa trên lựa chọn của người dùng khác cho cùng cửa hàng. Đổi lại, khi bạn gắn danh mục, chỉ tên cửa hàng hoặc người nhận, mã nhận thanh toán, loại thanh toán (như UPI) và danh mục được chia sẻ. Không bao giờ chia sẻ số tiền, thông tin ngân hàng hay thẻ, số điện thoại hoặc tin nhắn.</string>
     <string name="community_refresh">Làm mới ngay</string>
     <string name="community_failed">Không cập nhật được. Kiểm tra kết nối.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="set_share_categories">ساعد الجميع على معرفة فئات الإنفاق</string>
-    <string name="set_share_categories_sub">تتم مشاركة اسم المتجر ونوع الدفع والفئة فقط. لا يُشارك المبلغ أو بيانات البنك أو الحساب أو رقم هاتفك أو معلوماتك الشخصية أبدًا.</string>
+    <string name="set_share_categories">تصنيف مصاريفك تلقائيًا بمساعدة المجتمع</string>
+    <string name="set_share_categories_sub">تحصل مدفوعاتك تلقائيًا على فئة مثل الطعام أو السفر، بناءً على ما اختاره مستخدمون آخرون للمتجر نفسه. وفي المقابل، عند تصنيفك دفعة، تتم مشاركة اسم المتجر أو المستفيد ومعرّف الدفع الخاص به ونوع الدفع (مثل UPI) والفئة فقط. لا تتم أبدًا مشاركة المبالغ أو بيانات البنك أو البطاقة أو رقم هاتفك أو رسائلك.</string>
     <string name="community_refresh">تحديث الآن</string>
     <string name="community_failed">تعذر التحديث. تحقق من الاتصال.</string>
 </resources>
