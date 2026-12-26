@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Lecture seule. Définissez par défaut pour envoyer des messages.</string>
+    <string name="readonly_no_access">Autorisez l\'accès pour afficher vos messages.</string>
+    <string name="readonly_allow">Autoriser</string>
+</resources>

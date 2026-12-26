@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Chiedi la categoria delle nuove spese</string>
+    <string name="set_ask_category_sub">Popup quando un SMS segnala una spesa</string>
+    <string name="spend_title">Hai speso %1$s</string>
+    <string name="spend_ask">Che categoria è?</string>
+    <string name="spend_later">Non ora</string>
+</resources>

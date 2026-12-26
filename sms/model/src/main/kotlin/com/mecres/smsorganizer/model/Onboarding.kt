@@ -64,6 +64,6 @@ object OnboardingPlan {
         add(OnboardingStep.FIRST_SCAN)
     }
 
-    /** The app reads nothing before it holds the SMS role (handoff 4). */
-    fun mayReadMessages(holdsSmsRole: Boolean): Boolean = holdsSmsRole
+    /** Reading needs only the read permission, so messages show (read only) without the SMS role; sending needs the role. */
+    fun mayReadMessages(holdsSmsRole: Boolean, hasReadPermission: Boolean): Boolean = holdsSmsRole || hasReadPermission
 }

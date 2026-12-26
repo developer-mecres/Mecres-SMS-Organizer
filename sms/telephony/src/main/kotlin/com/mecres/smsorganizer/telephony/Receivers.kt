@@ -20,6 +20,10 @@ object DefaultSmsRole {
     fun isHeld(context: Context): Boolean =
         context.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_SMS) == true
 
+    /** The role, or just the permission to read: enough to show messages, never to send or change them. */
+    fun canRead(context: Context): Boolean =
+        isHeld(context) || context.checkSelfPermission(android.Manifest.permission.READ_SMS) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
     /** Shown from the onboarding row "Default SMS app" (handoff 4). */
     fun requestIntent(context: Context): Intent? =
         context.getSystemService(RoleManager::class.java)?.takeIf { it.isRoleAvailable(RoleManager.ROLE_SMS) }

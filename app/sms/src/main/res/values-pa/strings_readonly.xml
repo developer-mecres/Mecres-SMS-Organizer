@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ। ਸੁਨੇਹੇ ਭੇਜਣ ਲਈ ਡਿਫੌਲਟ ਬਣਾਓ।</string>
+    <string name="readonly_no_access">ਆਪਣੇ ਸੁਨੇਹੇ ਦੇਖਣ ਲਈ ਪਹੁੰਚ ਦਿਓ।</string>
+    <string name="readonly_allow">ਇਜਾਜ਼ਤ ਦਿਓ</string>
+</resources>

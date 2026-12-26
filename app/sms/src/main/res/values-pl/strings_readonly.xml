@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Tylko do odczytu. Ustaw jako domyślną, aby wysyłać.</string>
+    <string name="readonly_no_access">Zezwól na dostęp, aby wyświetlić wiadomości.</string>
+    <string name="readonly_allow">Zezwól</string>
+</resources>

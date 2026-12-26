@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Ayuda a todos a conocer las categorías de gasto</string>
+    <string name="set_share_categories_sub">Solo se comparten el comercio, el tipo de pago y la categoría. Nunca el importe, datos del banco o la cuenta, tu teléfono ni información personal.</string>
+    <string name="community_next">Próxima actualización en %1$s</string>
+    <string name="community_refresh">Actualizar ahora</string>
+    <string name="community_failed">No se pudo actualizar. Revisa la conexión.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">ساعد الجميع على معرفة فئات الإنفاق</string>
+    <string name="set_share_categories_sub">تتم مشاركة اسم المتجر ونوع الدفع والفئة فقط. لا يُشارك المبلغ أو بيانات البنك أو الحساب أو رقم هاتفك أو معلوماتك الشخصية أبدًا.</string>
+    <string name="community_next">التحديث التالي خلال %1$s</string>
+    <string name="community_refresh">تحديث الآن</string>
+    <string name="community_failed">تعذر التحديث. تحقق من الاتصال.</string>
+</resources>

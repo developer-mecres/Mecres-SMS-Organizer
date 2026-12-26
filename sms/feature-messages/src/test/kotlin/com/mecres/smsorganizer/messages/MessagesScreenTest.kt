@@ -52,6 +52,8 @@ class MessagesScreenTest {
     @Test fun notDefaultBannerOffersMakeDefault() {
         compose.setContent { MessagesScreen(MessagesUiState(isDefaultSmsApp = false), {}, {}, {}, {}) }
         compose.onNodeWithTag("banner_make_default").assertExists()
-        compose.onNodeWithTag("new_message").assertDoesNotExist()
+        // Reading still works, and writing asks for the role when tried.
+        compose.onNodeWithTag("new_message").assertExists()
+        compose.onNodeWithTag("allow_reading").assertDoesNotExist()
     }
 }

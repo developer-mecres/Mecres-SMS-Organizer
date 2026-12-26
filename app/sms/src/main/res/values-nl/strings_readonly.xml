@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Alleen lezen. Stel als standaard in om berichten te sturen.</string>
+    <string name="readonly_no_access">Sta toegang toe om je berichten te tonen.</string>
+    <string name="readonly_allow">Toestaan</string>
+</resources>

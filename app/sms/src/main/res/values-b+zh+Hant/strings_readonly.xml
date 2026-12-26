@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">唯讀。設為預設應用程式即可傳送訊息。</string>
+    <string name="readonly_no_access">授予存取權限以顯示您的訊息。</string>
+    <string name="readonly_allow">允許</string>
+</resources>

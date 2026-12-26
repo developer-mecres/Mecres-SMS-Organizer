@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Saidia kila mtu kujua aina za matumizi</string>
+    <string name="set_share_categories_sub">Jina la duka, aina ya malipo na kundi pekee ndivyo vinashirikiwa. Kiasi, taarifa za benki au akaunti, nambari yako ya simu na taarifa binafsi hazishirikiwi kamwe.</string>
+    <string name="community_next">Sasisho lijalo baada ya %1$s</string>
+    <string name="community_refresh">Onyesha upya sasa</string>
+    <string name="community_failed">Haikuweza kusasisha. Angalia muunganisho.</string>
+</resources>

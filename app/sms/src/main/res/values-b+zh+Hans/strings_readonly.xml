@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">只读。设为默认应用即可发送消息。</string>
+    <string name="readonly_no_access">授予访问权限以显示您的消息。</string>
+    <string name="readonly_allow">允许</string>
+</resources>

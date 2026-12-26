@@ -56,7 +56,7 @@ class InboxRepository @Inject constructor(
      * [FIRST_ROWS] messages, and the rest follow when the whole inbox has been read.
      */
     fun inbox(quickFirst: Boolean = true): Flow<Inbox> = flow {
-        if (quickFirst && DefaultSmsRole.isHeld(context)) {
+        if (quickFirst && DefaultSmsRole.canRead(context)) {
             reporting("InboxRepository.10") { loadInbox(FIRST_ROWS) }.getOrNull()?.let { emit(it) }
         }
         emitAll(onChanges(Inbox()) { loadInbox(Int.MAX_VALUE) })
@@ -253,7 +253,7 @@ class InboxRepository @Inject constructor(
     /** Texts and picture-message texts containing [query], or from an address or contact containing it. Newest first. */
     suspend fun search(query: String): List<SearchHit> = withContext(Dispatchers.IO) {
         val text = query.trim()
-        if (text.length < 2 || !DefaultSmsRole.isHeld(context)) return@withContext emptyList()
+        if (text.length < 2 || !DefaultSmsRole.canRead(context)) return@withContext emptyList()
         reporting("InboxRepository.7") {
             val like = "%" + text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
             val contactNumbers = contacts.suggest(text).map { it.number }
@@ -305,8 +305,8 @@ class InboxRepository @Inject constructor(
     }
 
     private fun <T> onChanges(empty: T, load: suspend () -> T): Flow<T> {
-        // Registering an observer without read access can throw, so without the role there is nothing to watch.
-        if (!DefaultSmsRole.isHeld(context)) return flow { emit(empty) }
+        // Registering an observer without read access can throw, so without read access there is nothing to watch.
+        if (!DefaultSmsRole.canRead(context)) return flow { emit(empty) }
         return combine(changes(), marksChanged) { _, _ -> }.conflate().map { reporting("InboxRepository.8") { load() }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it else empty } }
             .flowOn(Dispatchers.IO)
     }

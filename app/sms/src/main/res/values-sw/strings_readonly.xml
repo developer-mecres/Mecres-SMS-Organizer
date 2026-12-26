@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Kusoma tu. Weka kuwa chaguomsingi ili utume ujumbe.</string>
+    <string name="readonly_no_access">Ruhusu ufikiaji ili kuonyesha ujumbe wako.</string>
+    <string name="readonly_allow">Ruhusu</string>
+</resources>

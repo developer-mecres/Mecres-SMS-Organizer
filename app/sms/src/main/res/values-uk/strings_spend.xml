@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Запитувати категорію нових витрат</string>
+    <string name="set_ask_category_sub">Спливне вікно, коли SMS повідомляє про витрату</string>
+    <string name="spend_title">Ви витратили %1$s</string>
+    <string name="spend_ask">Яка це категорія?</string>
+    <string name="spend_later">Не зараз</string>
+</resources>

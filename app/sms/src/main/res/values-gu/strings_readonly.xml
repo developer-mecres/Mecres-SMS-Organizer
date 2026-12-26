@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">ફક્ત વાંચવા માટે. સંદેશ મોકલવા ડિફૉલ્ટ બનાવો.</string>
+    <string name="readonly_no_access">તમારા સંદેશા બતાવવા ઍક્સેસ આપો.</string>
+    <string name="readonly_allow">મંજૂરી આપો</string>
+</resources>

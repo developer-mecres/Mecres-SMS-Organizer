@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">سب کو خرچ کے زمرے جاننے میں مدد دیں</string>
+    <string name="set_share_categories_sub">صرف دکان کا نام، ادائیگی کی قسم اور زمرہ شیئر ہوتا ہے۔ رقم، بینک یا اکاؤنٹ کی تفصیل، آپ کا فون نمبر اور ذاتی معلومات کبھی شیئر نہیں ہوتیں۔</string>
+    <string name="community_next">اگلی اپ ڈیٹ %1$s میں</string>
+    <string name="community_refresh">ابھی ریفریش کریں</string>
+    <string name="community_failed">اپ ڈیٹ نہ ہو سکی۔ کنکشن چیک کریں۔</string>
+</resources>

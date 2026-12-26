@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Help iedereen uitgavencategorieën te leren</string>
+    <string name="set_share_categories_sub">Alleen winkelnaam, betaaltype en categorie worden gedeeld. Nooit het bedrag, bank- of rekeninggegevens, je telefoonnummer of persoonlijke gegevens.</string>
+    <string name="community_next">Volgende update over %1$s</string>
+    <string name="community_refresh">Nu vernieuwen</string>
+    <string name="community_failed">Bijwerken mislukt. Controleer de verbinding.</string>
+</resources>

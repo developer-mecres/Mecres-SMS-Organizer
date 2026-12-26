@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">नए खर्च की श्रेणी पूछें</string>
+    <string name="set_ask_category_sub">खर्च का संदेश आने पर पॉप-अप दिखाएँ</string>
+    <string name="spend_title">आपने %1$s खर्च किए</string>
+    <string name="spend_ask">यह किस श्रेणी में है?</string>
+    <string name="spend_later">अभी नहीं</string>
+</resources>

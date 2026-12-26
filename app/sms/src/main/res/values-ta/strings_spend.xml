@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">புதிய செலவின் வகையைக் கேள்</string>
+    <string name="set_ask_category_sub">செலவு குறித்த செய்தி வந்தால் பாப்-அப் காட்டு</string>
+    <string name="spend_title">நீங்கள் %1$s செலவிட்டீர்கள்</string>
+    <string name="spend_ask">இது எந்த வகை?</string>
+    <string name="spend_later">இப்போது வேண்டாம்</string>
+</resources>

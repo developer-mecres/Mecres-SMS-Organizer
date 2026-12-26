@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Pomóż wszystkim poznać kategorie wydatków</string>
+    <string name="set_share_categories_sub">Udostępniane są tylko nazwa sklepu, typ płatności i kategoria. Nigdy kwota, dane banku lub konta, numer telefonu ani dane osobowe.</string>
+    <string name="community_next">Następna aktualizacja za %1$s</string>
+    <string name="community_refresh">Odśwież teraz</string>
+    <string name="community_failed">Nie udało się zaktualizować. Sprawdź połączenie.</string>
+</resources>

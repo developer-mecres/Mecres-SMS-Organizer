@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Ajude todos a conhecer as categorias de gastos</string>
+    <string name="set_share_categories_sub">Só o nome da loja, o tipo de pagamento e a categoria são compartilhados. Nunca o valor, dados do banco ou da conta, seu telefone ou informações pessoais.</string>
+    <string name="community_next">Próxima atualização em %1$s</string>
+    <string name="community_refresh">Atualizar agora</string>
+    <string name="community_failed">Não foi possível atualizar. Verifique a conexão.</string>
+</resources>

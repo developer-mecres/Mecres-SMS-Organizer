@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Categorie van nieuwe uitgaven vragen</string>
+    <string name="set_ask_category_sub">Pop-up als een sms een uitgave meldt</string>
+    <string name="spend_title">Je hebt %1$s uitgegeven</string>
+    <string name="spend_ask">Welke categorie is dit?</string>
+    <string name="spend_later">Niet nu</string>
+</resources>

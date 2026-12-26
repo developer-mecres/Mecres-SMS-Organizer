@@ -27,6 +27,8 @@ class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
             .putString("lock", value.lockScreenPreview.name)
             .putBoolean("app_lock", value.appLock)
             .putBoolean("finance_lock", value.financeLock)
+            .putBoolean("ask_spend", value.askSpendCategory)
+            .apply { value.shareCategories?.let { putBoolean("share_categories", it) } }
             .apply()
         state.value = read()
     }
@@ -47,6 +49,8 @@ class SettingsStore @Inject constructor(@ApplicationContext context: Context) {
             lockScreenPreview = read("lock", d.lockScreenPreview),
             appLock = prefs.getBoolean("app_lock", d.appLock),
             financeLock = prefs.getBoolean("finance_lock", d.financeLock),
+            shareCategories = if (prefs.contains("share_categories")) prefs.getBoolean("share_categories", false) else null,
+            askSpendCategory = prefs.getBoolean("ask_spend", d.askSpendCategory),
         )
     }
 }

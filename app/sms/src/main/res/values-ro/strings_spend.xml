@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Întreabă categoria cheltuielilor noi</string>
+    <string name="set_ask_category_sub">Fereastră când un SMS anunță o cheltuială</string>
+    <string name="spend_title">Ai cheltuit %1$s</string>
+    <string name="spend_ask">Ce categorie este?</string>
+    <string name="spend_later">Nu acum</string>
+</resources>

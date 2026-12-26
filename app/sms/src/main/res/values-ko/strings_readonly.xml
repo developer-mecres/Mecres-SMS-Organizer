@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">읽기 전용입니다. 메시지를 보내려면 기본 앱으로 설정하세요.</string>
+    <string name="readonly_no_access">메시지를 표시하려면 액세스를 허용하세요.</string>
+    <string name="readonly_allow">허용</string>
+</resources>

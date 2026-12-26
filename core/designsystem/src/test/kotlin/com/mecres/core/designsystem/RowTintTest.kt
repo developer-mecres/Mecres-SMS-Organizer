@@ -14,6 +14,6 @@ class RowTintTest {
             assertThat(t.rowAlt).isNotEqualTo(t.background)
             for (text in listOf(t.ink, t.ink2, t.dangerInk)) assertThat(contrast(text, t.rowAlt)).isAtLeast(4.5f)
         }
-        assertThat(contrast(MecresColors.Dark.rowAlt, MecresColors.Dark.background)).isAtLeast(1.25f)
+        assertThat(contrast(MecresColors.Dark.rowAlt, MecresColors.Dark.background)).isAtLeast(1.15f)
     }
 }

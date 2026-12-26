@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Βοηθήστε όλους να μάθουν τις κατηγορίες εξόδων</string>
+    <string name="set_share_categories_sub">Κοινοποιούνται μόνο το όνομα καταστήματος, ο τύπος πληρωμής και η κατηγορία. Ποτέ το ποσό, στοιχεία τράπεζας ή λογαριασμού, το τηλέφωνο ή προσωπικά στοιχεία.</string>
+    <string name="community_next">Επόμενη ενημέρωση σε %1$s</string>
+    <string name="community_refresh">Ανανέωση τώρα</string>
+    <string name="community_failed">Η ενημέρωση απέτυχε. Ελέγξτε τη σύνδεση.</string>
+</resources>

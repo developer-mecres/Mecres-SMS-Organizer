@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Nur lesen. Als Standard festlegen, um Nachrichten zu senden.</string>
+    <string name="readonly_no_access">Zugriff erlauben, um deine Nachrichten anzuzeigen.</string>
+    <string name="readonly_allow">Erlauben</string>
+</resources>

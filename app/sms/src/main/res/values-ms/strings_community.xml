@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Bantu semua orang mengenali kategori perbelanjaan</string>
+    <string name="set_share_categories_sub">Hanya nama kedai, jenis bayaran dan kategori dikongsi. Jumlah, butiran bank atau akaun, nombor telefon dan maklumat peribadi tidak sekali-kali dikongsi.</string>
+    <string name="community_next">Kemas kini seterusnya dalam %1$s</string>
+    <string name="community_refresh">Muat semula sekarang</string>
+    <string name="community_failed">Gagal mengemas kini. Semak sambungan.</string>
+</resources>

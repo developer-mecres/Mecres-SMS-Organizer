@@ -27,7 +27,7 @@ object MecresColors {
         ok = Color(0xFF7FD99A), fab = Color(0xFF7C5CE0), fabInk = Color(0xFFFFFFFF), tint = Color(0xFF2A2238), bar = Color(0xFF4D3E73),
         track = Color(0xFF2E2640), menu = Color(0xFF2A2238), bubbleIn = Color(0xFF2A2238), bubbleOut = Color(0xFF5B3FA8),
         bubbleOutInk = Color(0xFFFFFFFF), band1 = Color(0xFF231A33), band2 = Color(0xFF17111F), unreadDot = Color(0xFFF28B82),
-        rowAlt = Color(0xFF2A2140),
+        rowAlt = Color(0xFF231C36),
     )
 
     /** Lavender Day. */

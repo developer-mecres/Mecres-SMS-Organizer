@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">للقراءة فقط. عيّنه كتطبيق افتراضي لإرسال الرسائل.</string>
+    <string name="readonly_no_access">اسمح بالوصول لعرض رسائلك.</string>
+    <string name="readonly_allow">سماح</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">सबको खर्च की श्रेणी जानने में मदद करें</string>
+    <string name="set_share_categories_sub">केवल दुकान का नाम, भुगतान का प्रकार और श्रेणी साझा होती है। राशि, बैंक या खाते का विवरण, आपका फ़ोन नंबर और निजी जानकारी कभी साझा नहीं होती।</string>
+    <string name="community_next">अगला अपडेट %1$s में</string>
+    <string name="community_refresh">अभी रिफ़्रेश करें</string>
+    <string name="community_failed">अपडेट नहीं हो सका। कनेक्शन जाँचें।</string>
+</resources>

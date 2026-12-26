@@ -42,6 +42,6 @@ class SplashScreenTest {
         assertThat(showSplash(MessagesUiState(loading = true))).isTrue()
         assertThat(showSplash(MessagesUiState(loading = true, items = listOf(row)))).isFalse() // the first conversations are here
         assertThat(showSplash(MessagesUiState(loading = false))).isFalse() // an empty phone
-        assertThat(showSplash(MessagesUiState(loading = true, isDefaultSmsApp = false))).isFalse() // the list offers to set the default app
+        assertThat(showSplash(MessagesUiState(loading = true, canRead = false))).isFalse() // nothing can be read: the list offers to allow it
     }
 }

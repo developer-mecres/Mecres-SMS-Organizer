@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">اسأل عن فئة المصروفات الجديدة</string>
+    <string name="set_ask_category_sub">نافذة منبثقة عند وصول رسالة بإنفاق مال</string>
+    <string name="spend_title">أنفقت %1$s</string>
+    <string name="spend_ask">ما فئة هذا المصروف؟</string>
+    <string name="spend_later">ليس الآن</string>
+</resources>

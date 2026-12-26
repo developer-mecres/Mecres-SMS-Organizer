@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">కొత్త ఖర్చుల వర్గం అడగండి</string>
+    <string name="set_ask_category_sub">ఖర్చు సందేశం వచ్చినప్పుడు పాప్-అప్ చూపండి</string>
+    <string name="spend_title">మీరు %1$s ఖర్చు చేశారు</string>
+    <string name="spend_ask">ఇది ఏ వర్గం?</string>
+    <string name="spend_later">ఇప్పుడు కాదు</string>
+</resources>

@@ -27,7 +27,7 @@ import com.mecres.smsorganizer.messages.MessagesUiState
 internal const val SPLASH_MAX_MS = 10_000L
 
 /** Only while there is nothing at all to show yet. Without the SMS role the list says so instead. */
-internal fun showSplash(state: MessagesUiState): Boolean = state.isDefaultSmsApp && state.loading && state.items.isEmpty()
+internal fun showSplash(state: MessagesUiState): Boolean = state.canRead && state.loading && state.items.isEmpty()
 
 /** Large logo and app name, shown while the first conversations are read. */
 @Composable

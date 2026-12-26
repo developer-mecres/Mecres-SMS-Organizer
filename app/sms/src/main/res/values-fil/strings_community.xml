@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Tulungan ang lahat na matuto ng kategorya ng gastos</string>
+    <string name="set_share_categories_sub">Pangalan ng tindahan, uri ng bayad at kategorya lang ang ibinabahagi. Hindi kailanman ang halaga, detalye ng bangko o account, numero mo o personal na impormasyon.</string>
+    <string name="community_next">Susunod na update sa %1$s</string>
+    <string name="community_refresh">I-refresh ngayon</string>
+    <string name="community_failed">Hindi na-update. Tingnan ang koneksyon.</string>
+</resources>

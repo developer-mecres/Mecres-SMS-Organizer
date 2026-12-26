@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Sola lettura. Imposta come predefinita per inviare messaggi.</string>
+    <string name="readonly_no_access">Consenti l\'accesso per vedere i tuoi messaggi.</string>
+    <string name="readonly_allow">Consenti</string>
+</resources>

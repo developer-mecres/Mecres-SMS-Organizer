@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">עזרו לכולם ללמוד קטגוריות הוצאה</string>
+    <string name="set_share_categories_sub">משותפים רק שם העסק, סוג התשלום והקטגוריה. לעולם לא הסכום, פרטי בנק או חשבון, מספר הטלפון או מידע אישי.</string>
+    <string name="community_next">העדכון הבא בעוד %1$s</string>
+    <string name="community_refresh">רענון עכשיו</string>
+    <string name="community_failed">העדכון נכשל. בדקו את החיבור.</string>
+</resources>

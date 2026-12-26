@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">ช่วยให้ทุกคนรู้หมวดหมู่รายจ่าย</string>
+    <string name="set_share_categories_sub">แชร์เฉพาะชื่อร้าน ประเภทการชำระ และหมวดหมู่ ไม่แชร์จำนวนเงิน ข้อมูลธนาคารหรือบัญชี เบอร์โทร หรือข้อมูลส่วนตัว</string>
+    <string name="community_next">อัปเดตครั้งถัดไปใน %1$s</string>
+    <string name="community_refresh">รีเฟรชตอนนี้</string>
+    <string name="community_failed">อัปเดตไม่ได้ ตรวจสอบการเชื่อมต่อ</string>
+</resources>

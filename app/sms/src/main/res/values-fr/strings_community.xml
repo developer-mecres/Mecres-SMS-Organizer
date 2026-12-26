@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Aider chacun à classer les dépenses</string>
+    <string name="set_share_categories_sub">Seuls le nom du commerçant, le type de paiement et la catégorie sont partagés. Jamais le montant, les données bancaires, votre numéro ou vos informations personnelles.</string>
+    <string name="community_next">Prochaine mise à jour dans %1$s</string>
+    <string name="community_refresh">Actualiser</string>
+    <string name="community_failed">Mise à jour impossible. Vérifiez la connexion.</string>
+</resources>

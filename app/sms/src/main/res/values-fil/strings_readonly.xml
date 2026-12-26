@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Basahin lang. Gawing default para makapagpadala.</string>
+    <string name="readonly_no_access">Payagan ang access para makita ang mga mensahe mo.</string>
+    <string name="readonly_allow">Payagan</string>
+</resources>

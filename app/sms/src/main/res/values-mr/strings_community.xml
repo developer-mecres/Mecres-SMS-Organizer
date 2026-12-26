@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">सर्वांना खर्चाची श्रेणी कळायला मदत करा</string>
+    <string name="set_share_categories_sub">फक्त दुकानाचे नाव, पेमेंट प्रकार आणि श्रेणी शेअर होते. रक्कम, बँक किंवा खाते तपशील, तुमचा फोन नंबर आणि वैयक्तिक माहिती कधीही शेअर होत नाही.</string>
+    <string name="community_next">पुढील अपडेट %1$s मध्ये</string>
+    <string name="community_refresh">आता रिफ्रेश करा</string>
+    <string name="community_failed">अपडेट झाले नाही. कनेक्शन तपासा.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Allen helfen, Ausgabenkategorien zu lernen</string>
+    <string name="set_share_categories_sub">Geteilt werden nur Händlername, Zahlungsart und Kategorie. Betrag, Bank- oder Kontodaten, deine Telefonnummer und persönliche Daten werden nie geteilt.</string>
+    <string name="community_next">Nächstes Update in %1$s</string>
+    <string name="community_refresh">Jetzt aktualisieren</string>
+    <string name="community_failed">Aktualisierung fehlgeschlagen. Prüfe die Verbindung.</string>
+</resources>

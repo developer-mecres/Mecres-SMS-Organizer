@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Uliza aina ya matumizi mapya</string>
+    <string name="set_ask_category_sub">Onyesha dirisha SMS ikitaja matumizi</string>
+    <string name="spend_title">Umetumia %1$s</string>
+    <string name="spend_ask">Hii ni aina gani?</string>
+    <string name="spend_later">Si sasa</string>
+</resources>

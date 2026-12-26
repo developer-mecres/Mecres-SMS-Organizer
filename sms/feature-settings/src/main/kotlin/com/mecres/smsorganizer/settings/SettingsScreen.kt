@@ -51,6 +51,9 @@ fun SettingsScreen(
     simSlots: Map<Int, Int> = emptyMap(),
     /** Row tags of features this build does not have yet, so no row or switch does nothing. */
     hidden: Set<String> = emptySet(),
+    shareCategories: Boolean = settings.shareCategories == true,
+    /** Shown under the sharing switch while it is on. */
+    community: @Composable () -> Unit = {},
 ) {
     // A plain scrolling Column (not lazy) so every row exists for tests and accessibility scanners.
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
@@ -93,7 +96,14 @@ fun SettingsScreen(
             }
         }
 
-        if ("household" !in hidden) section("set_finance")
+        section("set_finance")
+        Group {
+            if ("ask_spend" !in hidden) toggle("ask_spend", "set_ask_category", "set_ask_category_sub", settings.askSpendCategory) { onChange(settings.copy(askSpendCategory = it)) }
+            if ("share_categories" !in hidden) {
+                toggle("share_categories", "set_share_categories", "set_share_categories_sub", shareCategories) { onChange(settings.copy(shareCategories = it)) }
+                if (shareCategories) community()
+            }
+        }
         if ("household" !in hidden) Group {
             row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }
         }

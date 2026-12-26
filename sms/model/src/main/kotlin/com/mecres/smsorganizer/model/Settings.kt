@@ -40,6 +40,10 @@ data class AppSettings(
     val appLock: Boolean = false,
     val financeLock: Boolean = false,
     val voiceSpeed: VoiceSpeed = VoiceSpeed.FASTER,
+    /** Ask for a category, over whatever is on screen, when a text says money was spent. */
+    val askSpendCategory: Boolean = true,
+    /** Share shop name, payment type and category with other users. Null until chosen: off in the EU, EEA and UK, else on. */
+    val shareCategories: Boolean? = null,
     val backup: BackupSettings = BackupSettings(),
     val householdSyncEnabled: Boolean = false,
 )

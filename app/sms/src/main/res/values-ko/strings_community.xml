@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">지출 카테고리 공유에 참여</string>
+    <string name="set_share_categories_sub">가게 이름, 결제 방식, 카테고리만 공유됩니다. 금액, 은행·계좌 정보, 전화번호, 개인정보는 절대 공유되지 않습니다.</string>
+    <string name="community_next">%1$s 후 업데이트</string>
+    <string name="community_refresh">지금 새로고침</string>
+    <string name="community_failed">업데이트하지 못했습니다. 연결을 확인하세요.</string>
+</resources>

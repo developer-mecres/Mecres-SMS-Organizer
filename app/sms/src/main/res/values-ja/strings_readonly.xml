@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">閲覧のみ。送信するにはデフォルトに設定してください。</string>
+    <string name="readonly_no_access">メッセージを表示するにはアクセスを許可してください。</string>
+    <string name="readonly_allow">許可</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">নতুন খরচের বিভাগ জিজ্ঞাসা করুন</string>
+    <string name="set_ask_category_sub">টাকা খরচের বার্তা এলে পপ-আপ দেখান</string>
+    <string name="spend_title">আপনি %1$s খরচ করেছেন</string>
+    <string name="spend_ask">এটি কোন বিভাগের?</string>
+    <string name="spend_later">এখন নয়</string>
+</resources>

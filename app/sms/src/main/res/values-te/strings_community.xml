@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">ఖర్చు వర్గాలు అందరికీ తెలియడానికి సహాయపడండి</string>
+    <string name="set_share_categories_sub">దుకాణం పేరు, చెల్లింపు రకం, వర్గం మాత్రమే పంచబడతాయి. మొత్తం, బ్యాంక్ లేదా ఖాతా వివరాలు, మీ ఫోన్ నంబర్, వ్యక్తిగత సమాచారం ఎప్పుడూ పంచబడవు.</string>
+    <string name="community_next">తదుపరి అప్‌డేట్ %1$sలో</string>
+    <string name="community_refresh">ఇప్పుడే రిఫ్రెష్ చేయి</string>
+    <string name="community_failed">అప్‌డేట్ కాలేదు. కనెక్షన్ చూడండి.</string>
+</resources>

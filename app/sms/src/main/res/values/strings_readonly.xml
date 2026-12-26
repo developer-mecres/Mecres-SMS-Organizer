@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Read only. Set as default to send messages.</string>
+    <string name="readonly_no_access">Allow access to show your messages.</string>
+    <string name="readonly_allow">Allow</string>
+</resources>

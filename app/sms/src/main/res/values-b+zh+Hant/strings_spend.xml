@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">詢問新支出的類別</string>
+    <string name="set_ask_category_sub">收到消費簡訊時彈出提示</string>
+    <string name="spend_title">您支出了 %1$s</string>
+    <string name="spend_ask">這屬於哪個類別？</string>
+    <string name="spend_later">暫不</string>
+</resources>

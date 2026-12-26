@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Допомагати всім визначати категорії витрат</string>
+    <string name="set_share_categories_sub">Передаються лише назва магазину, тип платежу та категорія. Сума, банківські реквізити, ваш номер і особисті дані не передаються ніколи.</string>
+    <string name="community_next">Наступне оновлення через %1$s</string>
+    <string name="community_refresh">Оновити зараз</string>
+    <string name="community_failed">Не вдалося оновити. Перевірте з’єднання.</string>
+</resources>

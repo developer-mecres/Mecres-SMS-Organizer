@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">படிக்க மட்டும். செய்தி அனுப்ப இயல்புநிலையாக்குங்கள்.</string>
+    <string name="readonly_no_access">உங்கள் செய்திகளைக் காட்ட அனுமதி அளியுங்கள்.</string>
+    <string name="readonly_allow">அனுமதி</string>
+</resources>

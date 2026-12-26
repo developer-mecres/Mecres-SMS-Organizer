@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">به همه کمک کنید دسته خرج‌ها را بشناسند</string>
+    <string name="set_share_categories_sub">فقط نام فروشگاه، نوع پرداخت و دسته به اشتراک گذاشته می‌شود. مبلغ، اطلاعات بانک یا حساب، شماره تلفن و اطلاعات شخصی هرگز فرستاده نمی‌شود.</string>
+    <string name="community_next">به‌روزرسانی بعدی تا %1$s</string>
+    <string name="community_refresh">اکنون تازه‌سازی</string>
+    <string name="community_failed">به‌روزرسانی نشد. اتصال را بررسی کنید.</string>
+</resources>

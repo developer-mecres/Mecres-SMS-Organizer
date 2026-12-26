@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">فقط خواندنی. برای ارسال پیام، پیش‌فرض کنید.</string>
+    <string name="readonly_no_access">برای نمایش پیام‌ها اجازه دسترسی دهید.</string>
+    <string name="readonly_allow">اجازه دادن</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Ajută pe toți să afle categoriile de cheltuieli</string>
+    <string name="set_share_categories_sub">Se partajează doar numele magazinului, tipul plății și categoria. Niciodată suma, datele băncii sau contului, numărul tău sau informații personale.</string>
+    <string name="community_next">Următoarea actualizare în %1$s</string>
+    <string name="community_refresh">Actualizează acum</string>
+    <string name="community_failed">Actualizarea a eșuat. Verifică conexiunea.</string>
+</resources>

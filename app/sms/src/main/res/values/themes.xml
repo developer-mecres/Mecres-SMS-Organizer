@@ -5,4 +5,8 @@
     <style name="Theme.Mecres" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">#0F0B16</item>
     </style>
+    <style name="Theme.Mecres.Popup" parent="Theme.AppCompat.DayNight.Dialog">
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
 </resources>

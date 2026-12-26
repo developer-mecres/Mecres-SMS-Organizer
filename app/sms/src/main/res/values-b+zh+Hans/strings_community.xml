@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">帮助大家了解消费类别</string>
+    <string name="set_share_categories_sub">仅分享商家名称、支付方式和类别。绝不分享金额、银行或账户信息、您的电话号码及个人信息。</string>
+    <string name="community_next">%1$s 后更新</string>
+    <string name="community_refresh">立即刷新</string>
+    <string name="community_failed">无法更新，请检查网络连接。</string>
+</resources>

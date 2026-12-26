@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Help everyone learn spending categories</string>
+    <string name="set_share_categories_sub">Only the shop name, payment type and category are shared. The amount, bank or account details, your phone number and personal information are never shared.</string>
+    <string name="community_next">Next update in %1$s</string>
+    <string name="community_refresh">Refresh now</string>
+    <string name="community_failed">Could not update. Check your connection.</string>
+</resources>

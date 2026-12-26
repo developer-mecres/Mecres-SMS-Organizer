@@ -163,6 +163,39 @@ class MainActivity : AppCompatActivity() {
     private val requestedTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
+    private val SMS_PERMISSIONS = arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS)
+
+    /** Without the SMS role, the read permission alone still shows every message. */
+    private var onReadResult: (Boolean) -> Unit = {}
+    private val readSms = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
+        val granted = results[Manifest.permission.READ_SMS] == true
+        inbox.onResume()
+        onReadResult(granted)
+    }
+
+    private fun askToRead() {
+        if (!DefaultSmsRole.canRead(this) || checkSelfPermission(Manifest.permission.RECEIVE_SMS) != PackageManager.PERMISSION_GRANTED) readSms.launch(SMS_PERMISSIONS)
+    }
+
+    /** Sending needs the SMS role: without it the user is asked for it, and what was typed stays. */
+    private fun ifDefault(send: () -> Unit) {
+        if (DefaultSmsRole.isHeld(this)) send() else handle(SystemRequest.SmsRole)
+    }
+
+    /** The banner button. Once Android stops asking, only the App info page can turn it on. */
+    private fun allowReading() {
+        if (shouldShowRequestPermissionRationale(Manifest.permission.READ_SMS)) askToRead()
+        else {
+            onReadResult = { granted ->
+                onReadResult = {}
+                if (!granted) reporting("MainActivity.readSettings") {
+                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                }
+            }
+            askToRead()
+        }
+    }
+
     /** Asked the first time the microphone button is held; the next hold records. */
     private val microphone = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -216,6 +249,8 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         onboarding.onResume() // rows done in system settings turn Done on return
         inbox.onResume()
+        Community.schedule(this, inbox.settings.settings.value)
+        lifecycleScope.launch { Community.refresh(this@MainActivity, inbox.settings.settings.value) }
         lifecycleScope.launch {
             inbox.awaitLoaded()
             organizer.onResume()
@@ -267,7 +302,18 @@ class MainActivity : AppCompatActivity() {
                 MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
                         var stage by rememberSaveable { mutableStateOf(if (prefs.done) Stage.MAIN else Stage.WELCOME) }
-                        SideEffect { onRoleResult = { held -> if (!held && stage == Stage.PERMISSIONS) stage = Stage.CANT_WORK_YET } }
+                        SideEffect {
+                            // Declining the role still leaves reading: ask for that, and go on to the messages.
+                            onRoleResult = { held ->
+                                if (!held && stage == Stage.PERMISSIONS) {
+                                    onReadResult = { granted ->
+                                        onReadResult = {}
+                                        if (granted) { prefs.done = true; stage = Stage.MAIN } else stage = Stage.CANT_WORK_YET
+                                    }
+                                    if (DefaultSmsRole.canRead(this@MainActivity)) onReadResult(true) else readSms.launch(SMS_PERMISSIONS)
+                                }
+                            }
+                        }
                         when (stage) {
                             Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = {}, logo = { MecresBrandMark() }) }
                             Stage.PERMISSIONS -> Insets {
@@ -322,14 +368,14 @@ class MainActivity : AppCompatActivity() {
                 ConversationScreen(
                     shown, onBack = inbox::close, reply = reply, onReply = inbox::onReply,
                     canReply = shown != null && inbox.canReply(shown),
-                    onSend = { shown?.let(inbox::send) }, onRetry = inbox::retry,
+                    onSend = { ifDefault { shown?.let(inbox::send) } }, onRetry = { id -> ifDefault { inbox.retry(id) } },
                     photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = inbox::removePhoto,
                     voice = voice,
                     onCamera = ::photo, notice = tooLarge.takeIf { photoFailed },
                     onAttach = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     loadImage = inbox::loadImage, onDownload = inbox::download, onStar = inbox::toggleStar,
                     onReact = { id, emoji -> shown?.let { inbox.react(it, id, emoji) } }, reactionSends = shown?.let(inbox::reactionSends) == true,
-                    onBlock = blockable?.let { address -> { inbox.block(address) } },
+                    onBlock = blockable?.takeIf { DefaultSmsRole.isHeld(this@MainActivity) }?.let { address -> { inbox.block(address) } },
                     onOpenLink = { url, scam ->
                         if (scam) Analytics.track(TelemetryEvent.SCAM_LINK_OPENED_ANYWAY)
                         // In a browser, never inside the app; the address was checked by LinkPolicy.
@@ -418,6 +464,9 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
+        // Once per opening of the app.
+        var asked by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(Unit) { if (!asked) { asked = true; askToRead() } }
         // While the first conversations load. Forgotten after that, so the list never goes back to the splash screen.
         var splash by remember { mutableStateOf(true) }
         if (splash && tab == "messages") {
@@ -459,8 +508,8 @@ class MainActivity : AppCompatActivity() {
                     }
                     MessagesScreen(
                         state, onFilter = inbox::onFilter, onSearch = { Analytics.track(TelemetryEvent.SEARCH_USED); screen = "search" }, onMenu = { screen = "settings" }, onOpen = { inbox.open(it.threadId) },
-                        onMakeDefault = { handle(SystemRequest.SmsRole) }, listState = listState,
-                        onNew = { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) },
+                        onMakeDefault = { handle(SystemRequest.SmsRole) }, onAllowReading = ::allowReading, listState = listState,
+                        onNew = { ifDefault { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) } },
                         onLongPress = { sorting = it },
                     )
                 }
@@ -487,11 +536,19 @@ class MainActivity : AppCompatActivity() {
         SettingsScreen(
             settings, isXiaomiFamily = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco"),
             onChange = { new ->
-                if (new.appLock != settings.appLock || new.financeLock != settings.financeLock) unlocker.authenticate(LockAction.Change(new)) else inbox.settings.save(new)
+                if (new.appLock != settings.appLock || new.financeLock != settings.financeLock) unlocker.authenticate(LockAction.Change(new)) else {
+                    inbox.settings.save(new)
+                    Community.schedule(this, new)
+                }
+                // Turning the question on is useless as a pop-up without this, so offer it.
+                if (new.askSpendCategory && !settings.askSpendCategory && !Settings.canDrawOverlays(this)) handle(SystemRequest.OverlaySettings)
             },
             onOpen = { target ->
                 when (target) {
                     SettingsTarget.LANGUAGE -> openLanguageSettings()
+                    SettingsTarget.PRIVACY_POLICY -> reporting("MainActivity.privacy") {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://sms-categories.mecres.com/privacy")))
+                    }
                     SettingsTarget.BLOCKED -> onOpenScreen("blocked")
                     SettingsTarget.BACKUP -> onOpenScreen("backup")
                     SettingsTarget.HELP_AND_SUPPORT -> onOpenScreen("help")
@@ -506,9 +563,11 @@ class MainActivity : AppCompatActivity() {
                 share = on
                 TelemetryInit.setChoice(this, if (on) ConsentChoice.ALLOWED else ConsentChoice.DENIED)
             },
+            shareCategories = Community.isOn(this, settings),
+            community = { CommunityRow({ Community.lastRefresh(this) }) { force -> Community.refresh(this, inbox.settings.settings.value, force) } },
             simSlots = sims.associate { it.subId to it.slot },
             hidden = buildSet {
-                addAll(listOf("household", "privacy_policy"))
+                add("household")
                 if (Build.VERSION.SDK_INT < 33) add("language")
                 if (sims.size < 2) add("default_sim")
             },

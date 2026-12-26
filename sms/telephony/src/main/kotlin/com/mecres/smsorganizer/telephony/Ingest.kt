@@ -46,10 +46,10 @@ class Ingest @Inject constructor(
 
     private data class Row(val id: Long, val threadId: Long, val address: String, val body: String, val date: Long, val sent: Long, val subId: Int?)
 
-    /** False when nothing could be read: not the SMS app, no database, or no message provider. */
+    /** False when nothing could be read: no read access, no database, or no message provider. */
     suspend fun run(now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()): Boolean = lock.withLock {
         withContext(Dispatchers.IO) {
-            if (!DefaultSmsRole.isHeld(context)) return@withContext false
+            if (!DefaultSmsRole.canRead(context)) return@withContext false
             val db = (database.open() as? DbState.Ready)?.db ?: return@withContext false
             val inbox = inboxDates(now - TimeUnit.DAYS.toMillis(HISTORY_DAYS)) ?: return@withContext false
             val known = db.messageIndexDao().known().associateBy { it.providerId }

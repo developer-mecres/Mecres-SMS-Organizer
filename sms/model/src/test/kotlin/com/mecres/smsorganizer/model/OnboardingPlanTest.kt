@@ -80,7 +80,8 @@ class OnboardingPlanTest {
     }
 
     @Test fun nothingIsReadBeforeTheRoleIsHeld() {
-        assertThat(OnboardingPlan.mayReadMessages(holdsSmsRole = false)).isFalse()
-        assertThat(OnboardingPlan.mayReadMessages(holdsSmsRole = true)).isTrue()
+        assertThat(OnboardingPlan.mayReadMessages(holdsSmsRole = false, hasReadPermission = false)).isFalse()
+        assertThat(OnboardingPlan.mayReadMessages(holdsSmsRole = false, hasReadPermission = true)).isTrue()
+        assertThat(OnboardingPlan.mayReadMessages(holdsSmsRole = true, hasReadPermission = false)).isTrue()
     }
 }

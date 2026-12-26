@@ -50,6 +50,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Asks for a category when a text says money was spent. Only the system holds BROADCAST_SMS. -->
+        <receiver android:name=".SpendReceiver" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
+        </receiver>
+        <activity android:name=".SpendPromptActivity" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="" android:launchMode="singleTop" android:theme="@style/Theme.Mecres.Popup" />
+
         <!-- Other apps start a new message (required for the default-SMS role). -->
         <activity android:name=".ComposeActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>

@@ -1,0 +1,11 @@
+{
+  "name": "mecres-sms-categories",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/node/server.js",
+    "deploy": "npx wrangler deploy"
+  }
+}

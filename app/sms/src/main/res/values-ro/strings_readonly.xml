@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Doar citire. Setează ca implicită pentru a trimite mesaje.</string>
+    <string name="readonly_no_access">Permite accesul pentru a-ți afișa mesajele.</string>
+    <string name="readonly_allow">Permite</string>
+</resources>

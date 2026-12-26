@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Salt okunur. Mesaj göndermek için varsayılan yapın.</string>
+    <string name="readonly_no_access">Mesajlarınızı göstermek için erişime izin verin.</string>
+    <string name="readonly_allow">İzin ver</string>
+</resources>

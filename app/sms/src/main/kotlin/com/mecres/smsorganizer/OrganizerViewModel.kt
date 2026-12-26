@@ -1,5 +1,7 @@
 package com.mecres.smsorganizer
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import com.mecres.smsorganizer.finance.Budget
 import com.mecres.smsorganizer.finance.BudgetScope
 import com.mecres.smsorganizer.finance.Categorizer
@@ -75,7 +77,7 @@ class OrganizerViewModel @Inject constructor(
 
     val state: StateFlow<OrganizerState> = combine(database.state, refresh) { db, _ -> db }
         .flatMapLatest { db ->
-            val base = OrganizerState(db, DefaultSmsRole.isHeld(context))
+            val base = OrganizerState(db, DefaultSmsRole.canRead(context))
             if (db is DbState.Ready) content(db.db, base) else flowOf(base)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), OrganizerState())
@@ -130,6 +132,19 @@ class OrganizerViewModel @Inject constructor(
     fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
         val key = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
         db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
+        val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
+        Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+    }
+
+    /** The message each shown payment came from, "sms:id:date". */
+    private val refs = java.util.concurrent.ConcurrentHashMap<Long, String>()
+
+    private fun textOf(ref: String?): String? {
+        val id = ref?.split(':')?.getOrNull(1)?.toLongOrNull() ?: return null
+        return reporting("OrganizerViewModel.2") {
+            context.contentResolver.query(android.provider.Telephony.Sms.CONTENT_URI, arrayOf(android.provider.Telephony.Sms.BODY), "_id = ?", arrayOf("$id"), null)
+                ?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+        }.getOrNull()
     }
 
     /** The currency of an amount the user types. */
@@ -156,13 +171,13 @@ class OrganizerViewModel @Inject constructor(
                 reminders = ReminderSections.group(items, System.currentTimeMillis(), zone),
                 finance = FinanceState(
                     FinanceOverview.compute(shown, snapshots),
-                    txns.map { Txn(it.id, it.accountId, it.postedAt, Money(it.amountMinor, it.currency), Direction.valueOf(it.direction), it.merchantRaw, upiId = it.upiId, categoryId = it.categoryId) },
+                    txns.onEach { it.messageRef?.let { ref -> refs[it.id] = ref } }.map { Txn(it.id, it.accountId, it.postedAt, Money(it.amountMinor, it.currency), Direction.valueOf(it.direction), it.merchantRaw, upiId = it.upiId, categoryId = it.categoryId) },
                     accounts.associate { it.id to if (it.last4.isEmpty()) it.institution else "${it.institution} ··${it.last4}" },
                 ),
             )
         }
-        return combine(data, choices) { state, (budgets, merchants) ->
-            val categorizer = Categorizer(merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap())
+        return combine(data, choices, Community.categories(context)) { state, (budgets, merchants), shared ->
+            val categorizer = Categorizer(merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap(), shared.orEmpty())
             val txns = state.finance.txns.map { it.copy(categoryId = categorizer.categoryOf(it).id) }
             state.copy(
                 finance = state.finance.copy(

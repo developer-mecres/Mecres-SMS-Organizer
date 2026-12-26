@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Помогать всем определять категории трат</string>
+    <string name="set_share_categories_sub">Передаются только название магазина, тип платежа и категория. Сумма, банковские реквизиты, ваш номер и личные данные не передаются никогда.</string>
+    <string name="community_next">Следующее обновление через %1$s</string>
+    <string name="community_refresh">Обновить сейчас</string>
+    <string name="community_failed">Не удалось обновить. Проверьте соединение.</string>
+</resources>

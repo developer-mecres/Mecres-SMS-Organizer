@@ -63,6 +63,8 @@ data class MessagesUiState(
     val items: List<MessageSummary> = emptyList(),
     val senderNames: Map<String, String> = emptyMap(),
     val isDefaultSmsApp: Boolean = true,
+    /** Messages can be shown, with or without being the SMS app. */
+    val canRead: Boolean = true,
     val loading: Boolean = false,
 )
 
@@ -81,6 +83,7 @@ fun MessagesScreen(
     onSearch: () -> Unit,
     onMenu: () -> Unit,
     onOpen: (MessageSummary) -> Unit,
+    onAllowReading: () -> Unit = {},
     onMakeDefault: () -> Unit = {},
     listState: LazyListState = rememberLazyListState(),
     onNew: () -> Unit = {},
@@ -96,7 +99,8 @@ fun MessagesScreen(
         }
         if (!state.isDefaultSmsApp) {
             Row(Modifier.fillMaxWidth().background(LocalMecresColors.current.dangerBg).padding(12.dp).testTag("banner_make_default"), verticalAlignment = Alignment.CenterVertically) {
-                Text(str("perm_set_default"), modifier = Modifier.weight(1f), color = LocalMecresColors.current.dangerInk)
+                Text(str(if (state.canRead) "readonly_banner" else "readonly_no_access"), modifier = Modifier.weight(1f), color = LocalMecresColors.current.dangerInk)
+                if (!state.canRead) TextButton(onClick = onAllowReading, modifier = Modifier.testTag("allow_reading")) { Text(str("readonly_allow")) }
                 TextButton(onClick = onMakeDefault) { Text(str("role_set")) }
             }
         }
@@ -164,7 +168,7 @@ fun MessagesScreen(
             }
         }
     }
-    if (state.isDefaultSmsApp) {
+    if (state.canRead) {
         FloatingActionButton(onClick = onNew, shape = CircleShape, containerColor = LocalMecresColors.current.fab, contentColor = LocalMecresColors.current.fabInk, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).testTag("new_message")) {
             Icon(Icons.Filled.Edit, contentDescription = str("new_message"))
         }

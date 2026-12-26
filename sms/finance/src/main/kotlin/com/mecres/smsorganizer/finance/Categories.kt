@@ -18,10 +18,12 @@ enum class SpendCategory(val id: Long, val key: String) {
  * Which category a transaction belongs to: the user's choice for that merchant, else their choice for that one
  * payment, else a known merchant name, else Other. Immutable, so safe to share between threads.
  */
-class Categorizer(private val choices: Map<String, Long> = emptyMap()) {
+class Categorizer(private val choices: Map<String, Long> = emptyMap(), private val shared: Map<String, Long> = emptyMap()) {
     fun categoryOf(t: Txn): SpendCategory =
         SpendCategory.of(merchantKey(t)?.let(choices::get) ?: choices[paymentKey(t)].takeIf { merchantKey(t) == null })
             ?: SpendCategory.of(t.categoryId)
+            // What other users agreed on for this payee.
+            ?: SpendCategory.of(merchantKey(t)?.let(shared::get) ?: t.upiId?.lowercase()?.let(shared::get))
             ?: SpendCategory.of(known.resolve(t.copy(categoryId = null)).categoryId)
             ?: SpendCategory.OTHER
 

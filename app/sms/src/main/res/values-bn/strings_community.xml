@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">সবাইকে খরচের বিভাগ জানতে সাহায্য করুন</string>
+    <string name="set_share_categories_sub">শুধু দোকানের নাম, পেমেন্টের ধরন ও বিভাগ শেয়ার হয়। টাকার পরিমাণ, ব্যাংক বা অ্যাকাউন্টের তথ্য, আপনার ফোন নম্বর ও ব্যক্তিগত তথ্য কখনও শেয়ার হয় না।</string>
+    <string name="community_next">পরবর্তী আপডেট %1$s পরে</string>
+    <string name="community_refresh">এখনই রিফ্রেশ করুন</string>
+    <string name="community_failed">আপডেট করা যায়নি। সংযোগ দেখুন।</string>
+</resources>

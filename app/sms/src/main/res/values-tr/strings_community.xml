@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Herkesin harcama kategorilerini öğrenmesine yardım et</string>
+    <string name="set_share_categories_sub">Yalnızca mağaza adı, ödeme türü ve kategori paylaşılır. Tutar, banka veya hesap bilgileri, telefon numaranız ve kişisel bilgiler asla paylaşılmaz.</string>
+    <string name="community_next">Sonraki güncelleme: %1$s</string>
+    <string name="community_refresh">Şimdi yenile</string>
+    <string name="community_failed">Güncellenemedi. Bağlantınızı kontrol edin.</string>
+</resources>

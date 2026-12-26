@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Yeni harcamaların kategorisini sor</string>
+    <string name="set_ask_category_sub">Harcama mesajı gelince açılır pencere göster</string>
+    <string name="spend_title">%1$s harcadınız</string>
+    <string name="spend_ask">Bu hangi kategori?</string>
+    <string name="spend_later">Şimdi değil</string>
+</resources>

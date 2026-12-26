@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">לשאול על קטגוריה להוצאות חדשות</string>
+    <string name="set_ask_category_sub">חלון קופץ כשהודעה מדווחת על הוצאה</string>
+    <string name="spend_title">הוצאת %1$s</string>
+    <string name="spend_ask">לאיזו קטגוריה זה שייך?</string>
+    <string name="spend_later">לא עכשיו</string>
+</resources>

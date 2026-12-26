@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">केवल पढ़ने के लिए। संदेश भेजने के लिए डिफ़ॉल्ट बनाएँ।</string>
+    <string name="readonly_no_access">अपने संदेश देखने के लिए अनुमति दें।</string>
+    <string name="readonly_allow">अनुमति दें</string>
+</resources>

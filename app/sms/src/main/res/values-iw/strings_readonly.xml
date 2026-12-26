@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">קריאה בלבד. הגדירו כברירת מחדל כדי לשלוח הודעות.</string>
+    <string name="readonly_no_access">אפשרו גישה כדי להציג את ההודעות.</string>
+    <string name="readonly_allow">אישור</string>
+</resources>

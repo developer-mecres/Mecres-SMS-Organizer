@@ -73,11 +73,11 @@ class InboxViewModel @Inject constructor(
     val openThreadId: StateFlow<Long?> = saved.getStateFlow<Long?>("thread", null)
 
     // Kept apart from the messages, so the screen knows at once, not after a long first load.
-    private val held = refresh.map { DefaultSmsRole.isHeld(context) }
+    private val held = refresh.map { DefaultSmsRole.isHeld(context) to DefaultSmsRole.canRead(context) }
     private var loadedAll = false
     private var loadFailed = false
     /** What the inbox reading depends on. The reading follows new messages by itself, so coming back to the app does not start it again. */
-    private val access = refresh.map { DefaultSmsRole.isHeld(context) to (context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) }
+    private val access = refresh.map { Triple(DefaultSmsRole.isHeld(context), DefaultSmsRole.canRead(context), context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) }
         .distinctUntilChanged { old, new -> !loadFailed && old == new }
     private val inbox = access.flatMapLatest {
         repo.inbox(quickFirst = !loadedAll).onEach {
@@ -86,12 +86,12 @@ class InboxViewModel @Inject constructor(
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), Inbox())
 
-    val messages: StateFlow<MessagesUiState> = combine(held, inbox, filter) { held, box, name ->
+    val messages: StateFlow<MessagesUiState> = combine(held, inbox, filter) { (held, canRead), box, name ->
         MessagesUiState(
             filter = MessageFilter.valueOf(name), unread = MessageFilter.unreadCounts(box.items), items = box.items,
-            senderNames = box.senderNames, isDefaultSmsApp = held, loading = held && !box.complete,
+            senderNames = box.senderNames, isDefaultSmsApp = held, canRead = canRead, loading = canRead && !box.complete,
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MessagesUiState(isDefaultSmsApp = DefaultSmsRole.isHeld(context), loading = true))
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MessagesUiState(isDefaultSmsApp = DefaultSmsRole.isHeld(context), canRead = DefaultSmsRole.canRead(context), loading = true))
 
     /**
      * Returns when the list is loaded, or after [LOAD_WAIT_MS]. Heavy work that can wait (opening the encrypted
@@ -194,7 +194,7 @@ class InboxViewModel @Inject constructor(
     fun reactionSends(c: Conversation): Boolean {
         val home = homeCountry(context)
         val people = recipientsOf(c.address)
-        return people.isNotEmpty() && c.messages.none { it.isScam } &&
+        return DefaultSmsRole.isHeld(context) && people.isNotEmpty() && c.messages.none { it.isScam } &&
             people.all { Recipients.sendable(it, home) != null && SenderNormalizer.normalize(it, home).kind == SenderKind.PHONE }
     }
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Hỏi danh mục cho khoản chi mới</string>
+    <string name="set_ask_category_sub">Hiện cửa sổ khi tin nhắn báo chi tiền</string>
+    <string name="spend_title">Bạn đã chi %1$s</string>
+    <string name="spend_ask">Đây là danh mục nào?</string>
+    <string name="spend_later">Để sau</string>
+</resources>

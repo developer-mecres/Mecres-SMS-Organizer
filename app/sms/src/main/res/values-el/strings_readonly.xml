@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Μόνο ανάγνωση. Ορίστε ως προεπιλογή για αποστολή μηνυμάτων.</string>
+    <string name="readonly_no_access">Επιτρέψτε την πρόσβαση για να εμφανιστούν τα μηνύματά σας.</string>
+    <string name="readonly_allow">Να επιτρέπεται</string>
+</resources>

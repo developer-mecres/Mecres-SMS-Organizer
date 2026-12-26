@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">செலவு வகைகளை அனைவரும் அறிய உதவுங்கள்</string>
+    <string name="set_share_categories_sub">கடையின் பெயர், கட்டண வகை, செலவு வகை மட்டுமே பகிரப்படும். தொகை, வங்கி அல்லது கணக்கு விவரம், உங்கள் தொலைபேசி எண், தனிப்பட்ட தகவல் ஒருபோதும் பகிரப்படாது.</string>
+    <string name="community_next">அடுத்த புதுப்பிப்பு %1$s இல்</string>
+    <string name="community_refresh">இப்போதே புதுப்பி</string>
+    <string name="community_failed">புதுப்பிக்க முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.</string>
+</resources>

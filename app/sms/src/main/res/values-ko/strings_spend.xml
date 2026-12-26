@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">새 지출의 카테고리 묻기</string>
+    <string name="set_ask_category_sub">지출 문자가 오면 팝업 표시</string>
+    <string name="spend_title">%1$s 지출</string>
+    <string name="spend_ask">어떤 카테고리인가요?</string>
+    <string name="spend_later">나중에</string>
+</resources>

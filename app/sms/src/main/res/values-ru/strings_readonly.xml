@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Только чтение. Для отправки сделайте приложением по умолчанию.</string>
+    <string name="readonly_no_access">Разрешите доступ, чтобы показать сообщения.</string>
+    <string name="readonly_allow">Разрешить</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">শুধু পড়া যাবে। বার্তা পাঠাতে ডিফল্ট করুন।</string>
+    <string name="readonly_no_access">আপনার বার্তা দেখাতে অনুমতি দিন।</string>
+    <string name="readonly_allow">অনুমতি দিন</string>
+</resources>

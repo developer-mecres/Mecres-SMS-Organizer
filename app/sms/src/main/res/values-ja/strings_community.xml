@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">支出カテゴリの共有に協力する</string>
+    <string name="set_share_categories_sub">共有されるのは店名、支払い方法、カテゴリのみです。金額、銀行・口座情報、電話番号、個人情報は共有されません。</string>
+    <string name="community_next">次の更新まで %1$s</string>
+    <string name="community_refresh">今すぐ更新</string>
+    <string name="community_failed">更新できませんでした。接続を確認してください。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Giúp mọi người nhận biết danh mục chi tiêu</string>
+    <string name="set_share_categories_sub">Chỉ chia sẻ tên cửa hàng, loại thanh toán và danh mục. Không bao giờ chia sẻ số tiền, thông tin ngân hàng hay tài khoản, số điện thoại và thông tin cá nhân.</string>
+    <string name="community_next">Cập nhật tiếp theo sau %1$s</string>
+    <string name="community_refresh">Làm mới ngay</string>
+    <string name="community_failed">Không cập nhật được. Kiểm tra kết nối.</string>
+</resources>

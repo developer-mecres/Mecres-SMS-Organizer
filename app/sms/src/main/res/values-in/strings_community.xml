@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Bantu semua orang mengenali kategori pengeluaran</string>
+    <string name="set_share_categories_sub">Hanya nama toko, jenis pembayaran, dan kategori yang dibagikan. Jumlah, data bank atau rekening, nomor telepon, dan informasi pribadi tidak pernah dibagikan.</string>
+    <string name="community_next">Pembaruan berikutnya dalam %1$s</string>
+    <string name="community_refresh">Segarkan sekarang</string>
+    <string name="community_failed">Gagal memperbarui. Periksa koneksi.</string>
+</resources>

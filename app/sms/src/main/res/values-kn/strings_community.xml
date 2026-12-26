@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">ಎಲ್ಲರಿಗೂ ಖರ್ಚಿನ ವರ್ಗ ತಿಳಿಯಲು ನೆರವಾಗಿ</string>
+    <string name="set_share_categories_sub">ಅಂಗಡಿ ಹೆಸರು, ಪಾವತಿ ವಿಧ ಮತ್ತು ವರ್ಗ ಮಾತ್ರ ಹಂಚಲಾಗುತ್ತದೆ. ಮೊತ್ತ, ಬ್ಯಾಂಕ್ ಅಥವಾ ಖಾತೆ ವಿವರ, ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ, ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಎಂದಿಗೂ ಹಂಚುವುದಿಲ್ಲ.</string>
+    <string name="community_next">ಮುಂದಿನ ನವೀಕರಣ %1$s ನಲ್ಲಿ</string>
+    <string name="community_refresh">ಈಗ ರಿಫ್ರೆಶ್ ಮಾಡಿ</string>
+    <string name="community_failed">ನವೀಕರಿಸಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ.</string>
+</resources>

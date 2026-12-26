@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">ಹೊಸ ಖರ್ಚಿನ ವರ್ಗ ಕೇಳಿ</string>
+    <string name="set_ask_category_sub">ಖರ್ಚಿನ ಸಂದೇಶ ಬಂದಾಗ ಪಾಪ್-ಅಪ್ ತೋರಿಸಿ</string>
+    <string name="spend_title">ನೀವು %1$s ಖರ್ಚು ಮಾಡಿದ್ದೀರಿ</string>
+    <string name="spend_ask">ಇದು ಯಾವ ವರ್ಗ?</string>
+    <string name="spend_later">ಈಗ ಬೇಡ</string>
+</resources>
