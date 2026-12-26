@@ -114,6 +114,14 @@ class AccountScreenTest {
         compose.onNodeWithTag("account_2", useUnmergedTree = false).assertTextContains(moneyText(4_200, "USD")!!)
     }
 
+    @Test fun financeHasTheThreeDotMenu() {
+        val strings = ResourceStrings(ApplicationProvider.getApplicationContext())
+        var opened = 0
+        compose.setContent { CompositionLocalProvider(LocalStrings provides strings) { FinanceScreen(OrganizerState(), {}, {}, {}, onMenu = { opened++ }) } }
+        compose.onNodeWithTag("finance_overflow").assertIsDisplayed().performClick()
+        assertThat(opened).isEqualTo(1)
+    }
+
     @Test fun backReturns() {
         show()
         compose.onNodeWithTag("account_back").performClick()

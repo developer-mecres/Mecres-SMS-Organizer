@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Flight
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Train
 import androidx.compose.material3.ListItemDefaults
@@ -269,6 +271,8 @@ fun FinanceScreen(
     currency: String = "USD",
     onSetLimit: (SpendCategory?, String, Long?) -> Unit = { _, _, _ -> },
     onSetCategory: (Txn, SpendCategory) -> Unit = { _, _ -> },
+    /** The three dots, which open Settings as on the Messages tab. */
+    onMenu: () -> Unit = {},
 ) {
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -284,7 +288,10 @@ fun FinanceScreen(
             BackHandler { account = null }
             AccountScreen(opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f))
         } else {
-        Text(str("nav_finance"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(16.dp))
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(str("nav_finance"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+            IconButton(onClick = onMenu, modifier = Modifier.testTag("finance_overflow")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
+        }
         Row(Modifier.padding(horizontal = 16.dp)) {
             FilterChip(view == "overview", { view = "overview" }, { Text(str("fin_overview")) })
             Spacer(Modifier.width(8.dp))
