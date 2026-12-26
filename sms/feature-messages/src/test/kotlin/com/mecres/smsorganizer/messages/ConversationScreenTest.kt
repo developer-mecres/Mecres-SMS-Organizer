@@ -103,11 +103,24 @@ class ConversationScreenTest {
     @Test fun holdingTheMicrophoneRecordsAndLettingGoKeepsIt() {
         val events = mutableListOf<String>()
         compose.setContent {
-            ConversationScreen(conversation(scam = false), {}, voice = VoiceControls(VoiceState(), { events += "start" }, { events += "stop $it" }))
+            ConversationScreen(conversation(scam = false), {}, voice = VoiceControls(VoiceState(), { events += "start" }, { events += "stop $it" }), onSend = { events += "send" })
         }
         compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(1_000); up() }
         compose.waitForIdle()
-        assertThat(events).containsExactly("start", "stop true").inOrder()
+        assertThat(events).containsExactly("start", "stop true", "send").inOrder()
+    }
+
+    @Test fun slidingLeftThrowsTheRecordingAwayAndSlidingUpLocksIt() {
+        val events = mutableListOf<String>()
+        val voice = VoiceControls(VoiceState(), { events += "start" }, { events += "stop $it" })
+        compose.setContent { ConversationScreen(conversation(scam = false), {}, voice = voice, onSend = { events += "send" }) }
+        compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(500); moveBy(androidx.compose.ui.geometry.Offset(-600f, 0f)); up() }
+        compose.waitForIdle()
+        assertThat(events).containsExactly("start", "stop false").inOrder()
+        events.clear()
+        compose.onNodeWithTag("record").performTouchInput { down(center); advanceEventTime(500); moveBy(androidx.compose.ui.geometry.Offset(0f, -600f)); up() }
+        compose.waitForIdle()
+        assertThat(events).containsExactly("start") // still recording
     }
 
     @Test fun anUnsentVoiceMessageCanBePlayedDeletedAndSent() {

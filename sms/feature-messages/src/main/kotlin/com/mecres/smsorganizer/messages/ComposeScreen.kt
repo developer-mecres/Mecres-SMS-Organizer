@@ -126,7 +126,8 @@ fun ComposeScreen(
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
         Composer(
             state.body, onBody, enabled = state.isDefaultSmsApp && state.toIsValid && (state.body.isNotBlank() || photo != null || voice?.state?.draft != null), onSend = onSend,
-            photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice,
+            photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice, note = notice,
+            fullPreview = state.toIsValid, sendOnRelease = state.isDefaultSmsApp && state.toIsValid,
         )
     }
 }

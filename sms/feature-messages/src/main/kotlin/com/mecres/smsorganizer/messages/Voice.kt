@@ -1,7 +1,14 @@
 package com.mecres.smsorganizer.messages
 
+import androidx.compose.ui.input.pointer.changedToUp
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -74,19 +81,21 @@ fun clock(seconds: Int) = "${seconds / 60}:${(seconds % 60).toString().padStart(
 /**
  * With video offered, a short tap switches between microphone and camera, as in WhatsApp.
  *
- * Hold to record, let go to keep, slide off to throw away. A screen reader cannot hold, so its click starts and then
- * stops instead.
+ * Hold to record and let go to keep ([onReleased] then runs). Slide left to throw it away, or up to lock recording
+ * ([onLock]) and let go. A screen reader cannot hold, so its click starts and then stops instead.
  */
 @Composable
-internal fun MicButton(voice: VoiceControls) {
+internal fun MicButton(voice: VoiceControls, onLock: () -> Unit = {}, onReleased: () -> Unit = {}) {
     val current by rememberUpdatedState(voice)
+    val lock by rememberUpdatedState(onLock)
+    val released by rememberUpdatedState(onReleased)
     var filming by rememberSaveable { mutableStateOf(false) }
     val video = filming && voice.video != null
     val label = str(if (video) "video_record" else "voice_record")
     val switch = str(if (video) "video_to_voice" else "video_to_video")
     val recording = voice.state.recordingSeconds != null
     Box(
-        Modifier.size(48.dp).background(if (recording) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface, CircleShape)
+        Modifier.size(52.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
             .testTag("record")
             .semantics {
                 contentDescription = label
@@ -99,23 +108,50 @@ internal fun MicButton(voice: VoiceControls) {
                 if (voice.video != null && !recording) customActions = listOf(CustomAccessibilityAction(switch) { filming = !filming; true })
             }
             .pointerInput(Unit) {
-                detectTapGestures(onPress = press@{
+                val slide = SLIDE.toPx()
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    down.consume()
                     if (current.video != null) {
-                        val quick = withTimeoutOrNull(TAP_MILLIS) { tryAwaitRelease() }
-                        if (quick != null) {
-                            if (quick) filming = !filming
-                            return@press
+                        var lifted = false
+                        val early = withTimeoutOrNull(TAP_MILLIS) { lifted = waitForUpOrCancellation() != null }
+                        if (early != null) {
+                            if (lifted) filming = !filming
+                            return@awaitEachGesture
                         }
                     }
                     val film = current.video?.takeIf { filming }
                     if (film != null) film.onStart() else current.onStart()
-                    current.onStop(tryAwaitRelease())
-                })
+                    while (true) {
+                        val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
+                        if (change == null) {
+                            current.onStop(false)
+                            break
+                        }
+                        val moved = change.position - down.position
+                        val up = change.changedToUp()
+                        change.consume()
+                        if (moved.x < -slide) {
+                            current.onStop(false)
+                            break
+                        }
+                        if (moved.y < -slide) {
+                            lock()
+                            break
+                        }
+                        if (up) {
+                            current.onStop(true)
+                            released()
+                            break
+                        }
+                    }
+                }
             },
         contentAlignment = Alignment.Center,
-    ) { Text(if (video) "\uD83C\uDFA5" else "\uD83C\uDFA4") }
+    ) { Icon(if (video) Icons.Filled.Videocam else Icons.Filled.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary) }
 }
 
+private val SLIDE = 80.dp
 private const val TAP_MILLIS = 250L
 
 /** Play or pause, how far it has got, and the speed (tap to change). */

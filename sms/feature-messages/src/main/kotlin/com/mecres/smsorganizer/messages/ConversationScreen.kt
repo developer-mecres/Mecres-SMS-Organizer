@@ -190,7 +190,7 @@ fun ConversationScreen(
         }
         }
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
-        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null || voice?.state?.draft != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice)
+        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null || voice?.state?.draft != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice, note = notice)
         else if (state != null) Text(str("msg_cant_reply"), Modifier.fillMaxWidth().padding(16.dp).testTag("cant_reply"))
     }
     if (confirmBlock && onBlock != null) {

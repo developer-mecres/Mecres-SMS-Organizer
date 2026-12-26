@@ -1,32 +1,40 @@
 package com.mecres.smsorganizer.messages
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,10 +45,11 @@ import androidx.compose.ui.unit.dp
 import com.mecres.core.ui.str
 
 /**
- * Attach button, text box and Send in one row. The text scrolls inside the box; Send stays beside it. Attach opens a
- * sheet (camera or gallery). A chosen photo takes the button's place (tap it to remove), with its size above the row.
+ * The typing box, tall where the screen allows, with the paperclip and camera inside it and the microphone or Send
+ * beside it, as in WhatsApp. A chosen photo opens full screen with a caption ([fullPreview]); where it cannot be sent
+ * yet, it shows as a thumbnail in the box instead. A voice message is sent when the microphone is let go, unless
+ * recording was locked or [sendOnRelease] is false.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Composer(
     text: String,
@@ -53,53 +62,71 @@ fun Composer(
     photoSize: String? = null,
     onCamera: () -> Unit = {},
     voice: VoiceControls? = null,
+    fullPreview: Boolean = true,
+    sendOnRelease: Boolean = true,
+    note: String? = null,
 ) {
     val recording = voice?.state?.recordingSeconds
-    val note = voice?.state?.draft
+    val draft = voice?.state?.draft
     var choosing by rememberSaveable { mutableStateOf(false) }
-    if (choosing) ModalBottomSheet(onDismissRequest = { choosing = false }) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
-            for ((tag, key, action) in listOf(Triple("attach_camera", "mms_camera", onCamera), Triple("attach_gallery", "mms_gallery", onAttach))) {
-                TextButton(onClick = { choosing = false; action() }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag(tag)) { Text(str(key)) }
-            }
-        }
-    }
-    if (photo != null && photoSize != null) {
-        Text(photoSize, Modifier.padding(start = 16.dp).testTag("photo_size"), style = MaterialTheme.typography.labelMedium)
-    }
+    var locked by rememberSaveable { mutableStateOf(false) }
+    if (recording == null) locked = false
+    if (choosing) AttachPanel(onCamera, onAttach) { choosing = false }
+    if (photo != null && fullPreview) PhotoPreviewDialog(photo, photoSize, text, onText, enabled, onSend, onRemovePhoto, note)
     val fits = voice?.state?.videoFits
     if (voice != null && recording != null && fits != null) VideoRecording(voice, fits)
-    if (voice != null && note != null && note.video) VideoDraftPreview(note, voice)
+    if (voice != null && draft != null && draft.video) VideoDraftPreview(draft, voice)
+    if (photo != null && fullPreview) return
+    val configuration = LocalConfiguration.current
+    val tall = configuration.screenHeightDp >= 640 && LocalDensity.current.fontScale <= 1.3f
     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
-        if (recording != null || note != null) {
-            // One thing at a time: no photo can be added to a voice message.
-        } else if (photo == null) {
-            IconButton(onClick = { choosing = true }, modifier = Modifier.size(48.dp).testTag("attach")) { Icon(Icons.Filled.Add, contentDescription = str("mms_attach")) }
-        } else {
-            Image(
-                photo, contentDescription = str("mms_remove_photo"), contentScale = ContentScale.Crop,
-                modifier = Modifier.size(48.dp).clickable(role = Role.Button, onClick = onRemovePhoto).testTag("remove_photo"),
-            )
+        Box(Modifier.weight(1f)) {
+            when {
+                recording != null -> Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+                    Text("\u25CF ${clock(recording)}", Modifier.testTag("recording"), style = MaterialTheme.typography.titleMedium)
+                    if (!locked) Text("\u25C0 ${str("common_cancel")}    \u25B2 \uD83D\uDD12", style = MaterialTheme.typography.labelMedium)
+                }
+                voice != null && draft != null -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (!draft.video) AudioRow(VoiceState.DRAFT, voice)
+                    Text("${clock(draft.seconds)}\n${megabytes(draft.bytes)}", Modifier.weight(1f).testTag("voice_size"), style = MaterialTheme.typography.labelSmall)
+                    TextButton(onClick = voice.onDiscard, modifier = Modifier.testTag("voice_discard")) { Text(str("voice_discard")) }
+                }
+                else -> Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Column {
+                        TextField(
+                            text, onText, Modifier.fillMaxWidth().testTag("compose_text"),
+                            placeholder = { Text(str("msg_text_hint")) }, minLines = if (tall) 6 else 1, maxLines = 8,
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+                            ),
+                        )
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            if (photo != null) Image(
+                                photo, contentDescription = str("mms_remove_photo"), contentScale = ContentScale.Crop,
+                                modifier = Modifier.padding(start = 12.dp).size(48.dp).clickable(role = Role.Button, onClick = onRemovePhoto).testTag("remove_photo"),
+                            )
+                            if (photo != null && photoSize != null) Text(photoSize, Modifier.padding(start = 8.dp).testTag("photo_size"), style = MaterialTheme.typography.labelMedium)
+                            Spacer(Modifier.weight(1f))
+                            if (photo == null) {
+                                IconButton(onClick = { choosing = true }, modifier = Modifier.size(48.dp).testTag("attach")) { Icon(Icons.Filled.AttachFile, contentDescription = str("mms_attach")) }
+                                IconButton(onClick = onCamera, modifier = Modifier.size(48.dp).testTag("compose_camera")) { Icon(Icons.Filled.PhotoCamera, contentDescription = str("mms_camera")) }
+                            }
+                        }
+                    }
+                }
+            }
         }
         when {
-            recording != null -> Text(
-                "\u25CF ${clock(recording)} · ${str("voice_release")}",
-                Modifier.weight(1f).align(Alignment.CenterVertically).padding(horizontal = 12.dp).testTag("recording"),
-            )
-            voice != null && note != null -> Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                if (!note.video) AudioRow(VoiceState.DRAFT, voice)
-                Text("${clock(note.seconds)}\n${megabytes(note.bytes)}", Modifier.weight(1f).testTag("voice_size"), style = MaterialTheme.typography.labelSmall)
-                TextButton(onClick = voice.onDiscard, modifier = Modifier.testTag("voice_discard")) { Text(str("voice_discard")) }
+            voice != null && recording != null && locked -> {
+                IconButton(onClick = { voice.onStop(false) }, modifier = Modifier.size(48.dp).testTag("voice_discard")) { Icon(Icons.Filled.Delete, contentDescription = str("voice_discard")) }
+                FilledIconButton(onClick = { voice.onStop(true); if (sendOnRelease) onSend() }, modifier = Modifier.padding(start = 4.dp).size(52.dp).testTag("record_send")) {
+                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = str("msg_send"))
+                }
             }
-            else -> OutlinedTextField(
-                text, onText, Modifier.weight(1f).heightIn(max = 140.dp).testTag("compose_text"),
-                placeholder = { Text(str("msg_text_hint")) }, maxLines = 4,
-            )
-        }
-        if (voice != null && note == null && text.isBlank() && photo == null) {
-            MicButton(voice)
-        } else {
-            IconButton(onClick = onSend, enabled = enabled, modifier = Modifier.size(48.dp).testTag("send")) {
+            voice != null && draft == null && text.isBlank() && photo == null ->
+                Box(Modifier.padding(start = 8.dp)) { MicButton(voice, onLock = { locked = true }, onReleased = { if (sendOnRelease) onSend() }) }
+            else -> FilledIconButton(onClick = onSend, enabled = enabled, modifier = Modifier.padding(start = 8.dp).size(52.dp).testTag("send")) {
                 Icon(Icons.AutoMirrored.Filled.Send, contentDescription = str("msg_send"))
             }
         }
