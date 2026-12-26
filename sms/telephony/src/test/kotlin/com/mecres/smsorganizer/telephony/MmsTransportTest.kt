@@ -78,6 +78,14 @@ class MmsTransportTest {
         assertThat(MmsStore(ctx).row(id)).isNull()
     }
 
+    @Test fun aCarrierThatNeverAnswersAlsoFallsBackButARefusalDoesNot(): Unit = runBlocking {
+        val id = transport.send(listOf("+15550101", "+15550102"), "dinner?", null, 1)!!
+        assertThat(transport.onSent(id, attempt().second, 1, SmsManager.MMS_ERROR_HTTP_FAILURE, null, httpStatus = 0)).isNotNull()
+        val refused = transport.send(listOf("+15550103", "+15550104"), "lunch?", null, 1)!!
+        val token = directory.listFiles()!!.single { it.name.startsWith("$refused-") }.nameWithoutExtension.substringAfter('-')
+        assertThat(transport.onSent(refused, token, 1, SmsManager.MMS_ERROR_HTTP_FAILURE, null, httpStatus = 403)).isNull()
+    }
+
     @Test fun aPictureIsNeverTurnedIntoTexts(): Unit = runBlocking {
         val id = transport.send(listOf("+15550101", "+15550102"), "look", byteArrayOf(1, 2, 3), 1)!!
         val (_, token) = attempt()

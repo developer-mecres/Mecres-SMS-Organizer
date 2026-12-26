@@ -184,7 +184,7 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
     /** A group text that could not go as one message, to be sent to each person instead. */
     internal data class Separately(val id: Long, val to: List<String>, val text: String, val subId: Int?, val threadId: Long)
 
-    internal fun onSent(id: Long, token: String, attempt: Int, resultCode: Int, response: ByteArray?): Separately? {
+    internal fun onSent(id: Long, token: String, attempt: Int, resultCode: Int, response: ByteArray?, httpStatus: Int = 0): Separately? {
         val file = claim(id, token) ?: return null
         file.delete()
         if (id == 0L) return null // an acknowledgement
@@ -204,8 +204,10 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
             schedule(id, attempt)
         } else {
             sendFailed(id)
-            // Nothing reached the carrier, so sending it another way cannot deliver it twice.
-            if (transient(resultCode) || resultCode == MMS_DISABLED_BY_CARRIER) {
+            // The carrier never answered, so it is sent another way. A carrier that does not answer reports either "could
+            // not connect" or an HTTP failure with no status.
+            val unanswered = resultCode == SmsManager.MMS_ERROR_HTTP_FAILURE && httpStatus == 0
+            if (transient(resultCode) || unanswered || resultCode == MMS_DISABLED_BY_CARRIER) {
                 val row = store.row(id) ?: return null
                 MmsHealth(context).failed(row.subId)
                 return separately(row)
@@ -319,7 +321,7 @@ class MmsResultReceiver : BroadcastReceiver() {
                 if (data.pathSegments.getOrNull(1) == MmsTransport.DOWNLOAD) {
                     transport.onDownloaded(id, token, attempt, result, intent.getIntExtra("android.telephony.extra.MMS_HTTP_STATUS", 0))
                 } else {
-                    transport.onSent(id, token, attempt, result, intent.getByteArrayExtra(SmsManager.EXTRA_MMS_DATA))
+                    transport.onSent(id, token, attempt, result, intent.getByteArrayExtra(SmsManager.EXTRA_MMS_DATA), intent.getIntExtra("android.telephony.extra.MMS_HTTP_STATUS", 0))
                         ?.let { transport.sendSeparately(it, SmsSender(context.applicationContext)) }
                 }
             } finally {
