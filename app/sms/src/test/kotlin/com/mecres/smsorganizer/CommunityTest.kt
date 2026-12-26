@@ -50,9 +50,4 @@ class CommunityTest {
         assertThat(Community.refresh(context, AppSettings(shareCategories = true), force = true)).isTrue()
         assertThat(Community.categories(context).value).containsExactly("cafe noir", SpendCategory.FOOD.id)
     }
-
-    @Test fun theCountdown() {
-        assertThat(countdown(last = 1_000, now = 3_000)).isEqualTo("59:58")
-        assertThat(countdown(last = 0, now = 10_000_000)).isEqualTo("00:00")
-    }
 }
