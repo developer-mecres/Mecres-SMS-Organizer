@@ -18,7 +18,10 @@ object FinanceOverview {
         fun total(filter: (Account) -> Boolean, pick: (BalanceSnapshot) -> Money?): Map<String, Money> =
             accounts.filter(filter).mapNotNull { a -> latest[a.id]?.let(pick) }
                 .groupBy { it.currency }.mapValues { (c, list) -> list.fold(Money.zero(c)) { x, y -> x + y } }
-        val ordered = accounts.filter { !it.type.isRetirement } + accounts.filter { it.type.isRetirement }
+        // A bank named without digits or a balance is the same bank as its numbered accounts, not one more account.
+        val numbered = accounts.filter { it.last4 != null }.map { it.institution }.toSet()
+        val listed = accounts.filter { it.last4 != null || it.institution !in numbered || latest[it.id] != null }
+        val ordered = listed.filter { !it.type.isRetirement } + listed.filter { it.type.isRetirement }
         return Overview(
             totalBankBalance = total({ it.type.isBank }) { it.available },
             totalRemainingCredit = total({ it.type.isCredit }) { it.limitRemaining },

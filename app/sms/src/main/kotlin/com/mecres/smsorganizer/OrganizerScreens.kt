@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -319,16 +320,8 @@ fun FinanceScreen(
                     if (totals.isEmpty()) continue
                     item(key) { ListItem(overlineContent = { Text(str(key)) }, headlineContent = { Text(totals.values.joinToString(" · ") { text(it) }, style = MaterialTheme.typography.headlineSmall) }) }
                 }
-                items(o.rows, key = { it.account.id }) { row ->
-                    val latest = row.latest
-                    ListItem(
-                        modifier = Modifier.clickable { account = row.account.id }.testTag("account_${row.account.id}"),
-                        headlineContent = { Text(finance.accountNames[row.account.id].orEmpty()) },
-                        supportingContent = latest?.let { { Text(str("fin_as_of", dateOf(it.asOfMillis))) } },
-                        trailingContent = { Text((latest?.available ?: latest?.limitRemaining)?.let(::text).orEmpty(), style = MaterialTheme.typography.titleMedium) },
-                    )
-                }
                 val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
+                accountSections(o.rows, finance, period) { account = it }
                 for (code in finance.spending.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()) {
                     spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }) { categorizing = it }
                 }
@@ -346,7 +339,7 @@ fun FinanceScreen(
                         )
                     }
                 }
-                items(inRange, key = { it.id }) { t -> TxnRow(t, finance.accountNames) { categorizing = t.id } }
+                itemsIndexed(inRange, key = { _, t -> t.id }) { i, t -> TxnRow(t, finance.accountNames, i) { categorizing = t.id } }
             }
         }
         if (view == "budget") {

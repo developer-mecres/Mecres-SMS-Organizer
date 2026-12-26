@@ -3,4 +3,5 @@
     <string name="account_all">全部</string>
     <string name="account_credit">收入</string>
     <string name="account_debit">支出</string>
+    <string name="card_spent">已消费</string>
 </resources>

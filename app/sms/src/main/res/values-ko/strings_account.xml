@@ -3,4 +3,5 @@
     <string name="account_all">전체</string>
     <string name="account_credit">입금</string>
     <string name="account_debit">출금</string>
+    <string name="card_spent">사용액</string>
 </resources>

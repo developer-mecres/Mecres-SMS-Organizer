@@ -95,6 +95,25 @@ class AccountScreenTest {
         totals(5_000, 2_700)
     }
 
+    @Test fun overviewListsBanksThenCardsWithWhatWasSpent() {
+        val strings = ResourceStrings(ApplicationProvider.getApplicationContext())
+        val accounts = listOf(
+            Account(9, "Bank", AccountType.CHECKING, null, "USD", "US"), Account(1, "Bank", AccountType.SAVINGS, "1234", "USD", "US"),
+            Account(2, "Bank", AccountType.CREDIT, "9999", "USD", "US"),
+        )
+        val txns = listOf(txn(1, 2, System.currentTimeMillis(), 4_200, Direction.OUT))
+        val names = mapOf(9L to "Bank", 1L to "Bank ··1234", 2L to "Bank ··9999")
+        compose.setContent {
+            CompositionLocalProvider(LocalStrings provides strings) {
+                FinanceScreen(OrganizerState(finance = FinanceState(FinanceOverview.compute(accounts, emptyList()), txns, names)), {}, {}, {})
+            }
+        }
+        compose.onNodeWithTag("head_fin_bank_accounts").assertIsDisplayed()
+        compose.onNodeWithTag("head_fin_credit_cards").assertIsDisplayed()
+        compose.onNodeWithTag("account_9").assertDoesNotExist()
+        compose.onNodeWithTag("account_2", useUnmergedTree = false).assertTextContains(moneyText(4_200, "USD")!!)
+    }
+
     @Test fun backReturns() {
         show()
         compose.onNodeWithTag("account_back").performClick()

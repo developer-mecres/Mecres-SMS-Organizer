@@ -3,4 +3,5 @@
     <string name="account_all">الكل</string>
     <string name="account_credit">إيداع</string>
     <string name="account_debit">سحب</string>
+    <string name="card_spent">المصروف</string>
 </resources>

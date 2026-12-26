@@ -3,4 +3,5 @@
     <string name="account_all">Semua</string>
     <string name="account_credit">Kredit</string>
     <string name="account_debit">Debit</string>
+    <string name="card_spent">Terpakai</string>
 </resources>

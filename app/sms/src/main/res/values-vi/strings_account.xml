@@ -3,4 +3,5 @@
     <string name="account_all">Tất cả</string>
     <string name="account_credit">Tiền vào</string>
     <string name="account_debit">Tiền ra</string>
+    <string name="card_spent">Đã chi</string>
 </resources>

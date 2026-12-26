@@ -3,4 +3,5 @@
     <string name="account_all">הכול</string>
     <string name="account_credit">זיכוי</string>
     <string name="account_debit">חיוב</string>
+    <string name="card_spent">הוצאות</string>
 </resources>

@@ -3,4 +3,5 @@
     <string name="account_all">Усі</string>
     <string name="account_credit">Надходження</string>
     <string name="account_debit">Витрати</string>
+    <string name="card_spent">Витрачено</string>
 </resources>

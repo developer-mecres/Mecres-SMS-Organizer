@@ -3,4 +3,5 @@
     <string name="account_all">Όλα</string>
     <string name="account_credit">Πίστωση</string>
     <string name="account_debit">Χρέωση</string>
+    <string name="card_spent">Δαπάνες</string>
 </resources>

@@ -3,4 +3,5 @@
     <string name="account_all">Lahat</string>
     <string name="account_credit">Credit</string>
     <string name="account_debit">Debit</string>
+    <string name="card_spent">Nagastos</string>
 </resources>

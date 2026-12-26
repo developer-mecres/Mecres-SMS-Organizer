@@ -40,6 +40,9 @@ class FactExtractorTest {
         assertThat(read("24273", "Chase: a \$20.00 transaction was made on your card ending in 1234 at SHOP. It was declined.", "US").txn).isNull()
     }
 
+    @Test fun aSpendOnACreditCardByNameIsACreditCard() =
+        assertThat(read("24273", "Chase: a \$20.00 transaction was made on your credit card ending in 1234 at SHOP.", "US").account!!.type).isEqualTo(AccountType.CREDIT)
+
     @Test fun aCardSpendWithoutLimitIsNotCalledCredit() =
         assertThat(read("24273", "Chase: a \$20.00 transaction was made on your card ending in 1234 at SHOP.", "US").account!!.type).isEqualTo(AccountType.OTHER)
 

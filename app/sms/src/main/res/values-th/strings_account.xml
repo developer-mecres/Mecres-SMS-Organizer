@@ -3,4 +3,5 @@
     <string name="account_all">ทั้งหมด</string>
     <string name="account_credit">เงินเข้า</string>
     <string name="account_debit">เงินออก</string>
+    <string name="card_spent">ใช้ไป</string>
 </resources>

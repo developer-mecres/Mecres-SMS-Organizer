@@ -3,4 +3,5 @@
     <string name="account_all">سب</string>
     <string name="account_credit">جمع</string>
     <string name="account_debit">ڈیبٹ</string>
+    <string name="card_spent">خرچ</string>
 </resources>

@@ -3,4 +3,5 @@
     <string name="account_all">सभी</string>
     <string name="account_credit">जमा</string>
     <string name="account_debit">डेबिट</string>
+    <string name="card_spent">खर्च</string>
 </resources>

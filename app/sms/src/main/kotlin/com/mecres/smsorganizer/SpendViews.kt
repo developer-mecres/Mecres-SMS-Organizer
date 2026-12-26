@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -39,10 +39,11 @@ fun LazyListScope.spendBars(
         ListItem(headlineContent = { Text("${str("fin_spending_by_category")} · $currency", style = MaterialTheme.typography.titleMedium) })
     }
     val biggest = bars.maxOfOrNull { it.total.amountMinor } ?: 0L
-    for (bar in bars) {
+    for ((index, bar) in bars.withIndex()) {
         val key = "$currency:${bar.category.key}"
         item("bar_$key") {
             ListItem(
+                colors = rowColors(index),
                 headlineContent = { Text(str("fin_cat_${bar.category.key}")) },
                 supportingContent = {
                     LinearProgressIndicator(
@@ -54,17 +55,18 @@ fun LazyListScope.spendBars(
                 modifier = Modifier.testTag("bar_${bar.category.key}").clickable { onOpen(if (open == key) null else key) },
             )
         }
-        if (open == key) items(bar.items, key = { "spent_${it.id}" }) { t -> TxnRow(t, accountNames) { onCategorize(t.id) } }
+        if (open == key) itemsIndexed(bar.items, key = { _, t -> "spent_${t.id}" }) { i, t -> TxnRow(t, accountNames, i) { onCategorize(t.id) } }
     }
 }
 
 /** One payment with its category as a tag. A long press (or a tap) offers another category; money in has none. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun TxnRow(t: Txn, accountNames: Map<Long, String>, onCategorize: () -> Unit) {
+fun TxnRow(t: Txn, accountNames: Map<Long, String>, index: Int = 0, onCategorize: () -> Unit) {
     val spent = t.direction == Direction.OUT
     val category = SpendCategory.of(t.categoryId)?.takeIf { spent }
     ListItem(
+        colors = rowColors(index),
         headlineContent = { Text(t.merchantRaw ?: t.upiId ?: accountNames[t.accountId].orEmpty()) },
         supportingContent = {
             Column {

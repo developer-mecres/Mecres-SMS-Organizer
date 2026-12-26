@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
@@ -88,7 +88,7 @@ internal fun AccountScreen(
         // A new list per tab and period, so each starts at the newest.
         androidx.compose.runtime.key(tab, range) {
             LazyColumn(Modifier.weight(1f), state = rememberLazyListState()) {
-                items(shown, key = { it.id }) { t -> TxnRow(t, finance.accountNames) { onCategorize(t) } }
+                itemsIndexed(shown, key = { _, t -> t.id }) { i, t -> TxnRow(t, finance.accountNames, i) { onCategorize(t) } }
             }
         }
     }

@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
@@ -42,7 +42,7 @@ fun LazyListScope.budgetRows(spending: List<Txn>, budgets: List<Budget>, currenc
     val thisMonth = spending.filter { it.money.currency == currency && YearMonth.from(java.time.Instant.ofEpochMilli(it.postedAtMillis).atZone(zone)) == month }
     val limits = budgets.filter { it.monthlyLimit.currency == currency }
     item("budget_total") {
-        SpendRow("budget_overall", str("budget_overall"), months.last().spent, limits.firstOrNull { it.scope == BudgetScope.OVERALL }) { onEdit(null) }
+        SpendRow(0, "budget_overall", str("budget_overall"), months.last().spent, limits.firstOrNull { it.scope == BudgetScope.OVERALL }) { onEdit(null) }
     }
     item("budget_header") { ListItem(headlineContent = { Text(str("fin_category_limits"), style = MaterialTheme.typography.titleMedium) }) }
     val byCategory = thisMonth.groupBy { it.categoryId }
@@ -50,8 +50,8 @@ fun LazyListScope.budgetRows(spending: List<Txn>, budgets: List<Budget>, currenc
     val categories = SpendCategory.entries.filter { it != SpendCategory.TRANSFER }
         .map { c -> c to byCategory[c.id].orEmpty().map { it.money }.sum(currency) }
         .sortedByDescending { it.second.amountMinor }
-    items(categories, key = { "cat_${it.first.id}" }) { (c, spent) ->
-        SpendRow("budget_${c.key}", str("fin_cat_${c.key}"), spent, limits.firstOrNull { it.categoryId == c.id }) { onEdit(c) }
+    itemsIndexed(categories, key = { _, it -> "cat_${it.first.id}" }) { i, (c, spent) ->
+        SpendRow(i, "budget_${c.key}", str("fin_cat_${c.key}"), spent, limits.firstOrNull { it.categoryId == c.id }) { onEdit(c) }
     }
     val label = DateTimeFormatter.ofPattern("MMM yyyy")
     val average = Money(months.sumOf { it.spent.amountMinor } / months.size, currency)
@@ -60,17 +60,18 @@ fun LazyListScope.budgetRows(spending: List<Txn>, budgets: List<Budget>, currenc
             Text(str("fin_monthly_spending", months.first().month.format(label), months.last().month.format(label), amountText(average)), style = MaterialTheme.typography.titleMedium)
         })
     }
-    items(months.asReversed(), key = { "month_${it.month}" }) { m ->
-        ListItem(headlineContent = { Text(m.month.format(label)) }, trailingContent = { Text(amountText(m.spent)) })
+    itemsIndexed(months.asReversed(), key = { _, m -> "month_${m.month}" }) { i, m ->
+        ListItem(colors = rowColors(i), headlineContent = { Text(m.month.format(label)) }, trailingContent = { Text(amountText(m.spent)) })
     }
 }
 
 private fun amountText(m: Money) = moneyText(m.amountMinor, m.currency).orEmpty()
 
 @Composable
-private fun SpendRow(tag: String, title: String, spent: Money, budget: Budget?, onClick: () -> Unit) {
+private fun SpendRow(index: Int, tag: String, title: String, spent: Money, budget: Budget?, onClick: () -> Unit) {
     val progress = budget?.let { BudgetEngine.progress(it, spent) }
     ListItem(
+        colors = rowColors(index),
         headlineContent = { Text(title) },
         supportingContent = {
             Column {

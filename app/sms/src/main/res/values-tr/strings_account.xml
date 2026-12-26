@@ -3,4 +3,5 @@
     <string name="account_all">Tümü</string>
     <string name="account_credit">Gelen</string>
     <string name="account_debit">Giden</string>
+    <string name="card_spent">Harcanan</string>
 </resources>

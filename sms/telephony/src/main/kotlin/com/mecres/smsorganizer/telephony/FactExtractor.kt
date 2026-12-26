@@ -92,7 +92,7 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val limit = money(e.limitRemaining)
         val type = when {
             e.type == ExtractionType.EPF_BALANCE -> AccountType.PF
-            limit != null -> AccountType.CREDIT
+            limit != null || (e.type == ExtractionType.CARD_SPEND && CREDIT_CARD.containsMatchIn(body)) -> AccountType.CREDIT
             e.type == ExtractionType.CARD_SPEND -> AccountType.OTHER // may be a debit card
             else -> AccountType.CHECKING
         }
@@ -144,6 +144,7 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val NOT_DONE = Regex("""(?i)\b(?:declined|failed|unsuccessful|reversed|will be (?:debited|deducted|taken))\b""")
         val ALREADY_PAID = Regex("""(?i)\b(?:(?:is|been) paid|payment received|successfully paid)\b""")
         val MINIMUM = Regex("""(?i)\bminimum (?:payment|amount|due)\b""")
+        val CREDIT_CARD = Regex("""(?i)\bcredit card\b""")
         val CANCELLED = Regex("""(?i)\bcancel(?:led|ed)\b""")
         val CHARGES = Regex("""(?i)\bdebit card - (\d{4}) charges made .*? for ((?:\$[\d,]+(?:\.\d{2})?(?:,\s*|\s+and\s+)?)+)""")
         val DOLLARS = Regex("""\$([\d,]+(?:\.\d{2})?)""")
