@@ -84,8 +84,8 @@ class OpenFailureTest {
         assertThat(db.state.value).isEqualTo(DbState.KeyLost)
     }
 
-    /** Many screens open the database at once after a reinstall: one attempt, one answer. */
-    @Test fun concurrentOpensTryOnceWhenLost() = runTest {
+    /** Many screens open the database at once after a reinstall: every one gets the same answer, none crashes. */
+    @Test fun concurrentOpensAllGetTheSameAnswer() = runTest {
         val tries = AtomicInteger()
         val db = AppDatabase({ tries.incrementAndGet(); throw DatabaseKeyUnavailableException(null) }, {})
         val states = (1..8).map { async { db.open() } }.awaitAll()
