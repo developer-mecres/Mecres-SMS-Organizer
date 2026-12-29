@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.mecres.core.ui.LocalStrings
@@ -100,7 +101,7 @@ class AutoBackupTest {
         assertThat(AutoBackup.recordFile(ctx).exists()).isTrue()
     }
 
-    @Test fun noRecordMeansNoRestore() = runBlocking {
+    @Test fun noRecordMeansNoRestore() = runBlocking<Unit> {
         var calls = 0
         AutoBackup.applyRestoredSettings(ctx) { calls++ }
         assertThat(AutoBackup.finishRestore(ctx, { calls++; MarksLeft() }) { calls++ }).isFalse()
@@ -115,7 +116,7 @@ class AutoBackupTest {
         assertThat(AutoBackup.recordFile(ctx).exists()).isFalse()
     }
 
-    @Test fun restoreImportsTheDataThenRescansThenDeletesTheRecord() = runBlocking {
+    @Test fun restoreImportsTheDataThenRescansThenDeletesTheRecord() = runBlocking<Unit> {
         restored()
         val order = mutableListOf<String>()
         assertThat(AutoBackup.finishRestore(ctx, { order += "import"; MarksLeft() }) { order += "rescan" }).isTrue()
@@ -123,7 +124,7 @@ class AutoBackupTest {
         assertThat(AutoBackup.recordFile(ctx).exists()).isFalse()
     }
 
-    @Test fun databaseNotReadyKeepsTheRecordForTheNextStart() = runBlocking {
+    @Test fun databaseNotReadyKeepsTheRecordForTheNextStart() = runBlocking<Unit> {
         restored()
         var rescans = 0
         assertThat(AutoBackup.finishRestore(ctx, { throw UserDataException.NotReady(null) }) { rescans++ }).isFalse()
@@ -131,7 +132,7 @@ class AutoBackupTest {
         assertThat(AutoBackup.recordFile(ctx).exists()).isTrue()
     }
 
-    @Test fun restoreRunsOnceWhenStartedTwiceAtOnce() = runBlocking {
+    @Test fun restoreRunsOnceWhenStartedTwiceAtOnce() = runBlocking<Unit> {
         restored()
         val imports = AtomicInteger()
         val results = (1..5).map { async { AutoBackup.finishRestore(ctx, { imports.incrementAndGet(); delay(20); MarksLeft() }) {} } }.awaitAll()
@@ -139,7 +140,7 @@ class AutoBackupTest {
         assertThat(results.count { it }).isEqualTo(1)
     }
 
-    @Test fun marksForTextsNotYetBackAreRetriedThenDroppedAfter30Days() = runBlocking {
+    @Test fun marksForTextsNotYetBackAreRetriedThenDroppedAfter30Days() = runBlocking<Unit> {
         restored()
         val waiting = MarksLeft(setOf("star-key"), mapOf("reaction-key" to "👍"))
         AutoBackup.finishRestore(ctx, { waiting }) {}
@@ -236,7 +237,8 @@ class AutoBackupSwitchTest {
                 BackupScreen(BackupStatus(), isDefault = true, onBack = {}, onBackUp = {}, onRestore = {}, googleBackupOn = on, onGoogleBackup = { changes += it; on = it })
             }
         }
-        compose.onNodeWithTag("google_backup_switch").assertIsOn().performClick()
+        compose.onNodeWithTag("google_backup_switch").performScrollTo().assertIsOn().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("google_backup_switch").assertIsOff()
         assertThat(changes).containsExactly(false)
         compose.onNodeWithTag("google_backup_body").assertExists()

@@ -140,7 +140,7 @@ class UserDataBackupTest {
     }
     private fun prefs(name: String) = ctx.getSharedPreferences(name, Context.MODE_PRIVATE)
 
-    private fun fillPhone() = runBlocking {
+    private fun fillPhone() = runBlocking<Unit> {
         prefs("settings").edit().putString("theme", "DARK").putBoolean("app_lock", true).putInt("sim", 3)
             .putBoolean("share_categories", true).putString("filter", "TRANSACTIONS").commit()
         prefs("txn_sort").edit().putString("recent", "AMOUNT_DESC").commit()
@@ -154,7 +154,7 @@ class UserDataBackupTest {
         Reactions(ctx).set(7, "👍")
     }
 
-    @Test fun recordHoldsTheUsersOwnChoices() = runBlocking {
+    @Test fun recordHoldsTheUsersOwnChoices() = runBlocking<Unit> {
         fillPhone()
         val d = backup.build()
         assertThat(d.prefs["settings"]).containsExactly("theme", "DARK", "app_lock", true, "filter", "TRANSACTIONS")
@@ -168,14 +168,14 @@ class UserDataBackupTest {
     }
 
     /** The SIM id differs on another phone; the sharing choice is a consent, asked again on the new phone. */
-    @Test fun phoneSpecificAndConsentSettingsAreLeftOut() = runBlocking {
+    @Test fun phoneSpecificAndConsentSettingsAreLeftOut() = runBlocking<Unit> {
         fillPhone()
         val settings = backup.build().prefs["settings"].orEmpty()
         assertThat(settings).doesNotContainKey("sim")
         assertThat(settings).doesNotContainKey("share_categories")
     }
 
-    @Test fun noMessageTextOrPhoneNumbersInTheRecordBeyondSenderChoices() = runBlocking {
+    @Test fun noMessageTextOrPhoneNumbersInTheRecordBeyondSenderChoices() = runBlocking<Unit> {
         fillPhone()
         val text = String(UserDataCodec.encode(backup.build()))
         assertThat(text).doesNotContain("Lunch at 1?")
@@ -184,7 +184,7 @@ class UserDataBackupTest {
         assertThat(text).doesNotContain("sms:7")
     }
 
-    @Test fun withoutTheDatabaseTheRestIsStillRecorded() = runBlocking {
+    @Test fun withoutTheDatabaseTheRestIsStillRecorded() = runBlocking<Unit> {
         fillPhone()
         val broken = UserDataBackup(ctx, AppDatabase({ throw DatabaseKeyUnavailableException(null) }, {}))
         val d = broken.build()
@@ -199,7 +199,7 @@ class UserDataBackupTest {
         assertThrows(UserDataException.NotReady::class.java) { runBlocking { failing.build() } }
     }
 
-    @Test fun restoreOnANewPhoneBringsEverythingBack() = runBlocking {
+    @Test fun restoreOnANewPhoneBringsEverythingBack() = runBlocking<Unit> {
         fillPhone()
         val record = backup.build()
         // The new phone: nothing of ours, the same texts restored by the phone's own message backup, new ids.
@@ -229,7 +229,7 @@ class UserDataBackupTest {
     }
 
     /** What the user already set on the new phone is newer than the backup and stays. */
-    @Test fun choicesAlreadyOnThePhoneWin() = runBlocking {
+    @Test fun choicesAlreadyOnThePhoneWin() = runBlocking<Unit> {
         fillPhone()
         val record = backup.build()
         prefs("settings").edit().putString("theme", "LIGHT").commit()
@@ -240,7 +240,7 @@ class UserDataBackupTest {
         assertThat(db.financeDao().merchants().first().single().categoryId).isEqualTo(9L)
     }
 
-    @Test fun importingTwiceAddsNothingTheSecondTime() = runBlocking {
+    @Test fun importingTwiceAddsNothingTheSecondTime() = runBlocking<Unit> {
         fillPhone()
         val record = backup.build()
         db.clearAllTables()
@@ -253,7 +253,7 @@ class UserDataBackupTest {
     }
 
     /** The phone's own message restore may still be running: stars for texts not there yet wait. */
-    @Test fun starsForTextsNotYetRestoredAreReturnedAsPending() = runBlocking {
+    @Test fun starsForTextsNotYetRestoredAreReturnedAsPending() = runBlocking<Unit> {
         fillPhone()
         val record = backup.build()
         prefs("stars").edit().clear().commit(); prefs("reactions").edit().clear().commit()
@@ -268,7 +268,7 @@ class UserDataBackupTest {
         assertThat(left.pendingReactions).hasSize(1)
     }
 
-    @Test fun withoutSmsAccessMarksWaitAndTheRestIsImported() = runBlocking {
+    @Test fun withoutSmsAccessMarksWaitAndTheRestIsImported() = runBlocking<Unit> {
         fillPhone()
         val record = backup.build()
         db.clearAllTables()
@@ -279,7 +279,7 @@ class UserDataBackupTest {
     }
 
     /** A record from someone else's hands: only known settings, valid categories and sane sizes get in. */
-    @Test fun hostileRecordCannotWriteAnythingElse() = runBlocking {
+    @Test fun hostileRecordCannotWriteAnythingElse() = runBlocking<Unit> {
         val hostile = UserData(
             prefs = mapOf(
                 "settings" to mapOf("theme" to "DARK", "share_categories" to true, "sim" to 1, "telemetry_choice" to "GRANTED"),
@@ -300,7 +300,7 @@ class UserDataBackupTest {
         assertThat(db.reminderDao().all().first()).isEmpty()
     }
 
-    @Test fun parallelImportsDoNotDoubleAnything() = runBlocking {
+    @Test fun parallelImportsDoNotDoubleAnything() = runBlocking<Unit> {
         fillPhone()
         val record = backup.build()
         db.clearAllTables()
