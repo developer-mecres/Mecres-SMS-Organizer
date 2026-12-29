@@ -94,7 +94,7 @@ class TxnSortRenderingTest {
                     compose.onNodeWithTag(overflow).performClick()
                     compose.waitForIdle()
                     for (o in TxnOrder.entries) {
-                        val label = compose.onNodeWithTag("sort_label_${o.name}").fetchSemanticsNode()
+                        val label = compose.onNodeWithTag("sort_label_${o.name}", useUnmergedTree = true).fetchSemanticsNode()
                         if (label.boundsInRoot.width <= 0f) problems += "$screen $c: ${o.name} not shown"
                         val layouts = mutableListOf<TextLayoutResult>()
                         label.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)

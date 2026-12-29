@@ -98,10 +98,10 @@ class TxnSortMenuTest {
         compose.onNodeWithTag("sort_title").assertIsDisplayed()
         compose.onNodeWithTag("sort_DATE_NEWEST").assertIsDisplayed().assertIsSelected()
         for (o in listOf(TxnOrder.DATE_OLDEST, TxnOrder.AMOUNT_LOW_HIGH, TxnOrder.AMOUNT_HIGH_LOW)) compose.onNodeWithTag("sort_${o.name}").assertIsDisplayed().assertIsNotSelected()
-        compose.onNodeWithTag("sort_label_DATE_NEWEST").assertTextEquals(strings.get("sort_date_newest"))
-        compose.onNodeWithTag("sort_label_DATE_OLDEST").assertTextEquals(strings.get("sort_date_oldest"))
-        compose.onNodeWithTag("sort_label_AMOUNT_LOW_HIGH").assertTextEquals(strings.get("sort_amount_low_high"))
-        compose.onNodeWithTag("sort_label_AMOUNT_HIGH_LOW").assertTextEquals(strings.get("sort_amount_high_low"))
+        compose.onNodeWithTag("sort_label_DATE_NEWEST", useUnmergedTree = true).assertTextEquals(strings.get("sort_date_newest"))
+        compose.onNodeWithTag("sort_label_DATE_OLDEST", useUnmergedTree = true).assertTextEquals(strings.get("sort_date_oldest"))
+        compose.onNodeWithTag("sort_label_AMOUNT_LOW_HIGH", useUnmergedTree = true).assertTextEquals(strings.get("sort_amount_low_high"))
+        compose.onNodeWithTag("sort_label_AMOUNT_HIGH_LOW", useUnmergedTree = true).assertTextEquals(strings.get("sort_amount_high_low"))
     }
 
     @Test fun recentTransactionsReordersForEveryChoice() {
