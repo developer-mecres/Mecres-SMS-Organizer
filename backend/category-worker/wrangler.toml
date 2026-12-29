@@ -10,18 +10,19 @@ crons = ["17 3 * * *"]
 
 # Secrets (not here): ADMIN_TOKEN (export), SIGNING_KEY (signs the published lists; see README).
 
-# Per network: 10 contributions and 30 list downloads a minute.
+# Per address: 60 contributions and 120 list downloads a minute. Generous, because one mobile carrier address can
+# stand for thousands of phones; each phone also has its own daily limit in the store.
 [[unsafe.bindings]]
 name = "WRITE_LIMITER"
 type = "ratelimit"
 namespace_id = "3001"
-simple = { limit = 10, period = 60 }
+simple = { limit = 60, period = 60 }
 
 [[unsafe.bindings]]
 name = "READ_LIMITER"
 type = "ratelimit"
 namespace_id = "3002"
-simple = { limit = 30, period = 60 }
+simple = { limit = 120, period = 60 }
 
 # Everyone together: a ceiling on contributions.
 [[unsafe.bindings]]

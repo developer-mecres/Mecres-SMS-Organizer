@@ -1,9 +1,10 @@
 // Every query, against a tiny database interface so any host can supply one:
 //   db.run(sql, ...params), db.all(sql, ...params) -> rows, and db.transaction(fn) (all or nothing, write lock held).
 import { MIGRATIONS } from "./migrations.js";
-import { FOLD_MIN_NETWORKS, MIN_FORMAT_VOTERS, MIN_VOTERS, RECENT, vendorKey, voteState } from "./rules.js";
+import { CODE_RAMP, FOLD_MIN_NETWORKS, MIN_FORMAT_VOTERS, MIN_VOTERS, NETWORK_CAP, RECENT, vendorKey, voteState } from "./rules.js";
 
 const DAY = 86_400_000;
+/** Contributions one phone (or, for old versions without a code, one network) can make in a day. */
 const PER_VOTER_PER_DAY = 100;
 const MAX_ITEMS = 20_000;
 /** When full, unconfirmed entries older than this make room, so junk cannot fill the database for good. */
@@ -73,11 +74,25 @@ export class VoteStore {
     return Number(this.db.all(`SELECT COUNT(*) AS n FROM votes ${where}`, ...params)[0].n);
   }
 
-  async vote(network, votes, device = null, consent = null) {
-    const voter = await this.voterOf(network);
+  /**
+   * Who a vote is from (`voter`): the phone's device hash, or for old app versions without one, the salted network
+   * hash, which also goes in `net`. [mobile] votes come from a mobile carrier's shared address and are counted per
+   * phone, without the per-network cap.
+   */
+  async sender(network, device, mobile) {
+    const net = await this.voterOf(network);
+    return { who: device || net, net, mobile: device && mobile ? 1 : 0 };
+  }
+
+  noteCode(who, device, now) {
+    if (device) this.db.run("INSERT INTO codes (who, first_at) VALUES (?, ?) ON CONFLICT (who) DO NOTHING", who, now);
+  }
+
+  async vote(network, votes, device = null, consent = null, mobile = false) {
+    const { who, net, mobile: m } = await this.sender(network, device, mobile);
     const now = this.now();
     this.expireDaily(now);
-    let used = this.count("WHERE voter = ? AND at > ?", voter, now - DAY);
+    let used = this.count("WHERE voter = ? AND at > ?", who, now - DAY);
     let rows = this.count();
     if (rows >= this.maxRows) {
       this.db.run("DELETE FROM votes WHERE at < ? AND (name, rail) IN (SELECT name, rail FROM votes GROUP BY name, rail HAVING COUNT(*) < ?)", now - STALE, MIN_VOTERS);
@@ -87,14 +102,14 @@ export class VoteStore {
       for (const v of votes) {
         if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
         // One vote per phone: the same phone on another network moves its vote instead of adding one.
-        if (device) this.db.run("DELETE FROM votes WHERE name = ? AND rail = ? AND device = ? AND voter <> ?", v.name, v.rail, device, voter);
         this.db.run(
-          "INSERT INTO votes (name, rail, voter, category, at, device, consent) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent",
-          v.name, v.rail, voter, v.category, now, device, consent,
+          "INSERT INTO votes (name, rail, voter, net, category, at, device, consent, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET net = excluded.net, category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent, mobile = excluded.mobile",
+          v.name, v.rail, who, net, v.category, now, device, consent, m,
         );
         used++;
         rows++;
       }
+      this.noteCode(who, device, now);
     });
   }
 
@@ -107,9 +122,16 @@ export class VoteStore {
   /** Rows for [voteState], grouped by [keys], from [table]. */
   stateRows(table, keys) {
     const k = keys.join(", ");
+    // Which votes count (Arif, 29 Dec 2026): on a fixed network (home or office Wi-Fi), the newest [NETWORK_CAP] per
+    // network per item; on a mobile carrier's shared address, every phone, once its code is [CODE_RAMP] old.
+    const now = this.now();
     const rows = this.db.all(
-      `SELECT ${k}, category, COUNT(*) AS n, SUM(CASE WHEN at > ? THEN 1 ELSE 0 END) AS recent, MAX(at) AS last FROM ${table} GROUP BY ${k}, category ORDER BY ${k}`,
-      this.now() - RECENT,
+      `SELECT ${k}, category, COUNT(*) AS n, SUM(CASE WHEN at > ? THEN 1 ELSE 0 END) AS recent, MAX(at) AS last FROM (
+         SELECT t.*, c.first_at, ROW_NUMBER() OVER (PARTITION BY ${keys.map((x) => `t.${x}`).join(", ")}, COALESCE(t.net, t.voter), t.mobile ORDER BY t.at DESC, t.voter) AS rn
+         FROM ${table} t LEFT JOIN codes c ON c.who = t.device
+       ) WHERE (mobile = 0 AND rn <= ?) OR (mobile = 1 AND first_at IS NOT NULL AND first_at <= ?)
+       GROUP BY ${k}, category ORDER BY ${k}`,
+      now - RECENT, NETWORK_CAP, now - CODE_RAMP,
     );
     const groups = new Map();
     for (const r of rows) {
@@ -118,6 +140,11 @@ export class VoteStore {
       g.rows.push({ category: r.category, n: Number(r.n), recent: Number(r.recent) });
       g.last = Math.max(g.last, Number(r.last));
       groups.set(id, g);
+    }
+    // Items whose votes do not count yet (new codes on a mobile carrier) are still open questions.
+    for (const r of this.db.all(`SELECT ${k}, MAX(at) AS last FROM ${table} GROUP BY ${k}`)) {
+      const id = keys.map((key) => r[key]).join("\n");
+      if (!groups.has(id)) groups.set(id, { key: keys.map((key) => r[key]), rows: [], last: Number(r.last) });
     }
     return [...groups.values()].map((g) => ({ ...g, ...voteState(g.rows) }));
   }
@@ -153,25 +180,34 @@ export class VoteStore {
   exportPage(offset, limit = 5000) {
     return {
       salt: this.meta("salt") || null,
-      votes: this.db.all("SELECT name, rail, voter, category, at, device, consent FROM votes ORDER BY name, rail, voter LIMIT ? OFFSET ?", limit, offset),
-      formatVotes: this.db.all("SELECT sender, hash, voter, device, category, from_category, country, locale, app, consent, at FROM format_votes ORDER BY sender, hash, voter LIMIT ? OFFSET ?", limit, offset),
+      votes: this.db.all("SELECT name, rail, voter, net, category, at, device, consent, mobile FROM votes ORDER BY name, rail, voter LIMIT ? OFFSET ?", limit, offset),
+      formatVotes: this.db.all("SELECT sender, hash, voter, net, device, category, from_category, country, locale, app, consent, at, mobile FROM format_votes ORDER BY sender, hash, voter LIMIT ? OFFSET ?", limit, offset),
+      codes: this.db.all("SELECT who, first_at FROM codes ORDER BY who LIMIT ? OFFSET ?", limit, offset),
       templates: this.db.all("SELECT hash, template, at FROM templates ORDER BY hash LIMIT ? OFFSET ?", limit, offset),
       folded: this.db.all("SELECT kind, k1, k2, category, n FROM folded ORDER BY kind, k1, k2, category LIMIT ? OFFSET ?", limit, offset),
     };
   }
 
   /** Loads an exported page. Running it again changes nothing. */
-  importPage({ salt, votes = [], formatVotes = [], templates = [], folded = [] }) {
+  importPage({ salt, votes = [], formatVotes = [], templates = [], folded = [], codes = [] }) {
     if (salt) this.setMeta("salt", salt);
+    // An export made before 29 Dec 2026 has no `net`: its `voter` was the network, so it moves there for a device row.
+    const keyOf = (r) => (r.net === undefined && r.device ? { voter: r.device, net: r.voter } : { voter: r.voter, net: r.net ?? null });
     for (const v of votes) {
-      this.db.run("INSERT INTO votes (name, rail, voter, category, at, device, consent) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO NOTHING", v.name, v.rail, v.voter, v.category, v.at, v.device ?? null, v.consent ?? null);
-    }
-    for (const f of formatVotes) {
+      const k = keyOf(v);
       this.db.run(
-        "INSERT INTO format_votes (sender, hash, voter, device, category, from_category, country, locale, app, consent, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO NOTHING",
-        f.sender, f.hash, f.voter, f.device ?? null, f.category, f.from_category, f.country ?? null, f.locale ?? null, f.app ?? null, f.consent ?? null, f.at,
+        "INSERT INTO votes (name, rail, voter, net, category, at, device, consent, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO NOTHING",
+        v.name, v.rail, k.voter, k.net, v.category, v.at, v.device ?? null, v.consent ?? null, v.mobile ? 1 : 0,
       );
     }
+    for (const f of formatVotes) {
+      const k = keyOf(f);
+      this.db.run(
+        "INSERT INTO format_votes (sender, hash, voter, net, device, category, from_category, country, locale, app, consent, at, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO NOTHING",
+        f.sender, f.hash, k.voter, k.net, f.device ?? null, f.category, f.from_category, f.country ?? null, f.locale ?? null, f.app ?? null, f.consent ?? null, f.at, f.mobile ? 1 : 0,
+      );
+    }
+    for (const c of codes) this.db.run("INSERT INTO codes (who, first_at) VALUES (?, ?) ON CONFLICT (who) DO NOTHING", c.who, c.first_at);
     for (const t of templates) this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", t.hash, t.template, t.at);
     for (const f of folded) this.db.run("INSERT INTO folded (kind, k1, k2, category, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT (kind, k1, k2, category) DO NOTHING", f.kind, f.k1, f.k2, f.category, f.n);
     this.cached = null;
@@ -182,12 +218,12 @@ export class VoteStore {
     return Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes")[0].n);
   }
 
-  /** Stores message format corrections; one network's latest choice per format counts once. */
-  async reportFormats(network, device, consent, reports) {
-    const voter = await this.voterOf(network);
+  /** Stores message format corrections; one phone's latest choice per format counts once. */
+  async reportFormats(network, device, consent, reports, mobile = false) {
+    const { who, net, mobile: m } = await this.sender(network, device, mobile);
     const now = this.now();
     this.expireDaily(now);
-    let used = Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes WHERE voter = ? AND at > ?", voter, now - DAY)[0].n);
+    let used = Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes WHERE voter = ? AND at > ?", who, now - DAY)[0].n);
     let rows = this.countFormats();
     if (rows >= this.maxRows) {
       this.db.run("DELETE FROM format_votes WHERE at < ? AND (sender, hash) IN (SELECT sender, hash FROM format_votes GROUP BY sender, hash HAVING COUNT(*) < ?)", now - STALE, MIN_FORMAT_VOTERS);
@@ -198,15 +234,15 @@ export class VoteStore {
     for (const r of reports) {
       if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
       // One vote per phone: the same phone on another network moves its vote instead of adding one.
-      if (device) this.db.run("DELETE FROM format_votes WHERE sender = ? AND hash = ? AND device = ? AND voter <> ?", r.sender, r.hash, device, voter);
       this.db.run(
-        "INSERT INTO format_votes (sender, hash, voter, device, category, from_category, country, locale, app, consent, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at",
-        r.sender, r.hash, voter, device, r.to, r.from, r.country, r.locale, r.app, consent, now,
+        "INSERT INTO format_votes (sender, hash, voter, net, device, category, from_category, country, locale, app, consent, at, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET net = excluded.net, device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at, mobile = excluded.mobile",
+        r.sender, r.hash, who, net, device, r.to, r.from, r.country, r.locale, r.app, consent, now, m,
       );
       this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", r.hash, r.template, now);
       used++;
       rows++;
     }
+    this.noteCode(who, device, now);
     });
   }
 
@@ -262,6 +298,7 @@ export class VoteStore {
       }
       this.db.run("DELETE FROM format_votes WHERE device = ?", device);
       this.db.run("DELETE FROM votes WHERE device = ?", device);
+      this.db.run("DELETE FROM codes WHERE who = ?", device);
       this.dropOrphanTemplates();
     });
     this.cached = null;
@@ -270,7 +307,8 @@ export class VoteStore {
 
   /** How many networks reported a format or shop: its live votes plus the plain counts of earlier deletions. */
   reach(kind, table, where, k1, k2) {
-    const live = Number(this.db.all(`SELECT COUNT(*) AS n FROM ${table} WHERE ${where}`, k1, k2)[0].n);
+    // Distinct networks, not phones: a format only one or two households ever saw stays too rare to keep.
+    const live = Number(this.db.all(`SELECT COUNT(DISTINCT COALESCE(net, voter)) AS n FROM ${table} WHERE ${where}`, k1, k2)[0].n);
     const kept = Number(this.db.all("SELECT COALESCE(SUM(n), 0) AS n FROM folded WHERE kind = ? AND k1 = ? AND k2 = ?", kind, k1, k2)[0].n);
     return live + kept;
   }
@@ -297,6 +335,7 @@ export class VoteStore {
     this.atomically(() => {
       this.db.run("DELETE FROM format_votes WHERE at < ?", cutoff);
       this.db.run("DELETE FROM votes WHERE at < ?", cutoff);
+      this.db.run("DELETE FROM codes WHERE who NOT IN (SELECT device FROM format_votes WHERE device IS NOT NULL) AND who NOT IN (SELECT device FROM votes WHERE device IS NOT NULL)");
       this.dropOrphanTemplates();
     });
     this.expiredAt = now;

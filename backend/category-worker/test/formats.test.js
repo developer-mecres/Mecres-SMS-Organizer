@@ -65,15 +65,14 @@ test("reports are parsed strictly and unknown fields are dropped", () => {
   assert.equal(parseReports({ reports: [] }), null);
 });
 
-test("a format is published only once enough different networks agree, and one network counts once", async () => {
+test("a format is published only once enough phones agree, and one network counts at most twice", async () => {
   const { jwk, publicKey } = await keys();
   await service({ signingKey: jwk }, async ({ base, post }) => {
-    // One network sending many times, from many devices, still counts once.
+    // One network sending from many phones counts at most twice (Arif, 29 Dec 2026).
     for (let i = 0; i < 8; i++) assert.equal((await post("/v1/message-categories", "10.0.1.1", batch({}, { device: hashOf(`d${i}`) }))).status, 202);
-    for (let n = 2; n < MIN_FORMAT_VOTERS; n++) await post("/v1/message-categories", `10.0.${n}.1`, batch());
     let list = await (await fetch(`${base}/v1/formats`)).json();
     assert.deepEqual(list.items, []);
-    await post("/v1/message-categories", `10.0.${MIN_FORMAT_VOTERS}.1`, batch());
+    await post("/v1/message-categories", "10.0.2.1", batch());
 
     const res = await fetch(`${base}/v1/formats?bust=${Date.now()}`);
     const text = await res.text();

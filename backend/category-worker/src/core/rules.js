@@ -61,7 +61,27 @@ export function networksOf(ip) {
   const right = tail ? tail.split(":") : [];
   const groups = tail === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
   const norm = groups.map((g) => g.replace(/^0+(?=.)/, ""));
-  return { narrow: norm.slice(0, 4).join(":"), wide: norm.slice(0, 3).join(":") };
+  // A /64 is one home or one phone (Arif, 29 Dec 2026: count phones, not whole carrier blocks).
+  return { narrow: norm.slice(0, 4).join(":"), wide: norm.slice(0, 4).join(":") };
+}
+
+/**
+ * Mobile carriers that put many unrelated phones behind one IPv4 address (CGNAT). Their votes are not capped per
+ * network; a code counts there once it is [CODE_RAMP] old instead. The owner can replace the list with MOBILE_ASNS.
+ * Default: Reliance Jio, Bharti Airtel (mobile), Vodafone India, Idea Cellular. Check the numbers before deploying.
+ */
+export const MOBILE_ASNS = [55836, 45609, 38266, 45271];
+/** How many votes one fixed network (a home or office on Wi-Fi) can count for one format or shop. */
+export const NETWORK_CAP = 2;
+/** How old a contributor code must be before its votes count on a mobile carrier network. */
+export const CODE_RAMP = 7 * 86_400_000;
+
+/** True when [asn] is a mobile carrier's network number: from [list] (comma separated) if given, else the default. */
+export function isMobileAsn(asn, list) {
+  const n = Number(asn);
+  if (!Number.isInteger(n) || n <= 0) return false;
+  const known = typeof list === "string" && list.trim() ? list.split(",").map((x) => Number(x.trim())) : MOBILE_ASNS;
+  return known.includes(n);
 }
 
 // ---- Message formats: corrections of a message's category, as a masked template the app made on the phone. ----

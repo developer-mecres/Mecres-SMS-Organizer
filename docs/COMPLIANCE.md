@@ -35,14 +35,20 @@ treat them as personal data.
   then the local record, and starts a new random code.
 - **Minimisation**: person-to-person data never sent; contacts never sent; no phone numbers, amounts, account digits,
   names. Network address never stored (salted hash only). 1-year retention, enforced daily.
-- **Integrity**: community lists are signed (ECDSA P-256); unsigned or older lists are ignored. One vote per network
-  and per device. A default needs 3+ networks and a majority (formats used to need 5; Arif's voting rule confirms at 3).
+- **Integrity**: community lists are signed (ECDSA P-256); unsigned or older lists are ignored. One vote per phone,
+  at most 2 per fixed network. A default needs 3+ counted votes and a majority (formats used to need 5 networks).
 - **Community voting** (Arif, 29 Dec 2026): open questions (fewer than 3 votes) show no answer; confirmed at 3 who
   agree; disputes show counts; settled at a lead of 10; reopened when 3+ recent votes (90 days) disagree with the older
   ones. The question list names shops only by a SHA-256 of name and payment type. At most 3 questions a day, never
   about OTPs, personal messages or contacts, only to contributors. **Lawyer question:** publishing a format's hash as
   an open question after one vote means one network's choice is visible to other phones as "someone asked"; the
   hash reveals no text, but confirm this is fine as pseudonymous data.
+- **Who counts** (Arif, 29 Dec 2026): each phone (contributor code) counts once; at most 2 phones per fixed network
+  (IPv4 /24 or IPv6 /64) count for the same item, so a household or one person with many codes cannot decide alone. On
+  a mobile carrier's shared IPv4 address (CGNAT: Jio, Airtel, Vi by network number, `MOBILE_ASNS`), there is no cap,
+  and a code counts once it is 7 days old. **Still open to abuse:** one person with many phones, or many reinstalls
+  spread over a week on mobile data. Light extra checks if it happens: a Play Integrity verdict when a code is first
+  used (proves a real, unmodified phone), or a code's vote weight growing with its age and answers. Not built.
 - **Once a day** (Arif, 29 Dec 2026): uploads are queued and sent with the daily download, once every 24 hours at a
   random time of day per phone; a choice can be undone until it goes. A subtle line on What I've shared and the
   Community row in Settings says so.

@@ -39,7 +39,10 @@ async function route(request, host) {
   const method = Object.hasOwn(ROUTES, url.pathname) ? ROUTES[url.pathname] : null;
   if (!method) return json(404, { error: "not_found" });
   if (request.method !== method) return json(405, { error: "method" }, { allow: method });
-  const network = networksOf(host.clientIp(request));
+  const ip = host.clientIp(request);
+  const network = networksOf(ip);
+  // A mobile carrier's shared IPv4 address (CGNAT): its phones are counted one by one, not capped per network.
+  const mobile = typeof ip === "string" && !ip.includes(":") && (await host.isMobile?.(request, ip)) === true;
   if (!(await host.limit(method === "POST" ? "write" : "read", network.narrow))) return slowDown();
 
   if (url.pathname === "/privacy") {
@@ -86,13 +89,13 @@ async function route(request, host) {
   if (url.pathname === "/v1/votes") {
     const votes = parseVotes(body);
     if (votes === null || (body.device !== undefined && deviceOf(body) === null)) return json(400, { error: "invalid" });
-    if (votes.length) await host.store.vote(network.wide, votes, deviceOf(body), consentOf(body));
+    if (votes.length) await host.store.vote(network.wide, votes, deviceOf(body), consentOf(body), mobile);
     return json(202, { ok: true });
   }
   if (url.pathname === "/v1/message-categories") {
     const parsed = parseReports(body);
     if (parsed === null) return json(400, { error: "invalid" });
-    await host.store.reportFormats(network.wide, parsed.device, parsed.consent, parsed.reports);
+    await host.store.reportFormats(network.wide, parsed.device, parsed.consent, parsed.reports, mobile);
     return json(202, { ok: true });
   }
   // /v1/mine and /v1/forget: the phone proves it is the one that shared by sending the secret behind its hash.

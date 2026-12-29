@@ -55,7 +55,7 @@ test("abuse is refused", () =>
     assert.equal((await fetch(`${base}/v1/admin/export`, { headers: { authorization: "Bearer wrong" } })).status, 404);
     assert.equal((await fetch(`${base}/__proto__`)).status, 404);
     let last;
-    for (let i = 0; i < 12; i++) last = (await post("10.9.9.9")).status;
+    for (let i = 0; i < 62; i++) last = (await post("10.9.9.9")).status;
     assert.equal(last, 429);
   }));
 

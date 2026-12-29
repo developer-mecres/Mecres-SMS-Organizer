@@ -32,6 +32,8 @@ test("published only with three voters and a majority", () => {
 test("one subscriber counts as one network", () => {
   assert.equal(networksOf("203.0.113.7").wide, networksOf("203.0.113.200").wide);
   assert.equal(networksOf("2001:db8:1:2::9").narrow, networksOf("2001:0db8:0001:0002:ffff:0:0:1").narrow);
-  assert.equal(networksOf("2001:db8:1:2::9").wide, networksOf("2001:db8:1:ffff::1").wide);
+  // IPv6: a /64 is one home or one phone, so it is the network that is counted (Arif, 29 Dec 2026).
+  assert.equal(networksOf("2001:db8:1:2::9").wide, networksOf("2001:db8:1:2:ffff::1").wide);
+  assert.notEqual(networksOf("2001:db8:1:2::9").wide, networksOf("2001:db8:1:ffff::1").wide);
   assert.notEqual(networksOf("2001:db8:1::1").wide, networksOf("2001:db8:2::1").wide);
 });

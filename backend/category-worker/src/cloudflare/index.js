@@ -2,6 +2,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { handle } from "../core/http.js";
 import { signerFromJwk } from "../core/signing.js";
+import { isMobileAsn } from "../core/rules.js";
 import { VoteStore } from "../core/store.js";
 
 const LIMITERS = { read: "READ_LIMITER", write: "WRITE_LIMITER", global: "GLOBAL_LIMITER" };
@@ -28,14 +29,16 @@ export default {
     const stub = () => env.STORE.get(env.STORE.idFromName("all"));
     return handle(request, {
       clientIp: (r) => r.headers.get("cf-connecting-ip"),
+      // Cloudflare tells us the network number (ASN) of each request; MOBILE_ASNS can replace the default list.
+      isMobile: (r) => isMobileAsn(r.cf?.asn, env.MOBILE_ASNS),
       limit: async (kind, key) => (await env[LIMITERS[kind]].limit({ key })).success,
       adminToken: env.ADMIN_TOKEN,
       sign: signing(env),
       store: {
         list: () => stub().list(),
-        vote: (network, votes, device, consent) => stub().vote(network, votes, device, consent),
+        vote: (network, votes, device, consent, mobile) => stub().vote(network, votes, device, consent, mobile),
         exportPage: (offset) => stub().exportPage(offset),
-        reportFormats: (network, device, consent, reports) => stub().reportFormats(network, device, consent, reports),
+        reportFormats: (network, device, consent, reports, mobile) => stub().reportFormats(network, device, consent, reports, mobile),
         formats: () => stub().formats(),
         mine: (device) => stub().mine(device),
         forget: (device) => stub().forget(device),
@@ -64,12 +67,12 @@ export class Store extends DurableObject {
     return this.store.list();
   }
 
-  vote(network, votes, device, consent) {
-    return this.store.vote(network, votes, device, consent);
+  vote(network, votes, device, consent, mobile) {
+    return this.store.vote(network, votes, device, consent, mobile);
   }
 
-  reportFormats(network, device, consent, reports) {
-    return this.store.reportFormats(network, device, consent, reports);
+  reportFormats(network, device, consent, reports, mobile) {
+    return this.store.reportFormats(network, device, consent, reports, mobile);
   }
 
   formats() {

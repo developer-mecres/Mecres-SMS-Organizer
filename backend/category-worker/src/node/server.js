@@ -5,10 +5,13 @@ import { Readable } from "node:stream";
 import { handle } from "../core/http.js";
 import { VoteStore } from "../core/store.js";
 import { signerFromJwk } from "../core/signing.js";
+import { isMobileAsn } from "../core/rules.js";
 import { sqlite } from "./db.js";
 import { fixedWindow, ttlCache } from "./limits.js";
 
-export function createApp({ db, adminToken, signingKey, trustProxy = false, now = Date.now, purgeEveryMillis = 86_400_000 }) {
+// asnOf(ip) -> network number (ASN) or null: the host's own lookup (for example a MaxMind GeoLite2 ASN database on
+// Azure or Oracle). Without one every address counts as a fixed network, capped at 2 votes per item.
+export function createApp({ db, adminToken, signingKey, trustProxy = false, now = Date.now, purgeEveryMillis = 86_400_000, asnOf = null, mobileAsns = process.env.MOBILE_ASNS }) {
   const store = new VoteStore(db, { now });
   // The daily purge of contributions older than a year: once at start, then on a timer that never keeps the process up.
   const purge = () => {
@@ -21,7 +24,8 @@ export function createApp({ db, adminToken, signingKey, trustProxy = false, now 
   purge();
   const timer = setInterval(purge, purgeEveryMillis);
   timer.unref?.();
-  const limiters = { read: fixedWindow(30), write: fixedWindow(10), global: fixedWindow(1000) };
+  // Per address and minute, generous because one mobile carrier address can stand for thousands of phones.
+  const limiters = { read: fixedWindow(120), write: fixedWindow(60), global: fixedWindow(1000) };
   const cache = ttlCache(300_000);
   const signer = signerFromJwk(signingKey);
   const sign = signingKey ? async (text) => (await signer)?.(text) ?? null : undefined;
@@ -33,7 +37,8 @@ export function createApp({ db, adminToken, signingKey, trustProxy = false, now 
       const ip = forwarded || req.socket.remoteAddress;
       const hasBody = req.method !== "GET" && req.method !== "HEAD";
       const request = new Request(new URL(req.url, "http://service"), { method: req.method, headers: req.headers, ...(hasBody ? { body: Readable.toWeb(req), duplex: "half" } : {}) });
-      const response = await handle(request, { clientIp: () => ip, limit: async (kind, key) => limiters[kind](key), store, cache, adminToken, sign });
+      const isMobile = async () => isMobileAsn(asnOf ? await asnOf(ip) : null, mobileAsns);
+      const response = await handle(request, { clientIp: () => ip, isMobile, limit: async (kind, key) => limiters[kind](key), store, cache, adminToken, sign });
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (e) {

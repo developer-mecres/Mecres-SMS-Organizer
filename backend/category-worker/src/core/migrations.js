@@ -25,4 +25,20 @@ export const MIGRATIONS = [
     // language: nothing points back to a phone.
     "CREATE TABLE IF NOT EXISTS folded (kind TEXT NOT NULL, k1 TEXT NOT NULL, k2 TEXT NOT NULL, category TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (kind, k1, k2, category))",
   ],
+  [
+    // Count phones, not networks (Arif, 29 Dec 2026). `voter` now holds the phone (its device hash; the network hash
+    // for old app versions without one), so the primary key gives one row per phone and older code still works on
+    // this database (rollback safe). `net` holds the salted network hash, for the cap of 2 per fixed network; `mobile`
+    // marks a vote sent from a mobile carrier's shared address. Existing rows move their device into `voter`.
+    "ALTER TABLE format_votes ADD COLUMN net TEXT",
+    "ALTER TABLE format_votes ADD COLUMN mobile INTEGER NOT NULL DEFAULT 0",
+    "UPDATE format_votes SET net = voter, voter = device WHERE device IS NOT NULL AND net IS NULL",
+    "CREATE INDEX IF NOT EXISTS format_votes_net ON format_votes (net)",
+    "ALTER TABLE votes ADD COLUMN net TEXT",
+    "ALTER TABLE votes ADD COLUMN mobile INTEGER NOT NULL DEFAULT 0",
+    "UPDATE votes SET net = voter, voter = device WHERE device IS NOT NULL AND net IS NULL",
+    "CREATE INDEX IF NOT EXISTS votes_net ON votes (net)",
+    // When each code first voted, for the week's wait on mobile carriers. Deleted with the code's data.
+    "CREATE TABLE IF NOT EXISTS codes (who TEXT PRIMARY KEY, first_at INTEGER NOT NULL)",
+  ],
 ];
