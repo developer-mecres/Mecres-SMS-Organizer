@@ -36,6 +36,9 @@ object FeedbackSurvey {
         "Something isn't working", "Speed or battery", "Feature request", "Design or ease of use", "General comment", "Other",
     )
 
+    /** An app's own extra topic (SMS Organizer, 29 Dec 2026): someone asking for a spending category we don't have. */
+    const val NEW_CATEGORY = "Suggest a new category"
+
     /** Mood index 0 happy, 1 angry: the same two faces in every Mecres app. */
     fun mood(mood: Int): String? = when (mood) { 0 -> "Happy"; 1 -> "Angry"; else -> null }
 
@@ -43,10 +46,14 @@ object FeedbackSurvey {
      * Submit: the feedback response, then, if a face was tapped, the rating response with rating,
      * category and message. Empty when there is no message. [category] is an index into [CATEGORIES].
      */
-    fun submit(p: SurveyProduct, mood: Int, category: Int, message: String, version: String, os: String, id: String): List<String> {
+    fun submit(p: SurveyProduct, mood: Int, category: Int, message: String, version: String, os: String, id: String): List<String> =
+        submitNamed(p, mood, CATEGORIES.getOrNull(category), message, version, os, id)
+
+    /** As [submit], with the topic sent exactly as given (null for none), for an app that shows its own topics. */
+    fun submitNamed(p: SurveyProduct, mood: Int, category: String?, message: String, version: String, os: String, id: String): List<String> {
         val text = message.trim().take(MAX_MESSAGE)
         if (text.isEmpty()) return emptyList()
-        val cat = CATEGORIES.getOrNull(category)
+        val cat = category?.takeIf { it.isNotBlank() }
         val feedback = event(
             p, p.feedbackSurvey, "$id-f", listOf(categoryQ, messageQ, emailQ),
             listOfNotNull(cat?.let { Q_CATEGORY to it }, Q_MESSAGE to text), listOf("message" to text), version, os,

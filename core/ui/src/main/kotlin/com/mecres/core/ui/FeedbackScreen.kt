@@ -74,6 +74,8 @@ class FeedbackTexts(
     val messageHint: String,
     val note: String?,
     val send: String,
+    /** What each of [categories] is sent as, in the same order; the shared six unless an app adds its own. */
+    val sentCategories: List<String> = FeedbackSurvey.CATEGORIES,
 )
 
 /** Small chips whose selected state is the theme's primary colour. */
@@ -135,9 +137,11 @@ fun FeedbackForm(
     post: (String) -> Boolean = FeedbackSurvey::post,
     io: CoroutineDispatcher = Dispatchers.IO,
     background: (() -> Unit) -> Unit = { thread(block = it) },
+    /** A topic chosen before the form opens (index into [FeedbackTexts.categories]), or -1 for none. */
+    initialCategory: Int = -1,
 ) {
     var mood by rememberSaveable { mutableIntStateOf(-1) }
-    var category by rememberSaveable { mutableIntStateOf(-1) }
+    var category by rememberSaveable { mutableIntStateOf(initialCategory.takeIf { it in texts.categories.indices } ?: -1) }
     var text by rememberSaveable { mutableStateOf("") }
     // One id per form, so a retry after a failed send is counted once.
     val id by rememberSaveable { mutableStateOf("fb-" + UUID.randomUUID()) }
@@ -172,7 +176,7 @@ fun FeedbackForm(
         )
         texts.note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         button(texts.send, !sending && Mood.canSend(text), {
-            val bodies = FeedbackSurvey.submit(product, mood, category, scrub(text.trim()), version, os, id)
+            val bodies = FeedbackSurvey.submitNamed(product, mood, texts.sentCategories.getOrNull(category), scrub(text.trim()), version, os, id)
             if (bodies.isNotEmpty()) {
                 sending = true
                 scope.launch {
