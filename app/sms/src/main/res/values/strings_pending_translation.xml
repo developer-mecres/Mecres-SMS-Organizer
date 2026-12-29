@@ -88,4 +88,6 @@
     <string name="budget_category">Category</string>
     <string name="consent_allow">Share</string>
     <string name="consent_deny">No thanks</string>
+    <string name="fin_cat_vendor_changed">All payments to %1$s are now in %2$s.</string>
+    <string name="fin_cat_payment_changed">This payment is now in %1$s.</string>
 </resources>

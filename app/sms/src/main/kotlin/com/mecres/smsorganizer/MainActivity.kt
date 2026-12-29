@@ -536,7 +536,9 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         FinanceScreen(data, makeDefault, organizer::onResume, organizer::rebuild, organizer.currency, organizer::setLimit, organizer::setCategory, onMenu = { screen = "settings" },
                             showBalance = settings.showBalance, onShowBalance = { inbox.settings.save(settings.copy(showBalance = it)) },
-                            shares = Community.isOn(this@MainActivity, settings))
+                            shares = Community.isOn(this@MainActivity, settings),
+                            changed = organizer.changed.collectAsStateWithLifecycle().value,
+                            onUndoCategory = organizer::undoCategory, onCategoryChangeShown = organizer::categoryChangeShown)
                     }
                 }
             }

@@ -5,9 +5,9 @@ import kotlinx.coroutines.Dispatchers
 import com.mecres.smsorganizer.finance.Budget
 import com.mecres.smsorganizer.finance.BudgetScope
 import com.mecres.smsorganizer.finance.Categorizer
+import com.mecres.smsorganizer.finance.ChoiceUndo
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.data.BudgetEntity
-import com.mecres.smsorganizer.data.MerchantEntity
 import com.mecres.smsorganizer.data.inTransaction
 import java.time.YearMonth
 import com.mecres.core.telemetry.TelemetryEvent
@@ -48,7 +48,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** [txns] carry their category; [spending] is what counts against budgets. */
@@ -59,6 +61,9 @@ data class FinanceState(
     val spending: List<Txn> = emptyList(),
     val budgets: List<Budget> = emptyList(),
 )
+
+/** The last category change, shown with an Undo. [vendorWide] when it reached every payment to [name]. */
+data class CategoryChanged(val token: Long, val name: String, val category: SpendCategory, val vendorWide: Boolean, val undo: ChoiceUndo)
 
 data class OrganizerState(
     val db: DbState? = null,
@@ -80,6 +85,8 @@ class OrganizerViewModel @Inject constructor(
             val base = OrganizerState(db, DefaultSmsRole.canRead(context))
             if (db is DbState.Ready) content(db.db, base) else flowOf(base)
         }
+        // Sorting every payment into its category is real work on a long history: never on the main thread.
+        .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), OrganizerState())
 
     /** Also moves "today" on, and tries a database that failed again. */
@@ -126,15 +133,38 @@ class OrganizerViewModel @Inject constructor(
     }
 
     /**
-     * Remembered for every payment to the same name; a payment that names nobody is changed alone. Both are kept in the
-     * merchant table, which the encrypted backup carries to another phone.
+     * Applies at once to every payment to the same vendor, past and future, however the bank wrote the name; a payment
+     * that names nobody is changed alone. Kept in the merchant table, which the encrypted backup carries to another
+     * phone. [changed] then offers an Undo.
      */
     fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
-        val key = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
-        db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
+        val change = CategoryChoices.apply(db, txn, category)
+        // Shown in one short line, whatever the bank wrote.
+        val name = (txn.merchantRaw ?: txn.upiId).orEmpty()
+            // No direction overrides or other invisible characters from the bank's text.
+            .filter { !Character.isISOControl(it) && Character.getType(it) != Character.FORMAT.toInt() }.trim()
+            .let { if (it.length > 40) it.take(39) + "…" else it }
+        _changed.value = CategoryChanged(tokens.incrementAndGet(), name, category, change.vendorWide && name.isNotEmpty(), change.undo)
+        BudgetAlerts.check(context, db)
         val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
         Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
     }
+
+    /** Takes back the change named by [token], unless the user changed that vendor again since. */
+    fun undoCategory(token: Long) = write { db ->
+        val change = _changed.value?.takeIf { it.token == token } ?: return@write
+        _changed.compareAndSet(change, null)
+        CategoryChoices.undo(db, change.undo)
+    }
+
+    /** The Undo for [token] is gone from the screen. */
+    fun categoryChangeShown(token: Long) {
+        _changed.update { if (it?.token == token) null else it }
+    }
+
+    private val _changed = MutableStateFlow<CategoryChanged?>(null)
+    val changed: StateFlow<CategoryChanged?> = _changed
+    private val tokens = java.util.concurrent.atomic.AtomicLong()
 
     /** The message each shown payment came from, "sms:id:date". */
     private val refs = java.util.concurrent.ConcurrentHashMap<Long, String>()

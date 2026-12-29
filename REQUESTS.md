@@ -31,6 +31,21 @@ offline-first, test-first, as plain Kotlin modules. The Android workers that wil
 | O-16 | Port Security Advisor's offline core changes (one repo per app, core kept in step) | Done | `core/VERSION` 2026-12-21. Came over: `AppScope` (core/common, with its tests); Worker timeouts 10/15/15/20 s, host allowlist on every hop, certificate pinning with a backup pin, no redirects even to the same host (core/net; SMS keeps its own module name and adds a longer upload profile for Drive); SDK start/stop on one background thread so switching sharing off cannot freeze the screen offline, purge that never throws (core/telemetry + `TelemetryInit`). Not needed here: the 2 Security strings (only Security's app code uses them). Not identical by design: SMS's core/net and core/telemetry were already different code from Security's core/network and core/telemetry; the behaviour was ported, not the files. |
 | O-17 | Bring the offline work into main (PR #5 was merged into the launch-crash branch after that branch was already in main) | Done (PR #6) + PR #7 | PR #6 brought the offline work into main on 22 Dec. PR #7 now carries only what came after: PostHog's offline queue gets Sentry's rules (own folder outside device backup, at most 1000 events, deleted on opt-out). |
 
+## Category change reaches the whole vendor (asked 29 Dec 2026)
+
+Arif: after changing one payment's category, every other payment from the same vendor should change too, at once.
+Cause: the choice was saved under the exact text the bank wrote, so "Amazon Pa", "AMAZON", "SWIGGY*ORDER 12345",
+a city or legal suffix, a name cut short, or the UPI ID instead of the name each counted as a different vendor.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| V-01 | One change recategorises every past and future payment to that vendor, instantly | Done in code + Needs a phone | `VendorKey` gives one key per vendor (brands, order numbers, cities, legal suffixes, cut-off names, UPI ID beside the name). The choice is one row in the merchant table that Finance already observes, so the list, Overview bars and Budget refresh without a restart. Needs a phone: Arif's own texts. |
+| V-02 | Other vendors untouched; payments naming nobody changed one at a time | Done | Short names never stretched ("Uber" is not "Uber Eats"; "John Doe" is not "John Smith"). Tested. |
+| V-03 | Undo, and changing again | Done in code | Snackbar "All payments to X are now in Y" with Undo; an old Undo never wipes a newer choice. Strings are English until translated. |
+| V-04 | Choices made by earlier versions keep working | Done | Old keys are read the new way; the newest choice wins. |
+| V-05 | Thread safety, security, efficiency | Done in code | Change and undo each run in one database transaction; no payment rows are rewritten, so a text parsed at the same moment cannot race it; 50,000 payments sorted in under a second on a laptop, off the main thread; hostile names are cut and cleaned. |
+| V-06 | "Only this payment" option | Not done | Not asked for; the code keeps a per-payment choice above the vendor's if one is ever offered. |
+
 ## Earlier requests
 
 The 19 December review and its open items are in [docs/review-2026-12-19.md](docs/review-2026-12-19.md).

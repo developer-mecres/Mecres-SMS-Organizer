@@ -59,6 +59,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -278,7 +279,21 @@ fun FinanceScreen(
     onShowBalance: (Boolean) -> Unit = {},
     /** Whether shop names and categories are shared, so the footer says what really happens. */
     shares: Boolean = false,
+    /** The category change just made, shown once with an Undo. */
+    changed: CategoryChanged? = null,
+    onUndoCategory: (Long) -> Unit = {},
+    onCategoryChangeShown: (Long) -> Unit = {},
 ) {
+    val snackbar = remember { SnackbarHostState() }
+    changed?.let { c ->
+        val message = if (c.vendorWide) str("fin_cat_vendor_changed", c.name, str("fin_cat_${c.category.key}")) else str("fin_cat_payment_changed", str("fin_cat_${c.category.key}"))
+        val undo = str("common_undo")
+        LaunchedEffect(c.token) {
+            // A newer change cancels this one, which dismisses it.
+            if (snackbar.showSnackbar(message, undo, withDismissAction = true, duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed) onUndoCategory(c.token)
+            onCategoryChangeShown(c.token)
+        }
+    }
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
     var categorizing by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -286,6 +301,7 @@ fun FinanceScreen(
     var view by rememberSaveable { mutableStateOf("overview") }
     var range by rememberSaveable { mutableStateOf(RangeKind.THIS_MONTH) }
     var account by rememberSaveable { mutableStateOf<Long?>(null) }
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
         // An account that is gone (for example after a database rebuild) falls back to the overview.
         val opened = account?.takeIf { it in state.finance.accountNames }
@@ -358,6 +374,8 @@ fun FinanceScreen(
         }
         if (view == "overview") PrivacyFooter(shares)
         }
+    }
+    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(8.dp).testTag("fin_snackbar"))
     }
     editing?.let { id ->
         val category = SpendCategory.of(id)

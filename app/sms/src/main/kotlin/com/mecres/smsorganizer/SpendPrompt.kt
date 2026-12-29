@@ -68,7 +68,6 @@ import com.mecres.core.ui.LocalStrings
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.data.AppDatabase
 import com.mecres.smsorganizer.data.DbState
-import com.mecres.smsorganizer.data.MerchantEntity
 import com.mecres.core.common.Money
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
@@ -79,7 +78,6 @@ import java.text.NumberFormat
 import java.util.Currency
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -114,8 +112,8 @@ class SpendReceiver : BroadcastReceiver() {
                         val detector = SpendDetector(app)
                         val txn = detector.detect(address, body, sentAt, System.currentTimeMillis()) ?: return@withTimeout
                         val db = (database.open() as? DbState.Ready)?.db
-                        val key = detector.choiceKey(txn)
-                        if (db?.financeDao()?.merchants()?.first()?.any { it.nameNorm == key && it.categoryId != null } == true) return@withTimeout
+                        // Any spelling of a vendor the user already gave a category counts.
+                        if (db != null && CategoryChoices.isChosen(db, txn)) return@withTimeout
                         val others = Community.categories(app).value.orEmpty()
                         // Already known from other users: it is tracked without asking.
                         if (Community.isOn(app, settings.settings.value) && (Community.cleanName(txn.merchantRaw)?.let(others::containsKey) == true || txn.upiId?.lowercase()?.let(others::containsKey) == true)) return@withTimeout
@@ -220,8 +218,7 @@ class SpendPromptActivity : AppCompatActivity() {
             reporting("SpendPrompt.1") {
                 // Read again: by now the text is normally stored, and its time is what Finance will use.
                 val spent = withContext(Dispatchers.IO) { detector.detect(address, body, sentAt, detector.storedAt(address, sentAt) ?: System.currentTimeMillis()) } ?: return@reporting
-                val key = detector.choiceKey(spent)
-                (database.open() as? DbState.Ready)?.db?.financeDao()?.putMerchant(MerchantEntity(nameNorm = key, display = spent.merchantRaw ?: key, categoryId = category.id))
+                (database.open() as? DbState.Ready)?.db?.let { CategoryChoices.apply(it, spent, category); BudgetAlerts.check(applicationContext, it) }
                 // Sent after the window closes, so the user never waits for the network.
                 val app = applicationContext
                 val now = settings.settings.value
