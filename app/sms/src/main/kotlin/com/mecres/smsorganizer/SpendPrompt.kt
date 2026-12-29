@@ -88,6 +88,7 @@ internal const val SPEND_CHANNEL = "spend"
 private const val ADDRESS = "address"
 private const val BODY = "body"
 private const val SENT = "sent"
+private const val DISPUTE = "dispute"
 
 /**
  * Sees every incoming text, as the SMS app or not (only the system can send this broadcast), and asks which category a
@@ -116,10 +117,13 @@ class SpendReceiver : BroadcastReceiver() {
                         val db = (database.open() as? DbState.Ready)?.db
                         val key = detector.choiceKey(txn)
                         if (db?.financeDao()?.merchants()?.first()?.any { it.nameNorm == key && it.categoryId != null } == true) return@withTimeout
-                        val others = Community.categories(app).value.orEmpty()
-                        // Already known from other users: it is tracked without asking.
-                        if (Community.isOn(app, settings.settings.value) && (Community.cleanName(txn.merchantRaw)?.let(others::containsKey) == true || txn.upiId?.lowercase()?.let(others::containsKey) == true)) return@withTimeout
-                        SpendAsk.show(app, address, body, sentAt, txn)
+                        val now = settings.settings.value
+                        val decision = SpendAsk.decide(
+                            known = Community.isOn(app, now) && listOf(txn.merchantRaw, txn.upiId).any { n -> Community.cleanName(n)?.let(Community.categories(app).value.orEmpty()::containsKey) == true },
+                            question = Community.vendorQuestion(app, now, txn.merchantRaw, txn.upiId, Community.rail(body, txn.upiId)),
+                            tryAsk = { key -> Community.asks(app).tryAsk(key, System.currentTimeMillis()) },
+                        )
+                        if (decision != SpendAsk.Decision.SKIP) SpendAsk.show(app, address, body, sentAt, txn, dispute = decision == SpendAsk.Decision.DISPUTE)
                     }
                 }
             } finally {
@@ -133,8 +137,23 @@ class SpendReceiver : BroadcastReceiver() {
 
 /** The pop-up over other apps, and a notification that stays for when the pop-up is not allowed or the phone is locked. */
 internal object SpendAsk {
-    fun show(context: Context, address: String, body: String, sentAt: Long, txn: Txn) {
-        val open = Intent(context, SpendPromptActivity::class.java).putExtra(ADDRESS, address).putExtra(BODY, body).putExtra(SENT, sentAt)
+    enum class Decision { SKIP, ASK, DISPUTE }
+
+    /**
+     * Whether to ask about a payment whose payee has no category on this phone (Arif, 29 Dec 2026):
+     * - the community disputes the shop: ask with the counts, within the 3 questions a day, never twice;
+     * - otherwise a shop the community agreed on ([known]) is filed without asking;
+     * - otherwise (nobody answered yet, or an open question) ask as before: the answer is also the community's vote.
+     * A dispute that cannot be asked today falls back to the same rule as if there were no dispute.
+     */
+    fun decide(known: Boolean, question: Pair<String, com.mecres.smsorganizer.parse.community.CommunityQuestion>?, tryAsk: (String) -> Boolean): Decision = when {
+        question != null && question.second.disputed && question.second.counts.isNotEmpty() && tryAsk(question.first) -> Decision.DISPUTE
+        known -> Decision.SKIP
+        else -> Decision.ASK
+    }
+
+    fun show(context: Context, address: String, body: String, sentAt: Long, txn: Txn, dispute: Boolean = false) {
+        val open = Intent(context, SpendPromptActivity::class.java).putExtra(ADDRESS, address).putExtra(BODY, body).putExtra(SENT, sentAt).putExtra(DISPUTE, dispute)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         notify(context, open, id(sentAt), txn)
         val locked = context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
@@ -177,6 +196,7 @@ class SpendPromptActivity : AppCompatActivity() {
     @Inject lateinit var settings: SettingsStore
     @Inject lateinit var database: AppDatabase
     private var txn by mutableStateOf<Txn?>(null)
+    private var dispute by mutableStateOf<List<Pair<SpendCategory, Int>>?>(null)
     private val sharing = AppScope.create(Dispatchers.IO) { }
     private val detector by lazy { SpendDetector(applicationContext) }
 
@@ -188,7 +208,7 @@ class SpendPromptActivity : AppCompatActivity() {
             CompositionLocalProvider(LocalStrings provides strings) {
                 val now by settings.settings.collectAsState()
                 MecresTheme(dark = isDark(now.theme)) {
-                    txn?.let { SpendQuestion(it, onPick = ::choose, onLater = ::finish, shares = Community.isOn(this, settings.settings.value)) }
+                    txn?.let { SpendQuestion(it, onPick = ::choose, onLater = ::finish, shares = Community.isOn(this, settings.settings.value), dispute = dispute) }
                 }
             }
         }
@@ -206,8 +226,13 @@ class SpendPromptActivity : AppCompatActivity() {
         if (address == null || body == null) return finish()
         val sentAt = from.getLongExtra(SENT, 0)
         lifecycleScope.launch {
-            txn = withContext(Dispatchers.IO) { detector.detect(address, body, sentAt, detector.storedAt(address, sentAt) ?: System.currentTimeMillis()) }
-            if (txn == null) finish()
+            val found = withContext(Dispatchers.IO) { detector.detect(address, body, sentAt, detector.storedAt(address, sentAt) ?: System.currentTimeMillis()) }
+            dispute = if (found != null && from.getBooleanExtra(DISPUTE, false)) withContext(Dispatchers.IO) {
+                Community.vendorQuestion(applicationContext, settings.settings.value, found.merchantRaw, found.upiId, Community.rail(body, found.upiId))
+                    ?.second?.counts?.mapNotNull { (key, n) -> SpendCategory.entries.firstOrNull { it.key == key }?.let { it to n } }?.takeIf { it.isNotEmpty() }
+            } else null
+            txn = found
+            if (found == null) finish()
         }
     }
 
@@ -236,15 +261,18 @@ class SpendPromptActivity : AppCompatActivity() {
 
 /** Full screen with large tiles, two to a row, so a category is easy to hit with a thumb. */
 @Composable
-internal fun SpendQuestion(txn: Txn, onPick: (SpendCategory) -> Unit, onLater: () -> Unit, shares: Boolean = false) {
+internal fun SpendQuestion(txn: Txn, onPick: (SpendCategory) -> Unit, onLater: () -> Unit, shares: Boolean = false, dispute: List<Pair<SpendCategory, Int>>? = null) {
+    val votes = dispute.orEmpty().toMap()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.safeDrawingPadding().padding(16.dp).testTag("spend_prompt")) {
             Text(str("spend_title", SpendAsk.amount(txn.money)), style = MaterialTheme.typography.headlineMedium)
             txn.merchantRaw?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
-            Text(str("spend_ask"), Modifier.padding(top = 8.dp, bottom = 12.dp), style = MaterialTheme.typography.bodyLarge)
+            // A dispute names no answer first: it says people disagree, and each choice shows how many picked it.
+            Text(str(if (votes.isEmpty()) "spend_ask" else "spend_dispute"), Modifier.padding(top = 8.dp, bottom = 12.dp).testTag("spend_question"), style = MaterialTheme.typography.bodyLarge)
             // Only the tiles scroll, so "Not now" is always on screen.
             BoxWithConstraints(Modifier.weight(1f)) {
-                val rows = SpendCategory.entries.chunked(2)
+                // The disputed choices first, most picked first; then the rest as usual.
+                val rows = (dispute.orEmpty().map { it.first } + SpendCategory.entries.filter { it !in votes }).chunked(2)
                 // The tiles share the height left by the notice, within a size that stays comfortable to tap.
                 val height = ((maxHeight - (if (shares) NOTICE else 0.dp) - GAP * (rows.size - 1)) / rows.size).coerceIn(76.dp, 120.dp)
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GAP)) {
@@ -252,7 +280,7 @@ internal fun SpendQuestion(txn: Txn, onPick: (SpendCategory) -> Unit, onLater: (
                     if (shares) Text(str("fin_privacy_shared"), style = MaterialTheme.typography.bodySmall)
                     for (pair in rows) {
                         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GAP)) {
-                            for (category in pair) CategoryTile(category, Modifier.weight(1f).heightIn(min = height).fillMaxHeight()) { onPick(category) }
+                            for (category in pair) CategoryTile(category, Modifier.weight(1f).heightIn(min = height).fillMaxHeight(), votes[category]) { onPick(category) }
                             if (pair.size == 1) Spacer(Modifier.weight(1f))
                         }
                     }
@@ -269,11 +297,12 @@ private val GAP = 12.dp
 private val NOTICE = 80.dp
 
 @Composable
-private fun CategoryTile(category: SpendCategory, modifier: Modifier, onClick: () -> Unit) {
+private fun CategoryTile(category: SpendCategory, modifier: Modifier, votes: Int? = null, onClick: () -> Unit) {
     FilledTonalButton(onClick, modifier.testTag("spend_${category.key}"), shape = MaterialTheme.shapes.large, contentPadding = PaddingValues(8.dp)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon(category), null, Modifier.size(30.dp))
             Text(str("fin_cat_${category.key}"), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
+            if (votes != null) Text(str("spend_chosen_by", votes), Modifier.testTag("spend_votes_${category.key}"), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
         }
     }
 }

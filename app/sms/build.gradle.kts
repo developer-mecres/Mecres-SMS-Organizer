@@ -70,4 +70,5 @@ dependencies {
     implementation(libs.sentry.android)
     implementation(libs.posthog.android)
     testImplementation(project(":core:testing"))
+    testImplementation(libs.androidx.work.testing)
 }

@@ -309,10 +309,9 @@ class MainActivity : AppCompatActivity() {
         inbox.onResume()
         Community.schedule(this, inbox.settings.settings.value)
         lifecycleScope.launch {
-            // The last verified list first (offline too), then the daily download if it is due.
+            // The last verified list (offline too). New lists come only with the daily run (Arif, 29 Dec 2026).
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Community.loadFormats(this@MainActivity, inbox.settings.settings.value) }
             com.mecres.smsorganizer.telephony.MessageCategories.changed()
-            Community.refresh(this@MainActivity, inbox.settings.settings.value)
         }
         lifecycleScope.launch {
             inbox.awaitLoaded()
@@ -459,6 +458,9 @@ class MainActivity : AppCompatActivity() {
             val listed by inbox.messages.collectAsStateWithLifecycle()
             val listedThread = remember(listed, openThread) { listed.items.firstOrNull { it.threadId == openThread } }
             val threadCategory = listedThread?.category?.takeIf { it != com.mecres.smsorganizer.model.Category.UNKNOWN }
+            val question by inbox.communityQuestion.collectAsStateWithLifecycle()
+            // Asked when the conversation opens, and again when a new message arrives in it.
+            LaunchedEffect(openThread, shown?.messages?.firstOrNull()?.id) { openThread?.let(inbox::checkQuestion) }
             Insets {
                 ConversationScreen(
                     shown, reply = reply, onReply = inbox::onReply,
@@ -484,6 +486,10 @@ class MainActivity : AppCompatActivity() {
                     category = threadCategory,
                     categoryOrigin = listedThread?.categoryOrigin ?: com.mecres.smsorganizer.model.CategoryOrigin.NONE,
                     onChangeCategory = { messageId -> inbox.pickCategory(openThread!!, messageId) },
+                    question = question?.takeIf { it.threadId == openThread }?.ui,
+                    onAnswerQuestion = inbox::answerQuestion,
+                    onOtherAnswer = inbox::answerQuestionWithPicker,
+                    onDismissQuestion = inbox::dismissQuestion,
                 )
             }
             sims?.let { list ->

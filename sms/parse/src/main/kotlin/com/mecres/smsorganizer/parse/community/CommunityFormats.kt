@@ -23,8 +23,24 @@ import kotlinx.serialization.json.longOrNull
  * A list is trusted only with a valid signature from the Worker's key (ECDSA P-256, SHA-256), so a hacked network,
  * cache or look-alike server cannot re-file people's messages. With no public key configured nothing is trusted.
  */
-class CommunityFormats internal constructor(val version: Long, private val items: Map<String, Map<String, Category>>) {
+class CommunityFormats internal constructor(
+    val version: Long,
+    private val items: Map<String, Map<String, Category>>,
+    private val questions: Map<String, Map<String, CommunityQuestion>> = emptyMap(),
+    private val vendorQuestions: Map<String, CommunityQuestion> = emptyMap(),
+) {
     val size: Int get() = items.values.sumOf { it.size }
+    val questionCount: Int get() = questions.values.sumOf { it.size }
+
+    /** The community's question about this text, or null (contacts, people and unknown formats have none). */
+    fun questionFor(sender: NormalizedSender, isContact: Boolean, body: String): CommunityQuestion? {
+        if (questions.isEmpty()) return null
+        val id = CommunityPayloads.communitySender(sender, isContact)?.takeIf(questions::containsKey) ?: return null
+        return CorrectionTarget.formatHashOf(body)?.let { questions[id]?.get(it) }
+    }
+
+    /** The community's question about a shop, by [CommunityPayloads.vendorKey]. */
+    fun vendorQuestion(key: String): CommunityQuestion? = vendorQuestions[key]
     fun hasSender(sender: String): Boolean = sender in items
     fun categoryFor(sender: String, templateHash: String): Category? = items[sender]?.get(templateHash)
 
@@ -68,8 +84,54 @@ class CommunityFormats internal constructor(val version: Long, private val items
                 out.getOrPut(sender) { HashMap() }[hash] = category
                 count++
             }
-            CommunityFormats(version, out)
+            CommunityFormats(version, out, parseQuestions(root["questions"]), parseVendorQuestions(root["vendorQuestions"]))
         }.getOrNull()
+
+        private val countName = Regex("^[a-z_]{2,20}$")
+
+        /** "open", or "disputed" with [[category, n]]; anything else is not a question. */
+        private fun question(state: kotlinx.serialization.json.JsonElement?, counts: kotlinx.serialization.json.JsonElement?): CommunityQuestion? {
+            val name = (state as? JsonPrimitive)?.takeIf(JsonPrimitive::isString)?.content
+            if (name == "open") return CommunityQuestion(false, emptyList())
+            if (name != "disputed") return null
+            val list = (counts as? JsonArray).orEmpty().mapNotNull { c ->
+                val cell = (c as? JsonArray)?.takeIf { it.size == 2 } ?: return@mapNotNull null
+                val category = (cell[0] as? JsonPrimitive)?.takeIf(JsonPrimitive::isString)?.content?.takeIf(countName::matches) ?: return@mapNotNull null
+                val n = (cell[1] as? JsonPrimitive)?.takeUnless(JsonPrimitive::isString)?.longOrNull?.takeIf { it in 1..1_000_000 } ?: return@mapNotNull null
+                category to n.toInt()
+            }.take(4)
+            return CommunityQuestion(true, list)
+        }
+
+        private fun parseQuestions(e: kotlinx.serialization.json.JsonElement?): Map<String, Map<String, CommunityQuestion>> {
+            val out = HashMap<String, HashMap<String, CommunityQuestion>>()
+            var count = 0
+            for (row in (e as? JsonArray).orEmpty()) {
+                if (count >= MAX_ITEMS) break
+                val cells = row as? JsonArray ?: continue
+                if (cells.size !in 3..4) continue
+                val sender = (cells[0] as? JsonPrimitive)?.takeIf(JsonPrimitive::isString)?.content?.takeIf(senderId::matches) ?: continue
+                val hash = (cells[1] as? JsonPrimitive)?.takeIf(JsonPrimitive::isString)?.content?.takeIf(hex::matches) ?: continue
+                val q = question(cells[2], cells.getOrNull(3)) ?: continue
+                // Message counts with names the app does not know are dropped here, so a dispute shows real choices.
+                val kept = if (q.disputed) q.copy(counts = q.counts.filter { CategoryWire.parse(it.first) != null }) else q
+                out.getOrPut(sender) { HashMap() }[hash] = kept
+                count++
+            }
+            return out
+        }
+
+        private fun parseVendorQuestions(e: kotlinx.serialization.json.JsonElement?): Map<String, CommunityQuestion> {
+            val out = HashMap<String, CommunityQuestion>()
+            for (row in (e as? JsonArray).orEmpty()) {
+                if (out.size >= MAX_ITEMS) break
+                val cells = row as? JsonArray ?: continue
+                if (cells.size !in 2..3) continue
+                val key = (cells[0] as? JsonPrimitive)?.takeIf(JsonPrimitive::isString)?.content?.takeIf(hex::matches) ?: continue
+                out[key] = question(cells[1], cells.getOrNull(2)) ?: continue
+            }
+            return out
+        }
 
         private fun verify(body: ByteArray, signatureBase64: String, publicKeyBase64: String): Boolean = runCatching {
             val raw = Base64.getDecoder().decode(signatureBase64.trim())

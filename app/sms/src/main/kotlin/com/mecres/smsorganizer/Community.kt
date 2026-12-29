@@ -5,9 +5,7 @@ import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
-import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -15,7 +13,9 @@ import com.mecres.core.common.reporting
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.model.AppSettings
 import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.parse.community.AskLimiter
 import com.mecres.smsorganizer.parse.community.CommunityConsent
+import com.mecres.smsorganizer.parse.community.DailyWindow
 import com.mecres.smsorganizer.parse.community.CommunityFormats
 import com.mecres.smsorganizer.parse.community.CommunityJurisdiction
 import com.mecres.smsorganizer.parse.community.CommunityPayloads
@@ -54,13 +54,15 @@ import org.json.JSONObject
  * payload is kept in the [ShareLog] and shown, exactly as sent, in "What I've shared".
  */
 object Community {
-    const val EVERY_MILLIS = 24 * 3_600_000L
-    /** Time to press Undo before a correction is sent. Longer than the snackbar. */
+    const val EVERY_MILLIS = DailyWindow.DAY
+    /** Time to press Undo before a correction may go. Longer than the snackbar; the daily run is usually much later. */
     const val HOLD_MILLIS = 60_000L
     private const val BASE = "https://sms-categories.mecres.com"
     private const val MAX_DOWNLOAD = 3_000_000
-    private const val WORK = "community_categories"
-    private const val UPLOAD = "community_upload"
+    /** The one daily run: send what is queued, then download the community's updates (Arif, 29 Dec 2026). */
+    const val DAILY_WORK = "community_categories"
+    /** The instant upload of earlier builds; only ever cancelled now. */
+    const val UPLOAD_WORK = "community_upload"
 
     /** A GET's body and signature header. */
     class Fetched(val body: ByteArray, val signature: String?)
@@ -85,6 +87,8 @@ object Community {
 
     fun consent(context: Context) = ConsentLog(PrefsKeyValue(context, "community_consent"))
     fun contributor(context: Context) = ContributorId(PrefsKeyValue(context, "community_id"))
+    /** How many community questions were asked today, and which: at most 3 a day, never one twice. */
+    fun asks(context: Context) = AskLimiter(PrefsKeyValue(context, "community_asks")) { java.util.TimeZone.getDefault().getOffset(it).toLong() }
     /** One log per process, so its lock serialises every writer. */
     fun log(context: Context): ShareLog =
         logs.getOrPut("log") { ShareLog(File(context.applicationContext.noBackupFilesDir, "community/shared.jsonl")) }
@@ -155,12 +159,11 @@ object Community {
         }
     }
 
-    /** The same rule as the server: nothing with five or more digits, which could be a phone or account number. */
-    fun cleanName(value: String?): String? {
-        val v = value?.lowercase()?.replace(Regex("\\s+"), " ")?.trim() ?: return null
-        if (v.length !in 2..60 || v.count(Char::isDigit) >= 5 || "http" in v || "www." in v) return null
-        return v
-    }
+    /**
+     * Exactly the server's rule (nothing with five or more digits, which could be a phone or account number, and no
+     * links), so the name sent and the name the community list hashes are the same.
+     */
+    fun cleanName(value: String?): String? = CommunityPayloads.cleanVendorName(value)
 
     fun rail(body: String?, upiId: String?): String {
         fun says(word: String) = body != null && Regex("\\b$word\\b", RegexOption.IGNORE_CASE).containsMatchIn(body)
@@ -197,7 +200,6 @@ object Community {
         val id = withContext(Dispatchers.IO) { reporting("Community.3") { log(context).enqueue(ShareKind.SPEND, key, payload, holdMillis = 0) }.getOrNull() }
         if (id != null) {
             JSONObject(payload).let { o -> markVendorShared(context, listOfNotNull(o.optString("vendor").ifEmpty { null }, o.optString("sellerId").ifEmpty { null })) }
-            scheduleUpload(context, 0)
         }
     }
 
@@ -226,8 +228,38 @@ object Community {
             country = TelemetryInit.gate(context).region, locale = Locale.getDefault().language, app = BuildConfig.VERSION_NAME,
         ) ?: return null
         val id = withContext(Dispatchers.IO) { reporting("Community.7") { log(context).enqueue(ShareKind.MESSAGE, report.dedupeKey, report.toJson(), HOLD_MILLIS) }.getOrNull() }
-        if (id != null) scheduleUpload(context, HOLD_MILLIS + 5_000)
+        // Not sent now: it goes with the daily run (Arif, 29 Dec 2026), and Undo can take it back until then.
         return id
+    }
+
+    /** The community list in use, read from the last verified download first when this process has not read it yet. */
+    private fun formats(context: Context, settings: AppSettings): CommunityFormats {
+        if (CommunityState.formats.version == 0L) loadFormats(context, settings)
+        return CommunityState.formats
+    }
+
+    /** The community's question about [target]'s message, or null. Blocking; call off the main thread. */
+    fun messageQuestion(context: Context, settings: AppSettings, target: CategoryTarget): com.mecres.smsorganizer.parse.community.CommunityQuestion? {
+        if (!isOn(context, settings)) return null
+        return formats(context, settings).questionFor(target.sender, target.isContact, target.correction.body)
+    }
+
+    /** The key of a message question in [asks]: one question per sender and format. */
+    fun messageQuestionKey(target: CategoryTarget): String? =
+        target.correction.templateHash?.let { hash -> CommunityPayloads.communitySender(target.sender, target.isContact)?.let { "f:$it:$hash" } }
+
+    /**
+     * The community's question about a shop, by its name or else its UPI id, with its key in [asks]; null when there is
+     * none. Blocking; call off the main thread.
+     */
+    fun vendorQuestion(context: Context, settings: AppSettings, merchant: String?, upiId: String?, rail: String): Pair<String, com.mecres.smsorganizer.parse.community.CommunityQuestion>? {
+        if (!isOn(context, settings)) return null
+        val list = formats(context, settings)
+        for (name in listOf(merchant, upiId)) {
+            val key = CommunityPayloads.vendorKey(name, rail) ?: continue
+            list.vendorQuestion(key)?.let { return "v:$key" to it }
+        }
+        return null
     }
 
     /** Takes back a report that has not gone yet (Undo). */
@@ -245,6 +277,7 @@ object Community {
             consent(context).record(allowed, TelemetryInit.gate(context).region, source)
             if (!allowed) {
                 log(context).dropPending()
+                asks(context).clear()
                 formatsFile(context).delete()
                 formatsSignature(context).delete()
                 CommunityState.formats = CommunityFormats.EMPTY
@@ -264,6 +297,7 @@ object Community {
             val status = withTimeoutOrNull(20_000) { post("/v1/forget", CommunityUploader.secretBody(id.secret())) }
             if (status != 200) return@reporting false
             log(context).clear()
+            asks(context).clear()
             id.replace()
             // Nothing is marked as shared any more; the user's own choices stay.
             vendors(context).edit().clear().apply()
@@ -289,34 +323,27 @@ object Community {
             .toString(2)
     }
 
-    /** Keeps the daily download running while sharing is on, and stops all community work when it is off. */
+    /**
+     * Keeps the one daily run going while sharing is on, and stops all community work when it is off. The run is at a
+     * time of day this phone picked at random (so phones spread over the day), needs a network and a battery that is
+     * not low, and is kept as it is when the app opens again (KEEP), so opening the app never moves or adds a run.
+     */
     fun schedule(context: Context, settings: AppSettings) {
         reporting("Community.4") {
             val work = WorkManager.getInstance(context)
+            work.cancelUniqueWork(UPLOAD_WORK)
             if (!isOn(context, settings)) {
-                work.cancelUniqueWork(WORK)
-                work.cancelUniqueWork(UPLOAD)
+                work.cancelUniqueWork(DAILY_WORK)
             } else {
-                val request = PeriodicWorkRequestBuilder<CommunityWorker>(1, TimeUnit.DAYS)
-                    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).build()
-                work.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE, request)
-                if (nextDue(context) != null) scheduleUpload(context, 0)
+                val now = System.currentTimeMillis()
+                val offset = DailyWindow.offsetOf(PrefsKeyValue(context, "community_daily"))
+                val request = PeriodicWorkRequestBuilder<CommunityWorker>(DailyWindow.DAY, TimeUnit.MILLISECONDS)
+                    .setInitialDelay(DailyWindow.nextRun(now, offset) - now, TimeUnit.MILLISECONDS)
+                    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresBatteryNotLow(true).build())
+                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.MINUTES)
+                    .build()
+                work.enqueueUniquePeriodicWork(DAILY_WORK, ExistingPeriodicWorkPolicy.KEEP, request)
             }
-        }
-    }
-
-    /**
-     * Sends what is due once there is a network. WorkManager keeps it across app kills and reboots and backs off when
-     * the server is busy. Only one run is ever queued; a later call replaces a waiting one.
-     */
-    fun scheduleUpload(context: Context, delayMillis: Long, policy: ExistingWorkPolicy = ExistingWorkPolicy.REPLACE) {
-        reporting("Community.12") {
-            val request = OneTimeWorkRequestBuilder<CommunityUploadWorker>()
-                .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
-                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.MINUTES)
-                .build()
-            WorkManager.getInstance(context).enqueueUniqueWork(UPLOAD, policy, request)
         }
     }
 
@@ -324,9 +351,6 @@ object Community {
         if (!isOn(context, SettingsStore(context).settings.value)) return CommunityUploader.Outcome.DONE
         return CommunityUploader(log(context), contributor(context)) { path, body -> post(path, body) }.run()
     }
-
-    /** The soonest time a waiting entry is due, or null when nothing waits. */
-    internal fun nextDue(context: Context): Long? = log(context).entries().filter { it.status == ShareStatus.WAITING }.minOfOrNull { it.dueAt }
 
     private fun status(path: String, body: String): Int? {
         val connection = URL(BASE + path).openConnection() as HttpURLConnection
@@ -377,21 +401,18 @@ object Community {
     }
 }
 
+/**
+ * The one community run a day: sends what is queued, then downloads the community's updates. When the upload
+ * cannot get through, the queue is kept and WorkManager tries again later the same day (backing off); the download
+ * waits for that retry, so the run stays one visit to the server.
+ */
 class CommunityWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result {
-        Community.refresh(applicationContext, SettingsStore(applicationContext).settings.value)
-        return Result.success() // tomorrow tries again
-    }
-}
-
-class CommunityUploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
-        val outcome = reporting("Community.13") { Community.upload(applicationContext) }.getOrDefault(com.mecres.smsorganizer.parse.community.CommunityUploader.Outcome.RETRY)
-        if (outcome == com.mecres.smsorganizer.parse.community.CommunityUploader.Outcome.RETRY) return@withContext Result.retry()
-        // Entries still inside their undo time: come back when the first is due, after this run ends.
-        Community.nextDue(applicationContext)?.let { due ->
-            Community.scheduleUpload(applicationContext, (due - System.currentTimeMillis()).coerceAtLeast(0) + 1_000, ExistingWorkPolicy.APPEND_OR_REPLACE)
-        }
+        val settings = SettingsStore(applicationContext).settings.value
+        if (!Community.isOn(applicationContext, settings)) return@withContext Result.success()
+        val outcome = reporting("Community.13") { Community.upload(applicationContext) }.getOrDefault(CommunityUploader.Outcome.RETRY)
+        if (outcome == CommunityUploader.Outcome.RETRY) return@withContext Result.retry()
+        Community.refresh(applicationContext, settings, force = true)
         Result.success()
     }
 }

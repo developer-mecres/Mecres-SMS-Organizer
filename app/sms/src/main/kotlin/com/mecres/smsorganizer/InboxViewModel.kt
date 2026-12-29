@@ -198,6 +198,54 @@ class InboxViewModel @Inject constructor(
 
     fun dismissCategoryPicker() { picking.value = null }
 
+    /** A community question about a conversation's newest message: the message, and the choices to show. */
+    class MessageQuestion internal constructor(val threadId: Long, val target: com.mecres.smsorganizer.telephony.CategoryTarget, val ui: com.mecres.smsorganizer.messages.CommunityQuestionUi)
+    private val asking = MutableStateFlow<MessageQuestion?>(null)
+    val communityQuestion: StateFlow<MessageQuestion?> = asking
+
+    /**
+     * Looks for a community question about [threadId] when it is opened (Arif, 29 Dec 2026): only for contributors,
+     * only when the community still needs answers for that format, never for a one-time code, a personal message or
+     * a contact, never once the user chose a category for it, at most 3 a day and never the same one twice.
+     */
+    fun checkQuestion(threadId: Long) {
+        if (asking.value?.threadId != threadId) asking.value = null
+        viewModelScope.launch {
+            val now = settings.settings.value
+            if (!Community.isOn(context, now)) return@launch
+            val target = repo.categoryTarget(threadId, null) ?: return@launch
+            val store = com.mecres.smsorganizer.telephony.MessageCategories.store(context)
+            val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                val chose = store.lookupChoice(target.correction.address, target.correction.senderKey, target.correction.body) != null
+                val q = Community.messageQuestion(context, now, target)
+                val key = Community.messageQuestionKey(target)
+                if (key == null || !com.mecres.smsorganizer.parse.community.CommunityAsk.mayAskAboutMessage(q, target.current, target.isContact, chose, true)) null
+                else if (!Community.asks(context).tryAsk(key, System.currentTimeMillis())) null
+                else q
+            } ?: return@launch
+            val options = if (found.disputed) found.messageCounts().map { (c, n) -> c to n }
+                else listOf(Category.TRANSACTIONS, Category.PROMOTIONS, Category.SERVICES, Category.GOVERNMENT).map { it to null }
+            if (found.disputed && options.isEmpty()) return@launch
+            asking.value = MessageQuestion(threadId, target, com.mecres.smsorganizer.messages.CommunityQuestionUi(found.disputed, options))
+        }
+    }
+
+    /** The answer is the user's own choice on this phone, and their vote: a yes to a suggested category counts too. */
+    fun answerQuestion(category: Category) {
+        val q = asking.value ?: return
+        asking.value = null
+        changeCategory(q.target, category, allFromSender = false)
+    }
+
+    /** "Something else": the full picker for the same message. */
+    fun answerQuestionWithPicker() {
+        val q = asking.value ?: return
+        asking.value = null
+        picking.value = q.target
+    }
+
+    fun dismissQuestion() { asking.value = null }
+
     /** What the last change did, for the Undo on the snackbar. */
     class CategoryChange internal constructor(
         val to: Category, internal val undo: com.mecres.smsorganizer.parse.community.CategoryCorrections.Undo,

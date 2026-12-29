@@ -55,7 +55,7 @@ test("reports are parsed strictly and unknown fields are dropped", () => {
   assert.equal(parsed.device, DEVICE);
   assert.deepEqual(Object.keys(parsed.reports[0]).sort(), ["app", "country", "from", "hash", "locale", "sender", "template", "to"]);
   assert.equal(parsed.reports[0].hash, hashOf(TEMPLATE));
-  assert.equal(parseReports(batch({ from: "transactions" })), null, "no change");
+  assert.equal(parseReports(batch({ from: "transactions" })).reports.length, 1, "a yes to the same category is a vote");
   assert.equal(parseReports(batch({ to: "secret" })), null, "unknown category");
   assert.equal(parseReports(batch({ sender: "+919876543210" })), null, "a phone number");
   assert.equal(parseReports(batch({ sender: "AB12345CD" })), null, "a number inside a name");
@@ -91,7 +91,7 @@ test("the published list follows the majority and never contains templates or de
   const store = new VoteStore(db, { now: () => now });
   return (async () => {
     const r = parseReports(batch()).reports;
-    for (let n = 1; n <= MIN_FORMAT_VOTERS; n++) await store.reportFormats(`10.0.${n}`, DEVICE, "2026-12-29", r);
+    for (let n = 1; n <= MIN_FORMAT_VOTERS; n++) await store.reportFormats(`10.0.${n}`, n === 1 ? DEVICE : hashOf(`d${n}`), "2026-12-29", r);
     const poison = parseReports(batch({ to: "promotions", from: "transactions" })).reports;
     for (let n = 1; n <= MIN_FORMAT_VOTERS - 1; n++) await store.reportFormats(`10.9.${n}`, hashOf(`p${n}`), "2026-12-29", poison);
     now += 400_000; // past the cache
@@ -162,13 +162,13 @@ test("moving to another host carries the formats and the deletion link", () => {
   const b = sqlite(":memory:");
   return (async () => {
     const from = new VoteStore(a);
-    for (let n = 1; n <= MIN_FORMAT_VOTERS; n++) await from.reportFormats(`10.0.${n}`, DEVICE, "2026-12-29", parseReports(batch()).reports);
+    for (let n = 1; n <= MIN_FORMAT_VOTERS; n++) await from.reportFormats(`10.0.${n}`, n === 1 ? DEVICE : hashOf(`d${n}`), "2026-12-29", parseReports(batch()).reports);
     const to = new VoteStore(b);
     const page = from.exportPage(0);
     to.importPage(page);
     to.importPage(page);
     assert.equal(to.countFormats(), MIN_FORMAT_VOTERS);
-    assert.equal(to.mine(DEVICE).reports.length, MIN_FORMAT_VOTERS);
+    assert.equal(to.mine(DEVICE).reports.length, 1);
     a.close();
     b.close();
   })();

@@ -39,9 +39,10 @@ class CommunityPayloadsTest {
         assertThat(report(raw = "Amazon")!!.sender).isEqualTo("AMAZON")
     }
 
-    @Test fun nothingIsReportedWhenTheFormatSaysTooLittleOrNothingChanged() {
+    @Test fun nothingIsReportedWhenTheFormatSaysTooLittle() {
         assertThat(report(body = "प्रिय अरिफ, आपके खाते में 500 रुपये जमा हुए")).isNull()
-        assertThat(report(from = Category.TRANSACTIONS, to = Category.TRANSACTIONS)).isNull()
+        // A yes to the same category is a vote now (Arif, 29 Dec 2026), so it is reported.
+        assertThat(report(from = Category.TRANSACTIONS, to = Category.TRANSACTIONS)).isNotNull()
         assertThat(report(to = Category.UNKNOWN)).isNull()
     }
 

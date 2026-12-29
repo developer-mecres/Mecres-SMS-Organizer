@@ -80,7 +80,8 @@ object CommunityPayloads {
         sender: NormalizedSender, isContact: Boolean, body: String, from: Category, to: Category,
         country: String?, locale: String?, app: String?,
     ): MessageCategoryReport? {
-        if (from == to || CategoryWire.name(to) == null || CategoryWire.name(from) == null) return null
+        // from may equal to: a yes to the community's category is a vote too (Arif, 29 Dec 2026).
+        if (CategoryWire.name(to) == null || CategoryWire.name(from) == null) return null
         val id = communitySender(sender, isContact) ?: return null
         val template = TemplateMasker.mask(body).takeIf(TemplateMasker::isShareable) ?: return null
         return MessageCategoryReport(
@@ -90,6 +91,25 @@ object CommunityPayloads {
             app?.takeIf(version::matches),
         )
     }
+
+    private val vendorChars = Regex("^[\\p{L}\\p{M}\\p{N} &'().,_@*/+-]+$")
+    private val digit = Regex("\\p{N}")
+    private val spaces = Regex("(?U)\\s+")
+
+    /**
+     * A shop name or seller id cleaned exactly as the Worker's cleanName does (NFKC, lower case, one space), or null
+     * when it could hold a phone, account or card number (five or more digits) or a link, or has other characters.
+     */
+    fun cleanVendorName(value: String?): String? {
+        val v = java.text.Normalizer.normalize(value ?: return null, java.text.Normalizer.Form.NFKC).lowercase().replace(spaces, " ").trim()
+        if (v.length !in 2..60 || !vendorChars.matches(v)) return null
+        if (digit.findAll(v).count() >= 5) return null
+        if (Regex("https?:|www\\.").containsMatchIn(v)) return null
+        return v
+    }
+
+    /** How the community list names a shop in its questions: the Worker's vendorKey, a hash of the name and rail. */
+    fun vendorKey(name: String?, rail: String): String? = cleanVendorName(name)?.let { TemplateMasker.hash("$it\n$rail") }
 
     /** The body of one upload: [field] holds the payloads as they were shown in "What I've shared". */
     fun batch(field: String, payloads: List<String>, consentVersion: String, device: String?): String = JsonObject(

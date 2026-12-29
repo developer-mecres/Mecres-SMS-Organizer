@@ -4,7 +4,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,7 +12,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.mecres.core.ui.str
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** The "Refresh now" row. Also downloads once an hour while shown. [refresh] returns false when the download failed. */
@@ -27,17 +25,9 @@ internal fun CommunityRow(lastRefresh: () -> Long, refresh: suspend (force: Bool
         busy = true
         try { failed = !refresh(force) } finally { busy = false }
     }
-    LaunchedEffect(Unit) {
-        var tried = 0L
-        while (true) {
-            val now = System.currentTimeMillis()
-            // When the hour is up, once a minute at most if it keeps failing.
-            if (now - lastRefresh() >= Community.EVERY_MILLIS && now - tried >= 60_000) { tried = now; update(false) }
-            delay(60_000)
-        }
-    }
     ListItem(
         headlineContent = { TextButton(onClick = { scope.launch { update(true) } }, enabled = !busy, modifier = Modifier.testTag("community_refresh")) { Text(str("community_refresh")) } },
-        supportingContent = if (failed) ({ Text(str("community_failed")) }) else null,
+        // The daily run does the rest; this row only says so, quietly (Arif, 29 Dec 2026).
+        supportingContent = { Text(str(if (failed) "community_failed" else "community_daily_note"), modifier = Modifier.testTag("community_daily_note")) },
     )
 }

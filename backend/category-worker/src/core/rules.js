@@ -68,9 +68,60 @@ export function networksOf(ip) {
 
 export const MESSAGE_CATEGORIES = ["personal", "transactions", "promotions", "otp", "services", "government"];
 export const MAX_REPORTS = 20;
-/** Different networks that must agree before a format is given to anyone: more than for shop names, because a wrong
- * format would re-file every user's messages from that sender. */
-export const MIN_FORMAT_VOTERS = 5;
+/**
+ * Community voting (Arif, 29 Dec 2026), the same for message formats and shops. One vote per network and per phone.
+ * - Fewer than [CONFIRM_VOTES] votes: an open question ("Which category is this?") with no answer shown, so the first
+ *   people are not nudged towards it.
+ * - [CONFIRM_VOTES] who all agree: confirmed. Nobody is asked again, and it is everyone's starting category.
+ * - Anyone disagrees: disputed. People are asked with the counts shown ("4 say this, 1 says that").
+ * - The leader's lead reaches [SETTLE_LEAD]: settled. Nobody is asked again.
+ * - [REOPEN_MIN] or more votes in the last [RECENT] disagree with what the older votes chose, and outnumber the recent
+ *   votes for it (a bank changed a format, a shop changed trade): reopened. Only recent votes count while it is.
+ * A starting category needs at least [CONFIRM_VOTES] votes and more than half of them.
+ */
+export const CONFIRM_VOTES = 3;
+export const SETTLE_LEAD = 10;
+export const REOPEN_MIN = 3;
+export const RECENT = 90 * 86_400_000;
+/** Before 29 Dec 2026 a format needed 5 networks; Arif's rule confirms at 3, for formats and shops alike. */
+export const MIN_FORMAT_VOTERS = CONFIRM_VOTES;
+const MAX_COUNTS = 4;
+
+const whole = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.floor(Number(v)) : 0);
+
+/**
+ * The state of one format or shop from its rows {category, n, recent}: n networks chose that category, recent of them
+ * in the last [RECENT]. Returns {state: open|confirmed|disputed|settled, category (starting category or null),
+ * counts ([[category, n]] for a dispute, else null), reopened}.
+ */
+export function voteState(rows) {
+  const clean = (Array.isArray(rows) ? rows : [])
+    .map((r) => ({ category: String(r?.category), n: whole(r?.n), recent: Math.min(whole(r?.recent), whole(r?.n)) }))
+    .filter((r) => r.n > 0);
+  const order = (key) => clean.filter((r) => r[key] > 0).sort((a, b) => b[key] - a[key] || (a.category < b.category ? -1 : 1)).map((r) => [r.category, r[key]]);
+  const all = order("n");
+  if (!all.length) return { state: "open", category: null, counts: null, reopened: false };
+  // Reopening compares recent votes with what the older votes said, so old votes cannot hold off a real change.
+  const older = clean.filter((r) => r.n - r.recent > 0).sort((x, y) => y.n - y.recent - (x.n - x.recent) || (x.category < y.category ? -1 : 1))[0];
+  const dissent = older ? clean.filter((r) => r !== older).reduce((sum, r) => sum + r.recent, 0) : 0;
+  const reopened = older !== undefined && dissent >= REOPEN_MIN && dissent > older.recent;
+  const base = reopened ? order("recent") : all;
+  const total = base.reduce((sum, c) => sum + c[1], 0);
+  const first = base[0]?.[1] ?? 0;
+  const second = base[1]?.[1] ?? 0;
+  let state;
+  if (first - second >= SETTLE_LEAD) state = "settled";
+  else if (reopened) state = "disputed";
+  else if (total < CONFIRM_VOTES) state = "open";
+  else state = second === 0 ? "confirmed" : "disputed";
+  const category = state !== "open" && first >= CONFIRM_VOTES && first * 2 > total ? base[0][0] : null;
+  return { state, category, counts: state === "disputed" ? base.slice(0, MAX_COUNTS) : null, reopened };
+}
+
+/** How a shop is named in the published questions: a hash of its cleaned name and rail, never the name itself. */
+export function vendorKey(name, rail) {
+  return sha256Hex(`${name}\n${rail}`);
+}
 const PLACEHOLDERS = new Set(["<W>", "<NUM>", "<ID>", "<URL>", "<UPI>", "<AMT>", "<DATE>", "<TIME>", "<ACCT>"]);
 const TEMPLATE_CHARS = /^(?:<[A-Z]+>|[a-z]|[ '/.&,:;!?()+%*#"₹$£€-])*$/u;
 const SENDER = /^[A-Z0-9]{2,11}$/;
@@ -103,7 +154,8 @@ export function parseReports(body) {
   if (body.device !== undefined && deviceOf(body) === null) return null;
   const reports = [];
   for (const r of body.reports) {
-    if (!r || !MESSAGE_CATEGORIES.includes(r.from) || !MESSAGE_CATEGORIES.includes(r.to) || r.from === r.to) return null;
+    // from may equal to: a yes to the community's category is a vote too (Arif, 29 Dec 2026).
+    if (!r || !MESSAGE_CATEGORIES.includes(r.from) || !MESSAGE_CATEGORIES.includes(r.to)) return null;
     const sender = pick(r.sender, SENDER);
     // A name with five or more digits could be a phone number written as a sender; short codes have at most six.
     if (!sender || (/[A-Z]/.test(sender) && (sender.match(/\d/g) || []).length >= 5) || (!/[A-Z]/.test(sender) && sender.length > 6)) return null;

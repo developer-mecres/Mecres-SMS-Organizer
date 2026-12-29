@@ -1,7 +1,7 @@
 // Every query, against a tiny database interface so any host can supply one:
 //   db.run(sql, ...params), db.all(sql, ...params) -> rows, and db.transaction(fn) (all or nothing, write lock held).
 import { MIGRATIONS } from "./migrations.js";
-import { MIN_FORMAT_VOTERS, MIN_VOTERS, consensus, formatConsensus } from "./rules.js";
+import { MIN_FORMAT_VOTERS, MIN_VOTERS, RECENT, vendorKey, voteState } from "./rules.js";
 
 const DAY = 86_400_000;
 const PER_VOTER_PER_DAY = 100;
@@ -83,25 +83,50 @@ export class VoteStore {
       this.db.run("DELETE FROM votes WHERE at < ? AND (name, rail) IN (SELECT name, rail FROM votes GROUP BY name, rail HAVING COUNT(*) < ?)", now - STALE, MIN_VOTERS);
       rows = this.count();
     }
-    for (const v of votes) {
-      if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
-      this.db.run(
-        "INSERT INTO votes (name, rail, voter, category, at, device, consent) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent",
-        v.name, v.rail, voter, v.category, now, device, consent,
-      );
-      used++;
-      rows++;
+    this.atomically(() => {
+      for (const v of votes) {
+        if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
+        // One vote per phone: the same phone on another network moves its vote instead of adding one.
+        if (device) this.db.run("DELETE FROM votes WHERE name = ? AND rail = ? AND device = ? AND voter <> ?", v.name, v.rail, device, voter);
+        this.db.run(
+          "INSERT INTO votes (name, rail, voter, category, at, device, consent) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent",
+          v.name, v.rail, voter, v.category, now, device, consent,
+        );
+        used++;
+        rows++;
+      }
+    });
+  }
+
+  /** Runs [fn] all or nothing where the host can (the delete and insert of a moved vote belong together). */
+  atomically(fn) {
+    if (typeof this.db.transaction === "function") this.db.transaction(fn);
+    else fn();
+  }
+
+  /** Rows for [voteState], grouped by [keys], from [table]. */
+  stateRows(table, keys) {
+    const k = keys.join(", ");
+    const rows = this.db.all(
+      `SELECT ${k}, category, COUNT(*) AS n, SUM(CASE WHEN at > ? THEN 1 ELSE 0 END) AS recent, MAX(at) AS last FROM ${table} GROUP BY ${k}, category ORDER BY ${k}`,
+      this.now() - RECENT,
+    );
+    const groups = new Map();
+    for (const r of rows) {
+      const id = keys.map((key) => r[key]).join("\n");
+      const g = groups.get(id) || { key: keys.map((key) => r[key]), rows: [], last: 0 };
+      g.rows.push({ category: r.category, n: Number(r.n), recent: Number(r.recent) });
+      g.last = Math.max(g.last, Number(r.last));
+      groups.set(id, g);
     }
+    return [...groups.values()].map((g) => ({ ...g, ...voteState(g.rows) }));
   }
 
   list() {
     if (this.cached && this.now() - this.cached.at < CACHE_MILLIS) return this.cached.items;
-    // Names fewer networks than the threshold know are never read out.
-    const rows = this.db.all(
-      "SELECT name, rail, category, COUNT(*) AS voters FROM votes WHERE (name, rail) IN (SELECT name, rail FROM votes GROUP BY name, rail HAVING COUNT(*) >= ?) GROUP BY name, rail, category",
-      MIN_VOTERS,
-    );
-    this.cached = { at: this.now(), items: consensus(rows.map((r) => ({ ...r, voters: Number(r.voters) }))).slice(0, MAX_ITEMS) };
+    // A shop is named only once it has a starting category: at least 3 networks and more than half of them agree.
+    const items = this.stateRows("votes", ["name", "rail"]).filter((g) => g.category).map((g) => [g.key[0], g.key[1], g.category]);
+    this.cached = { at: this.now(), items: items.slice(0, MAX_ITEMS) };
     return this.cached.items;
   }
 
@@ -148,8 +173,11 @@ export class VoteStore {
       this.dropOrphanTemplates();
       rows = this.countFormats();
     }
+    this.atomically(() => {
     for (const r of reports) {
       if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
+      // One vote per phone: the same phone on another network moves its vote instead of adding one.
+      if (device) this.db.run("DELETE FROM format_votes WHERE sender = ? AND hash = ? AND device = ? AND voter <> ?", r.sender, r.hash, device, voter);
       this.db.run(
         "INSERT INTO format_votes (sender, hash, voter, device, category, from_category, country, locale, app, consent, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at",
         r.sender, r.hash, voter, device, r.to, r.from, r.country, r.locale, r.app, consent, now,
@@ -158,18 +186,29 @@ export class VoteStore {
       used++;
       rows++;
     }
+    });
   }
 
-  /** The published formats: {version, items: [[sender, hash, category]]}. Only formats enough networks agree on. */
+  /**
+   * The signed community list:
+   * - items: [[sender, hash, category]], each format's starting category (see voteState);
+   * - questions: [[sender, hash, "open"]] or [[sender, hash, "disputed", [[category, n]]]], formats to ask about;
+   * - vendorQuestions: the same for shops, named by vendorKey(name, rail), never by name.
+   * Confirmed and settled ones are not asked about. An open question carries no answer, so nobody is nudged.
+   */
   formats() {
     if (this.cachedFormats && this.now() - this.cachedFormats.at < CACHE_MILLIS) return this.cachedFormats.list;
-    const rows = this.db.all(
-      "SELECT sender, hash, category, COUNT(*) AS voters, MAX(at) AS last FROM format_votes WHERE (sender, hash) IN (SELECT sender, hash FROM format_votes GROUP BY sender, hash HAVING COUNT(*) >= ?) GROUP BY sender, hash, category",
-      MIN_FORMAT_VOTERS,
-    );
-    const items = formatConsensus(rows.map((r) => ({ ...r, voters: Number(r.voters) }))).slice(0, MAX_FORMAT_ITEMS);
-    const version = rows.reduce((m, r) => Math.max(m, Number(r.last)), 0);
-    const list = { version, items };
+    const formats = this.stateRows("format_votes", ["sender", "hash"]);
+    const vendors = this.stateRows("votes", ["name", "rail"]);
+    const ask = (g) => g.state === "open" || g.state === "disputed";
+    // Disputes first, then the most recently voted on, so a full list drops the stalest open questions.
+    const byNeed = (a, b) => (b.state === "disputed") - (a.state === "disputed") || b.last - a.last;
+    const question = (key, g) => (g.state === "disputed" ? [...key, "disputed", g.counts] : [...key, "open"]);
+    const items = formats.filter((g) => g.category).map((g) => [g.key[0], g.key[1], g.category]).slice(0, MAX_FORMAT_ITEMS);
+    const questions = formats.filter(ask).sort(byNeed).slice(0, MAX_FORMAT_ITEMS).map((g) => question(g.key, g));
+    const vendorQuestions = vendors.filter(ask).sort(byNeed).slice(0, MAX_FORMAT_ITEMS).map((g) => question([vendorKey(g.key[0], g.key[1])], g));
+    const version = [...formats, ...vendors].reduce((m, g) => Math.max(m, g.last), 0);
+    const list = { version, items, questions, vendorQuestions };
     this.cachedFormats = { at: this.now(), list };
     return list;
   }

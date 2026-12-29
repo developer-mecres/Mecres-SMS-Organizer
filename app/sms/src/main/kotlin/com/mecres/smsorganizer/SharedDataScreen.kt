@@ -67,6 +67,7 @@ fun SharedDataScreen(log: ShareLog, contributing: Boolean, onBack: () -> Unit, o
                 }
                 Text(str("shared_intro"), style = MaterialTheme.typography.bodyMedium)
                 Text(str(if (contributing) "shared_on" else "shared_off"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp).testTag("shared_state"))
+                Text(str("community_daily_note"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp).testTag("shared_daily_note"))
                 TextButton(onClick = onPrivacyPolicy) { Text(str("common_privacy_policy")) }
             }
             val list = entries

@@ -111,6 +111,11 @@ fun ConversationScreen(
     categoryOrigin: CategoryOrigin = CategoryOrigin.NONE,
     /** Opens "Change category": for one message by id, or for the conversation's deciding message with null. Null hides it. */
     onChangeCategory: ((messageId: Long?) -> Unit)? = null,
+    /** A community question about this conversation's newest message, or null. */
+    question: CommunityQuestionUi? = null,
+    onAnswerQuestion: (Category) -> Unit = {},
+    onOtherAnswer: () -> Unit = {},
+    onDismissQuestion: () -> Unit = {},
 ) {
     var confirmBlock by remember { mutableStateOf(false) }
     val colors = LocalMecresColors.current
@@ -146,6 +151,7 @@ fun ConversationScreen(
                 modifier = Modifier.padding(start = 16.dp, bottom = 4.dp).semantics { contentDescription = spoken }.testTag("category_label"),
             )
         }
+        if (question != null) CommunityQuestionCard(question, onAnswerQuestion, onOtherAnswer, onDismissQuestion, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         if (state?.messages?.any { it.isScam } == true) {
             Text(str("scam_warning"), Modifier.fillMaxWidth().background(colors.dangerBg).padding(12.dp).testTag("scam_banner"), color = colors.dangerInk)
         }

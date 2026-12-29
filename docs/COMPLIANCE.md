@@ -10,7 +10,7 @@ Mecres itself can do. Every row marked **Lawyer** must be signed off before rele
 | Message format (masked on the phone), business sender id, old and new category, country, language, app version | User moves a message from a business sender (not a person, not a contact) and Contribute to community is on | 1 year, with salted network hash, consent version and device hash |
 | Shop name, shop's business payment id, payment type, spending category | User tags a payment (never a transfer, never a person's UPI id) and the switch is on | 1 year, same |
 | Random device secret | Only in "see what I shared" and "Delete my shared data" requests | Never stored; only its SHA-256 is |
-| Download of community lists | About once a day, only while the switch is on | Nothing about the phone |
+| Download of community lists | Once every 24 hours with the queued uploads, at a time each phone picks at random, only while the switch is on | Nothing about the phone |
 
 Masking is an allow list (`sms/parse/.../community/TemplateMasker.kt`): only common message words stay; every name,
 place, shop, word in another script and every value becomes a placeholder. The server re-checks every template
@@ -35,8 +35,17 @@ treat them as personal data.
   then the local record, and starts a new random code.
 - **Minimisation**: person-to-person data never sent; contacts never sent; no phone numbers, amounts, account digits,
   names. Network address never stored (salted hash only). 1-year retention, enforced daily.
-- **Integrity**: community lists are signed (ECDSA P-256); unsigned or older lists are ignored. Only 5+ distinct
-  networks agreeing publish a format (3 for shop names), and only a majority.
+- **Integrity**: community lists are signed (ECDSA P-256); unsigned or older lists are ignored. One vote per network
+  and per device. A default needs 3+ networks and a majority (formats used to need 5; Arif's voting rule confirms at 3).
+- **Community voting** (Arif, 29 Dec 2026): open questions (fewer than 3 votes) show no answer; confirmed at 3 who
+  agree; disputes show counts; settled at a lead of 10; reopened when 3+ recent votes (90 days) disagree with the older
+  ones. The question list names shops only by a SHA-256 of name and payment type. At most 3 questions a day, never
+  about OTPs, personal messages or contacts, only to contributors. **Lawyer question:** publishing a format's hash as
+  an open question after one vote means one network's choice is visible to other phones as "someone asked"; the
+  hash reveals no text, but confirm this is fine as pseudonymous data.
+- **Once a day** (Arif, 29 Dec 2026): uploads are queued and sent with the daily download, once every 24 hours at a
+  random time of day per phone; a choice can be undone until it goes. A subtle line on What I've shared and the
+  Community row in Settings says so.
 - **Only contributors get updates** (Arif's rule).
 
 ## Per law

@@ -15,6 +15,20 @@
     <string name="cat_label_a11y">Category: %1$s. Tap to change.</string>
     <string name="cat_no_text">This conversation has no received text to move.</string>
 
+    <!-- Once a day (Arif, 29 Dec 2026) -->
+    <string name="community_daily_note">Contributions are sent, and community updates downloaded, once every 24 hours.</string>
+
+    <!-- Community questions (Arif, 29 Dec 2026) -->
+    <string name="q_msg_open">Which category is this message?</string>
+    <string name="q_msg_why">Your answer helps sort this kind of message for other people. It stays your choice on this phone.</string>
+    <string name="q_dispute">People disagree about this one. Which is correct?</string>
+    <string name="q_votes">%1$s · %2$d</string>
+    <string name="q_votes_a11y">%1$s, chosen by %2$d</string>
+    <string name="q_other">Something else</string>
+    <string name="q_not_now">Not now</string>
+    <string name="spend_dispute">People disagree about this shop. Which is correct?</string>
+    <string name="spend_chosen_by">Chosen by %1$d</string>
+
     <!-- The handshake mark beside a category -->
     <string name="mark_from_community">From the community. Tap to change.</string>
     <string name="mark_you_shared">You shared this with the community.</string>
@@ -34,7 +48,7 @@
     <string name="shared_kind_message">Message category</string>
     <string name="shared_kind_spend">Spending category</string>
     <string name="shared_status_sent">Sent %1$s</string>
-    <string name="shared_status_waiting">Waiting to be sent (you can still undo it)</string>
+    <string name="shared_status_waiting">Queued for the daily send (you can still undo it)</string>
     <string name="shared_status_rejected">Not accepted by the server, not sent again</string>
     <string name="shared_export">Export</string>
     <string name="shared_exported">Saved.</string>
