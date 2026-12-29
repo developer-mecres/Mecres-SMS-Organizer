@@ -63,8 +63,11 @@ class CommunityUploader(
     companion object {
         const val BATCH = 20
         private const val MAX_BATCHES = 10
-        /** The server said the request itself is wrong: sending it again would not help. */
-        private val REFUSED = setOf(400, 404, 405, 413, 415, 422)
+        /**
+         * The server said the request itself is wrong: sending it again would not help. Not 404: an app can reach
+         * phones before the Worker that knows its new endpoints is deployed, and those reports must wait, not be lost.
+         */
+        private val REFUSED = setOf(400, 405, 413, 415, 422)
         private val MESSAGE_FIELDS = setOf("sender", "template", "from", "to", "country", "locale", "app")
         private val SPEND_FIELDS = setOf("vendor", "sellerId", "rail", "category")
 

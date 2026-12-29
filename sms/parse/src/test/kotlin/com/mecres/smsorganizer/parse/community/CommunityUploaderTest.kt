@@ -52,6 +52,18 @@ class CommunityUploaderTest {
         assertThat(log.entries().single().status).isEqualTo(ShareStatus.SENT)
     }
 
+    /** A new app can reach phones before the new Worker is live: the old one answers 404 to the new endpoints. */
+    @Test fun anEndpointTheServerDoesNotHaveYetIsRetriedNotDropped() {
+        log.enqueue(ShareKind.MESSAGE, "m", message, 0)
+        status = 404
+        assertThat(uploader.run()).isEqualTo(CommunityUploader.Outcome.RETRY)
+        assertThat(log.entries().single().status).isEqualTo(ShareStatus.WAITING)
+        status = 202
+        now += ShareLog.MAX_RETRY_MILLIS + 1
+        assertThat(uploader.run()).isEqualTo(CommunityUploader.Outcome.DONE)
+        assertThat(log.entries().single().status).isEqualTo(ShareStatus.SENT)
+    }
+
     @Test fun refusedAsInvalidIsNeverRetried() {
         log.enqueue(ShareKind.MESSAGE, "m", message, 0)
         status = 400

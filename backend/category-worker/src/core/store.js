@@ -1,5 +1,5 @@
 // Every query, against a tiny database interface so any host can supply one:
-//   db.run(sql, ...params)  and  db.all(sql, ...params) -> rows
+//   db.run(sql, ...params), db.all(sql, ...params) -> rows, and db.transaction(fn) (all or nothing, write lock held).
 import { MIGRATIONS } from "./migrations.js";
 import { MIN_FORMAT_VOTERS, MIN_VOTERS, consensus, formatConsensus } from "./rules.js";
 
@@ -24,11 +24,33 @@ export class VoteStore {
     this.migrate();
   }
 
+  /**
+   * Brings the schema up to date. Safe on the first request after a deploy, whoever gets there first:
+   * - it runs inside one transaction that holds the write lock from the start, so a second host (or process) starting
+   *   at the same moment waits, then finds the work done, and a failure half way leaves the database as it was;
+   * - every step can run again: tables and indexes say IF NOT EXISTS, and a column that is already there is skipped,
+   *   so even a database left half updated by an older, non-transactional run is finished, not stuck.
+   * On Cloudflare one Durable Object holds the database and runs this once, in its constructor, before any request.
+   */
   migrate() {
-    this.db.run("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
-    for (let i = Number(this.meta("schema") || 0); i < MIGRATIONS.length; i++) {
-      for (const sql of MIGRATIONS[i]) this.db.run(sql);
-      this.setMeta("schema", String(i + 1));
+    const apply = () => {
+      this.db.run("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
+      for (let i = Number(this.meta("schema") || 0); i < MIGRATIONS.length; i++) {
+        for (const sql of MIGRATIONS[i]) this.runStep(sql);
+        this.setMeta("schema", String(i + 1));
+      }
+    };
+    if (typeof this.db.transaction === "function") this.db.transaction(apply);
+    else apply();
+  }
+
+  runStep(sql) {
+    try {
+      this.db.run(sql);
+    } catch (e) {
+      // ALTER TABLE ... ADD COLUMN has no IF NOT EXISTS in SQLite: an existing column means the step was done.
+      if (/^\s*ALTER TABLE \w+ ADD COLUMN/i.test(sql) && /duplicate column/i.test(String(e?.message))) return;
+      throw e;
     }
   }
 

@@ -182,3 +182,87 @@ test("the privacy page explains message formats, deletion and the agreement thre
     assert.match(html, new RegExp(`${MIN_FORMAT_VOTERS} different networks`));
   });
 });
+
+// ---- Schema updates must be safe when they run on the first request(s) after a deploy. ----
+
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { MIGRATIONS } from "../src/core/migrations.js";
+
+const columns = (db, table) => db.all(`PRAGMA table_info(${table})`).map((c) => c.name);
+
+test("a schema update cut off half way is finished on the next start, not stuck", () => {
+  const db = sqlite(":memory:");
+  // An old database (step 1 only), then the first statement of step 2 as if the host died right after it.
+  db.run("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
+  for (const sql of MIGRATIONS[0]) db.run(sql);
+  db.run("INSERT INTO meta (key, value) VALUES ('schema', '1')");
+  db.run("INSERT INTO votes (name, rail, voter, category, at) VALUES ('cafe noir', 'CARD', 'v1', 'food_dining', 1)");
+  db.run(MIGRATIONS[1][0]);
+  const store = new VoteStore(db);
+  assert.equal(store.meta("schema"), String(MIGRATIONS.length));
+  assert.ok(columns(db, "votes").includes("device") && columns(db, "votes").includes("consent"));
+  assert.equal(store.count(), 1, "old votes are kept");
+  db.close();
+});
+
+test("a failing schema update changes nothing and can run again", () => {
+  const real = sqlite(":memory:");
+  let fail = true;
+  const flaky = {
+    ...real,
+    run: (q, ...p) => {
+      if (fail && q.startsWith("CREATE TABLE IF NOT EXISTS format_votes")) throw new Error("disk full");
+      return real.run(q, ...p);
+    },
+  };
+  assert.throws(() => new VoteStore(flaky));
+  assert.equal(real.all("SELECT name FROM sqlite_master WHERE name = 'votes'").length, 0, "nothing of the failed update is kept");
+  fail = false;
+  const store = new VoteStore(flaky);
+  assert.equal(store.meta("schema"), String(MIGRATIONS.length));
+  real.close();
+});
+
+test("old code still works on a database the new code updated (safe rollback)", () => {
+  const db = sqlite(":memory:");
+  new VoteStore(db);
+  // The old code's insert, as it shipped.
+  db.run("INSERT INTO votes (name, rail, voter, category, at) VALUES (?, ?, ?, ?, ?)", "cafe noir", "CARD", "v1", "food_dining", 1);
+  assert.equal(db.all("SELECT COUNT(*) AS n FROM votes")[0].n, 1);
+  db.close();
+});
+
+test("several hosts starting at once on one database update it exactly once", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "migrate-"));
+  const file = join(dir, "categories.db");
+  // An old database with data, as it is live today.
+  const old = sqlite(file);
+  old.run("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
+  for (const sql of MIGRATIONS[0]) old.run(sql);
+  old.run("INSERT INTO meta (key, value) VALUES ('schema', '1')");
+  old.run("INSERT INTO votes (name, rail, voter, category, at) VALUES ('cafe noir', 'CARD', 'v1', 'food_dining', 1)");
+  old.close();
+  const store = fileURLToPath(new URL("../src/core/store.js", import.meta.url));
+  const dbjs = fileURLToPath(new URL("../src/node/db.js", import.meta.url));
+  const script = `const { VoteStore } = await import(${JSON.stringify(store)}); const { sqlite } = await import(${JSON.stringify(dbjs)});
+    const db = sqlite(${JSON.stringify(file)}); new VoteStore(db); db.close();`;
+  const runs = Array.from({ length: 6 }, () => new Promise((done) => {
+    const p = spawn(process.execPath, ["--input-type=module", "-e", script], { stdio: ["ignore", "ignore", "pipe"] });
+    let err = "";
+    p.stderr.on("data", (d) => (err += d));
+    p.on("exit", (code) => done({ code, err }));
+  }));
+  const results = await Promise.all(runs);
+  for (const r of results) assert.equal(r.code, 0, r.err);
+  const db = sqlite(file);
+  const store2 = new VoteStore(db);
+  assert.equal(store2.meta("schema"), String(MIGRATIONS.length));
+  assert.equal(store2.count(), 1);
+  assert.ok(columns(db, "votes").includes("device"));
+  db.close();
+  rmSync(dir, { recursive: true, force: true });
+});

@@ -46,7 +46,12 @@ export class Store extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     const sql = ctx.storage.sql;
-    this.store = new VoteStore({ run: (q, ...p) => void sql.exec(q, ...p), all: (q, ...p) => sql.exec(q, ...p).toArray() });
+    // transactionSync: the schema update is all or nothing. The constructor runs before the object takes any request.
+    this.store = new VoteStore({
+      run: (q, ...p) => void sql.exec(q, ...p),
+      all: (q, ...p) => sql.exec(q, ...p).toArray(),
+      transaction: (fn) => ctx.storage.transactionSync(fn),
+    });
   }
 
   list() {

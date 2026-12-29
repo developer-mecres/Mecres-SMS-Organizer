@@ -27,7 +27,17 @@ Contributions are deleted after one year (`RETENTION` in `src/core/store.js`).
 3. Put the public key line in `~/.gradle/gradle.properties` as `mecresSmsCommunityPublicKey=...` for app builds.
 
 ## Database migrations
-`src/core/migrations.js` holds the schema. Every host applies missing steps on start. Add new steps at the end.
+`src/core/migrations.js` holds the schema. Every host applies missing steps on start (Cloudflare: when the Durable
+Object starts, before its first request), in one transaction holding the write lock, so hosts starting together
+cannot both apply them and a failure leaves the database unchanged. Every step must be safe to run twice (IF NOT
+EXISTS; an existing column is skipped). Add new steps at the end, never remove or rename a column old code uses.
+
+## Deploy order
+1. Signing key (below), then `npx wrangler secret put SIGNING_KEY`.
+2. `npm test`, then `npx wrangler deploy`. The schema update runs by itself.
+3. Check `GET /v1/categories` returns the same items as before and `GET /v1/formats` a signed, empty list.
+4. Only then release an app built with `mecresSmsCommunityPublicKey`. (An app that comes first loses nothing: its
+   reports wait and are retried, but nothing is shared until the Worker is live.)
 
 ## Moving to Azure or Oracle Cloud
 1. Set a secret of 32+ random characters on Cloudflare: `npx wrangler secret put ADMIN_TOKEN`.
