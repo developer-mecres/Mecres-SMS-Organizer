@@ -562,7 +562,7 @@ class MainActivity : AppCompatActivity() {
                 when (target) {
                     SettingsTarget.LANGUAGE -> openLanguageSettings()
                     SettingsTarget.PRIVACY_POLICY -> reporting("MainActivity.privacy") {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://sms-categories.mecres.com/privacy")))
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://mecres.com/privacy-sms-organizer")))
                     }
                     SettingsTarget.BLOCKED -> onOpenScreen("blocked")
                     SettingsTarget.BACKUP -> onOpenScreen("backup")
