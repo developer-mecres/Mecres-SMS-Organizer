@@ -7,8 +7,9 @@ Arif asked that users can keep the app's data when they uninstall. Checklist: RE
 - `android:hasFragileUserData="true"` in the manifest. On Android 10 and later the system uninstall dialog then shows a
   **Keep app data** box (off by default). Some uninstall routes (a store, or a phone maker's own uninstall screen) may not
   show it, so Settings > Backup also tells users to keep a backup file.
-- Android's own cloud backup and device transfer stay **off** (`allowBackup="false"`, `data_extraction_rules.xml`).
-  Kept data never leaves the phone.
+- Kept data stays on the phone. Android's own (Google) backup is separate and carries only the user's choices, never
+  the database or its key (docs/auto-backup.md). If Android also restores that backup at reinstall, it is merged and
+  what is on the phone wins.
 - What is kept: the encrypted app database (reminders, Finance accounts, transactions, budgets, categories, message
   index), the wrapped database key, settings and preferences. Text and picture messages live in Android's own message
   store and were never deleted by uninstalling.

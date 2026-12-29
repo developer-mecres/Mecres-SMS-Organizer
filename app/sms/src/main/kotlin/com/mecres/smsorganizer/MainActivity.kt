@@ -416,10 +416,13 @@ class MainActivity : AppCompatActivity() {
                     }
                     "backup" -> {
                         val status by backup.status.collectAsStateWithLifecycle()
+                        var googleBackup by remember { mutableStateOf(AutoBackup.isOn(this@MainActivity)) }
                         BackupScreen(
                             status, backup.isDefault, back,
                             onBackUp = { backup.prepare(it); createBackup.launch("sms-organizer-${java.time.LocalDate.now()}.mbk") },
                             onRestore = { backup.prepare(it); openBackup.launch(arrayOf("*/*")) },
+                            googleBackupOn = googleBackup,
+                            onGoogleBackup = { AutoBackup.setOn(this@MainActivity, it); googleBackup = it },
                         )
                     }
                     "blocked" -> {

@@ -20,4 +20,4 @@ Settings line reuses the translated `common_settings`.
 
 ## Keep app data when uninstalling (English only, strings_keep_data.xml, 29 Dec 2026)
 
-`db_restore`, `db_restore_body`, `backup_keep_data`. The dialog buttons reuse the translated `common_ok` and `common_cancel`.
+`db_restore`, `db_restore_body`, `backup_keep_data`, `google_backup_title`, `google_backup_body`. The dialog buttons reuse the translated `common_ok` and `common_cancel`.
