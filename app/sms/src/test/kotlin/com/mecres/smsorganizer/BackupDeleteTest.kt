@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.google.common.truth.Truth.assertThat
 import com.mecres.smsorganizer.backup.Argon2idKdf
 import com.mecres.smsorganizer.backup.BackupArchive
@@ -39,7 +40,7 @@ class BackupDeleteTest {
     @Test fun theDeleteButtonIsThereWithoutBeingTheMainAction() {
         var asked = 0
         compose.setContent { BackupScreen(BackupStatus(), isDefault = false, onBack = {}, onBackUp = {}, onRestore = {}, onDeleteFile = { asked++ }) }
-        compose.onNodeWithTag("backup_delete_file").assertIsDisplayed().assertIsEnabled().performClick()
+        compose.onNodeWithTag("backup_delete_file").performScrollTo().assertIsDisplayed().assertIsEnabled().performClick()
         assertThat(asked).isEqualTo(1)
         compose.onNodeWithTag("backup_now").assertIsDisplayed()
     }
