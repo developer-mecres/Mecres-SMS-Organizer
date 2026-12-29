@@ -4,6 +4,35 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Green credit, red debit, and a note on amounts (asked 29 Dec 2026)
+
+Arif: green for credit and red for debit, and a tiny subtle grey note that actual amounts may vary; only these two ideas
+from his screenshot.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| A-01 | Money in green, money out red | Done | Every transaction list (Recent Transactions, an account's screen, payments under a spending bar) and the period totals. Theme colours `ok` and `danger`, 4.5:1 or better on every row background, light and dark (tested). |
+| A-02 | A cue besides colour | Done | The + and − signs stay; screen readers read them. |
+| A-03 | Small grey note | Done | "Based on your SMS. Actual amounts may vary." on Recent Transactions, an account's screen and the overview. Not on Budget. English only. |
+| A-04 | Fits popular sizes, largest font, RTL, light and dark | Done | `AmountToneRenderingTest` (4 sizes x 2 fonts x English/Arabic x light/dark). |
+| A-05 | Nothing else from the screenshot | Done | |
+| A-06 | Seen on a real phone | Needs a phone | |
+
+## Tag a transaction as a Transfer (asked 29 Dec 2026)
+
+Arif: let money in be tagged as a transfer too (moving money between own accounts, paying the credit card bill), so it
+is not counted as credit or debit.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| T-01 | Money in can be tagged Transfer | Done | Tap or long-press it: "Transfer between my accounts" or "Money in". Money out already had Transfer among its categories. |
+| T-02 | Transfers are not counted as credit or debit | Done | Left out of money in, money out and the period totals; never spending or budgets (card purchases still are). |
+| T-03 | Undo | Done | "Money in" (for credits) or any other category (for debits). |
+| T-04 | Looks different | Done | Grey amount with a ⇄ icon labelled "Transfer" for screen readers, no green, red or sign. |
+| T-05 | Remembered like other category choices | Done | By sender (or by the payment when the text names nobody), so it applies to that sender's other payments, and it is in the Google backup. |
+| T-06 | Not shared with the community | Done | Only money out with a spending category is ever shared. |
+| T-07 | Suggest pairs (same amount out of one account and into another within 3 days; card bill paid) | Not done | Not asked for by Arif; offered as a follow-up. |
+
 ## Google backup of the user's own choices (asked 29 Dec 2026)
 
 Arif: "Add it, with code": Android's own (Google) backup on by default for what the user typed or chose, in PR 10,
