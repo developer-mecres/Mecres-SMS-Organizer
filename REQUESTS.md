@@ -4,6 +4,26 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Categories, Ignore, and suggesting a category (asked 29 Dec 2026)
+
+Arif: add the categories missing compared with Monarch (not the India-specific extras yet); Bills and utilities;
+"Housing (Rent/maintenance)"; Investment; Transport and fuel as one; Holiday/Vacation replacing Travel; Ignore on every
+transaction so it never counts in debit, credit or spent; in feedback, an option to suggest more categories.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| C2-01 | New: Income, Housing (Rent/maintenance), Loans and EMI, Insurance, Education, Children, Gifts and donations, Taxes and bank fees, Cash and ATM, Personal care, Fitness, Pets, Business, Investment | Done | New ids 11 to 24; old ids unchanged, so saved choices, budgets and votes keep working. |
+| C2-02 | Bills and utilities; Transport and fuel as one | Done | Both already existed with these names. |
+| C2-03 | Holiday/Vacation replaces Travel | Done | Same id and key, new name in all 35 languages, beach icon. |
+| C2-04 | No India-specific extras yet | Done | |
+| C2-05 | Ignore on every transaction | Done | For that one transaction (not the whole sender); never counted in money in, money out, spending, budgets or totals; grey with a labelled icon; undo by choosing another category; in the Google backup; never shared. |
+| C2-06 | Income only for money in | Done | Money in offers Income, Transfer, Ignore or Money in; money out offers the spending categories, Transfer and Ignore. |
+| C2-07 | Names translated into all 35 languages | Done | Every category name, old and new (the old ones were English-only until now), natural wording. |
+| C2-08 | Community server accepts the new spending categories | Done (code) | `backend/category-worker` CATEGORIES list and test; Income, Transfer and Ignore are never sent. **Arif:** redeploy the Worker; until then votes for new categories are refused by the server and nothing else changes. |
+| C2-09 | Spend prompt after a payment text | Done | Its tiles now show every money-out choice; only the tiles scroll, so Not now stays on screen. |
+| F-01 | Feedback: suggest a new category | Done | New topic "Suggest a new category" in Send feedback. |
+| F-02 | "Suggest one" link in the category picker | Not done | Not asked by Arif; the shared feedback screen (core) has no way to open with a topic chosen. Offered. |
+
 ## Green credit, red debit, and a note on amounts (asked 29 Dec 2026)
 
 Arif: green for credit and red for debit, and a tiny subtle grey note that actual amounts may vary; only these two ideas
