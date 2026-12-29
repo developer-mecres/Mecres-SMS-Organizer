@@ -14,6 +14,9 @@ enum class SpendCategory(val id: Long, val key: String) {
     }
 }
 
+/** Tagged Transfer (money between the user's own accounts, or a card bill paid): neither money in nor money out. */
+val Txn.isTransfer: Boolean get() = categoryId == SpendCategory.TRANSFER.id
+
 /**
  * Which category a transaction belongs to: the user's choice for that merchant, else their choice for that one
  * payment, else a known merchant name, else Other. Immutable, so safe to share between threads.

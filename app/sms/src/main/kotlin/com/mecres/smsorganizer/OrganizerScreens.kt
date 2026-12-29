@@ -1,6 +1,7 @@
 package com.mecres.smsorganizer
 
 import com.mecres.smsorganizer.finance.SpendCategory
+import com.mecres.smsorganizer.finance.Direction
 import com.mecres.smsorganizer.finance.Txn
 import com.mecres.smsorganizer.finance.TxnOrder
 import com.mecres.smsorganizer.finance.TxnSort
@@ -365,6 +366,7 @@ fun FinanceScreen(
                 val o = finance.overview
                 if (state.db is DbState.Ready && o.rows.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
                 if (o.rows.isNotEmpty()) {
+                    item("sms_disclaimer") { SmsDisclaimer() }
                     item("balance_switch") { BalanceSwitch(showBalance, onShowBalance) }
                     if (state.db is DbState.Ready) item("updated") { RecentlyUpdated() }
                     // Every account's credit and debit for the chosen period.
@@ -379,6 +381,7 @@ fun FinanceScreen(
                 }
             } else {
                 val inRange = recent
+                if (inRange.isNotEmpty()) item("sms_disclaimer") { SmsDisclaimer() }
                 if (state.db is DbState.Ready && inRange.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
                 for (currency in inRange.map { it.money.currency }.distinct()) {
                     val summary = RecentTransactions.summarize(inRange, period, currency)
@@ -406,7 +409,11 @@ fun FinanceScreen(
     }
     categorizing?.let { id ->
         val txn = state.finance.txns.firstOrNull { it.id == id }
-        if (txn != null) ChoiceDialog(
+        // Money in: only "is this a transfer between my accounts?"; money out: its spending category (Transfer included).
+        if (txn != null && txn.direction == Direction.IN) CreditKindDialog(
+            isTransfer = txn.categoryId == SpendCategory.TRANSFER.id,
+            onPick = { onSetCategory(txn, it); categorizing = null }, onDismiss = { categorizing = null },
+        ) else if (txn != null) ChoiceDialog(
             str("budget_category"), SpendCategory.entries.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
             onPick = { onSetCategory(txn, SpendCategory.entries[it]); categorizing = null }, onDismiss = { categorizing = null },
             note = str("choice_stays_note"),

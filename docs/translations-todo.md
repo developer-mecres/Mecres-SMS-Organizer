@@ -21,3 +21,7 @@ Settings line reuses the translated `common_settings`.
 ## Keep app data when uninstalling (English only, strings_keep_data.xml, 29 Dec 2026)
 
 `db_restore`, `db_restore_body`, `backup_keep_data`, `google_backup_title`, `google_backup_body`. The dialog buttons reuse the translated `common_ok` and `common_cancel`.
+
+## Amounts note and transfers (English only, strings_amounts.xml, 29 Dec 2026)
+
+`fin_sms_disclaimer`, `fin_transfer_label`, `fin_transfer_choice_title`, `fin_transfer_option`, `fin_transfer_option_sub`, `fin_money_in_option`.

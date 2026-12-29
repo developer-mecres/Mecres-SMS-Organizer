@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mecres.core.ui.SubHeader
 import com.mecres.core.ui.str
@@ -94,6 +95,7 @@ internal fun AccountScreen(
             Box(Modifier.weight(1f)) { SubHeader(finance.accountNames[accountId].orEmpty(), onBack, Modifier.testTag("account_back")) }
             TxnOverflowMenu(order, onOrder, onSettings, "account_overflow")
         }
+        SmsDisclaimer()
         PeriodChips(range, onRange)
         PeriodTotals(inPeriod, period, currencies)
         TabRow(tab) {
@@ -118,17 +120,19 @@ internal fun PeriodTotals(txns: List<Txn>, period: TimeRange, currencies: List<S
         val summary = RecentTransactions.summarize(txns, period, code)
         Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
             Row(Modifier.padding(12.dp)) {
-                Total("account_credit", moneyText(summary.moneyIn.amountMinor, code).orEmpty(), Modifier.weight(1f).testTag("total_credit_$code"))
-                Total("account_debit", moneyText(summary.moneyOut.amountMinor, code).orEmpty(), Modifier.weight(1f).testTag("total_debit_$code"))
+                Total("account_credit", moneyText(summary.moneyIn.amountMinor, code).orEmpty(), AmountTone.CREDIT, "credit_$code", Modifier.weight(1f).testTag("total_credit_$code"))
+                Total("account_debit", moneyText(summary.moneyOut.amountMinor, code).orEmpty(), AmountTone.DEBIT, "debit_$code", Modifier.weight(1f).testTag("total_debit_$code"))
             }
         }
     }
 }
 
 @Composable
-private fun Total(label: String, amount: String, modifier: Modifier) {
+private fun Total(label: String, amount: String, tone: AmountTone, tag: String, modifier: Modifier) {
     Column(modifier) {
         Text(str(label), style = MaterialTheme.typography.labelMedium)
-        Text(amount, style = MaterialTheme.typography.titleLarge)
+        // The label says credit or debit, so the colour is not the only cue.
+        Text(amount, style = MaterialTheme.typography.titleLarge, color = toneColor(tone),
+            modifier = Modifier.testTag("total_amount_$tag").semantics { amountTone = tone.label })
     }
 }

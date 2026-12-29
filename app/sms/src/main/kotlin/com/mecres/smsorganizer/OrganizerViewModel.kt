@@ -132,8 +132,11 @@ class OrganizerViewModel @Inject constructor(
     fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
         val key = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
         db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
-        val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
-        Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+        // Money in and transfers stay on the phone (and in the user's own backup); only spending is ever shared.
+        if (shareableChoice(txn, category)) {
+            val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
+            Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+        }
     }
 
     /** The message each shown payment came from, "sms:id:date". */
