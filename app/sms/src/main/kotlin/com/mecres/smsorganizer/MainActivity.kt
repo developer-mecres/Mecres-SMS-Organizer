@@ -534,7 +534,9 @@ class MainActivity : AppCompatActivity() {
                     if (tab == "reminders") {
                         RemindersScreen(data, onDone = { r, done -> organizer.setDone(r.id, r.kind, done) }, onAdd = { screen = "new_reminder" }, makeDefault, organizer::onResume, organizer::rebuild)
                     } else {
-                        FinanceScreen(data, makeDefault, organizer::onResume, organizer::rebuild, organizer.currency, organizer::setLimit, organizer::setCategory, onMenu = { screen = "settings" })
+                        FinanceScreen(data, makeDefault, organizer::onResume, organizer::rebuild, organizer.currency, organizer::setLimit, organizer::setCategory, onMenu = { screen = "settings" },
+                            showBalance = settings.showBalance, onShowBalance = { inbox.settings.save(settings.copy(showBalance = it)) },
+                            shares = Community.isOn(this@MainActivity, settings))
                     }
                 }
             }

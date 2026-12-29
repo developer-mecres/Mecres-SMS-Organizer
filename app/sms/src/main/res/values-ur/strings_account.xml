@@ -4,4 +4,11 @@
     <string name="account_credit">جمع</string>
     <string name="account_debit">ڈیبٹ</string>
     <string name="card_spent">خرچ</string>
+    <string name="fin_show_balance">بیلنس دکھائیں</string>
+    <string name="fin_show_balance_sub">بیلنس آپ کے SMS سے لیا گیا ہے، اصل رقم مختلف ہو سکتی ہے</string>
+    <string name="fin_updated">حال ہی میں اپ ڈیٹ ہوا</string>
+    <string name="fin_accounts">اکاؤنٹس</string>
+    <string name="fin_avbl_on">%1$s کو دستیاب بیلنس</string>
+    <string name="fin_privacy_shared">آپ کے پیغامات اسی فون پر رہتے ہیں۔ اخراجات ترتیب دینے کے لیے صرف دکان یا وصول کنندہ کا نام، ادائیگی ID، ادائیگی کی قسم اور زمرہ شیئر ہوتا ہے۔ آپ اسے ترتیبات میں بند کر سکتے ہیں۔</string>
+    <string name="fin_privacy_local">آپ کے پیغامات اسی فون پر رہتے ہیں۔ ان میں سے کچھ بھی شیئر نہیں ہوتا۔</string>
 </resources>

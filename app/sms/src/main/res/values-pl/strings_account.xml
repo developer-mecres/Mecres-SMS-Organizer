@@ -4,4 +4,11 @@
     <string name="account_credit">Wpływy</string>
     <string name="account_debit">Wydatki</string>
     <string name="card_spent">Wydano</string>
+    <string name="fin_show_balance">Pokaż saldo</string>
+    <string name="fin_show_balance_sub">Saldo pochodzi z SMS-ów; rzeczywista kwota może się różnić</string>
+    <string name="fin_updated">Niedawno zaktualizowano</string>
+    <string name="fin_accounts">Konta</string>
+    <string name="fin_avbl_on">Dostępne saldo z %1$s</string>
+    <string name="fin_privacy_shared">Twoje wiadomości zostają na tym telefonie. Aby porządkować wydatki, udostępniane są tylko nazwa sklepu lub odbiorcy, identyfikator płatności, rodzaj płatności i kategoria. Możesz to wyłączyć w Ustawieniach.</string>
+    <string name="fin_privacy_local">Twoje wiadomości zostają na tym telefonie. Nic z nich nie jest udostępniane.</string>
 </resources>

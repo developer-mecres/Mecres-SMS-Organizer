@@ -4,4 +4,11 @@
     <string name="account_credit">Credit</string>
     <string name="account_debit">Debit</string>
     <string name="card_spent">Cheltuit</string>
+    <string name="fin_show_balance">Afișează soldul</string>
+    <string name="fin_show_balance_sub">Soldul provine din SMS-uri; suma reală poate diferi</string>
+    <string name="fin_updated">Actualizat recent</string>
+    <string name="fin_accounts">Conturi</string>
+    <string name="fin_avbl_on">Sold disponibil la %1$s</string>
+    <string name="fin_privacy_shared">Mesajele tale rămân pe acest telefon. Pentru sortarea cheltuielilor se partajează doar numele magazinului sau beneficiarului, ID-ul plății, tipul plății și categoria. Poți dezactiva asta din Setări.</string>
+    <string name="fin_privacy_local">Mesajele tale rămân pe acest telefon. Nimic din ele nu este partajat.</string>
 </resources>

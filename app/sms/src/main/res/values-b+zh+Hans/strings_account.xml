@@ -4,4 +4,11 @@
     <string name="account_credit">收入</string>
     <string name="account_debit">支出</string>
     <string name="card_spent">已消费</string>
+    <string name="fin_show_balance">显示余额</string>
+    <string name="fin_show_balance_sub">余额来自您的短信，实际金额可能不同</string>
+    <string name="fin_updated">最近已更新</string>
+    <string name="fin_accounts">账户</string>
+    <string name="fin_avbl_on">%1$s 的可用余额</string>
+    <string name="fin_privacy_shared">您的短信保留在本手机上。为帮助归类支出，仅分享商家或收款人名称、支付 ID、支付方式和类别。您可以在设置中关闭。</string>
+    <string name="fin_privacy_local">您的短信保留在本手机上，不会分享其中任何内容。</string>
 </resources>

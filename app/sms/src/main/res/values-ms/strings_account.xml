@@ -4,4 +4,11 @@
     <string name="account_credit">Kredit</string>
     <string name="account_debit">Debit</string>
     <string name="card_spent">Dibelanjakan</string>
+    <string name="fin_show_balance">Tunjukkan baki</string>
+    <string name="fin_show_balance_sub">Baki diambil daripada SMS anda; jumlah sebenar mungkin berbeza</string>
+    <string name="fin_updated">Baru dikemas kini</string>
+    <string name="fin_accounts">Akaun</string>
+    <string name="fin_avbl_on">Baki tersedia pada %1$s</string>
+    <string name="fin_privacy_shared">Mesej anda kekal dalam telefon ini. Untuk membantu menyusun perbelanjaan, hanya nama kedai atau penerima, ID bayaran, jenis bayaran dan kategori dikongsi. Anda boleh mematikannya dalam Tetapan.</string>
+    <string name="fin_privacy_local">Mesej anda kekal dalam telefon ini. Tiada kandungannya dikongsi.</string>
 </resources>

@@ -4,4 +4,11 @@
     <string name="account_credit">Πίστωση</string>
     <string name="account_debit">Χρέωση</string>
     <string name="card_spent">Δαπάνες</string>
+    <string name="fin_show_balance">Εμφάνιση υπολοίπου</string>
+    <string name="fin_show_balance_sub">Το υπόλοιπο προέρχεται από τα SMS σας και μπορεί να διαφέρει</string>
+    <string name="fin_updated">Ενημερώθηκε πρόσφατα</string>
+    <string name="fin_accounts">Λογαριασμοί</string>
+    <string name="fin_avbl_on">Διαθέσιμο υπόλοιπο στις %1$s</string>
+    <string name="fin_privacy_shared">Τα μηνύματά σας μένουν σε αυτό το τηλέφωνο. Για την ταξινόμηση των εξόδων κοινοποιούνται μόνο το όνομα καταστήματος ή δικαιούχου, το αναγνωριστικό πληρωμής, ο τύπος πληρωμής και η κατηγορία. Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις.</string>
+    <string name="fin_privacy_local">Τα μηνύματά σας μένουν σε αυτό το τηλέφωνο. Τίποτα από αυτά δεν κοινοποιείται.</string>
 </resources>

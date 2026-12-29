@@ -4,4 +4,11 @@
     <string name="account_credit">Credit</string>
     <string name="account_debit">Debit</string>
     <string name="card_spent">Nagastos</string>
+    <string name="fin_show_balance">Ipakita ang balanse</string>
+    <string name="fin_show_balance_sub">Galing sa SMS mo ang balanse; maaaring iba ang aktuwal</string>
+    <string name="fin_updated">Kaka-update lang</string>
+    <string name="fin_accounts">Mga account</string>
+    <string name="fin_avbl_on">Available na balanse noong %1$s</string>
+    <string name="fin_privacy_shared">Nananatili sa teleponong ito ang mga mensahe mo. Para maayos ang gastos, pangalan lang ng tindahan o pinagbayaran, payment ID, uri ng bayad at kategorya ang ibinabahagi. Puwede mo itong i-off sa Mga Setting.</string>
+    <string name="fin_privacy_local">Nananatili sa teleponong ito ang mga mensahe mo. Walang ibinabahagi mula sa mga ito.</string>
 </resources>

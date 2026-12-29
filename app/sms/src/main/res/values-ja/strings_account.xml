@@ -4,4 +4,11 @@
     <string name="account_credit">入金</string>
     <string name="account_debit">出金</string>
     <string name="card_spent">利用額</string>
+    <string name="fin_show_balance">残高を表示</string>
+    <string name="fin_show_balance_sub">残高はSMSから取得しています。実際の金額と異なる場合があります</string>
+    <string name="fin_updated">最近更新しました</string>
+    <string name="fin_accounts">口座</string>
+    <string name="fin_avbl_on">%1$s時点の利用可能残高</string>
+    <string name="fin_privacy_shared">メッセージはこの端末に保存されます。支出の分類に役立てるため、店舗名または受取人名、支払いID、支払い方法、カテゴリのみが共有されます。設定でオフにできます。</string>
+    <string name="fin_privacy_local">メッセージはこの端末に保存されます。内容は一切共有されません。</string>
 </resources>

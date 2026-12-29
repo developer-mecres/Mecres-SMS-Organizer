@@ -4,4 +4,11 @@
     <string name="account_credit">ಜಮಾ</string>
     <string name="account_debit">ಖರ್ಚು</string>
     <string name="card_spent">ಖರ್ಚು</string>
+    <string name="fin_show_balance">ಬ್ಯಾಲೆನ್ಸ್ ತೋರಿಸಿ</string>
+    <string name="fin_show_balance_sub">ಬ್ಯಾಲೆನ್ಸ್ ನಿಮ್ಮ SMS ನಿಂದ ಬಂದಿದೆ, ನಿಜವಾದ ಮೊತ್ತ ಬೇರೆ ಇರಬಹುದು</string>
+    <string name="fin_updated">ಇತ್ತೀಚೆಗೆ ನವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="fin_accounts">ಖಾತೆಗಳು</string>
+    <string name="fin_avbl_on">%1$s ರಂದು ಲಭ್ಯವಿರುವ ಬ್ಯಾಲೆನ್ಸ್</string>
+    <string name="fin_privacy_shared">ನಿಮ್ಮ ಸಂದೇಶಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ. ಖರ್ಚು ವಿಂಗಡಿಸಲು ಅಂಗಡಿ ಅಥವಾ ಪಡೆದವರ ಹೆಸರು, ಪಾವತಿ ID, ಪಾವತಿ ಪ್ರಕಾರ ಮತ್ತು ವರ್ಗವನ್ನು ಮಾತ್ರ ಹಂಚಲಾಗುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಇದನ್ನು ಆಫ್ ಮಾಡಬಹುದು.</string>
+    <string name="fin_privacy_local">ನಿಮ್ಮ ಸಂದೇಶಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ. ಅವುಗಳಿಂದ ಏನನ್ನೂ ಹಂಚಲಾಗುವುದಿಲ್ಲ.</string>
 </resources>

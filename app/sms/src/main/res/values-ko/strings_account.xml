@@ -4,4 +4,11 @@
     <string name="account_credit">입금</string>
     <string name="account_debit">출금</string>
     <string name="card_spent">사용액</string>
+    <string name="fin_show_balance">잔액 표시</string>
+    <string name="fin_show_balance_sub">잔액은 SMS에서 가져온 것으로 실제와 다를 수 있습니다</string>
+    <string name="fin_updated">최근에 업데이트됨</string>
+    <string name="fin_accounts">계좌</string>
+    <string name="fin_avbl_on">%1$s 기준 사용 가능 잔액</string>
+    <string name="fin_privacy_shared">메시지는 이 휴대전화에 보관됩니다. 지출 분류를 위해 상점 또는 받는 사람 이름, 결제 ID, 결제 유형, 카테고리만 공유됩니다. 설정에서 끌 수 있습니다.</string>
+    <string name="fin_privacy_local">메시지는 이 휴대전화에 보관되며 어떤 내용도 공유되지 않습니다.</string>
 </resources>

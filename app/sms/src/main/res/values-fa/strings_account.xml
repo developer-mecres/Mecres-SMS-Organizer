@@ -4,4 +4,11 @@
     <string name="account_credit">واریز</string>
     <string name="account_debit">برداشت</string>
     <string name="card_spent">خرج‌شده</string>
+    <string name="fin_show_balance">نمایش موجودی</string>
+    <string name="fin_show_balance_sub">موجودی از پیامک‌های شما گرفته می‌شود و ممکن است با مقدار واقعی فرق داشته باشد</string>
+    <string name="fin_updated">به‌تازگی به‌روز شد</string>
+    <string name="fin_accounts">حساب‌ها</string>
+    <string name="fin_avbl_on">موجودی در دسترس در %1$s</string>
+    <string name="fin_privacy_shared">پیام‌های شما روی همین گوشی می‌مانند. برای دسته‌بندی هزینه‌ها فقط نام فروشگاه یا گیرنده، شناسه پرداخت، نوع پرداخت و دسته به اشتراک گذاشته می‌شود. می‌توانید آن را در تنظیمات خاموش کنید.</string>
+    <string name="fin_privacy_local">پیام‌های شما روی همین گوشی می‌مانند. چیزی از آن‌ها به اشتراک گذاشته نمی‌شود.</string>
 </resources>

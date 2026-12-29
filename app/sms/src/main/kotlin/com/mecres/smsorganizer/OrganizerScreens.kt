@@ -273,6 +273,11 @@ fun FinanceScreen(
     onSetCategory: (Txn, SpendCategory) -> Unit = { _, _ -> },
     /** The three dots, which open Settings as on the Messages tab. */
     onMenu: () -> Unit = {},
+    /** Balances show as stars until the user switches them on. */
+    showBalance: Boolean = false,
+    onShowBalance: (Boolean) -> Unit = {},
+    /** Whether shop names and categories are shared, so the footer says what really happens. */
+    shares: Boolean = false,
 ) {
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -289,7 +294,7 @@ fun FinanceScreen(
             AccountScreen(opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f))
         } else {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(str("nav_finance"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+            Text(str("nav_finance"), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
             IconButton(onClick = onMenu, modifier = Modifier.testTag("finance_overflow")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
         }
         Row(Modifier.padding(horizontal = 16.dp)) {
@@ -311,24 +316,23 @@ fun FinanceScreen(
         if (view != "budget") PeriodChips(range) { range = it }
         Problems(state, onMakeDefault, onRetry, onRebuild)
         val finance = state.finance
-        // Pinned above the overview: every account's credit and debit for the chosen period.
-        if (view == "overview" && finance.overview.rows.isNotEmpty()) {
-            val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
-            val codes = finance.txns.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()
-            PeriodTotals(finance.txns, period, codes.ifEmpty { listOf(currency) })
-        }
         LazyColumn(Modifier.weight(1f)) {
             if (view == "budget") {
                 budgetRows(finance.spending, finance.budgets, shownCurrency, YearMonth.now(), ZoneId.systemDefault()) { editing = it?.id ?: 0L }
             } else if (view == "overview") {
                 val o = finance.overview
                 if (state.db is DbState.Ready && o.rows.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
-                for ((key, totals) in listOf("fin_total_balance" to o.totalBankBalance, "fin_credit_left" to o.totalRemainingCredit, "fin_retirement" to o.totalRetirement)) {
-                    if (totals.isEmpty()) continue
-                    item(key) { ListItem(overlineContent = { Text(str(key)) }, headlineContent = { Text(totals.values.joinToString(" · ") { text(it) }, style = MaterialTheme.typography.headlineSmall) }) }
-                }
                 val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
-                accountSections(o.rows, finance, period) { account = it }
+                if (o.rows.isNotEmpty()) {
+                    item("balance_switch") { BalanceSwitch(showBalance, onShowBalance) }
+                    if (state.db is DbState.Ready) item("updated") { RecentlyUpdated() }
+                    // Every account's credit and debit for the chosen period.
+                    item("period_totals") {
+                        val codes = finance.txns.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()
+                        PeriodTotals(finance.txns, period, codes.ifEmpty { listOf(currency) })
+                    }
+                }
+                accountSections(o.rows, finance, period, showBalance) { account = it }
                 for (code in finance.spending.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()) {
                     spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }) { categorizing = it }
                 }
@@ -352,6 +356,7 @@ fun FinanceScreen(
         if (view == "budget") {
             Button(onClick = { editing = 0L }, modifier = Modifier.fillMaxWidth().padding(16.dp).testTag("edit_limits")) { Text(str("fin_edit_limits")) }
         }
+        if (view == "overview") PrivacyFooter(shares)
         }
     }
     editing?.let { id ->

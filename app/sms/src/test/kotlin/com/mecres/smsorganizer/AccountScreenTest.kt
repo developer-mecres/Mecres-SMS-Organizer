@@ -17,6 +17,7 @@ import com.mecres.core.ui.LocalStrings
 import com.mecres.smsorganizer.finance.Account
 import com.mecres.smsorganizer.finance.AccountType
 import com.mecres.smsorganizer.finance.Direction
+import com.mecres.smsorganizer.finance.BalanceSnapshot
 import com.mecres.smsorganizer.finance.FinanceOverview
 import com.mecres.smsorganizer.finance.RangeKind
 import com.mecres.smsorganizer.finance.Txn
@@ -95,7 +96,7 @@ class AccountScreenTest {
         totals(5_000, 2_700)
     }
 
-    @Test fun overviewListsBanksThenCardsWithWhatWasSpent() {
+    @Test @org.robolectric.annotation.Config(qualifiers = "w411dp-h891dp") fun overviewListsBanksThenCardsWithWhatWasSpent() {
         val strings = ResourceStrings(ApplicationProvider.getApplicationContext())
         val accounts = listOf(
             Account(9, "Bank", AccountType.CHECKING, null, "USD", "US"), Account(1, "Bank", AccountType.SAVINGS, "1234", "USD", "US"),
@@ -108,10 +109,33 @@ class AccountScreenTest {
                 FinanceScreen(OrganizerState(finance = FinanceState(FinanceOverview.compute(accounts, emptyList()), txns, names)), {}, {}, {})
             }
         }
-        compose.onNodeWithTag("head_fin_bank_accounts").assertIsDisplayed()
+        compose.onNodeWithTag("head_fin_accounts").assertIsDisplayed()
         compose.onNodeWithTag("head_fin_credit_cards").assertIsDisplayed()
         compose.onNodeWithTag("account_9").assertDoesNotExist()
         compose.onNodeWithTag("account_2", useUnmergedTree = false).assertTextContains(moneyText(4_200, "USD")!!)
+    }
+
+    @Test @org.robolectric.annotation.Config(qualifiers = "w411dp-h891dp") fun balancesStayHiddenUntilSwitchedOn() {
+        val strings = ResourceStrings(ApplicationProvider.getApplicationContext())
+        val account = Account(1, "Bank", AccountType.SAVINGS, "1234", "USD", "US")
+        val fact = BalanceSnapshot(1, System.currentTimeMillis(), Money(123_400, "USD"), null)
+        val state = OrganizerState(finance = FinanceState(FinanceOverview.compute(listOf(account), listOf(fact)), emptyList(), mapOf(1L to "Bank ··1234")))
+        compose.setContent {
+            var shown by androidx.compose.runtime.remember { mutableStateOf(false) }
+            CompositionLocalProvider(LocalStrings provides strings) {
+                FinanceScreen(state, {}, {}, {}, showBalance = shown, onShowBalance = { shown = it })
+            }
+        }
+        compose.onNodeWithTag("account_1").assertTextContains(HIDDEN)
+        compose.onNodeWithTag("show_balance").performClick()
+        compose.onNodeWithTag("account_1").assertTextContains(moneyText(123_400, "USD")!!)
+        compose.onNodeWithTag("privacy_footer").assertIsDisplayed()
+    }
+
+    @Test fun theDateIsDayAndMonthOnly() {
+        val noon = LocalDate.of(2026, 12, 29).atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        assertThat(shortDate(noon, java.util.Locale.UK)).doesNotContain("2026")
+        assertThat(shortDate(noon, java.util.Locale.UK)).contains("29")
     }
 
     @Test fun financeHasTheThreeDotMenu() {

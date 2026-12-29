@@ -4,4 +4,11 @@
     <string name="account_credit">إيداع</string>
     <string name="account_debit">سحب</string>
     <string name="card_spent">المصروف</string>
+    <string name="fin_show_balance">إظهار الرصيد</string>
+    <string name="fin_show_balance_sub">الرصيد مأخوذ من رسائلك النصية، وقد يختلف المبلغ الفعلي</string>
+    <string name="fin_updated">تم التحديث مؤخرًا</string>
+    <string name="fin_accounts">الحسابات</string>
+    <string name="fin_avbl_on">الرصيد المتاح في %1$s</string>
+    <string name="fin_privacy_shared">تبقى رسائلك على هذا الهاتف. للمساعدة في تصنيف المصروفات، لا تتم مشاركة سوى اسم المتجر أو المستلم ومعرّف الدفع ونوع الدفع والفئة. يمكنك إيقاف ذلك من الإعدادات.</string>
+    <string name="fin_privacy_local">تبقى رسائلك على هذا الهاتف. لا تتم مشاركة أي شيء منها.</string>
 </resources>

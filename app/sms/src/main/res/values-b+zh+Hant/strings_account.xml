@@ -4,4 +4,11 @@
     <string name="account_credit">收入</string>
     <string name="account_debit">支出</string>
     <string name="card_spent">已消費</string>
+    <string name="fin_show_balance">顯示餘額</string>
+    <string name="fin_show_balance_sub">餘額取自您的簡訊，實際金額可能不同</string>
+    <string name="fin_updated">最近已更新</string>
+    <string name="fin_accounts">帳戶</string>
+    <string name="fin_avbl_on">%1$s 的可用餘額</string>
+    <string name="fin_privacy_shared">您的訊息保留在本手機上。為協助分類支出，只會分享商家或收款人名稱、付款 ID、付款方式和類別。您可以在設定中關閉。</string>
+    <string name="fin_privacy_local">您的訊息保留在本手機上，不會分享其中任何內容。</string>
 </resources>

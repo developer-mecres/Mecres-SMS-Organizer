@@ -42,6 +42,8 @@ data class AppSettings(
     val voiceSpeed: VoiceSpeed = VoiceSpeed.FASTER,
     /** Ask for a category, over whatever is on screen, when a text says money was spent. */
     val askSpendCategory: Boolean = true,
+    /** Whether Finance shows account balances or stars. */
+    val showBalance: Boolean = false,
     /** Share shop name, payment type and category with other users. Null until chosen: off in the EU, EEA and UK, else on. */
     val shareCategories: Boolean? = null,
     val backup: BackupSettings = BackupSettings(),

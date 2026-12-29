@@ -4,4 +4,11 @@
     <string name="account_credit">เงินเข้า</string>
     <string name="account_debit">เงินออก</string>
     <string name="card_spent">ใช้ไป</string>
+    <string name="fin_show_balance">แสดงยอดเงิน</string>
+    <string name="fin_show_balance_sub">ยอดเงินมาจาก SMS ของคุณ ยอดจริงอาจต่างออกไป</string>
+    <string name="fin_updated">อัปเดตล่าสุดแล้ว</string>
+    <string name="fin_accounts">บัญชี</string>
+    <string name="fin_avbl_on">ยอดที่ใช้ได้ ณ %1$s</string>
+    <string name="fin_privacy_shared">ข้อความของคุณอยู่ในโทรศัพท์เครื่องนี้ เพื่อช่วยจัดหมวดรายจ่าย จะแชร์เฉพาะชื่อร้านหรือผู้รับ รหัสการชำระเงิน ประเภทการชำระเงิน และหมวดหมู่ ปิดได้ในการตั้งค่า</string>
+    <string name="fin_privacy_local">ข้อความของคุณอยู่ในโทรศัพท์เครื่องนี้ ไม่มีการแชร์ข้อมูลใดจากข้อความ</string>
 </resources>

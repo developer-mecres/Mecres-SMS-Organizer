@@ -4,4 +4,11 @@
     <string name="account_credit">זיכוי</string>
     <string name="account_debit">חיוב</string>
     <string name="card_spent">הוצאות</string>
+    <string name="fin_show_balance">הצגת יתרה</string>
+    <string name="fin_show_balance_sub">היתרה נלקחת מהודעות ה-SMS שלך וייתכן שהסכום בפועל שונה</string>
+    <string name="fin_updated">עודכן לאחרונה</string>
+    <string name="fin_accounts">חשבונות</string>
+    <string name="fin_avbl_on">יתרה זמינה בתאריך %1$s</string>
+    <string name="fin_privacy_shared">ההודעות שלך נשארות בטלפון הזה. כדי לעזור במיון ההוצאות משותפים רק שם בית העסק או המוטב, מזהה התשלום, סוג התשלום והקטגוריה. אפשר לכבות זאת בהגדרות.</string>
+    <string name="fin_privacy_local">ההודעות שלך נשארות בטלפון הזה. שום דבר מהן לא משותף.</string>
 </resources>

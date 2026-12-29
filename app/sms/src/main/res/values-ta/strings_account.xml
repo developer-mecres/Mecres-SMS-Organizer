@@ -4,4 +4,11 @@
     <string name="account_credit">வரவு</string>
     <string name="account_debit">பற்று</string>
     <string name="card_spent">செலவு</string>
+    <string name="fin_show_balance">இருப்பைக் காட்டு</string>
+    <string name="fin_show_balance_sub">இருப்பு உங்கள் SMS-இலிருந்து எடுக்கப்பட்டது; உண்மையான தொகை வேறுபடலாம்</string>
+    <string name="fin_updated">சமீபத்தில் புதுப்பிக்கப்பட்டது</string>
+    <string name="fin_accounts">கணக்குகள்</string>
+    <string name="fin_avbl_on">%1$s அன்று உள்ள இருப்பு</string>
+    <string name="fin_privacy_shared">உங்கள் செய்திகள் இந்த ஃபோனிலேயே இருக்கும். செலவுகளை வகைப்படுத்த, கடை அல்லது பெறுநர் பெயர், கட்டண ID, கட்டண வகை, பிரிவு மட்டுமே பகிரப்படும். அமைப்புகளில் இதை நிறுத்தலாம்.</string>
+    <string name="fin_privacy_local">உங்கள் செய்திகள் இந்த ஃபோனிலேயே இருக்கும். அவற்றிலிருந்து எதுவும் பகிரப்படாது.</string>
 </resources>

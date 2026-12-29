@@ -4,4 +4,11 @@
     <string name="account_credit">Zilizoingia</string>
     <string name="account_debit">Zilizotoka</string>
     <string name="card_spent">Zilizotumika</string>
+    <string name="fin_show_balance">Onyesha salio</string>
+    <string name="fin_show_balance_sub">Salio linatoka kwenye SMS zako; kiasi halisi kinaweza kutofautiana</string>
+    <string name="fin_updated">Imesasishwa hivi karibuni</string>
+    <string name="fin_accounts">Akaunti</string>
+    <string name="fin_avbl_on">Salio linalopatikana %1$s</string>
+    <string name="fin_privacy_shared">Ujumbe wako unabaki kwenye simu hii. Ili kupanga matumizi, jina la duka au mlipwaji, kitambulisho cha malipo, aina ya malipo na kategoria pekee ndivyo hushirikiwa. Unaweza kuzima hili kwenye Mipangilio.</string>
+    <string name="fin_privacy_local">Ujumbe wako unabaki kwenye simu hii. Hakuna chochote kutoka humo kinachoshirikiwa.</string>
 </resources>

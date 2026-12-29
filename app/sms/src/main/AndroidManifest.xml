@@ -55,7 +55,7 @@
             <intent-filter><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
         </receiver>
         <activity android:name=".SpendPromptActivity" android:exported="false" android:excludeFromRecents="true"
-            android:taskAffinity="" android:launchMode="singleTop" android:theme="@style/Theme.Mecres.Popup" />
+            android:taskAffinity="" android:launchMode="singleTop" android:theme="@style/Theme.Mecres" />
 
         <!-- Other apps start a new message (required for the default-SMS role). -->
         <activity android:name=".ComposeActivity" android:exported="true" android:windowSoftInputMode="adjustResize">

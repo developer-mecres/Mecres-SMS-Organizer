@@ -4,4 +4,11 @@
     <string name="account_credit">జమ</string>
     <string name="account_debit">డెబిట్</string>
     <string name="card_spent">ఖర్చు</string>
+    <string name="fin_show_balance">బ్యాలెన్స్ చూపు</string>
+    <string name="fin_show_balance_sub">బ్యాలెన్స్ మీ SMS నుండి తీసుకున్నది; అసలు మొత్తం వేరుగా ఉండవచ్చు</string>
+    <string name="fin_updated">ఇటీవల నవీకరించబడింది</string>
+    <string name="fin_accounts">ఖాతాలు</string>
+    <string name="fin_avbl_on">%1$s నాటికి అందుబాటులో ఉన్న బ్యాలెన్స్</string>
+    <string name="fin_privacy_shared">మీ సందేశాలు ఈ ఫోన్‌లోనే ఉంటాయి. ఖర్చులను వర్గీకరించడానికి దుకాణం లేదా గ్రహీత పేరు, చెల్లింపు ID, చెల్లింపు రకం, వర్గం మాత్రమే పంచుకుంటాం. సెట్టింగ్‌లలో దీన్ని ఆపవచ్చు.</string>
+    <string name="fin_privacy_local">మీ సందేశాలు ఈ ఫోన్‌లోనే ఉంటాయి. వాటిలో ఏదీ పంచుకోబడదు.</string>
 </resources>

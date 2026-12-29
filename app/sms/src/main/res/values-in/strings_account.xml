@@ -4,4 +4,11 @@
     <string name="account_credit">Kredit</string>
     <string name="account_debit">Debit</string>
     <string name="card_spent">Terpakai</string>
+    <string name="fin_show_balance">Tampilkan saldo</string>
+    <string name="fin_show_balance_sub">Saldo diambil dari SMS Anda; jumlah sebenarnya bisa berbeda</string>
+    <string name="fin_updated">Baru diperbarui</string>
+    <string name="fin_accounts">Rekening</string>
+    <string name="fin_avbl_on">Saldo tersedia per %1$s</string>
+    <string name="fin_privacy_shared">Pesan Anda tetap di ponsel ini. Untuk membantu memilah pengeluaran, hanya nama toko atau penerima, ID pembayaran, jenis pembayaran, dan kategori yang dibagikan. Anda dapat menonaktifkannya di Setelan.</string>
+    <string name="fin_privacy_local">Pesan Anda tetap di ponsel ini. Tidak ada isinya yang dibagikan.</string>
 </resources>

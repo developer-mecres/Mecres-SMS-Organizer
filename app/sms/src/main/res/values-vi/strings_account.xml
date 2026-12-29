@@ -4,4 +4,11 @@
     <string name="account_credit">Tiền vào</string>
     <string name="account_debit">Tiền ra</string>
     <string name="card_spent">Đã chi</string>
+    <string name="fin_show_balance">Hiện số dư</string>
+    <string name="fin_show_balance_sub">Số dư lấy từ SMS của bạn; số thực tế có thể khác</string>
+    <string name="fin_updated">Vừa cập nhật</string>
+    <string name="fin_accounts">Tài khoản</string>
+    <string name="fin_avbl_on">Số dư khả dụng ngày %1$s</string>
+    <string name="fin_privacy_shared">Tin nhắn của bạn ở lại trên điện thoại này. Để giúp phân loại chi tiêu, chỉ tên cửa hàng hoặc người nhận, mã thanh toán, loại thanh toán và danh mục được chia sẻ. Bạn có thể tắt trong Cài đặt.</string>
+    <string name="fin_privacy_local">Tin nhắn của bạn ở lại trên điện thoại này. Không nội dung nào được chia sẻ.</string>
 </resources>

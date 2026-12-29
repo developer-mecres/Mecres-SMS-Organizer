@@ -4,4 +4,11 @@
     <string name="account_credit">જમા</string>
     <string name="account_debit">ઉધાર</string>
     <string name="card_spent">ખર્ચ</string>
+    <string name="fin_show_balance">બેલેન્સ બતાવો</string>
+    <string name="fin_show_balance_sub">બેલેન્સ તમારા SMS પરથી છે, ખરી રકમ અલગ હોઈ શકે</string>
+    <string name="fin_updated">તાજેતરમાં અપડેટ થયું</string>
+    <string name="fin_accounts">ખાતાં</string>
+    <string name="fin_avbl_on">%1$s ના રોજ ઉપલબ્ધ બેલેન્સ</string>
+    <string name="fin_privacy_shared">તમારા મેસેજ આ ફોનમાં જ રહે છે. ખર્ચ ગોઠવવામાં મદદ માટે ફક્ત દુકાન કે મેળવનારનું નામ, પેમેન્ટ ID, પેમેન્ટનો પ્રકાર અને કેટેગરી શેર થાય છે. તમે તેને સેટિંગ્સમાં બંધ કરી શકો છો.</string>
+    <string name="fin_privacy_local">તમારા મેસેજ આ ફોનમાં જ રહે છે. તેમાંથી કંઈ શેર થતું નથી.</string>
 </resources>

@@ -4,4 +4,11 @@
     <string name="account_credit">ਜਮ੍ਹਾਂ</string>
     <string name="account_debit">ਖਰਚ</string>
     <string name="card_spent">ਖਰਚ</string>
+    <string name="fin_show_balance">ਬੈਲੈਂਸ ਦਿਖਾਓ</string>
+    <string name="fin_show_balance_sub">ਬੈਲੈਂਸ ਤੁਹਾਡੇ SMS ਤੋਂ ਲਿਆ ਗਿਆ ਹੈ, ਅਸਲ ਰਕਮ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ</string>
+    <string name="fin_updated">ਹਾਲ ਹੀ ਵਿੱਚ ਅੱਪਡੇਟ ਹੋਇਆ</string>
+    <string name="fin_accounts">ਖਾਤੇ</string>
+    <string name="fin_avbl_on">%1$s ਨੂੰ ਉਪਲਬਧ ਬੈਲੈਂਸ</string>
+    <string name="fin_privacy_shared">ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਇਸੇ ਫ਼ੋਨ \'ਤੇ ਰਹਿੰਦੇ ਹਨ। ਖਰਚੇ ਛਾਂਟਣ ਲਈ ਸਿਰਫ਼ ਦੁਕਾਨ ਜਾਂ ਪੈਸੇ ਲੈਣ ਵਾਲੇ ਦਾ ਨਾਮ, ਭੁਗਤਾਨ ID, ਭੁਗਤਾਨ ਦੀ ਕਿਸਮ ਅਤੇ ਸ਼੍ਰੇਣੀ ਸਾਂਝੀ ਹੁੰਦੀ ਹੈ। ਤੁਸੀਂ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="fin_privacy_local">ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਇਸੇ ਫ਼ੋਨ \'ਤੇ ਰਹਿੰਦੇ ਹਨ। ਉਹਨਾਂ ਵਿੱਚੋਂ ਕੁਝ ਵੀ ਸਾਂਝਾ ਨਹੀਂ ਹੁੰਦਾ।</string>
 </resources>

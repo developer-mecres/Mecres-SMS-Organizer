@@ -4,4 +4,11 @@
     <string name="account_credit">जमा</string>
     <string name="account_debit">डेबिट</string>
     <string name="card_spent">खर्च</string>
+    <string name="fin_show_balance">शिल्लक दाखवा</string>
+    <string name="fin_show_balance_sub">शिल्लक तुमच्या SMS वरून घेतली आहे, खरी रक्कम वेगळी असू शकते</string>
+    <string name="fin_updated">नुकतेच अपडेट केले</string>
+    <string name="fin_accounts">खाती</string>
+    <string name="fin_avbl_on">%1$s रोजी उपलब्ध शिल्लक</string>
+    <string name="fin_privacy_shared">तुमचे मेसेज या फोनवरच राहतात. खर्च लावण्यासाठी फक्त दुकान किंवा पैसे घेणाऱ्याचे नाव, पेमेंट आयडी, पेमेंटचा प्रकार आणि श्रेणी शेअर होते. तुम्ही हे सेटिंग्जमध्ये बंद करू शकता.</string>
+    <string name="fin_privacy_local">तुमचे मेसेज या फोनवरच राहतात. त्यातील काहीही शेअर होत नाही.</string>
 </resources>

@@ -1,6 +1,33 @@
 package com.mecres.smsorganizer
 
 import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.LocalGroceryStore
+import androidx.compose.material.icons.filled.ShoppingBag
+import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.Receipt
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.MedicalServices
+import androidx.compose.material.icons.filled.Flight
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.SwapHoriz
 import android.app.KeyguardManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -15,17 +42,13 @@ import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -211,24 +234,59 @@ class SpendPromptActivity : AppCompatActivity() {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/** Full screen with large tiles, two to a row, so a category is easy to hit with a thumb. */
 @Composable
 internal fun SpendQuestion(txn: Txn, onPick: (SpendCategory) -> Unit, onLater: () -> Unit, shares: Boolean = false) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
-        Column(Modifier.padding(20.dp).testTag("spend_prompt")) {
-            // Only the middle scrolls, so "Not now" is always on screen.
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                Text(str("spend_title", SpendAsk.amount(txn.money)), style = MaterialTheme.typography.titleLarge)
-                txn.merchantRaw?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-                Text(str("spend_ask"), Modifier.padding(top = 12.dp, bottom = 4.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (category in SpendCategory.entries) {
-                        AssistChip(onClick = { onPick(category) }, label = { Text(str("fin_cat_${category.key}")) }, modifier = Modifier.testTag("spend_${category.key}"))
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Column(Modifier.safeDrawingPadding().padding(16.dp).testTag("spend_prompt")) {
+            Text(str("spend_title", SpendAsk.amount(txn.money)), style = MaterialTheme.typography.headlineMedium)
+            txn.merchantRaw?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+            Text(str("spend_ask"), Modifier.padding(top = 8.dp, bottom = 12.dp), style = MaterialTheme.typography.bodyLarge)
+            // Only the tiles scroll, so "Not now" is always on screen.
+            BoxWithConstraints(Modifier.weight(1f)) {
+                val rows = SpendCategory.entries.chunked(2)
+                // The tiles share the height left by the notice, within a size that stays comfortable to tap.
+                val height = ((maxHeight - (if (shares) NOTICE else 0.dp) - GAP * (rows.size - 1)) / rows.size).coerceIn(76.dp, 120.dp)
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GAP)) {
+                    // Read before choosing: what a tag shares. Never cut short.
+                    if (shares) Text(str("fin_privacy_shared"), style = MaterialTheme.typography.bodySmall)
+                    for (pair in rows) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GAP)) {
+                            for (category in pair) CategoryTile(category, Modifier.weight(1f).heightIn(min = height).fillMaxHeight()) { onPick(category) }
+                            if (pair.size == 1) Spacer(Modifier.weight(1f))
+                        }
                     }
                 }
             }
-            if (shares) Text(str("set_share_categories_sub"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
-            TextButton(onClick = onLater, modifier = Modifier.align(Alignment.End).testTag("spend_later")) { Text(str("spend_later")) }
+            OutlinedButton(onClick = onLater, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp).testTag("spend_later")) {
+                Text(str("spend_later"), style = MaterialTheme.typography.titleMedium)
+            }
         }
     }
+}
+
+private val GAP = 12.dp
+private val NOTICE = 80.dp
+
+@Composable
+private fun CategoryTile(category: SpendCategory, modifier: Modifier, onClick: () -> Unit) {
+    FilledTonalButton(onClick, modifier.testTag("spend_${category.key}"), shape = MaterialTheme.shapes.large, contentPadding = PaddingValues(8.dp)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icon(category), null, Modifier.size(30.dp))
+            Text(str("fin_cat_${category.key}"), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+private fun icon(category: SpendCategory): ImageVector = when (category) {
+    SpendCategory.FOOD -> Icons.Filled.Restaurant
+    SpendCategory.GROCERIES -> Icons.Filled.LocalGroceryStore
+    SpendCategory.SHOPPING -> Icons.Filled.ShoppingBag
+    SpendCategory.TRANSPORT -> Icons.Filled.DirectionsCar
+    SpendCategory.BILLS -> Icons.Filled.Receipt
+    SpendCategory.ENTERTAINMENT -> Icons.Filled.Movie
+    SpendCategory.HEALTH -> Icons.Filled.MedicalServices
+    SpendCategory.TRAVEL -> Icons.Filled.Flight
+    SpendCategory.OTHER -> Icons.Filled.MoreHoriz
+    SpendCategory.TRANSFER -> Icons.Filled.SwapHoriz
 }

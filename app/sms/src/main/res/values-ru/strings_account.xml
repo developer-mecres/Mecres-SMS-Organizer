@@ -4,4 +4,11 @@
     <string name="account_credit">Поступления</string>
     <string name="account_debit">Списания</string>
     <string name="card_spent">Потрачено</string>
+    <string name="fin_show_balance">Показывать баланс</string>
+    <string name="fin_show_balance_sub">Баланс берётся из SMS и может отличаться от фактического</string>
+    <string name="fin_updated">Недавно обновлено</string>
+    <string name="fin_accounts">Счета</string>
+    <string name="fin_avbl_on">Доступный баланс на %1$s</string>
+    <string name="fin_privacy_shared">Сообщения остаются на этом телефоне. Чтобы сортировать расходы, передаются только название магазина или получателя, ID платежа, тип платежа и категория. Это можно отключить в настройках.</string>
+    <string name="fin_privacy_local">Сообщения остаются на этом телефоне. Ничего из них не передаётся.</string>
 </resources>

@@ -4,4 +4,11 @@
     <string name="account_credit">Bij</string>
     <string name="account_debit">Af</string>
     <string name="card_spent">Uitgegeven</string>
+    <string name="fin_show_balance">Saldo tonen</string>
+    <string name="fin_show_balance_sub">Het saldo komt uit je sms\'jes en kan afwijken</string>
+    <string name="fin_updated">Onlangs bijgewerkt</string>
+    <string name="fin_accounts">Rekeningen</string>
+    <string name="fin_avbl_on">Beschikbaar saldo op %1$s</string>
+    <string name="fin_privacy_shared">Je berichten blijven op deze telefoon. Om uitgaven te sorteren worden alleen de naam van winkel of ontvanger, betalings-ID, betaaltype en categorie gedeeld. Je kunt dit uitzetten bij Instellingen.</string>
+    <string name="fin_privacy_local">Je berichten blijven op deze telefoon. Er wordt niets uit gedeeld.</string>
 </resources>

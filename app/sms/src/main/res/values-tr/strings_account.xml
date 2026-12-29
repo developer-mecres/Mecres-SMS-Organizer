@@ -4,4 +4,11 @@
     <string name="account_credit">Gelen</string>
     <string name="account_debit">Giden</string>
     <string name="card_spent">Harcanan</string>
+    <string name="fin_show_balance">Bakiyeyi göster</string>
+    <string name="fin_show_balance_sub">Bakiye SMS\'lerinizden alınır; gerçek tutar farklı olabilir</string>
+    <string name="fin_updated">Yakın zamanda güncellendi</string>
+    <string name="fin_accounts">Hesaplar</string>
+    <string name="fin_avbl_on">%1$s tarihli kullanılabilir bakiye</string>
+    <string name="fin_privacy_shared">Mesajlarınız bu telefonda kalır. Harcamaları sınıflandırmak için yalnızca mağaza veya alıcı adı, ödeme kimliği, ödeme türü ve kategori paylaşılır. Bunu Ayarlar\'dan kapatabilirsiniz.</string>
+    <string name="fin_privacy_local">Mesajlarınız bu telefonda kalır. İçlerinden hiçbir şey paylaşılmaz.</string>
 </resources>

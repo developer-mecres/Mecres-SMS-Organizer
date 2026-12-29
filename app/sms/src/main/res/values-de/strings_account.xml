@@ -4,4 +4,11 @@
     <string name="account_credit">Eingang</string>
     <string name="account_debit">Ausgang</string>
     <string name="card_spent">Ausgegeben</string>
+    <string name="fin_show_balance">Kontostand anzeigen</string>
+    <string name="fin_show_balance_sub">Der Kontostand stammt aus deinen SMS und kann abweichen</string>
+    <string name="fin_updated">Kürzlich aktualisiert</string>
+    <string name="fin_accounts">Konten</string>
+    <string name="fin_avbl_on">Verfügbar am %1$s</string>
+    <string name="fin_privacy_shared">Deine Nachrichten bleiben auf diesem Telefon. Zum Sortieren der Ausgaben werden nur Händler- oder Empfängername, Zahlungs-ID, Zahlungsart und Kategorie geteilt. Du kannst das in den Einstellungen ausschalten.</string>
+    <string name="fin_privacy_local">Deine Nachrichten bleiben auf diesem Telefon. Nichts daraus wird geteilt.</string>
 </resources>

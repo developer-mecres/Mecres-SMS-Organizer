@@ -16,6 +16,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.unit.dp
 
 @RunWith(RobolectricTestRunner::class)
 class SpendPromptTest {
@@ -30,6 +33,13 @@ class SpendPromptTest {
         compose.onNodeWithTag("spend_later").assertIsDisplayed().performClick()
         assertThat(picked).isEqualTo(SpendCategory.FOOD)
         assertThat(later).isTrue()
+    }
+
+    @Test @Config(qualifiers = "w320dp-h480dp", fontScale = 1.5f)
+    fun onASmallScreenWithLargeTextNotNowStaysAndEveryTileIsReachable() {
+        compose.setContent { SpendQuestion(txn, onPick = {}, onLater = {}, shares = true) }
+        compose.onNodeWithTag("spend_later").assertIsDisplayed()
+        for (category in SpendCategory.entries) compose.onNodeWithTag("spend_${category.key}").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(76.dp)
     }
 
     /** A made-up bank text. Money received or ordinary talk must not raise the question. */

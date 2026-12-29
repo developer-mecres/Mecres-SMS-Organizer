@@ -4,4 +4,11 @@
     <string name="account_credit">Entrate</string>
     <string name="account_debit">Uscite</string>
     <string name="card_spent">Speso</string>
+    <string name="fin_show_balance">Mostra saldo</string>
+    <string name="fin_show_balance_sub">Il saldo è ricavato dai tuoi SMS; l\'importo reale può differire</string>
+    <string name="fin_updated">Aggiornato di recente</string>
+    <string name="fin_accounts">Conti</string>
+    <string name="fin_avbl_on">Saldo disponibile al %1$s</string>
+    <string name="fin_privacy_shared">I tuoi messaggi restano su questo telefono. Per ordinare le spese si condividono solo nome del negozio o beneficiario, ID pagamento, tipo di pagamento e categoria. Puoi disattivarlo nelle Impostazioni.</string>
+    <string name="fin_privacy_local">I tuoi messaggi restano su questo telefono. Non ne viene condiviso nulla.</string>
 </resources>
