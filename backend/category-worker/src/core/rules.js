@@ -53,8 +53,8 @@ export function consensus(rows) {
 }
 
 /**
- * The network an address belongs to, as wide as one subscriber can easily move within: IPv4 /24 or IPv6 /48 for
- * counting who agrees (`wide`), and the single IPv4 address or IPv6 /64 for rate limits (`narrow`).
+ * The network an address belongs to, as wide as one subscriber can easily move within: IPv4 /24 or IPv6 /64 for
+ * counting who agrees (`wide`), and the single IPv4 address or the same IPv6 /64 for rate limits (`narrow`).
  */
 export function networksOf(ip) {
   if (typeof ip !== "string" || !ip) return { narrow: "unknown", wide: "unknown" };

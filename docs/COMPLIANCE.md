@@ -96,6 +96,21 @@ random id, so later events cannot be linked to earlier ones). The phone's own ca
 Node host, deletes every contribution older than a year even when nobody writes (before 29 Dec 2026 it ran only on the
 first write of a day).
 
+## Security review notes (29 Dec 2026, after the first deploy)
+
+- **Shop questions are keyed by a hash of name and rail.** Anyone can hash a list of shop names and see which are
+  open or disputed and their counts. Assessed as low risk and not changed: confirmed shop names are already public
+  in plain text in `/v1/categories`; the phone sends only business names and business UPI ids (payments to people
+  send nothing; the Worker cannot tell a person from a shop, so this rests on the app); and a question carries no device, network, time or
+  country. A keyed hash would not help, because every phone must be able to compute it. Lawyer question: whether a
+  sole trader's own name as a shop name is personal data here (it is in plain text once confirmed in any case).
+- **Lists may be cached by browsers for 4 hours** (Cloudflare's zone Browser Cache TTL overrides the 5 minutes the
+  Worker sets). The app fetches once a day with no HTTP cache, so this changes nothing for it; a list is still
+  signed and an older one is ignored. Left as is; "Respect existing headers" in the zone's caching settings would
+  restore 5 minutes if ever wanted.
+- **Worker errors now reach Sentry** with the error's type, masked message, stack and route only; never an
+  address, header, body or hash. Off until `SENTRY_DSN` is set.
+
 ## Per law
 
 | Law | Region | What the app does | Open, for a lawyer or Mecres |
