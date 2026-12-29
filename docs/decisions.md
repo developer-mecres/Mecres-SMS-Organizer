@@ -7,7 +7,7 @@ This file records choices made while building, and the results of **CHECK AT BUI
 |---|---|---|
 | D-001 | All domain logic lives in plain Kotlin (JVM) modules: `core:common`, `core:l10n`, `core:telemetry`, `core:config`, `sms:model`, `sms:parse`, `sms:otp`, `sms:scam`, `sms:finance`, `sms:reminders`, `sms:household`, `sms:backup`. Android modules hold platform code and UI only. `./gradlew -Pmecres.jvmOnly=true jvmTests` builds and tests the JVM modules without the Android SDK. | Most of the suite runs in seconds anywhere, including machines without the Android SDK. Android pieces of `sms/otp` (overlay service), `sms/send`, `sms/mms` go into `sms:telephony` or their own Android modules when built. |
 | D-002 | Library versions in `gradle/libs.versions.toml` come from a current public Android reference project (AGP 9.3.2, Compose BOM 2025.09.01, Room 2.8.3, Hilt 2.59). **CHECK AT BUILD**: bump to the latest stable. | The machine that wrote this PR could not reach Google's Maven to look them up. |
-| D-003 | `applicationId = com.mecres.smsorganizer` is **provisional**. | Arif has not decided; it can never change after the first Play upload. Match Mecres Battery Doctor's package root. |
+| D-003 | `applicationId = com.mecres.smsorganizer`, registered on Play 2026-12-29. | Same package root as Mecres Battery Doctor. It can never change now. |
 | D-004 | Chip categories: Personal, Transactions, Promotions, OTP, Services, Government (+ Unknown internally). Bills, bookings and deliveries are Services; Starred, Groups and Scam are flags, not categories. The classifier's labels map onto these. | One category per message keeps chips and the learn-once question simple. |
 | D-005 | Extraction schema adds `limit_remaining` (card texts: "Avl Limit"). | Needed for "total remaining credit" in Finance Overview. |
 | D-006 | Compact density keeps 48 dp minimum touch targets (mockup `--tap` is 44 px). | Android accessibility checks fail under 48 dp (handoff S6.2). |
@@ -49,3 +49,7 @@ None measured yet (no Android SDK on the machine that wrote this PR). Record eac
 
 - Version 1 has no family sharing (joint account). It is built in a later version; the Settings row stays hidden.
 - A device with USB debugging on, an emulator or a debug build is internal: its Sentry events use environment `internal` and its PostHog events carry `is_internal`.
+
+## Version numbers (2026-12-29)
+
+- versionCode is a plain build number that started at 10 (Arif), kept in `version.properties`; `./gradlew bumpVersion` adds one before each release build. versionName stays the build date. This replaces the date-based YYYYMMDDNN codes; no date-based build was released on Play.

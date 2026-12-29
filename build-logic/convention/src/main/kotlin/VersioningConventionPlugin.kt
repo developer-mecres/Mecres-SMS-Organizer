@@ -6,27 +6,27 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 
 /**
- * versionName = UTC build date YYYY.MM.DD, versionCode = YYYYMMDDNN (handoff S8).
- * The same-day counter lives in version.properties at the repo root; CI runs `bumpVersion` before a release build.
+ * versionName = build date YYYY.MM.DD, versionCode = a build number starting at 10.
+ * Both live in version.properties at the repo root; run `bumpVersion` before a release build.
  * Exposes `mecresVersionName` and `mecresVersionCode` as extra properties for the app module.
  */
 class VersioningConventionPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         val file = rootProject.file("version.properties")
         val today = LocalDate.now(ZoneOffset.UTC)
-        val state = VersionState.parse(if (file.exists()) file.readText() else "") ?: VersionState(today, 1)
+        val state = VersionState.parse(if (file.exists()) file.readText() else "") ?: VersionState(today, AppVersion.FIRST_CODE)
         val name = AppVersion.versionName(state.date)
-        val code = AppVersion.versionCode(state.date, state.counter)
+        val code = state.code
         extensions.extraProperties["mecresVersionName"] = name
         extensions.extraProperties["mecresVersionCode"] = code
         tasks.register("bumpVersion") {
             group = "release"
-            description = "Moves version.properties to today's date and the next same-day counter."
+            description = "Moves version.properties to today's date and the next versionCode."
             doLast {
                 val current = VersionState.parse(if (file.exists()) file.readText() else "")
-                val next = current?.next(LocalDate.now(ZoneOffset.UTC)) ?: VersionState(LocalDate.now(ZoneOffset.UTC), 1)
+                val next = current?.next(LocalDate.now(ZoneOffset.UTC)) ?: VersionState(LocalDate.now(ZoneOffset.UTC), AppVersion.FIRST_CODE)
                 file.writeText(next.toProperties())
-                println("Version ${AppVersion.versionName(next.date)} (${AppVersion.versionCode(next.date, next.counter)})")
+                println("Version ${AppVersion.versionName(next.date)} (${next.code})")
             }
         }
     }

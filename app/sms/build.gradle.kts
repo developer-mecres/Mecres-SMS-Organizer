@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("mecres.android.application")
     id("mecres.android.compose")
@@ -5,11 +7,25 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
+// The Mecres Play upload key (shared with Battery Doctor). The Gradle property `mecresUploadKeyFile` names a properties
+// file outside this repository that holds its path and passwords. Without it the release build is simply unsigned.
+val uploadKey = Properties().apply {
+    providers.gradleProperty("mecresUploadKeyFile").orNull?.let(::file)?.takeIf { it.isFile }?.inputStream()?.use { load(it) }
+}
+
 android {
     namespace = "com.mecres.smsorganizer"
-    // PROVISIONAL applicationId: Arif has not decided it yet and it can never change after the first
-    // Play upload. CHECK AT BUILD: match the package root Mecres Battery Doctor uses on Play.
+    // Fixed: registered on Play (2026-12-29), so it can never change.
     defaultConfig.applicationId = "com.mecres.smsorganizer"
+    uploadKey.getProperty("batteryDoctor.uploadStoreFile")?.takeIf { it.isNotBlank() }?.let { path ->
+        val upload = signingConfigs.create("upload") {
+            storeFile = file(path)
+            storePassword = uploadKey.getProperty("batteryDoctor.uploadStorePassword", "")
+            keyAlias = uploadKey.getProperty("batteryDoctor.uploadKeyAlias", "upload")
+            keyPassword = uploadKey.getProperty("batteryDoctor.uploadKeyPassword", "")
+        }
+        buildTypes.getByName("release").signingConfig = upload
+    }
     androidResources.localeFilters += listOf(
         "en", "es", "pt-rBR", "fr", "de", "ru", "ar", "it", "nl", "pl", "uk", "tr", "ro", "el", "hi", "bn", "ur",
         "ta", "te", "mr", "gu", "kn", "pa", "in", "ms", "vi", "th", "fil", "ja", "ko", "b+zh+Hans", "b+zh+Hant", "fa", "iw", "sw",
