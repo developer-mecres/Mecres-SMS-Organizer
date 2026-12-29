@@ -35,10 +35,7 @@ class KeepDataManifestTest {
         assertThat(fragile).isTrue()
     }
 
-    /** Keeping data on this phone is the user's choice at uninstall; Android's own cloud backup stays off (handoff S11). */
-    @Test fun androidCloudBackupStaysOff() {
-        assertThat(info.flags and ApplicationInfo.FLAG_ALLOW_BACKUP).isEqualTo(0)
-    }
+    // Android's own backup is now on, limited to the user's choices (Arif, 29 Dec 2026): see AutoBackupRulesTest.
 }
 
 class StartStageTest {

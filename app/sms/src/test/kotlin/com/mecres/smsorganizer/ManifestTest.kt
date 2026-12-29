@@ -64,8 +64,14 @@ class ManifestTest {
         assertThat(info.metaData.getBoolean("io.sentry.auto-init", true)).isFalse()
     }
 
-    @Test fun backupIsDisabled() {
-        assertThat(ctx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP).isEqualTo(0)
+    /**
+     * Was "backup is disabled". Arif, 29 Dec 2026: Android's own backup is on, but only through our agent and rules,
+     * which keep the database, its key, messages and transactions out (AutoBackupRulesTest).
+     */
+    @Test fun backupGoesOnlyThroughOurAgent() {
+        val info = ctx.applicationInfo
+        assertThat(info.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP).isNotEqualTo(0)
+        assertThat(info.backupAgentName).isEqualTo("com.mecres.smsorganizer.backup.UserDataBackupAgent")
     }
 
     @Test fun rtlSupported() {

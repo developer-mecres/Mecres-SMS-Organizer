@@ -4,6 +4,26 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Google backup of the user's own choices (asked 29 Dec 2026)
+
+Arif: "Add it, with code": Android's own (Google) backup on by default for what the user typed or chose, in PR 10,
+including the community contributor code. Details: [docs/auto-backup.md](docs/auto-backup.md).
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| G-01 | A separate record outside the encrypted database | Done | `UserData` / `UserDataCodec` (JSON, versioned). Written only while Android backs up, then deleted; after a restore it is read back and deleted. Never held as a lasting plain copy. |
+| G-02 | What is in it | Done | Settings (theme, density, default filter, voice speed, OTP auto-delete, lock screen, app and Finance lock, ask-for-category, show balance), sort orders, sender categories, shop category choices, budgets, reminders (with Paid/Done), stars and reactions (as one-way message keys). |
+| G-03 | What is left out | Done | Database, its key, messages, transactions, balances read from texts, joint-account pairing (pair again), Drive backup state, telemetry consent, onboarding, SIM choice (ids differ per phone), the sharing switch (a consent, asked again). |
+| G-04 | Manual balances, retirement entries, UPI tags | Not done | The app has no screen to enter them yet, so there is nothing to back up. Add to `UserData` when those screens are built. |
+| G-05 | Community contributor code | Done (rule only) | PR 12 keeps it in `community_id.xml`; the backup rules include that file. Nothing else of PR 12 changes. Two phones with one code count as one contributor. |
+| G-06 | Backup rules | Done | Android 12+: `data_extraction_rules.xml` (cloud only with screen-lock encryption; device transfer). Android 10 and 11: `backup_rules.xml` with `requireFlags="clientSideEncryption"`. |
+| G-07 | On by default, with a switch | Done | Settings > Backup, "Back up my choices with Google". Off: the next backup holds nothing. |
+| G-08 | Restore: read the record back, then re-read the texts | Done | Settings before the app starts its screens; data and marks next, then a full re-scan. Marks for texts not back yet wait up to 30 days. Local choices win; importing twice adds nothing. |
+| G-09 | Size well under 25 MB | Done | Measured in tests: typical user a few KiB, heavy user (2,000 senders, 5,000 shops, 10,000 reminders, 20,000 stars) under 5 MB; the app refuses records over 8 MB. |
+| G-10 | Privacy text and COMPLIANCE.md | Partial | docs/auto-backup.md written. COMPLIANCE.md is in PR 12, so its line is listed there to add. The welcome card says financial data never leaves the phone: needs Arif's decision (see report). Legal text needs the lawyer. |
+| G-11 | Tests first | Done | `UserDataBackupTest.kt`, `AutoBackupTest.kt`. |
+| G-12 | Real backup and restore to a new phone | Needs a phone | `adb shell bmgr` steps in docs/auto-backup.md. |
+
 ## Keep app data when uninstalling (asked 29 Dec 2026)
 
 Arif: let users keep the app's data when they uninstall. Same PR as the sort menu (Arif: "do it in PR 10").
