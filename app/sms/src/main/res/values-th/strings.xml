@@ -390,7 +390,7 @@
     <string name="onb_tagline">SMS เป็นระเบียบ OTP บิล และค่าใช้จ่ายอยู่ในที่เดียว</string>
     <string name="onb_card_noads">แอปนี้ไม่มีโฆษณาและจะไม่มีตลอดไป</string>
     <string name="onb_card_phone">อยู่ในโทรศัพท์</string>
-    <string name="onb_card_phone_body">ข้อความ ชื่อ เบอร์โทร ข้อมูลการเงิน และ OTP ของคุณไม่เคยออกจากโทรศัพท์</string>
+    <string name="onb_card_phone_body">ข้อความ OTP ชื่อ เบอร์โทร และรายการธุรกรรมของคุณไม่เคยออกจากโทรศัพท์ ส่วนการตั้งค่า งบประมาณ และการเตือนความจำจะเก็บไว้ในข้อมูลสำรอง Google ที่เข้ารหัสของคุณเองเท่านั้น</string>
     <string name="onb_card_help">ช่วยให้เราดีขึ้น</string>
     <string name="onb_card_help_body">บอกเราผ่านความช่วยเหลือและการสนับสนุนเมื่อมีอะไรใช้งานไม่ได้</string>
     <string name="onb_off_note">การสำรองข้อมูลไปยัง Google Drive และการแชร์บัญชีร่วมจะปิดอยู่จนกว่าคุณจะเปิดเอง</string>

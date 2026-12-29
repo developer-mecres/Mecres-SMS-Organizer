@@ -20,7 +20,7 @@ including the community contributor code. Details: [docs/auto-backup.md](docs/au
 | G-07 | On by default, with a switch | Done | Settings > Backup, "Back up my choices with Google". Off: the next backup holds nothing. |
 | G-08 | Restore: read the record back, then re-read the texts | Done | Settings before the app starts its screens; data and marks next, then a full re-scan. Marks for texts not back yet wait up to 30 days. Local choices win; importing twice adds nothing. |
 | G-09 | Size well under 25 MB | Done | Measured in tests: typical user a few KiB, heavy user (2,000 senders, 5,000 shops, 10,000 reminders, 20,000 stars) under 5 MB; the app refuses records over 8 MB. |
-| G-10 | Privacy text and COMPLIANCE.md | Partial | docs/auto-backup.md written. COMPLIANCE.md is in PR 12, so its line is listed there to add. The welcome card says financial data never leaves the phone: needs Arif's decision (see report). Legal text needs the lawyer. |
+| G-10 | Privacy text and COMPLIANCE.md | Partial | Welcome card reworded in all 35 languages (Arif: "Reword the card"). docs/auto-backup.md written. **Not done:** COMPLIANCE.md row (file is in PR 12; text in docs/auto-backup.md); privacy policy section 4 (lawyer). |
 | G-11 | Tests first | Done | `UserDataBackupTest.kt`, `AutoBackupTest.kt`. |
 | G-12 | Real backup and restore to a new phone | Needs a phone | `adb shell bmgr` steps in docs/auto-backup.md. |
 

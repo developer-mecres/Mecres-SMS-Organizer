@@ -391,7 +391,7 @@
     <string name="onb_tagline">SMS\'lerin düzenli; kodlar, faturalar ve harcamalar tek yerde.</string>
     <string name="onb_card_noads">Bu uygulama reklamsız ve öyle kalacak.</string>
     <string name="onb_card_phone">Telefonunda kalır</string>
-    <string name="onb_card_phone_body">Mesajların, adın, numaran, finansal verilerin ve kodların asla telefonundan çıkmaz.</string>
+    <string name="onb_card_phone_body">Mesajların, kodların, adın, numaran ve işlemlerin asla telefonundan çıkmaz. Ayarlar, bütçeler ve hatırlatıcılar yalnızca kendi şifreli Google yedeğine gider.</string>
     <string name="onb_card_help">Gelişmemize yardım et</string>
     <string name="onb_card_help_body">Bir şey çalışmazsa Yardım ve destek\'ten bize haber ver.</string>
     <string name="onb_off_note">Google Drive yedeği ve ortak hesap paylaşımı, sen açana kadar kapalı kalır.</string>

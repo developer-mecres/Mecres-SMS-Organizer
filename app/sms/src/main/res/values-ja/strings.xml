@@ -390,7 +390,7 @@
     <string name="onb_tagline">SMS を整理して、OTP、請求、支出をひとまとめに。</string>
     <string name="onb_card_noads">このアプリには広告がなく、これからもありません。</string>
     <string name="onb_card_phone">端末の中だけ</string>
-    <string name="onb_card_phone_body">メッセージ、名前、電話番号、お金のデータ、OTP が端末の外に出ることはありません。</string>
+    <string name="onb_card_phone_body">メッセージ、OTP、名前、電話番号、取引の記録が端末の外に出ることはありません。設定・予算・リマインダーは、あなた自身の暗号化された Google バックアップにだけ保存されます。</string>
     <string name="onb_card_help">改善にご協力ください</string>
     <string name="onb_card_help_body">うまく動かないときは、ヘルプとサポートから教えてください。</string>
     <string name="onb_off_note">Google ドライブのバックアップと共同口座の共有は、ご自身でオンにするまでオフのままです。</string>

@@ -392,7 +392,7 @@
     <string name="onb_tagline">Tus SMS ordenados, con códigos, facturas y gastos en un solo sitio.</string>
     <string name="onb_card_noads">Esta app no tiene anuncios y nunca los tendrá.</string>
     <string name="onb_card_phone">Todo se queda en tu teléfono</string>
-    <string name="onb_card_phone_body">Tus mensajes, nombre, número, datos financieros y códigos nunca salen de tu teléfono.</string>
+    <string name="onb_card_phone_body">Tus mensajes, códigos, nombre, número y movimientos nunca salen de tu teléfono. Los ajustes, presupuestos y recordatorios solo van a tu propia copia de seguridad cifrada de Google.</string>
     <string name="onb_card_help">Ayúdanos a mejorar</string>
     <string name="onb_card_help_body">Avísanos cuando algo no funcione, desde Ayuda y soporte.</string>
     <string name="onb_off_note">La copia en Google Drive y la cuenta conjunta compartida siguen desactivadas hasta que tú las actives.</string>

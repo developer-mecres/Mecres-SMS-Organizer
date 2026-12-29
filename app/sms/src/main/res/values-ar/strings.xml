@@ -395,7 +395,7 @@
     <string name="onb_tagline">رسائلك النصية مرتّبة، والرموز والفواتير والمصروفات في مكان واحد.</string>
     <string name="onb_card_noads">هذا التطبيق بلا إعلانات وسيبقى كذلك.</string>
     <string name="onb_card_phone">يبقى على هاتفك</string>
-    <string name="onb_card_phone_body">رسائلك واسمك ورقمك وبياناتك المالية ورموزك لا تغادر هاتفك أبدًا.</string>
+    <string name="onb_card_phone_body">رسائلك ورموز التحقق واسمك ورقمك ومعاملاتك لا تغادر هاتفك أبدًا. الإعدادات والميزانيات والتذكيرات تُحفظ فقط في نسخة Google الاحتياطية المشفّرة الخاصة بك.</string>
     <string name="onb_card_help">ساعدنا على التحسين</string>
     <string name="onb_card_help_body">أخبرنا عندما لا يعمل شيء، من المساعدة والدعم.</string>
     <string name="onb_off_note">يبقى النسخ الاحتياطي على Google Drive ومشاركة الحساب المشترك غير مفعّلين حتى تفعّلهما بنفسك.</string>

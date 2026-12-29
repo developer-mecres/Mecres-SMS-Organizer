@@ -56,12 +56,12 @@ before that.
 **For PR 12's `docs/COMPLIANCE.md`, add a row:** Random device secret: also in the user's own Android backup (Google
 account), end-to-end encrypted with the screen lock (Android 9+); restored to a new phone; never readable by Mecres.
 
-## Privacy texts that need a decision
+## Privacy texts
 
-- Welcome card `onb_card_phone_body`: "Your messages, name, phone number, financial data and OTPs never leave your
-  phone." With this backup on, budgets, reminder amounts and shop choices go to the user's own Google backup. The card
-  needs new wording (and its 35 translations) or those items need to leave the backup.
-- Privacy policy (`strings_legal.xml`, section 4) does not mention Android's backup: lawyer to add it.
+- Welcome card `onb_card_phone_body` (Arif chose to reword it, 29 Dec): "Your messages, OTPs, name, number and
+  transactions never leave your phone. Settings, budgets and reminders go only to your own encrypted Google backup."
+  Reworded in all 35 languages, natural wording per language.
+- Privacy policy (`strings_legal.xml`, section 4) does not mention Android's backup yet: lawyer to add it.
 
 ## Checking on a real phone
 

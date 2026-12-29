@@ -391,7 +391,7 @@
     <string name="onb_tagline">SMS zako zimepangwa, OTP, bili na matumizi mahali pamoja.</string>
     <string name="onb_card_noads">Programu hii haina matangazo na haitakuwa nayo.</string>
     <string name="onb_card_phone">Inabaki kwenye simu</string>
-    <string name="onb_card_phone_body">Ujumbe, jina, namba ya simu, data ya fedha na OTP zako hazitoki kamwe kwenye simu yako.</string>
+    <string name="onb_card_phone_body">Ujumbe, OTP, jina, namba na miamala yako haitoki kamwe kwenye simu yako. Mipangilio, bajeti na vikumbusho huenda tu kwenye nakala yako mwenyewe ya Google iliyosimbwa.</string>
     <string name="onb_card_help">Tusaidie kuboresha</string>
     <string name="onb_card_help_body">Tuambie kupitia Msaada na usaidizi kitu kisipofanya kazi.</string>
     <string name="onb_off_note">Hifadhi nakala ya Google Drive na kushiriki akaunti ya pamoja vinabaki vimezimwa hadi uviwashe mwenyewe.</string>

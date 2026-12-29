@@ -391,7 +391,7 @@
     <string name="onb_tagline">ನಿಮ್ಮ SMS ಗಳು ವ್ಯವಸ್ಥಿತವಾಗಿ, OTP, ಬಿಲ್‌ಗಳು ಮತ್ತು ಖರ್ಚು ಒಂದೇ ಕಡೆ.</string>
     <string name="onb_card_noads">ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಜಾಹೀರಾತುಗಳಿಲ್ಲ, ಇರುವುದೂ ಇಲ್ಲ.</string>
     <string name="onb_card_phone">ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ</string>
-    <string name="onb_card_phone_body">ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳು, ಹೆಸರು, ಫೋನ್ ನಂಬರ್, ಹಣಕಾಸಿನ ಡೇಟಾ ಮತ್ತು OTP ಗಳು ಎಂದಿಗೂ ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</string>
+    <string name="onb_card_phone_body">ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳು, OTP, ಹೆಸರು, ನಂಬರ್ ಮತ್ತು ವಹಿವಾಟುಗಳು ಎಂದಿಗೂ ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಬಜೆಟ್ ಮತ್ತು ರಿಮೈಂಡರ್‌ಗಳು ನಿಮ್ಮದೇ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ Google ಬ್ಯಾಕಪ್‌ಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ.</string>
     <string name="onb_card_help">ಉತ್ತಮಗೊಳಿಸಲು ಸಹಾಯ ಮಾಡಿ</string>
     <string name="onb_card_help_body">ಏನಾದರೂ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲದ ಮೂಲಕ ನಮಗೆ ತಿಳಿಸಿ.</string>
     <string name="onb_off_note">Google Drive ಬ್ಯಾಕಪ್ ಮತ್ತು ಜಾಯಿಂಟ್ ಅಕೌಂಟ್ ಹಂಚಿಕೆ ನೀವೇ ಆನ್ ಮಾಡುವವರೆಗೆ ಆಫ್ ಆಗಿರುತ್ತವೆ.</string>

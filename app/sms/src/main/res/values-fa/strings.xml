@@ -391,7 +391,7 @@
     <string name="onb_tagline">پیامک‌هایتان مرتب، با کدها، قبض‌ها و هزینه‌ها در یک جا.</string>
     <string name="onb_card_noads">این برنامه تبلیغ ندارد و نخواهد داشت.</string>
     <string name="onb_card_phone">روی گوشی شما می‌ماند</string>
-    <string name="onb_card_phone_body">پیام‌ها، نام، شماره، اطلاعات مالی و کدهای شما هرگز از گوشی خارج نمی‌شوند.</string>
+    <string name="onb_card_phone_body">پیام‌ها، کدها، نام، شماره و تراکنش‌های شما هرگز از گوشی خارج نمی‌شوند. تنظیمات، بودجه‌ها و یادآورها فقط به پشتیبان رمزگذاری‌شدهٔ Google خودتان می‌روند.</string>
     <string name="onb_card_help">کمک کنید بهتر شویم</string>
     <string name="onb_card_help_body">هر وقت چیزی کار نکرد، از راهنما و پشتیبانی خبرمان کنید.</string>
     <string name="onb_off_note">پشتیبان در Google Drive و اشتراک حساب مشترک خاموش می‌مانند تا وقتی خودتان روشنشان کنید.</string>

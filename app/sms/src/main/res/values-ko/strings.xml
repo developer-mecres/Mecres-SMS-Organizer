@@ -390,7 +390,7 @@
     <string name="onb_tagline">문자를 깔끔하게, OTP·청구서·지출은 한곳에서.</string>
     <string name="onb_card_noads">이 앱에는 광고가 없고 앞으로도 없습니다.</string>
     <string name="onb_card_phone">휴대폰 안에만</string>
-    <string name="onb_card_phone_body">메시지, 이름, 전화번호, 금융 데이터, OTP는 절대 휴대폰 밖으로 나가지 않습니다.</string>
+    <string name="onb_card_phone_body">메시지, OTP, 이름, 전화번호, 거래 내역은 절대 휴대폰 밖으로 나가지 않습니다. 설정, 예산, 알림은 본인의 암호화된 Google 백업에만 저장됩니다.</string>
     <string name="onb_card_help">함께 더 좋게</string>
     <string name="onb_card_help_body">잘 안 되는 부분이 있으면 도움말 및 지원으로 알려 주세요.</string>
     <string name="onb_off_note">Google Drive 백업과 공동 계좌 공유는 직접 켜기 전까지 꺼져 있습니다.</string>

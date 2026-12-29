@@ -391,7 +391,7 @@
     <string name="onb_tagline">আপনার SMS গোছানো, OTP, বিল আর খরচ এক জায়গায়।</string>
     <string name="onb_card_noads">এই অ্যাপে কোনো বিজ্ঞাপন নেই, থাকবেও না।</string>
     <string name="onb_card_phone">ফোনেই থাকে</string>
-    <string name="onb_card_phone_body">আপনার মেসেজ, নাম, ফোন নম্বর, আর্থিক ডেটা আর OTP কখনো আপনার ফোনের বাইরে যায় না।</string>
+    <string name="onb_card_phone_body">আপনার মেসেজ, OTP, নাম, নম্বর আর লেনদেন কখনো আপনার ফোনের বাইরে যায় না। সেটিংস, বাজেট আর রিমাইন্ডার শুধু আপনার নিজের এনক্রিপ্ট করা Google ব্যাকআপে যায়।</string>
     <string name="onb_card_help">আরও ভালো হতে সাহায্য করুন</string>
     <string name="onb_card_help_body">কিছু কাজ না করলে সাহায্য ও সাপোর্ট থেকে আমাদের জানান।</string>
     <string name="onb_off_note">Google Drive ব্যাকআপ আর জয়েন্ট অ্যাকাউন্ট শেয়ার করা বন্ধ থাকে, যতক্ষণ না আপনি নিজে চালু করেন।</string>
