@@ -4,8 +4,20 @@ import { handle } from "../core/http.js";
 import { signerFromJwk } from "../core/signing.js";
 import { isMobileAsn } from "../core/rules.js";
 import { VoteStore } from "../core/store.js";
+import { reporter } from "../core/report.js";
 
 const LIMITERS = { read: "READ_LIMITER", write: "WRITE_LIMITER", global: "GLOBAL_LIMITER" };
+
+// SENTRY_DSN (a secret) turns error reports on; SENTRY_ENVIRONMENT keeps staging off the production views.
+let reports = null;
+let reportsDsn;
+function reporting(env) {
+  if (reports === null || reportsDsn !== env.SENTRY_DSN) {
+    reportsDsn = env.SENTRY_DSN;
+    reports = reporter({ dsn: env.SENTRY_DSN, environment: env.SENTRY_ENVIRONMENT || "production", runtime: "cloudflare" });
+  }
+  return reports;
+}
 
 let signer = null;
 let signerKey = null;
@@ -13,7 +25,7 @@ function signing(env) {
   if (!env.SIGNING_KEY) return undefined;
   if (signerKey !== env.SIGNING_KEY) {
     signerKey = env.SIGNING_KEY;
-    signer = signerFromJwk(env.SIGNING_KEY);
+    signer = signerFromJwk(env.SIGNING_KEY, (e, c) => reporting(env).capture(e, c));
   }
   return async (text) => (await signer)?.(text) ?? null;
 }
@@ -22,7 +34,15 @@ export default {
   // The daily cron in wrangler.toml: deletes contributions older than a year, even when nobody writes. No web address
   // can start it; only Cloudflare's scheduler calls this.
   scheduled(event, env, ctx) {
-    ctx.waitUntil(env.STORE.get(env.STORE.idFromName("all")).purge());
+    const purge = Promise.resolve()
+      .then(() => env.STORE.get(env.STORE.idFromName("all")).purge())
+      .catch(async (e) => {
+        console.error("purge failed", e?.name);
+        await reporting(env).capture(e, { where: "purge" });
+        // Still a failed run in Cloudflare's own cron log.
+        throw e;
+      });
+    ctx.waitUntil(purge);
   },
 
   fetch(request, env, ctx) {
@@ -34,6 +54,8 @@ export default {
       limit: async (kind, key) => (await env[LIMITERS[kind]].limit({ key })).success,
       adminToken: env.ADMIN_TOKEN,
       sign: signing(env),
+      // The response does not wait for Sentry.
+      report: (e, c) => void ctx.waitUntil(reporting(env).capture(e, c)),
       store: {
         list: () => stub().list(),
         vote: (network, votes, device, consent, mobile) => stub().vote(network, votes, device, consent, mobile),

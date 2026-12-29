@@ -26,6 +26,13 @@ Contributions are deleted after one year (`RETENTION` in `src/core/store.js`).
 2. `npx wrangler secret put SIGNING_KEY` and paste the private key line.
 3. Put the public key line in `~/.gradle/gradle.properties` as `mecresSmsCommunityPublicKey=...` for app builds.
 
+## Error reports (Sentry)
+`src/core/report.js` sends every caught internal error (a failed request, the daily purge, an unusable signing key)
+to Sentry, with no library: the error's type, its message with long numbers masked, its stack and the route. Never
+the caller's address, headers, body or any hash. Off until a DSN is set:
+`npx wrangler secret put SENTRY_DSN` (Node: `SENTRY_DSN=...`). `SENTRY_ENVIRONMENT` defaults to `production`; set
+`staging` or `test` anywhere else. Tests use a fake sender and never reach Sentry.
+
 ## Database migrations
 `src/core/migrations.js` holds the schema. Every host applies missing steps on start (Cloudflare: when the Durable
 Object starts, before its first request), in one transaction holding the write lock, so hosts starting together

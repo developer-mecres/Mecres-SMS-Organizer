@@ -8,7 +8,8 @@ routes = [{ pattern = "sms-categories.mecres.com", custom_domain = true }]
 [triggers]
 crons = ["17 3 * * *"]
 
-# Secrets (not here): ADMIN_TOKEN (export), SIGNING_KEY (signs the published lists; see README).
+# Secrets (not here): ADMIN_TOKEN (export), SIGNING_KEY (signs the published lists; see README), SENTRY_DSN (error
+# reports; see README).
 
 # Per address: 60 contributions and 120 list downloads a minute. Generous, because one mobile carrier address can
 # stand for thousands of phones; each phone also has its own daily limit in the store.

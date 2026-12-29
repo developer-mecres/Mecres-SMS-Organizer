@@ -3,6 +3,7 @@
 //   cache { match(url) -> Response | undefined, put(url, response) }, adminToken (optional),
 //   sign(text) -> Promise<base64> (optional; without it /v1/formats is not served).
 //   store also: reportFormats(network, device, consent, reports), formats(), mine(device), forget(device).
+//   report(error, { route, where }) (optional): sends an internal error to Sentry, see report.js.
 import { PRIVACY_HTML } from "./privacy.js";
 import { MAX_BYTES, consentOf, deviceOf, deviceOfSecret, networksOf, parseReports, parseVotes } from "./rules.js";
 
@@ -28,9 +29,20 @@ export async function handle(request, host) {
   try {
     return await route(request, host);
   } catch (e) {
-    // The message of an internal error never reaches the caller, and nothing about the caller is logged.
+    // The message of an internal error never reaches the caller, and nothing about the caller is logged or reported.
     console.error("request failed", e?.name);
+    await host.report?.(e, { route: routeOf(request), where: "request" });
     return json(500, { error: "failed" });
+  }
+}
+
+/** The path when it is one of ours, so a report never carries a made-up address. */
+function routeOf(request) {
+  try {
+    const path = new URL(request.url).pathname;
+    return Object.hasOwn(ROUTES, path) ? path : "other";
+  } catch {
+    return "other";
   }
 }
 

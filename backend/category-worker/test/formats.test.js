@@ -188,7 +188,6 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { MIGRATIONS } from "../src/core/migrations.js";
 
 const columns = (db, table) => db.all(`PRAGMA table_info(${table})`).map((c) => c.name);
@@ -245,8 +244,9 @@ test("several hosts starting at once on one database update it exactly once", as
   old.run("INSERT INTO meta (key, value) VALUES ('schema', '1')");
   old.run("INSERT INTO votes (name, rail, voter, category, at) VALUES ('cafe noir', 'CARD', 'v1', 'food_dining', 1)");
   old.close();
-  const store = fileURLToPath(new URL("../src/core/store.js", import.meta.url));
-  const dbjs = fileURLToPath(new URL("../src/node/db.js", import.meta.url));
+  // file: URLs, not paths: import() of a Windows path ("C:\\...") fails (found on Arif's laptop, 29 Dec 2026).
+  const store = new URL("../src/core/store.js", import.meta.url).href;
+  const dbjs = new URL("../src/node/db.js", import.meta.url).href;
   const script = `const { VoteStore } = await import(${JSON.stringify(store)}); const { sqlite } = await import(${JSON.stringify(dbjs)});
     const db = sqlite(${JSON.stringify(file)}); new VoteStore(db); db.close();`;
   const runs = Array.from({ length: 6 }, () => new Promise((done) => {
