@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transfer suggestions and "Suggest one" (29 Dec 2026), translated for natural local wording, not word for word. -->
+<resources>
+    <string name="fin_sugg_own_title">এটা কি আপনার নিজের অ্যাকাউন্টগুলোর মধ্যে ট্রান্সফার?</string>
+    <string name="fin_sugg_card_title">ক্রেডিট কার্ডের বিল দেওয়া হলো?</string>
+    <string name="fin_sugg_sender_transfer_title">এই প্রেরকের টাকা কি ট্রান্সফার?</string>
+    <string name="fin_sugg_sender_income_title">এই প্রেরকের টাকা কি আয়?</string>
+    <string name="fin_sugg_pair_body">%1$s %2$s থেকে বেরিয়ে %3$s-এ ঢুকেছে।</string>
+    <string name="fin_sugg_out_body">%2$s থেকে যাওয়া %1$s কার্ডের বিল পরিশোধের মতো লাগছে।</string>
+    <string name="fin_sugg_in_body">%1$s %2$s-এ ঢুকেছে।</string>
+    <string name="fin_sugg_sender_one">%1$s-এর সঙ্গে ১টি লেনদেন। আগে আপনি এর জন্য এটাই বেছেছিলেন।</string>
+    <string name="fin_sugg_sender_many">%2$s-এর সঙ্গে %1$dটি লেনদেন। আগে আপনি এর জন্য এটাই বেছেছিলেন।</string>
+    <string name="fin_sugg_yes_transfer">ট্রান্সফার হিসেবে ধরুন</string>
+    <string name="fin_sugg_yes_income">আয় হিসেবে ধরুন</string>
+    <string name="fin_sugg_no">না</string>
+    <string name="fin_suggest_category">আপনার বিভাগ নেই? একটি প্রস্তাব দিন</string>
+</resources>

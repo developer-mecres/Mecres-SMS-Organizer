@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transfer suggestions and "Suggest one" (29 Dec 2026), translated for natural local wording, not word for word. -->
+<resources>
+    <string name="fin_sugg_own_title">Chuyển khoản giữa các tài khoản của bạn?</string>
+    <string name="fin_sugg_card_title">Đã trả nợ thẻ tín dụng?</string>
+    <string name="fin_sugg_sender_transfer_title">Chuyển khoản từ người gửi này?</string>
+    <string name="fin_sugg_sender_income_title">Thu nhập từ người gửi này?</string>
+    <string name="fin_sugg_pair_body">%1$s đã rời %2$s và vào %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s từ %2$s có vẻ là thanh toán thẻ tín dụng.</string>
+    <string name="fin_sugg_in_body">%1$s đã vào %2$s.</string>
+    <string name="fin_sugg_sender_one">1 giao dịch với %1$s. Trước đây bạn đã chọn mục này.</string>
+    <string name="fin_sugg_sender_many">%1$d giao dịch với %2$s. Trước đây bạn đã chọn mục này.</string>
+    <string name="fin_sugg_yes_transfer">Đánh dấu là chuyển khoản</string>
+    <string name="fin_sugg_yes_income">Đánh dấu là thu nhập</string>
+    <string name="fin_sugg_no">Không</string>
+    <string name="fin_suggest_category">Không thấy danh mục của bạn? Đề xuất một mục</string>
+</resources>

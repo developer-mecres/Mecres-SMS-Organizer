@@ -33,6 +33,10 @@ old and new, plus `fin_ignored_label`, `fin_ignore_sub` and `fb_top_new_category
 names listed as English-only above (`groceries` to `transfer`), which are now translated; their English stays in
 `strings_pending_translation.xml`. `fin_cat_travel` is now "Holiday/Vacation". Native-speaker review is still advised.
 
-## Transfer suggestions and "Suggest one" (English only, strings_suggestions.xml, 29 Dec 2026)
+## Transfer suggestions and "Suggest one" (translated, strings_suggestions.xml, 29 Dec 2026)
+
+Translated by Claude in the cloud on 29 Dec 2026 into all 34 `values-*/strings_suggestions.xml`, natural regional
+wording; counts are worded around the number in Russian, Ukrainian, Polish, Romanian, Greek, Arabic and Hebrew so no
+plural forms are needed. Native-speaker review still advised. Keys:
 
 `fin_sugg_own_title`, `fin_sugg_card_title`, `fin_sugg_sender_transfer_title`, `fin_sugg_sender_income_title`, `fin_sugg_pair_body`, `fin_sugg_out_body`, `fin_sugg_in_body`, `fin_sugg_sender_one`, `fin_sugg_sender_many`, `fin_sugg_yes_transfer`, `fin_sugg_yes_income`, `fin_sugg_no`, `fin_suggest_category`.
