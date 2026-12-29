@@ -58,6 +58,9 @@ interface FinanceDao {
     @Query("SELECT * FROM merchant ORDER BY id") fun merchants(): Flow<List<MerchantEntity>>
     /** One row per name: the newest choice replaces the old one. */
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putMerchant(m: MerchantEntity)
+    /** The rows for these keys, read inside the transaction that changes them. */
+    @Query("SELECT * FROM merchant WHERE nameNorm IN (:keys) ORDER BY id") suspend fun merchantsByKey(keys: List<String>): List<MerchantEntity>
+    @Query("DELETE FROM merchant WHERE nameNorm = :key") suspend fun deleteMerchant(key: String)
     @Query("UPDATE txn SET categoryId = :categoryId WHERE id = :id") suspend fun setTxnCategory(id: Long, categoryId: Long)
 }
 

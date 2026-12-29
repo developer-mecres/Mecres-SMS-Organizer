@@ -10,11 +10,15 @@ import com.mecres.smsorganizer.model.CategoryOrigin
  * names and ids this phone shared with the community.
  */
 object SpendOrigin {
-    fun of(t: Txn, choices: Map<String, Long>, shared: Map<String, Long>, sharedByUser: Set<String>): CategoryOrigin {
+    fun of(t: Txn, choices: Map<String, Long>, shared: Map<String, Long>, sharedByUser: Set<String>): CategoryOrigin =
+        of(t, Categorizer(choices), shared, sharedByUser)
+
+    /** [choices] reads the user's choices the way the shown category does: any spelling of the vendor counts. */
+    fun of(t: Txn, choices: Categorizer, shared: Map<String, Long>, sharedByUser: Set<String>): CategoryOrigin {
         if (t.direction != Direction.OUT) return CategoryOrigin.NONE
         val merchant = Categorizer.merchantKey(t)
         val upi = t.upiId?.trim()?.lowercase()
-        val own = (merchant != null && choices.containsKey(merchant)) || (merchant == null && choices.containsKey(Categorizer.paymentKey(t))) || t.categoryId != null
+        val own = choices.userChoice(t) != null || t.categoryId != null
         if (own) return if (merchant in sharedByUser || upi in sharedByUser) CategoryOrigin.SHARED else CategoryOrigin.NONE
         val fromCommunity = (merchant != null && shared.containsKey(merchant)) || (upi != null && shared.containsKey(upi))
         return if (fromCommunity) CategoryOrigin.COMMUNITY else CategoryOrigin.NONE

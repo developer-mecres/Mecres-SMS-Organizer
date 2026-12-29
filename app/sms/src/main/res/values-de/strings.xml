@@ -391,7 +391,7 @@
     <string name="onb_tagline">Deine SMS sortiert, mit Codes, Rechnungen und Ausgaben an einem Ort.</string>
     <string name="onb_card_noads">Diese App ist werbefrei und bleibt es auch.</string>
     <string name="onb_card_phone">Bleibt auf deinem Smartphone</string>
-    <string name="onb_card_phone_body">Deine Nachrichten, dein Name, deine Nummer, Finanzdaten und Codes verlassen nie dein Smartphone.</string>
+    <string name="onb_card_phone_body">Deine Nachrichten, Codes, dein Name, deine Nummer und deine Umsätze verlassen nie dein Smartphone. Einstellungen, Budgets und Erinnerungen landen nur in deinem eigenen verschlüsselten Google-Backup.</string>
     <string name="onb_card_help">Hilf uns, besser zu werden</string>
     <string name="onb_card_help_body">Sag uns über Hilfe und Support, wenn etwas nicht funktioniert.</string>
     <string name="onb_off_note">Google Drive-Sicherung und Teilen des Gemeinschaftskontos bleiben aus, bis du sie einschaltest.</string>

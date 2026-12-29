@@ -80,7 +80,7 @@
     <string name="fin_cat_bills">Bills and utilities</string>
     <string name="fin_cat_entertainment">Entertainment</string>
     <string name="fin_cat_health">Health</string>
-    <string name="fin_cat_travel">Travel</string>
+    <string name="fin_cat_travel">Holiday/Vacation</string>
     <string name="fin_cat_other">Other</string>
     <string name="fin_cat_transfer">Transfer (not counted)</string>
     <string name="budget_overall">This month, all spending</string>
@@ -88,4 +88,6 @@
     <string name="budget_category">Category</string>
     <string name="consent_allow">Share</string>
     <string name="consent_deny">No thanks</string>
+    <string name="fin_cat_vendor_changed">All payments to %1$s are now in %2$s.</string>
+    <string name="fin_cat_payment_changed">This payment is now in %1$s.</string>
 </resources>

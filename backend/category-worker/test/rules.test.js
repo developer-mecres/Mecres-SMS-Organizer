@@ -37,3 +37,13 @@ test("one subscriber counts as one network", () => {
   assert.notEqual(networksOf("2001:db8:1:2::9").wide, networksOf("2001:db8:1:ffff::1").wide);
   assert.notEqual(networksOf("2001:db8:1::1").wide, networksOf("2001:db8:2::1").wide);
 });
+
+test("the new spending categories are accepted; income, transfer and ignore never are", () => {
+  for (const category of ["housing", "loans_emi", "insurance", "education", "children", "gifts_donations", "taxes_fees",
+    "cash_atm", "personal_care", "fitness", "pets", "business", "investment", "travel"]) {
+    assert.ok(parseVotes({ votes: [{ vendor: "Some Shop", rail: "UPI", category }] }), category);
+  }
+  for (const category of ["income", "transfer", "ignore"]) {
+    assert.equal(parseVotes({ votes: [{ vendor: "Some Shop", rail: "UPI", category }] }), null, category);
+  }
+});

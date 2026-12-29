@@ -393,7 +393,7 @@
     <string name="onb_tagline">Ваши СМС по полочкам: коды, счета и траты в одном месте.</string>
     <string name="onb_card_noads">В этом приложении нет рекламы и не будет.</string>
     <string name="onb_card_phone">Всё остаётся на телефоне</string>
-    <string name="onb_card_phone_body">Ваши сообщения, имя, номер, финансовые данные и коды никогда не покидают телефон.</string>
+    <string name="onb_card_phone_body">Ваши сообщения, коды, имя, номер и операции никогда не покидают телефон. Настройки, бюджеты и напоминания попадают только в вашу собственную зашифрованную резервную копию Google.</string>
     <string name="onb_card_help">Помогите нам стать лучше</string>
     <string name="onb_card_help_body">Пишите нам, если что-то не работает, через «Помощь и поддержку».</string>
     <string name="onb_off_note">Копия на Google Диске и общий счёт выключены, пока вы сами их не включите.</string>

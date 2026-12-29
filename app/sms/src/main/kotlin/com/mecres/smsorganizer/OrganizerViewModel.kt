@@ -6,6 +6,9 @@ import com.mecres.smsorganizer.finance.Budget
 import com.mecres.smsorganizer.finance.BudgetScope
 import com.mecres.smsorganizer.finance.Categorizer
 import com.mecres.smsorganizer.finance.SpendOrigin
+import com.mecres.smsorganizer.finance.ChoiceUndo
+import com.mecres.smsorganizer.finance.CategorySuggestion
+import com.mecres.smsorganizer.finance.TransferSuggestions
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.data.BudgetEntity
 import com.mecres.smsorganizer.data.MerchantEntity
@@ -49,7 +52,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** [txns] carry their category; [spending] is what counts against budgets. */
@@ -59,7 +64,12 @@ data class FinanceState(
     val accountNames: Map<Long, String>,
     val spending: List<Txn> = emptyList(),
     val budgets: List<Budget> = emptyList(),
+    /** Payments that look like transfers or that a sender tagged before: questions only, never applied by themselves. */
+    val suggestions: List<CategorySuggestion> = emptyList(),
 )
+
+/** The last category change, shown with an Undo. [vendorWide] when it reached every payment to [name]. */
+data class CategoryChanged(val token: Long, val name: String, val category: SpendCategory, val vendorWide: Boolean, val undo: ChoiceUndo)
 
 data class OrganizerState(
     val db: DbState? = null,
@@ -81,6 +91,8 @@ class OrganizerViewModel @Inject constructor(
             val base = OrganizerState(db, DefaultSmsRole.canRead(context))
             if (db is DbState.Ready) content(db.db, base) else flowOf(base)
         }
+        // Sorting every payment into its category is real work on a long history: never on the main thread.
+        .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), OrganizerState())
 
     /** Also moves "today" on, and tries a database that failed again. */
@@ -127,15 +139,64 @@ class OrganizerViewModel @Inject constructor(
     }
 
     /**
-     * Remembered for every payment to the same name; a payment that names nobody is changed alone. Both are kept in the
-     * merchant table, which the encrypted backup carries to another phone.
+     * Applies at once to every payment to the same vendor, past and future, however the bank wrote the name; a payment
+     * that names nobody is changed alone. Kept in the merchant table, which the encrypted backup carries to another
+     * phone. [changed] then offers an Undo.
      */
-    fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
-        val key = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
-        db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
-        val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
-        Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+    fun setCategory(txn: Txn, category: SpendCategory) = write { db -> store(db, txn, category, offerUndo = true) }
+
+    /**
+     * One choice in the picker. Ignore, Transfer and Income are for this one payment (the vendor only suggests them
+     * next time); a spending category covers the vendor. Rows are planned by [com.mecres.smsorganizer.finance.VendorChoice]
+     * and written in one database transaction by [CategoryChoices], so two quick taps cannot both work from the same
+     * old choices.
+     */
+    private suspend fun store(db: SmsDatabase, txn: Txn, category: SpendCategory, offerUndo: Boolean) {
+        val change = CategoryChoices.apply(db, txn, category)
+        if (offerUndo) {
+            // Shown in one short line, whatever the bank wrote.
+            val name = (txn.merchantRaw ?: txn.upiId).orEmpty()
+                // No direction overrides or other invisible characters from the bank's text.
+                .filter { !Character.isISOControl(it) && Character.getType(it) != Character.FORMAT.toInt() }.trim()
+                .let { if (it.length > 40) it.take(39) + "…" else it }
+            _changed.value = CategoryChanged(tokens.incrementAndGet(), name, category, change.vendorWide && name.isNotEmpty(), change.undo)
+        }
+        BudgetAlerts.check(context, db)
+        // Money in, transfers and ignored payments stay on the phone (and in the user's own backup); only spending is ever shared.
+        if (shareableChoice(txn, category)) {
+            val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
+            Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+        }
     }
+
+    /** Yes to a suggestion: each of its payments gets its category, one by one, exactly as if picked by hand. */
+    fun acceptSuggestion(s: CategorySuggestion) = write { db ->
+        val byId = state.value.finance.txns.associateBy { it.id }
+        // Only payments still shown: one deleted or rebuilt since is skipped, never guessed.
+        for (id in s.txnIds) byId[id]?.let { store(db, it, s.category, offerUndo = false) }
+    }
+
+    /** No to a suggestion: it is never asked again (for a sender, not for these payments; new ones are asked). */
+    fun dismissSuggestion(s: CategorySuggestion) = write { db ->
+        val rows = TransferSuggestions.dismissals(s, state.value.finance.txns)
+        db.inTransaction { rows.forEach { (key, id) -> db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = key, categoryId = id)) } }
+    }
+
+    /** Takes back the change named by [token], unless the user changed that vendor again since. */
+    fun undoCategory(token: Long) = write { db ->
+        val change = _changed.value?.takeIf { it.token == token } ?: return@write
+        _changed.compareAndSet(change, null)
+        CategoryChoices.undo(db, change.undo)
+    }
+
+    /** The Undo for [token] is gone from the screen. */
+    fun categoryChangeShown(token: Long) {
+        _changed.update { if (it?.token == token) null else it }
+    }
+
+    private val _changed = MutableStateFlow<CategoryChanged?>(null)
+    val changed: StateFlow<CategoryChanged?> = _changed
+    private val tokens = java.util.concurrent.atomic.AtomicLong()
 
     /** The message each shown payment came from, "sms:id:date". */
     private val refs = java.util.concurrent.ConcurrentHashMap<Long, String>()
@@ -180,10 +241,12 @@ class OrganizerViewModel @Inject constructor(
         return combine(data, choices, Community.categories(context), Community.sharedVendors(context)) { state, (budgets, merchants), shared, mine ->
             val chosen = merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap()
             val categorizer = Categorizer(chosen, shared.orEmpty())
-            val txns = state.finance.txns.map { it.copy(categoryId = categorizer.categoryOf(it).id, categoryOrigin = SpendOrigin.of(it, chosen, shared.orEmpty(), mine)) }
+            val txns = state.finance.txns.map { it.copy(categoryId = categorizer.categoryOf(it).id, categoryOrigin = SpendOrigin.of(it, categorizer, shared.orEmpty(), mine)) }
+            val choiceMap = chosen
             state.copy(
                 finance = state.finance.copy(
                     txns = txns,
+                    suggestions = reporting("OrganizerViewModel.3") { TransferSuggestions.find(txns, state.finance.overview.rows.associate { it.account.id to it.account.type }, choiceMap) }.getOrDefault(emptyList()),
                     spending = categorizer.spending(txns),
                     budgets = budgets.map { Budget(it.id, BudgetScope.valueOf(it.scope), it.categoryId, Money(it.monthlyLimitMinor, it.currency), it.alert80SentMonth?.let(YearMonth::parse), it.alert100SentMonth?.let(YearMonth::parse)) },
                 ),

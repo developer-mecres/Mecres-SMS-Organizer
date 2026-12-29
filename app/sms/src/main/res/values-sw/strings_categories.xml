@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Mahitaji ya nyumbani</string>
+    <string name="fin_cat_shopping">Manunuzi</string>
+    <string name="fin_cat_transport">Usafiri na mafuta</string>
+    <string name="fin_cat_bills">Bili na huduma</string>
+    <string name="fin_cat_entertainment">Burudani</string>
+    <string name="fin_cat_health">Afya</string>
+    <string name="fin_cat_travel">Likizo</string>
+    <string name="fin_cat_other">Nyingine</string>
+    <string name="fin_cat_transfer">Uhamisho (hauhesabiwi)</string>
+    <string name="fin_cat_income">Mapato</string>
+    <string name="fin_cat_housing">Makazi (kodi/matengenezo)</string>
+    <string name="fin_cat_loans_emi">Mikopo na marejesho</string>
+    <string name="fin_cat_insurance">Bima</string>
+    <string name="fin_cat_education">Elimu</string>
+    <string name="fin_cat_children">Watoto</string>
+    <string name="fin_cat_gifts_donations">Zawadi na michango</string>
+    <string name="fin_cat_taxes_fees">Kodi na ada za benki</string>
+    <string name="fin_cat_cash_atm">Pesa taslimu na ATM</string>
+    <string name="fin_cat_personal_care">Utunzaji binafsi</string>
+    <string name="fin_cat_fitness">Mazoezi</string>
+    <string name="fin_cat_pets">Wanyama vipenzi</string>
+    <string name="fin_cat_business">Biashara</string>
+    <string name="fin_cat_investment">Uwekezaji</string>
+    <string name="fin_cat_ignore">Puuza</string>
+    <string name="fin_ignored_label">Imepuuzwa</string>
+    <string name="fin_ignore_sub">Haihesabiwi popote</string>
+    <string name="fb_top_new_category">Pendekeza kundi jipya</string>
+</resources>

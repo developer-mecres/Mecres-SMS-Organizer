@@ -390,7 +390,7 @@
     <string name="onb_tagline">簡訊井然有序，驗證碼、帳單和支出一次看清楚。</string>
     <string name="onb_card_noads">這款應用程式沒有廣告，以後也不會有。</string>
     <string name="onb_card_phone">留在手機上</string>
-    <string name="onb_card_phone_body">你的簡訊、姓名、電話號碼、財務資料和驗證碼絕不會離開你的手機。</string>
+    <string name="onb_card_phone_body">你的簡訊、驗證碼、姓名、號碼和交易紀錄絕不會離開你的手機。設定、預算和提醒只會存到你自己的加密 Google 備份中。</string>
     <string name="onb_card_help">幫我們變得更好</string>
     <string name="onb_card_help_body">遇到問題時，請透過「說明與支援」告訴我們。</string>
     <string name="onb_off_note">Google 雲端硬碟備份和共同帳戶共享會保持關閉，直到你自己開啟。</string>

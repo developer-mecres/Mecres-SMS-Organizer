@@ -390,7 +390,7 @@
     <string name="onb_tagline">SMS anda tersusun, OTP, bil dan perbelanjaan di satu tempat.</string>
     <string name="onb_card_noads">Aplikasi ini bebas iklan dan akan sentiasa begitu.</string>
     <string name="onb_card_phone">Kekal dalam telefon</string>
-    <string name="onb_card_phone_body">Mesej, nama, nombor telefon, data kewangan dan OTP anda tidak pernah keluar dari telefon.</string>
+    <string name="onb_card_phone_body">Mesej, OTP, nama, nombor dan transaksi anda tidak pernah keluar dari telefon. Tetapan, bajet dan peringatan hanya disimpan dalam sandaran Google anda sendiri yang disulitkan.</string>
     <string name="onb_card_help">Bantu kami jadi lebih baik</string>
     <string name="onb_card_help_body">Beritahu kami melalui Bantuan &amp; sokongan apabila ada yang tidak berfungsi.</string>
     <string name="onb_off_note">Sandaran Google Drive dan perkongsian akaun bersama kekal mati sehingga anda sendiri menghidupkannya.</string>

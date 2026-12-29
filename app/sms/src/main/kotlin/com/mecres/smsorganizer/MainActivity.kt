@@ -151,6 +151,7 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var notifier: SmsNotifier
 
     @Inject lateinit var lock: LockController
+    @Inject lateinit var txnSort: TxnSortStore
     private lateinit var unlocker: Unlocker
 
     /** Set from composition so the role result can move the flow; read only on the main thread. */
@@ -364,7 +365,7 @@ class MainActivity : AppCompatActivity() {
                 val saved = rememberSaveableStateHolder()
                 MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
-                        var stage by rememberSaveable { mutableStateOf(if (prefs.done) Stage.MAIN else Stage.WELCOME) }
+                        var stage by rememberSaveable { mutableStateOf(startStage(prefs.done, DefaultSmsRole.canRead(this@MainActivity))) }
                         var communityNotice by rememberSaveable { mutableStateOf(prefs.done && Community.needsNotice(this@MainActivity)) }
                         SideEffect {
                             // Declining the role still leaves reading: ask for that, and go on to the messages.
@@ -511,11 +512,14 @@ class MainActivity : AppCompatActivity() {
                     }
                     "backup" -> {
                         val status by backup.status.collectAsStateWithLifecycle()
+                        var googleBackup by remember { mutableStateOf(AutoBackup.isOn(this@MainActivity)) }
                         BackupScreen(
                             status, backup.isDefault, back,
                             onBackUp = { backup.prepare(it); createBackup.launch("sms-organizer-${java.time.LocalDate.now()}.mbk") },
                             onRestore = { backup.prepare(it); openBackup.launch(arrayOf("*/*")) },
                             onDeleteFile = { pickBackupToDelete.launch(arrayOf("*/*")) },
+                            googleBackupOn = googleBackup,
+                            onGoogleBackup = { AutoBackup.setOn(this@MainActivity, it); googleBackup = it },
                         )
                         val picked by backup.pickedForDelete.collectAsStateWithLifecycle()
                         picked?.let { BackupDeleteDialog(it.name, onConfirm = backup::confirmDelete, onCancel = backup::cancelDelete) }
@@ -550,6 +554,8 @@ class MainActivity : AppCompatActivity() {
                 screen = when (screen) {
                     "help" -> "settings"
                     "ticket" -> "tickets"
+                    // Opened from the category picker in Finance, so Back goes back there.
+                    "suggest_category" -> "main"
                     else -> "help"
                 }
             }
@@ -573,9 +579,10 @@ class MainActivity : AppCompatActivity() {
                         "contact" -> ContactSupportForm(support, supportTexts())
                         "tickets" -> MyTicketsList(support, supportTexts(), onOpen = { support.open(it); screen = "ticket" })
                         "ticket" -> TicketConversation(support, supportTexts())
-                        else -> FeedbackForm(SurveyProduct.SmsOrganizer, BuildConfig.VERSION_NAME, feedbackTexts(), scrub = PiiScrubber::scrub, onResult = { ok ->
+                        else -> FeedbackForm(SurveyProduct.SmsOrganizer, BuildConfig.VERSION_NAME, feedbackTexts(), scrub = PiiScrubber::scrub,
+                            initialCategory = if (screen == "suggest_category") NEW_CATEGORY_TOPIC else -1, onResult = { ok ->
                             Toast.makeText(this@MainActivity, if (ok) "Thanks for your feedback" else "Couldn't send it. Check your internet connection and try again.", Toast.LENGTH_LONG).show()
-                            if (ok) screen = "help"
+                            if (ok) screen = if (screen == "suggest_category") "main" else "help"
                         })
                     }
                 }
@@ -630,11 +637,18 @@ class MainActivity : AppCompatActivity() {
                     val data by organizer.state.collectAsStateWithLifecycle()
                     val makeDefault: () -> Unit = { handle(SystemRequest.SmsRole) }
                     if (tab == "reminders") {
-                        RemindersScreen(data, onDone = { r, done -> organizer.setDone(r.id, r.kind, done) }, onAdd = { screen = "new_reminder" }, makeDefault, organizer::onResume, organizer::rebuild)
+                        RemindersScreen(data, onDone = { r, done -> organizer.setDone(r.id, r.kind, done) }, onAdd = { screen = "new_reminder" }, makeDefault, organizer::onResume, organizer::rebuild,
+                            onRestoreBackup = { screen = "backup" })
                     } else {
                         FinanceScreen(data, makeDefault, organizer::onResume, organizer::rebuild, organizer.currency, organizer::setLimit, organizer::setCategory, onMenu = { screen = "settings" },
                             showBalance = settings.showBalance, onShowBalance = { inbox.settings.save(settings.copy(showBalance = it)) },
-                            shares = Community.isOn(this@MainActivity, settings))
+                            shares = Community.isOn(this@MainActivity, settings),
+                            changed = organizer.changed.collectAsStateWithLifecycle().value,
+                            onUndoCategory = organizer::undoCategory, onCategoryChangeShown = organizer::categoryChangeShown,
+                            sortOrders = txnSort.orders.collectAsStateWithLifecycle().value, onSort = txnSort::set,
+                            onAcceptSuggestion = organizer::acceptSuggestion, onDismissSuggestion = organizer::dismissSuggestion,
+                            onSuggestCategory = { screen = "suggest_category" },
+                            onRestoreBackup = { screen = "backup" })
                     }
                 }
             }

@@ -47,7 +47,7 @@ fun LazyListScope.budgetRows(spending: List<Txn>, budgets: List<Budget>, currenc
     item("budget_header") { ListItem(headlineContent = { Text(str("fin_category_limits"), style = MaterialTheme.typography.titleMedium) }) }
     val byCategory = thisMonth.groupBy { it.categoryId }
     // Biggest spend first; categories with nothing spent stay in their fixed order below.
-    val categories = SpendCategory.entries.filter { it != SpendCategory.TRANSFER }
+    val categories = SpendCategory.spendingCategories
         .map { c -> c to byCategory[c.id].orEmpty().map { it.money }.sum(currency) }
         .sortedByDescending { it.second.amountMinor }
     itemsIndexed(categories, key = { _, it -> "cat_${it.first.id}" }) { i, (c, spent) ->

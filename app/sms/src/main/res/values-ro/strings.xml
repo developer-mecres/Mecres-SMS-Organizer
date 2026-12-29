@@ -392,7 +392,7 @@
     <string name="onb_tagline">SMS-urile tale ordonate, cu coduri, facturi și cheltuieli într-un singur loc.</string>
     <string name="onb_card_noads">Aplicația nu are reclame și nu va avea.</string>
     <string name="onb_card_phone">Rămâne pe telefon</string>
-    <string name="onb_card_phone_body">Mesajele, numele, numărul, datele financiare și codurile tale nu pleacă niciodată de pe telefon.</string>
+    <string name="onb_card_phone_body">Mesajele, codurile, numele, numărul și tranzacțiile tale nu pleacă niciodată de pe telefon. Setările, bugetele și mementourile ajung doar în propriul tău backup Google criptat.</string>
     <string name="onb_card_help">Ajută-ne să fim mai buni</string>
     <string name="onb_card_help_body">Spune-ne când ceva nu merge, din Ajutor și asistență.</string>
     <string name="onb_off_note">Backupul pe Google Drive și partajarea contului comun rămân dezactivate până le activezi tu.</string>

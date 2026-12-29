@@ -32,4 +32,14 @@ class SpendOriginTest {
     @Test fun namesMatchRegardlessOfCaseAndSpacing() {
         assertThat(SpendOrigin.of(txn(merchant = "  CAFE   Noir "), mapOf("cafe noir" to 1L), emptyMap(), setOf("cafe noir"))).isEqualTo(CategoryOrigin.SHARED)
     }
+
+    // Found in the merge of PR 11 into PR 12: a vendor-wide choice is stored under its vendor key, and any spelling of
+    // the vendor is the user's own choice, so the community mark must not show on it.
+    @Test fun aVendorChoiceUnderAnySpellingIsTheUsersOwn() {
+        val chosen = Txn(9, 1, 500, Money(1000, "INR"), Direction.OUT, "Cafe Noir")
+        val rows = Categorizer.writesFor(chosen, SpendCategory.SHOPPING, SpendCategory.OTHER).associate { (k, v) -> k to v!! }
+        val shared = mapOf("cafe noir bengaluru" to SpendCategory.FOOD.id)
+        assertThat(SpendOrigin.of(txn(merchant = "CAFE NOIR BENGALURU"), rows, shared, emptySet())).isEqualTo(CategoryOrigin.NONE)
+        assertThat(SpendOrigin.of(txn(merchant = "CAFE NOIR BENGALURU"), emptyMap(), shared, emptySet())).isEqualTo(CategoryOrigin.COMMUNITY)
+    }
 }

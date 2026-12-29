@@ -33,13 +33,27 @@ object DatabaseKey {
     private const val TAG_BYTES = 16
     private val lock = Any()
 
+    /** What [get] does with what it finds on disk and in the Keystore. */
+    internal enum class Plan { CREATE, UNWRAP, LOST }
+
+    /**
+     * Pure part of [get]. After an uninstall with "Keep app data", Android keeps the app's user id, its files and its
+     * Keystore entries, so all three are found again and the old key is opened (docs/keep-app-data.md). Never make a
+     * new key for an existing database or key file: that would lock the old data away for good.
+     */
+    internal fun plan(keyFileExists: Boolean, wrapKeyExists: Boolean, databaseExists: Boolean): Plan = when {
+        keyFileExists && wrapKeyExists -> Plan.UNWRAP
+        keyFileExists || databaseExists -> Plan.LOST
+        else -> Plan.CREATE // a wrapping key left alone with no files (for example after Clear storage) is safe to reuse
+    }
+
     fun get(context: Context): ByteArray = synchronized(lock) {
         val f = File(context.noBackupFilesDir, FILE)
-        // Never make a new key for an existing database or key file: that would lock the old data away for good.
-        if (f.exists() && !KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.containsAlias(ALIAS)) throw DatabaseKeyUnavailableException(null)
-        if (!f.exists() && context.getDatabasePath(DB).exists()) throw DatabaseKeyUnavailableException(null)
+        val aliasExists = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.containsAlias(ALIAS)
+        val plan = plan(f.exists(), aliasExists, context.getDatabasePath(DB).exists())
+        if (plan == Plan.LOST) throw DatabaseKeyUnavailableException(null)
         val wrapKey = keystoreKey()
-        if (f.exists()) return unwrap(f.readBytes(), wrapKey)
+        if (plan == Plan.UNWRAP) return unwrap(f.readBytes(), wrapKey)
         val raw = ByteArray(32).also { SecureRandom().nextBytes(it) }
         val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, wrapKey) }
         val tmp = File(f.parentFile, "$FILE.tmp")

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Đi chợ</string>
+    <string name="fin_cat_shopping">Mua sắm</string>
+    <string name="fin_cat_transport">Đi lại và xăng xe</string>
+    <string name="fin_cat_bills">Hóa đơn và điện nước</string>
+    <string name="fin_cat_entertainment">Giải trí</string>
+    <string name="fin_cat_health">Sức khỏe</string>
+    <string name="fin_cat_travel">Du lịch nghỉ dưỡng</string>
+    <string name="fin_cat_other">Khác</string>
+    <string name="fin_cat_transfer">Chuyển khoản (không tính)</string>
+    <string name="fin_cat_income">Thu nhập</string>
+    <string name="fin_cat_housing">Nhà ở (thuê nhà/phí quản lý)</string>
+    <string name="fin_cat_loans_emi">Vay và trả góp</string>
+    <string name="fin_cat_insurance">Bảo hiểm</string>
+    <string name="fin_cat_education">Học tập</string>
+    <string name="fin_cat_children">Con cái</string>
+    <string name="fin_cat_gifts_donations">Quà tặng và từ thiện</string>
+    <string name="fin_cat_taxes_fees">Thuế và phí ngân hàng</string>
+    <string name="fin_cat_cash_atm">Tiền mặt và ATM</string>
+    <string name="fin_cat_personal_care">Chăm sóc cá nhân</string>
+    <string name="fin_cat_fitness">Thể dục</string>
+    <string name="fin_cat_pets">Thú cưng</string>
+    <string name="fin_cat_business">Kinh doanh</string>
+    <string name="fin_cat_investment">Đầu tư</string>
+    <string name="fin_cat_ignore">Bỏ qua</string>
+    <string name="fin_ignored_label">Đã bỏ qua</string>
+    <string name="fin_ignore_sub">Không tính ở đâu cả</string>
+    <string name="fb_top_new_category">Đề xuất danh mục mới</string>
+</resources>

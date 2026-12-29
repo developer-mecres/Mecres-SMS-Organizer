@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Market</string>
+    <string name="fin_cat_shopping">Alışveriş</string>
+    <string name="fin_cat_transport">Ulaşım ve yakıt</string>
+    <string name="fin_cat_bills">Faturalar</string>
+    <string name="fin_cat_entertainment">Eğlence</string>
+    <string name="fin_cat_health">Sağlık</string>
+    <string name="fin_cat_travel">Tatil</string>
+    <string name="fin_cat_other">Diğer</string>
+    <string name="fin_cat_transfer">Transfer (sayılmaz)</string>
+    <string name="fin_cat_income">Gelir</string>
+    <string name="fin_cat_housing">Konut (kira/aidat)</string>
+    <string name="fin_cat_loans_emi">Krediler ve taksitler</string>
+    <string name="fin_cat_insurance">Sigorta</string>
+    <string name="fin_cat_education">Eğitim</string>
+    <string name="fin_cat_children">Çocuklar</string>
+    <string name="fin_cat_gifts_donations">Hediyeler ve bağışlar</string>
+    <string name="fin_cat_taxes_fees">Vergiler ve banka ücretleri</string>
+    <string name="fin_cat_cash_atm">Nakit ve ATM</string>
+    <string name="fin_cat_personal_care">Kişisel bakım</string>
+    <string name="fin_cat_fitness">Spor</string>
+    <string name="fin_cat_pets">Evcil hayvanlar</string>
+    <string name="fin_cat_business">İş</string>
+    <string name="fin_cat_investment">Yatırım</string>
+    <string name="fin_cat_ignore">Yok say</string>
+    <string name="fin_ignored_label">Yok sayıldı</string>
+    <string name="fin_ignore_sub">Hiçbir yerde sayılmaz</string>
+    <string name="fb_top_new_category">Yeni kategori öner</string>
+</resources>

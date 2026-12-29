@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Barang dapur</string>
+    <string name="fin_cat_shopping">Membeli-belah</string>
+    <string name="fin_cat_transport">Pengangkutan dan minyak</string>
+    <string name="fin_cat_bills">Bil dan utiliti</string>
+    <string name="fin_cat_entertainment">Hiburan</string>
+    <string name="fin_cat_health">Kesihatan</string>
+    <string name="fin_cat_travel">Percutian</string>
+    <string name="fin_cat_other">Lain-lain</string>
+    <string name="fin_cat_transfer">Pindahan (tidak dikira)</string>
+    <string name="fin_cat_income">Pendapatan</string>
+    <string name="fin_cat_housing">Rumah (sewa/penyelenggaraan)</string>
+    <string name="fin_cat_loans_emi">Pinjaman dan ansuran</string>
+    <string name="fin_cat_insurance">Insurans</string>
+    <string name="fin_cat_education">Pendidikan</string>
+    <string name="fin_cat_children">Anak-anak</string>
+    <string name="fin_cat_gifts_donations">Hadiah dan derma</string>
+    <string name="fin_cat_taxes_fees">Cukai dan caj bank</string>
+    <string name="fin_cat_cash_atm">Tunai dan ATM</string>
+    <string name="fin_cat_personal_care">Penjagaan diri</string>
+    <string name="fin_cat_fitness">Kecergasan</string>
+    <string name="fin_cat_pets">Haiwan peliharaan</string>
+    <string name="fin_cat_business">Perniagaan</string>
+    <string name="fin_cat_investment">Pelaburan</string>
+    <string name="fin_cat_ignore">Abaikan</string>
+    <string name="fin_ignored_label">Diabaikan</string>
+    <string name="fin_ignore_sub">Tidak dikira di mana-mana</string>
+    <string name="fb_top_new_category">Cadangkan kategori baharu</string>
+</resources>

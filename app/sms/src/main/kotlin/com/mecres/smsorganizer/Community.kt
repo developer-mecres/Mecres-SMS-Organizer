@@ -150,7 +150,7 @@ object Community {
 
     private fun parse(text: String?): Map<String, Long>? {
         val items = JSONObject(text ?: return null).getJSONArray("items")
-        val byKey = SpendCategory.entries.associateBy { it.key }
+        val byKey = SpendCategory.spendingCategories.associateBy { it.key }
         return buildMap {
             for (i in 0 until items.length()) {
                 val row = items.getJSONArray(i)
@@ -182,7 +182,7 @@ object Community {
      * even the payee's name (Arif, 29 Dec 2026).
      */
     fun vote(merchant: String?, sellerId: String?, rail: String, category: SpendCategory): String? {
-        if (category == SpendCategory.TRANSFER) return null
+        if (category !in SpendCategory.spendingCategories) return null // never income, transfers or ignored items
         if (sellerId != null && !MerchantVpa.isLikelyMerchant(sellerId)) return null
         val name = cleanName(merchant)
         val id = cleanName(sellerId)

@@ -6,6 +6,7 @@ import com.mecres.core.common.reporting
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -18,6 +19,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -25,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
@@ -157,7 +160,14 @@ class BackupViewModel @Inject constructor(
 
 /** The text and fields scroll; both actions stay above the keyboard. */
 @Composable
-fun BackupScreen(status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, onBackUp: (String) -> Unit, onRestore: (String) -> Unit, onDeleteFile: () -> Unit = {}) {
+fun BackupScreen(
+    status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, onBackUp: (String) -> Unit, onRestore: (String) -> Unit,
+    /** Android's own backup of the user's choices (AutoBackup), on by default. */
+    googleBackupOn: Boolean = true,
+    onGoogleBackup: (Boolean) -> Unit = {},
+    /** Pick a backup file (often in the user's own Google Drive) and delete it. */
+    onDeleteFile: () -> Unit = {},
+) {
     var passphrase by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     val ready = isDefault && !status.working
@@ -174,6 +184,13 @@ fun BackupScreen(status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, o
             TextButton(onClick = onDeleteFile, enabled = !status.working, modifier = Modifier.padding(top = 8.dp).testTag("backup_delete_file")) {
                 Text(str("backup_delete_file"))
             }
+            // Uninstall can keep the app's data (hasFragileUserData); a backup file still covers a reset or a new phone.
+            Text(str("backup_keep_data"), Modifier.padding(top = 16.dp).testTag("backup_keep_data"), style = MaterialTheme.typography.bodySmall)
+            Row(Modifier.fillMaxWidth().padding(top = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(str("google_backup_title"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                Switch(checked = googleBackupOn, onCheckedChange = onGoogleBackup, modifier = Modifier.testTag("google_backup_switch"))
+            }
+            Text(str("google_backup_body"), Modifier.padding(top = 4.dp).testTag("google_backup_body"), style = MaterialTheme.typography.bodySmall)
         }
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             if (status.working) {

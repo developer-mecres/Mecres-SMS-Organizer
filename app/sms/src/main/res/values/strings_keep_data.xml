@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep app data when uninstalling, and Google backup of the choices (29 Dec 2026). English only until the translator sends these. Do not machine-translate. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="db_restore">Start fresh and restore a backup</string>
+    <string name="db_restore_body">Reminders and Finance data that can\'t be opened are cleared and rebuilt from your messages. Then pick your backup file to bring back your own reminders, Paid marks, budgets and categories. Your text messages are not touched.</string>
+    <string name="backup_keep_data">Uninstalling? If Android asks, tick \"Keep app data\" and a reinstall brings back your reminders, Finance data and settings. Not every phone shows this choice, so keep a backup file too.</string>
+    <string name="google_backup_title">Back up my choices with Google</string>
+    <string name="google_backup_body">Android\'s own backup keeps your settings, category choices, budgets, reminders and stars in your Google account, encrypted with your screen lock, so a new phone gets them back. Your messages and transactions are not in it: they are read again from your texts. With no screen lock, nothing is backed up.</string>
+</resources>

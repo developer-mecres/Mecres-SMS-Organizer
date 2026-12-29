@@ -24,8 +24,9 @@ class CategoriesTest {
     }
 
     @Test fun transfersAndMoneyInAreNotSpending() {
-        val c = Categorizer(mapOf("self" to SpendCategory.TRANSFER.id))
-        val spent = c.spending(listOf(txn("self"), txn("uber", Direction.IN), txn("uber")))
+        val self = txn("self")
+        val c = Categorizer(mapOf(Categorizer.pickKey(self) to SpendCategory.TRANSFER.id))
+        val spent = c.spending(listOf(self, txn("uber", Direction.IN), txn("uber")))
         assertThat(spent.map { it.categoryId }).containsExactly(SpendCategory.TRANSPORT.id)
     }
 }

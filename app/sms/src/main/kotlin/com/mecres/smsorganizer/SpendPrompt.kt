@@ -28,6 +28,22 @@ import androidx.compose.material.icons.filled.MedicalServices
 import androidx.compose.material.icons.filled.Flight
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.BeachAccess
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.ChildCare
+import androidx.compose.material.icons.filled.CardGiftcard
+import androidx.compose.material.icons.filled.RequestQuote
+import androidx.compose.material.icons.filled.LocalAtm
+import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material.icons.filled.BusinessCenter
+import androidx.compose.material.icons.filled.ShowChart
+import androidx.compose.material.icons.filled.Payments
+import androidx.compose.material.icons.filled.VisibilityOff
 import android.app.KeyguardManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -68,7 +84,6 @@ import com.mecres.core.ui.LocalStrings
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.data.AppDatabase
 import com.mecres.smsorganizer.data.DbState
-import com.mecres.smsorganizer.data.MerchantEntity
 import com.mecres.core.common.Money
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
@@ -79,7 +94,6 @@ import java.text.NumberFormat
 import java.util.Currency
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -115,11 +129,14 @@ class SpendReceiver : BroadcastReceiver() {
                         val detector = SpendDetector(app)
                         val txn = detector.detect(address, body, sentAt, System.currentTimeMillis()) ?: return@withTimeout
                         val db = (database.open() as? DbState.Ready)?.db
-                        val key = detector.choiceKey(txn)
-                        if (db?.financeDao()?.merchants()?.first()?.any { it.nameNorm == key && it.categoryId != null } == true) return@withTimeout
+                        // Any spelling of a vendor the user already gave a category counts.
+                        if (db != null && CategoryChoices.isChosen(db, txn)) return@withTimeout
                         val now = settings.settings.value
+                        val others = Community.categories(app).value.orEmpty()
                         val decision = SpendAsk.decide(
-                            known = Community.isOn(app, now) && listOf(txn.merchantRaw, txn.upiId).any { n -> Community.cleanName(n)?.let(Community.categories(app).value.orEmpty()::containsKey) == true },
+                            // Already known from other users: it is tracked without asking.
+                            known = Community.isOn(app, now) && (listOf(txn.merchantRaw, txn.upiId).any { n -> Community.cleanName(n)?.let(others::containsKey) == true } ||
+                                txn.upiId?.lowercase()?.let(others::containsKey) == true),
                             question = Community.vendorQuestion(app, now, txn.merchantRaw, txn.upiId, Community.rail(body, txn.upiId)),
                             tryAsk = { key -> Community.asks(app).tryAsk(key, System.currentTimeMillis()) },
                         )
@@ -245,8 +262,9 @@ class SpendPromptActivity : AppCompatActivity() {
             reporting("SpendPrompt.1") {
                 // Read again: by now the text is normally stored, and its time is what Finance will use.
                 val spent = withContext(Dispatchers.IO) { detector.detect(address, body, sentAt, detector.storedAt(address, sentAt) ?: System.currentTimeMillis()) } ?: return@reporting
-                val key = detector.choiceKey(spent)
-                (database.open() as? DbState.Ready)?.db?.financeDao()?.putMerchant(MerchantEntity(nameNorm = key, display = spent.merchantRaw ?: key, categoryId = category.id))
+                // Ignore and Transfer are for this one payment (the sender only suggests Transfer next time); a spending
+                // category covers the vendor. The same rows, in one transaction, as the picker in Finance writes.
+                (database.open() as? DbState.Ready)?.db?.let { CategoryChoices.apply(it, spent, category, SpendCategory.OTHER); BudgetAlerts.check(applicationContext, it) }
                 // Sent after the window closes, so the user never waits for the network.
                 val app = applicationContext
                 val now = settings.settings.value
@@ -271,8 +289,9 @@ internal fun SpendQuestion(txn: Txn, onPick: (SpendCategory) -> Unit, onLater: (
             Text(str(if (votes.isEmpty()) "spend_ask" else "spend_dispute"), Modifier.padding(top = 8.dp, bottom = 12.dp).testTag("spend_question"), style = MaterialTheme.typography.bodyLarge)
             // Only the tiles scroll, so "Not now" is always on screen.
             BoxWithConstraints(Modifier.weight(1f)) {
-                // The disputed choices first, most picked first; then the rest as usual.
-                val rows = (dispute.orEmpty().map { it.first } + SpendCategory.entries.filter { it !in votes }).chunked(2)
+                // The disputed choices first, most picked first; then every other money-out choice as usual. A disputed
+                // category the app does not offer for money out (Income) is never shown.
+                val rows = (dispute.orEmpty().map { it.first }.filter { it in SpendCategory.debitChoices } + SpendCategory.debitChoices.filter { it !in votes }).chunked(2)
                 // The tiles share the height left by the notice, within a size that stays comfortable to tap.
                 val height = ((maxHeight - (if (shares) NOTICE else 0.dp) - GAP * (rows.size - 1)) / rows.size).coerceIn(76.dp, 120.dp)
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GAP)) {
@@ -315,7 +334,22 @@ private fun icon(category: SpendCategory): ImageVector = when (category) {
     SpendCategory.BILLS -> Icons.Filled.Receipt
     SpendCategory.ENTERTAINMENT -> Icons.Filled.Movie
     SpendCategory.HEALTH -> Icons.Filled.MedicalServices
-    SpendCategory.TRAVEL -> Icons.Filled.Flight
+    SpendCategory.TRAVEL -> Icons.Filled.BeachAccess
+    SpendCategory.HOUSING -> Icons.Filled.Home
+    SpendCategory.LOANS_EMI -> Icons.Filled.AccountBalance
+    SpendCategory.INSURANCE -> Icons.Filled.HealthAndSafety
+    SpendCategory.EDUCATION -> Icons.Filled.School
+    SpendCategory.CHILDREN -> Icons.Filled.ChildCare
+    SpendCategory.GIFTS_DONATIONS -> Icons.Filled.CardGiftcard
+    SpendCategory.TAXES_FEES -> Icons.Filled.RequestQuote
+    SpendCategory.CASH_ATM -> Icons.Filled.LocalAtm
+    SpendCategory.PERSONAL_CARE -> Icons.Filled.Spa
+    SpendCategory.FITNESS -> Icons.Filled.FitnessCenter
+    SpendCategory.PETS -> Icons.Filled.Pets
+    SpendCategory.BUSINESS -> Icons.Filled.BusinessCenter
+    SpendCategory.INVESTMENT -> Icons.Filled.ShowChart
+    SpendCategory.INCOME -> Icons.Filled.Payments
+    SpendCategory.IGNORE -> Icons.Filled.VisibilityOff
     SpendCategory.OTHER -> Icons.Filled.MoreHoriz
     SpendCategory.TRANSFER -> Icons.Filled.SwapHoriz
 }

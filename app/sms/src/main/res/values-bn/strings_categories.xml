@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">মুদি বাজার</string>
+    <string name="fin_cat_shopping">কেনাকাটা</string>
+    <string name="fin_cat_transport">যাতায়াত ও জ্বালানি</string>
+    <string name="fin_cat_bills">বিল ও ইউটিলিটি</string>
+    <string name="fin_cat_entertainment">বিনোদন</string>
+    <string name="fin_cat_health">স্বাস্থ্য</string>
+    <string name="fin_cat_travel">ছুটি ও বেড়ানো</string>
+    <string name="fin_cat_other">অন্যান্য</string>
+    <string name="fin_cat_transfer">ট্রান্সফার (হিসাবে নেই)</string>
+    <string name="fin_cat_income">আয়</string>
+    <string name="fin_cat_housing">বাসস্থান (ভাড়া/রক্ষণাবেক্ষণ)</string>
+    <string name="fin_cat_loans_emi">লোন ও EMI</string>
+    <string name="fin_cat_insurance">বিমা</string>
+    <string name="fin_cat_education">শিক্ষা</string>
+    <string name="fin_cat_children">সন্তান</string>
+    <string name="fin_cat_gifts_donations">উপহার ও দান</string>
+    <string name="fin_cat_taxes_fees">কর ও ব্যাংক চার্জ</string>
+    <string name="fin_cat_cash_atm">নগদ ও ATM</string>
+    <string name="fin_cat_personal_care">ব্যক্তিগত যত্ন</string>
+    <string name="fin_cat_fitness">ফিটনেস</string>
+    <string name="fin_cat_pets">পোষা প্রাণী</string>
+    <string name="fin_cat_business">ব্যবসা</string>
+    <string name="fin_cat_investment">বিনিয়োগ</string>
+    <string name="fin_cat_ignore">বাদ দিন</string>
+    <string name="fin_ignored_label">বাদ দেওয়া</string>
+    <string name="fin_ignore_sub">কোথাও হিসাব হয় না</string>
+    <string name="fb_top_new_category">নতুন ক্যাটাগরির পরামর্শ দিন</string>
+</resources>

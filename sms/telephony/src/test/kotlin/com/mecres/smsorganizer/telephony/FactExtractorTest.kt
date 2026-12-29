@@ -104,4 +104,26 @@ class FactExtractorTest {
         assertThat(f.txn!!.direction).isEqualTo(Direction.IN)
         assertThat(f.balance!!.available!!.amountMinor).isEqualTo(750_000)
     }
+
+    // A card bill paid (REQUESTS.md T-07): money into the card account, so it can be paired with the bank payment.
+    @Test fun aCardBillPaymentReceivedIsMoneyIntoTheCard() {
+        val texts = listOf(
+            "VM-HDFCCC-S" to "Payment of Rs 12,340.00 received on your HDFC Bank Credit Card ending 4321 on 28-12-2026.",
+            "AD-ICICIT-S" to "Payment of INR 5,000.00 has been received on your ICICI Bank Credit Card XX9006 through BBPS on 28-DEC-26.",
+            "VM-SBICRD-S" to "We have received your payment of Rs.2,500 towards your SBI Credit Card ending 7788. Thank you.",
+        )
+        for ((sender, body) in texts) {
+            val f = read(sender, body)
+            assertThat(f.txn!!.direction).isEqualTo(Direction.IN)
+            assertThat(f.account!!.type).isEqualTo(AccountType.CREDIT)
+            assertThat(f.txn!!.merchant).isNull()
+        }
+        assertThat(read("VM-HDFCCC-S", texts[0].second).txn!!.money.amountMinor).isEqualTo(12_340_00)
+        assertThat(read("VM-HDFCCC-S", texts[0].second).account!!.last4).isEqualTo("4321")
+    }
+
+    @Test fun aCardBillTextFromSomeoneWhoIsNoBankMovesNoMoney() {
+        assertThat(read("+919812345678", "Payment of Rs 12,340.00 received on your HDFC Bank Credit Card ending 4321").txn).isNull()
+        assertThat(read("VM-HDFCCC-S", "Payment of Rs 12,340.00 towards your Credit Card ending 4321 has failed.").txn).isNull()
+    }
 }

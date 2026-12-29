@@ -391,7 +391,7 @@
     <string name="onb_tagline">మీ SMS లు క్రమంగా, OTP లు, బిల్లులు, ఖర్చులు ఒకే చోట.</string>
     <string name="onb_card_noads">ఈ యాప్‌లో యాడ్‌లు లేవు, ఉండవు కూడా.</string>
     <string name="onb_card_phone">ఫోన్‌లోనే ఉంటుంది</string>
-    <string name="onb_card_phone_body">మీ మెసేజ్‌లు, పేరు, ఫోన్ నంబర్, ఆర్థిక డేటా, OTP లు ఎప్పుడూ మీ ఫోన్ దాటి వెళ్లవు.</string>
+    <string name="onb_card_phone_body">మీ మెసేజ్‌లు, OTP లు, పేరు, నంబర్, లావాదేవీలు ఎప్పుడూ మీ ఫోన్ దాటి వెళ్లవు. సెట్టింగ్‌లు, బడ్జెట్‌లు, రిమైండర్‌లు మీ సొంత ఎన్‌క్రిప్ట్ చేసిన Google బ్యాకప్‌కు మాత్రమే వెళ్తాయి.</string>
     <string name="onb_card_help">మెరుగుపడేలా సహాయం చేయండి</string>
     <string name="onb_card_help_body">ఏదైనా పని చేయకపోతే సహాయం &amp; సపోర్ట్ ద్వారా మాకు చెప్పండి.</string>
     <string name="onb_off_note">Google Drive బ్యాకప్, జాయింట్ అకౌంట్ షేరింగ్ మీరే ఆన్ చేసే వరకు ఆఫ్‌లోనే ఉంటాయి.</string>

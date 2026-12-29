@@ -392,7 +392,7 @@
     <string name="onb_tagline">Seus SMS organizados, com códigos, contas e gastos num lugar só.</string>
     <string name="onb_card_noads">Este app não tem anúncios e nunca vai ter.</string>
     <string name="onb_card_phone">Fica no seu celular</string>
-    <string name="onb_card_phone_body">Suas mensagens, nome, número, dados financeiros e códigos nunca saem do seu celular.</string>
+    <string name="onb_card_phone_body">Suas mensagens, códigos, nome, número e transações nunca saem do seu celular. Configurações, orçamentos e lembretes vão só para o seu próprio backup criptografado do Google.</string>
     <string name="onb_card_help">Ajude a melhorar</string>
     <string name="onb_card_help_body">Avise quando algo não funcionar, em Ajuda e suporte.</string>
     <string name="onb_off_note">O backup no Google Drive e o compartilhamento de conta conjunta ficam desativados até você ativar.</string>

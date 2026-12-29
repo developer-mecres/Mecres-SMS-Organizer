@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Продукти</string>
+    <string name="fin_cat_shopping">Покупки</string>
+    <string name="fin_cat_transport">Транспорт і пальне</string>
+    <string name="fin_cat_bills">Рахунки й комуналка</string>
+    <string name="fin_cat_entertainment">Розваги</string>
+    <string name="fin_cat_health">Здоров\'я</string>
+    <string name="fin_cat_travel">Відпустка</string>
+    <string name="fin_cat_other">Інше</string>
+    <string name="fin_cat_transfer">Переказ (не враховується)</string>
+    <string name="fin_cat_income">Доходи</string>
+    <string name="fin_cat_housing">Житло (оренда/квартплата)</string>
+    <string name="fin_cat_loans_emi">Кредити й розстрочка</string>
+    <string name="fin_cat_insurance">Страхування</string>
+    <string name="fin_cat_education">Освіта</string>
+    <string name="fin_cat_children">Діти</string>
+    <string name="fin_cat_gifts_donations">Подарунки й благодійність</string>
+    <string name="fin_cat_taxes_fees">Податки й банківські комісії</string>
+    <string name="fin_cat_cash_atm">Готівка й банкомат</string>
+    <string name="fin_cat_personal_care">Догляд за собою</string>
+    <string name="fin_cat_fitness">Спорт</string>
+    <string name="fin_cat_pets">Улюбленці</string>
+    <string name="fin_cat_business">Бізнес</string>
+    <string name="fin_cat_investment">Інвестиції</string>
+    <string name="fin_cat_ignore">Не враховувати</string>
+    <string name="fin_ignored_label">Не враховується</string>
+    <string name="fin_ignore_sub">Ніде не враховується</string>
+    <string name="fb_top_new_category">Запропонувати категорію</string>
+</resources>
