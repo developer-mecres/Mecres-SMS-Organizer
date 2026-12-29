@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -14,6 +15,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,6 +30,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.mecres.core.ui.SelfHealingText
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.finance.TxnOrder
 
@@ -56,7 +59,8 @@ internal fun TxnOverflowMenu(
         IconButton(onClick = { open = true }, modifier = Modifier.testTag(buttonTag)) {
             Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options"))
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        // A little wider than the longest English line, so a label never wraps or cuts by a rounding of its width.
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.widthIn(min = 220.dp)) {
             if (order != null) {
                 Text(
                     str("sort_by"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -65,7 +69,8 @@ internal fun TxnOverflowMenu(
                 for ((o, key) in SORT_LABELS) {
                     val active = o == order
                     DropdownMenuItem(
-                        text = { Text(str(key), modifier = Modifier.testTag("sort_label_${o.name}")) },
+                        // Self-healing (wraps to a second line before it would cut), as the layout QA asks; a cut is reported.
+                        text = { SelfHealingText(str(key), key, LocalTextStyle.current, Modifier.testTag("sort_label_${o.name}")) },
                         leadingIcon = { if (active) Icon(Icons.Filled.Check, contentDescription = null) else Spacer(Modifier.size(24.dp)) },
                         onClick = { open = false; if (!active) onOrder(o) },
                         modifier = Modifier.testTag("sort_${o.name}").semantics { selected = active; role = Role.RadioButton },
