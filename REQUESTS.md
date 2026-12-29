@@ -22,7 +22,7 @@ transaction so it never counts in debit, credit or spent; in feedback, an option
 | C2-08 | Community server accepts the new spending categories | Done (code) | `backend/category-worker` CATEGORIES list and test; Income, Transfer and Ignore are never sent. **Arif:** redeploy the Worker; until then votes for new categories are refused by the server and nothing else changes. |
 | C2-09 | Spend prompt after a payment text | Done | Its tiles now show every money-out choice; only the tiles scroll, so Not now stays on screen. |
 | F-01 | Feedback: suggest a new category | Done | New topic "Suggest a new category" in Send feedback. |
-| F-02 | "Suggest one" link in the category picker | Not done | Not asked by Arif; the shared feedback screen (core) has no way to open with a topic chosen. Offered. |
+| F-02 | "Suggest one" link in the category picker | Done | "Don't see your category? Suggest one" under the last category opens Send feedback with "Suggest a new category" chosen; Back returns to Finance. Fixed on the way: the new topic was sent to PostHog as "Other" and "Other" as no topic; each topic is now sent by its own English name (core feedback form, core/VERSION 2026-12-29). |
 
 ## Green credit, red debit, and a note on amounts (asked 29 Dec 2026)
 
@@ -49,9 +49,11 @@ is not counted as credit or debit.
 | T-02 | Transfers are not counted as credit or debit | Done | Left out of money in, money out and the period totals; never spending or budgets (card purchases still are). |
 | T-03 | Undo | Done | "Money in" (for credits) or any other category (for debits). |
 | T-04 | Looks different | Done | Grey amount with a ⇄ icon labelled "Transfer" for screen readers, no green, red or sign. |
-| T-05 | Remembered like other category choices | Done | By sender (or by the payment when the text names nobody), so it applies to that sender's other payments, and it is in the Google backup. |
+| T-05 | Remembered like other category choices | Changed (29 Dec, see T-08) | Was: by sender. Now Transfer (and Income, Ignore) is for that one payment; in the Google backup. |
 | T-06 | Not shared with the community | Done | Only money out with a spending category is ever shared. |
-| T-07 | Suggest pairs (same amount out of one account and into another within 3 days; card bill paid) | Not done | Not asked for by Arif; offered as a follow-up. |
+| T-07 | Suggest pairs (same amount out of one account and into another within 3 days; card bill paid) | Done | Recent Transactions shows a question card with "Mark as Transfer" and "No"; never applied by itself. Pairs: same amount and currency, two different accounts of the user's, up to 3 days apart either way, nearest first, each payment in one pair at most. Card bill: the money goes into a card account, or the bank payment names a card bill (credit card, CC bill, card payment, CRED), or money comes into a card with no shop named. Card "payment received" texts (HDFC, ICICI, SBI wording) are now read as money into the card. "No" is remembered and never asked again. |
+| T-08 | A sender's earlier Transfer only suggests it next time | Done | One person can send both transfers and real income. The sender's later payments get one question card ("Transfers from this sender?" or "Income from this sender?"); old sender-wide Transfer choices now only suggest too. Choosing another category for that sender ends the suggestion. |
+| T-09 | Transfer on money-out rows | Done | Was already in the money-out picker (paying a card bill, moving money to another account); now tested on screen. |
 
 ## Google backup of the user's own choices (asked 29 Dec 2026)
 

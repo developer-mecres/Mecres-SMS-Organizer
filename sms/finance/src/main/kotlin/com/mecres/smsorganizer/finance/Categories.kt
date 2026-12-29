@@ -36,19 +36,37 @@ val Txn.isIgnored: Boolean get() = categoryId == SpendCategory.IGNORE.id
 val Txn.isTransfer: Boolean get() = categoryId == SpendCategory.TRANSFER.id
 
 /**
- * Which category a transaction belongs to: the user's choice for that merchant, else their choice for that one
- * payment, else a known merchant name, else Other. Immutable, so safe to share between threads.
+ * Which category a transaction belongs to: the user's choice for that one payment (Ignore, Transfer or Income), else
+ * their choice for that merchant, else their choice for that one payment that names nobody, else a known merchant
+ * name, else Other. Transfer and Income are never applied to a whole sender (one person can send both transfers and
+ * real income): the sender only suggests them, see [TransferSuggestions]. Immutable, so safe to share between threads.
  */
 class Categorizer(private val choices: Map<String, Long> = emptyMap(), private val shared: Map<String, Long> = emptyMap()) {
     fun categoryOf(t: Txn): SpendCategory =
-        // Ignore is chosen for one transaction and wins over the sender's category.
+        // Ignore is chosen for one transaction and wins over everything else.
         SpendCategory.IGNORE.takeIf { choices[ignoreKey(t)] == SpendCategory.IGNORE.id }
-            ?: SpendCategory.of(merchantKey(t)?.let(choices::get) ?: choices[paymentKey(t)].takeIf { merchantKey(t) == null })
+            ?: SpendCategory.of(choices[pickKey(t)])?.takeIf { it in PER_PAYMENT }
+            ?: SpendCategory.of(merchantKey(t)?.let(choices::get))?.takeUnless { it in PER_PAYMENT }
+            ?: SpendCategory.of(choices[paymentKey(t)].takeIf { merchantKey(t) == null })
             ?: SpendCategory.of(t.categoryId)
             // What other users agreed on for this payee.
             ?: SpendCategory.of(merchantKey(t)?.let(shared::get) ?: t.upiId?.lowercase()?.let(shared::get))
             ?: SpendCategory.of(known.resolve(t.copy(categoryId = null)).categoryId)
             ?: SpendCategory.OTHER
+
+    /** What the user chose last time for this sender and direction, if that was Transfer or Income: a suggestion only. */
+    fun hintOf(t: Txn): SpendCategory? {
+        val fromHint = SpendCategory.of(hintKey(t)?.let(choices::get))
+        // Before 29 Dec 2026 a Transfer or Income choice covered the whole sender; it now only suggests.
+        val legacy = SpendCategory.of(merchantKey(t)?.let(choices::get))?.takeIf { it in PER_PAYMENT }
+        return (fromHint ?: legacy)?.takeIf { it == SpendCategory.TRANSFER || (it == SpendCategory.INCOME && t.direction == Direction.IN) }
+    }
+
+    /** The user chose a spending (or plain money-in) category for this sender, so no hint applies. */
+    fun hasSenderChoice(t: Txn): Boolean = SpendCategory.of(merchantKey(t)?.let(choices::get))?.let { it !in PER_PAYMENT } == true
+
+    /** The user made a choice for this one payment (Ignore, Transfer or Income). */
+    fun hasPaymentChoice(t: Txn): Boolean = choices[ignoreKey(t)] == SpendCategory.IGNORE.id || SpendCategory.of(choices[pickKey(t)]) in PER_PAYMENT
 
     /**
      * Spending only, each payment carrying its category. Transfers and ignored payments are left out; money out with an
@@ -64,6 +82,9 @@ class Categorizer(private val choices: Map<String, Long> = emptyMap(), private v
     }
 
     companion object {
+        /** Chosen for one payment, never for a whole sender. */
+        val PER_PAYMENT = setOf(SpendCategory.TRANSFER, SpendCategory.INCOME, SpendCategory.IGNORE)
+
         /**
          * What a choice for one payment that names nobody is remembered under. Built from the bank's own facts, not the
          * row id, so it still fits after the database is rebuilt or restored on another phone.
@@ -72,6 +93,38 @@ class Categorizer(private val choices: Map<String, Long> = emptyMap(), private v
 
         /** Where an Ignore for this one transaction is remembered (with the other choices, so it is in the backup). */
         fun ignoreKey(t: Txn): String = "ignore:${paymentKey(t)}"
+
+        /** Where a Transfer or Income for this one payment is remembered; the direction keeps a debit and a credit at the same moment apart. */
+        fun pickKey(t: Txn): String = "pick:${t.direction}|${paymentKey(t)}"
+
+        /** Where the last Transfer or Income for a sender is remembered, to suggest it next time; null when the text names nobody. */
+        fun hintKey(t: Txn): String? = merchantKey(t)?.let { "hint:${t.direction}|$it" }
+
+        /**
+         * The rows that choosing [category] for [t] writes, as key to category id; null removes the row. [current] is what
+         * [t] shows now and [choices] what is stored; old rows are cleared only when they exist, so a spending choice
+         * adds no empty rows. Pure, so the view model only stores the result.
+         */
+        fun writesFor(t: Txn, category: SpendCategory, current: SpendCategory, choices: Map<String, Long> = emptyMap()): List<Pair<String, Long?>> {
+            val w = mutableListOf<Pair<String, Long?>>()
+            val hadIgnore = current == SpendCategory.IGNORE || choices[ignoreKey(t)] == SpendCategory.IGNORE.id
+            val hadPick = current == SpendCategory.TRANSFER || current == SpendCategory.INCOME || pickKey(t) in choices
+            if (hadIgnore && category != SpendCategory.IGNORE) w += ignoreKey(t) to null
+            if (hadPick && category !in PER_PAYMENT) w += pickKey(t) to null
+            when (category) {
+                SpendCategory.IGNORE -> w += ignoreKey(t) to category.id
+                SpendCategory.TRANSFER, SpendCategory.INCOME -> {
+                    w += pickKey(t) to category.id
+                    hintKey(t)?.let { w += it to category.id }
+                }
+                else -> {
+                    w += (merchantKey(t) ?: paymentKey(t)) to category.id
+                    // The suggestion follows the latest choice for the sender.
+                    hintKey(t)?.takeIf { hadPick || it in choices }?.let { w += it to null }
+                }
+            }
+            return w
+        }
 
         /** What a choice is remembered under; null when the bank text names nobody. */
         fun merchantKey(t: Txn): String? = (t.merchantRaw?.takeIf { it.isNotBlank() } ?: t.upiId)

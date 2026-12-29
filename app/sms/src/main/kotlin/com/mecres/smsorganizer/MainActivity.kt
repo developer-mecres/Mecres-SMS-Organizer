@@ -449,6 +449,8 @@ class MainActivity : AppCompatActivity() {
                 screen = when (screen) {
                     "help" -> "settings"
                     "ticket" -> "tickets"
+                    // Opened from the category picker in Finance, so Back goes back there.
+                    "suggest_category" -> "main"
                     else -> "help"
                 }
             }
@@ -472,9 +474,10 @@ class MainActivity : AppCompatActivity() {
                         "contact" -> ContactSupportForm(support, supportTexts())
                         "tickets" -> MyTicketsList(support, supportTexts(), onOpen = { support.open(it); screen = "ticket" })
                         "ticket" -> TicketConversation(support, supportTexts())
-                        else -> FeedbackForm(SurveyProduct.SmsOrganizer, BuildConfig.VERSION_NAME, feedbackTexts(), scrub = PiiScrubber::scrub, onResult = { ok ->
+                        else -> FeedbackForm(SurveyProduct.SmsOrganizer, BuildConfig.VERSION_NAME, feedbackTexts(), scrub = PiiScrubber::scrub,
+                            initialCategory = if (screen == "suggest_category") NEW_CATEGORY_TOPIC else -1, onResult = { ok ->
                             Toast.makeText(this@MainActivity, if (ok) "Thanks for your feedback" else "Couldn't send it. Check your internet connection and try again.", Toast.LENGTH_LONG).show()
-                            if (ok) screen = "help"
+                            if (ok) screen = if (screen == "suggest_category") "main" else "help"
                         })
                     }
                 }
@@ -543,6 +546,8 @@ class MainActivity : AppCompatActivity() {
                             showBalance = settings.showBalance, onShowBalance = { inbox.settings.save(settings.copy(showBalance = it)) },
                             shares = Community.isOn(this@MainActivity, settings),
                             sortOrders = txnSort.orders.collectAsStateWithLifecycle().value, onSort = txnSort::set,
+                            onAcceptSuggestion = organizer::acceptSuggestion, onDismissSuggestion = organizer::dismissSuggestion,
+                            onSuggestCategory = { screen = "suggest_category" },
                             onRestoreBackup = { screen = "backup" })
                     }
                 }

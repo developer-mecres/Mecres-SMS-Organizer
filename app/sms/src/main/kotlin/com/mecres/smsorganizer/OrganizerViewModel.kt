@@ -5,6 +5,11 @@ import kotlinx.coroutines.Dispatchers
 import com.mecres.smsorganizer.finance.Budget
 import com.mecres.smsorganizer.finance.BudgetScope
 import com.mecres.smsorganizer.finance.Categorizer
+import com.mecres.smsorganizer.finance.CategorySuggestion
+import com.mecres.smsorganizer.finance.TransferSuggestions
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.data.BudgetEntity
 import com.mecres.smsorganizer.data.MerchantEntity
@@ -58,6 +63,8 @@ data class FinanceState(
     val accountNames: Map<Long, String>,
     val spending: List<Txn> = emptyList(),
     val budgets: List<Budget> = emptyList(),
+    /** Payments that look like transfers or that a sender tagged before: questions only, never applied by themselves. */
+    val suggestions: List<CategorySuggestion> = emptyList(),
 )
 
 data class OrganizerState(
@@ -129,21 +136,47 @@ class OrganizerViewModel @Inject constructor(
      * Remembered for every payment to the same name; a payment that names nobody is changed alone. Both are kept in the
      * merchant table, which the encrypted backup carries to another phone.
      */
-    fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
-        val ignoreKey = Categorizer.ignoreKey(txn)
-        if (category == SpendCategory.IGNORE) {
-            // Ignore is for this one transaction, not every payment to the same sender.
-            db.financeDao().putMerchant(MerchantEntity(nameNorm = ignoreKey, display = txn.merchantRaw ?: ignoreKey, categoryId = category.id))
-            return@write
+    fun setCategory(txn: Txn, category: SpendCategory) = write { db -> store(db, txn, category) }
+
+    /**
+     * One choice in the picker. Ignore, Transfer and Income are for this one payment (the sender only suggests them
+     * next time); a spending category covers the shop, as before. Rows are written by [Categorizer.writesFor].
+     */
+    private suspend fun store(db: SmsDatabase, txn: Txn, category: SpendCategory) {
+        // Read and write as one step, so two quick taps cannot both work from the same old choices.
+        choiceLock.withLock {
+            val choices = currentChoices(db)
+            val current = SpendCategory.of(txn.categoryId) ?: SpendCategory.OTHER
+            for ((key, id) in Categorizer.writesFor(txn, category, current, choices)) {
+                db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = id))
+            }
         }
-        // Any other choice undoes an Ignore (a row with no category means no choice).
-        if (txn.categoryId == SpendCategory.IGNORE.id) db.financeDao().putMerchant(MerchantEntity(nameNorm = ignoreKey, display = txn.merchantRaw ?: ignoreKey, categoryId = null))
-        val key = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
-        db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
-        // Money in and transfers stay on the phone (and in the user's own backup); only spending is ever shared.
+        // Money in, transfers and ignored payments stay on the phone (and in the user's own backup); only spending is ever shared.
         if (shareableChoice(txn, category)) {
             val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
             Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+        }
+    }
+
+    /** Held only around database reads and writes of choices, never around network work, so it cannot deadlock. */
+    private val choiceLock = Mutex()
+
+    private suspend fun currentChoices(db: SmsDatabase): Map<String, Long> =
+        db.financeDao().merchants().first().mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap()
+
+    /** Yes to a suggestion: each of its payments gets its category, one by one, exactly as if picked by hand. */
+    fun acceptSuggestion(s: CategorySuggestion) = write { db ->
+        val byId = state.value.finance.txns.associateBy { it.id }
+        // Only payments still shown: one deleted or rebuilt since is skipped, never guessed.
+        for (id in s.txnIds) byId[id]?.let { store(db, it, s.category) }
+    }
+
+    /** No to a suggestion: it is never asked again (for a sender, not for these payments; new ones are asked). */
+    fun dismissSuggestion(s: CategorySuggestion) = write { db ->
+        choiceLock.withLock {
+            for ((key, id) in TransferSuggestions.dismissals(s, state.value.finance.txns)) {
+                db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = key, categoryId = id))
+            }
         }
     }
 
@@ -190,9 +223,11 @@ class OrganizerViewModel @Inject constructor(
         return combine(data, choices, Community.categories(context)) { state, (budgets, merchants), shared ->
             val categorizer = Categorizer(merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap(), shared.orEmpty())
             val txns = state.finance.txns.map { it.copy(categoryId = categorizer.categoryOf(it).id) }
+            val choiceMap = merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap()
             state.copy(
                 finance = state.finance.copy(
                     txns = txns,
+                    suggestions = reporting("OrganizerViewModel.3") { TransferSuggestions.find(txns, state.finance.overview.rows.associate { it.account.id to it.account.type }, choiceMap) }.getOrDefault(emptyList()),
                     spending = categorizer.spending(txns),
                     budgets = budgets.map { Budget(it.id, BudgetScope.valueOf(it.scope), it.categoryId, Money(it.monthlyLimitMinor, it.currency), it.alert80SentMonth?.let(YearMonth::parse), it.alert100SentMonth?.let(YearMonth::parse)) },
                 ),

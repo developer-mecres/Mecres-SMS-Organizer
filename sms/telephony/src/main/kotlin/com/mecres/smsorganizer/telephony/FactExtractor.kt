@@ -63,6 +63,7 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
             if (pnr != null) return MessageFacts(cancelledKey = bookingKey(pnr))
         }
         if (bank != null) severalCharges(body, bank, country, receivedAt, sentAt)?.let { return it }
+        if (bank != null && trusted) cardBillPaid(body, bank, country, receivedAt, sentAt)?.let { return it }
         val match = (packs.forCountry(country) ?: packs.forCountry(home))?.firstMatch(body)
         val held = bank?.let { AccountMention.find(body, it, country) }
         if (match == null) return MessageFacts(account = held)
@@ -119,6 +120,23 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         )
     }
 
+    /**
+     * "Payment of Rs 12,340.00 received on your ... Credit Card ending 4321": money into the card account, so it can be
+     * paired with the bank payment that paid it (REQUESTS.md T-07). Only from a bank's own header; a failed payment is not one.
+     */
+    private fun cardBillPaid(body: String, bank: String, country: String, receivedAt: Long, sentAt: Long): MessageFacts? {
+        if (NOT_DONE.containsMatchIn(body) || CARD_FAILED.containsMatchIn(body)) return null
+        val m = CARD_PAID_A.find(body) ?: CARD_PAID_B.find(body) ?: return null
+        val currency = when (m.groups["cur"]!!.value.lowercase().trimEnd('.')) { "rs", "inr", "₹" -> "INR"; "usd", "$" -> "USD"; else -> return null }
+        val money = AmountParser.parseNumber(m.groups["amt"]!!.value, currency) ?: return null
+        val last4 = LAST4.find(body.substring(m.range.first))?.groupValues?.get(1).orEmpty()
+        return MessageFacts(
+            account = AccountFact(bank, last4, AccountType.CREDIT, currency, country),
+            txn = TxnFact(money, Direction.IN, postedAt(receivedAt, sentAt), null, null, BankReference.find(body)),
+            category = "TRANSACTIONS",
+        )
+    }
+
     private fun reminder(e: Extraction, biller: String, amount: Money?, body: String, receivedAt: Long, now: Long, zone: ZoneId): ReminderFact? {
         val bill = e.type == ExtractionType.BILL_DUE
         if (bill && ALREADY_PAID.containsMatchIn(body)) return null
@@ -145,6 +163,11 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val ALREADY_PAID = Regex("""(?i)\b(?:(?:is|been) paid|payment received|successfully paid)\b""")
         val MINIMUM = Regex("""(?i)\bminimum (?:payment|amount|due)\b""")
         val CREDIT_CARD = Regex("""(?i)\bcredit card\b""")
+        private const val AMOUNT = """(?<cur>rs\.?|inr|₹|usd|\$)\s*(?<amt>\d[\d,]*(?:\.\d{1,2})?)"""
+        val CARD_PAID_A = Regex("""(?i)\bpayment of\s*$AMOUNT\s+(?:has been |is )?received\b.{0,40}?\b(?:for|on|towards) your\b.{0,40}?\bcredit ?card\b""")
+        val CARD_PAID_B = Regex("""(?i)\breceived your payment of\s*$AMOUNT\s+(?:for|on|towards) your\b.{0,40}?\bcredit ?card\b""")
+        val CARD_FAILED = Regex("""(?i)\b(?:failed|unsuccessful|not received|bounced|dishonou?red)\b""")
+        val LAST4 = Regex("""(?i)\b(?:credit ?card|card)\b\s*(?:ending(?: in| with)?|no\.?|xx+|x+|\*+)?\s*(\d{4})\b""")
         val CANCELLED = Regex("""(?i)\bcancel(?:led|ed)\b""")
         val CHARGES = Regex("""(?i)\bdebit card - (\d{4}) charges made .*? for ((?:\$[\d,]+(?:\.\d{2})?(?:,\s*|\s+and\s+)?)+)""")
         val DOLLARS = Regex("""\$([\d,]+(?:\.\d{2})?)""")

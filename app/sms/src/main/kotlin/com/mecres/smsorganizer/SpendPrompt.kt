@@ -237,9 +237,14 @@ class SpendPromptActivity : AppCompatActivity() {
             reporting("SpendPrompt.1") {
                 // Read again: by now the text is normally stored, and its time is what Finance will use.
                 val spent = withContext(Dispatchers.IO) { detector.detect(address, body, sentAt, detector.storedAt(address, sentAt) ?: System.currentTimeMillis()) } ?: return@reporting
-                // Ignore is for this one payment; every other choice is remembered for its sender.
-                val key = if (category == SpendCategory.IGNORE) Categorizer.ignoreKey(spent) else detector.choiceKey(spent)
-                (database.open() as? DbState.Ready)?.db?.financeDao()?.putMerchant(MerchantEntity(nameNorm = key, display = spent.merchantRaw ?: key, categoryId = category.id))
+                // Ignore and Transfer are for this one payment (the sender only suggests Transfer next time); a spending
+                // category is remembered for its sender. Same rows as the picker in Finance writes.
+                (database.open() as? DbState.Ready)?.db?.financeDao()?.let { dao ->
+                    val choices = dao.merchants().first().mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap()
+                    for ((key, id) in Categorizer.writesFor(spent, category, SpendCategory.OTHER, choices)) {
+                        dao.putMerchant(MerchantEntity(nameNorm = key, display = spent.merchantRaw ?: key, categoryId = id))
+                    }
+                }
                 // Sent after the window closes, so the user never waits for the network.
                 val app = applicationContext
                 val now = settings.settings.value

@@ -41,7 +41,11 @@ fun SystemBarIcons(window: android.view.Window, dark: Boolean) {
 
 /** One choice from a list. The rows scroll; Cancel stays pinned. */
 @Composable
-fun ChoiceDialog(title: String, options: List<Pair<String, Boolean>>, onPick: (Int) -> Unit, onDismiss: () -> Unit, note: String? = null) {
+fun ChoiceDialog(
+    title: String, options: List<Pair<String, Boolean>>, onPick: (Int) -> Unit, onDismiss: () -> Unit, note: String? = null,
+    /** Shown under the last option, inside the scrolling list, so Cancel stays in view. */
+    footer: (@Composable () -> Unit)? = null,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -57,6 +61,7 @@ fun ChoiceDialog(title: String, options: List<Pair<String, Boolean>>, onPick: (I
                         Text(label, Modifier.padding(start = 12.dp))
                     }
                 }
+                footer?.invoke()
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(str("common_cancel")) } },

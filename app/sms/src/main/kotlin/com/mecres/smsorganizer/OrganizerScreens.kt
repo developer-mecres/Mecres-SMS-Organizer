@@ -1,6 +1,7 @@
 package com.mecres.smsorganizer
 
 import com.mecres.smsorganizer.finance.SpendCategory
+import com.mecres.smsorganizer.finance.CategorySuggestion
 import com.mecres.smsorganizer.finance.Direction
 import com.mecres.smsorganizer.finance.Txn
 import com.mecres.smsorganizer.finance.TxnOrder
@@ -306,6 +307,11 @@ fun FinanceScreen(
     onSort: (TxnListView, TxnOrder) -> Unit = { _, _ -> },
     /** Start fresh, then open the backup screen (unreadable data only). */
     onRestoreBackup: (() -> Unit)? = null,
+    /** Yes or No to a transfer suggestion; nothing changes without one of them. */
+    onAcceptSuggestion: (CategorySuggestion) -> Unit = {},
+    onDismissSuggestion: (CategorySuggestion) -> Unit = {},
+    /** "Don't see your category? Suggest one": opens Send feedback on Suggest a new category. Hidden when null. */
+    onSuggestCategory: (() -> Unit)? = null,
 ) {
     fun orderOf(v: TxnListView) = sortOrders[v] ?: TxnOrder.DEFAULT
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
@@ -357,6 +363,11 @@ fun FinanceScreen(
         val recent = remember(view, finance.txns, period, recentOrder, currency) {
             if (view == "txns") TxnSort.sort(finance.txns.filter { it.postedAtMillis in period }, recentOrder, currency) else emptyList()
         }
+        // Questions about payments shown in this period; answering one is the only way it changes anything.
+        val asked = remember(recent, finance.suggestions) {
+            val shown = recent.mapTo(HashSet()) { it.id }
+            finance.suggestions.filter { s -> s.txnIds.any { it in shown } }
+        }
         val listState = rememberLazyListState()
         ScrollToTopOnOrderChange(listState, recentOrder)
         LazyColumn(Modifier.weight(1f), state = listState) {
@@ -382,6 +393,9 @@ fun FinanceScreen(
             } else {
                 val inRange = recent
                 if (inRange.isNotEmpty()) item("sms_disclaimer") { SmsDisclaimer() }
+                asked.forEachIndexed { i, s ->
+                    item("suggestion_${s.key}") { SuggestionCard(s, finance.txns, finance.accountNames, i, { onAcceptSuggestion(s) }, { onDismissSuggestion(s) }) }
+                }
                 if (state.db is DbState.Ready && inRange.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
                 for (currency in inRange.map { it.money.currency }.distinct()) {
                     val summary = RecentTransactions.summarize(inRange, period, currency)
@@ -417,6 +431,7 @@ fun FinanceScreen(
             str("budget_category"), SpendCategory.debitChoices.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
             onPick = { onSetCategory(txn, SpendCategory.debitChoices[it]); categorizing = null }, onDismiss = { categorizing = null },
             note = str("choice_stays_note"),
+            footer = onSuggestCategory?.let { open -> { SuggestCategoryLink { categorizing = null; open() } } },
         )
     }
 }
