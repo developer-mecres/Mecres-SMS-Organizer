@@ -29,8 +29,10 @@ class KeepDataManifestTest {
     private val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
     private val info = ctx.packageManager.getApplicationInfo(ctx.packageName, 0)
 
+    /** ApplicationInfo.hasFragileUserData() is hidden from apps; Robolectric's real framework classes still have it. */
     @Test fun uninstallOffersKeepAppData() {
-        assertThat(info.hasFragileUserData()).isTrue()
+        val fragile = ApplicationInfo::class.java.getMethod("hasFragileUserData").invoke(info) as Boolean
+        assertThat(fragile).isTrue()
     }
 
     /** Keeping data on this phone is the user's choice at uninstall; Android's own cloud backup stays off (handoff S11). */

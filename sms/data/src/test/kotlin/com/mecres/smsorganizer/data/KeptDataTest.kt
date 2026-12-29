@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
@@ -78,14 +79,16 @@ class OpenFailureTest {
         assertThat(AppDatabase.classify(IllegalStateException(null as String?))).isEqualTo(DbState.Failed)
     }
 
-    @Test fun openUsesTheSameRules() = runTest {
+    // runBlocking, not runTest: the database lock times out on real time, and runTest's virtual clock jumps ahead
+    // while the open runs on Dispatchers.IO, so the lock would report a stuck holder at once.
+    @Test fun openUsesTheSameRules() = runBlocking {
         val db = AppDatabase({ throw IllegalStateException("A migration from 1 to 2 was required but not found.") }, {})
         assertThat(db.open()).isEqualTo(DbState.KeyLost)
         assertThat(db.state.value).isEqualTo(DbState.KeyLost)
     }
 
     /** Many screens open the database at once after a reinstall: every one gets the same answer, none crashes. */
-    @Test fun concurrentOpensAllGetTheSameAnswer() = runTest {
+    @Test fun concurrentOpensAllGetTheSameAnswer() = runBlocking {
         val tries = AtomicInteger()
         val db = AppDatabase({ tries.incrementAndGet(); throw DatabaseKeyUnavailableException(null) }, {})
         val states = (1..8).map { async { db.open() } }.awaitAll()
@@ -93,7 +96,7 @@ class OpenFailureTest {
         assertThat(tries.get()).isAtLeast(1)
     }
 
-    @Test fun startingFreshWipesThenOpens() = runTest {
+    @Test fun startingFreshWipesThenOpens() = runBlocking {
         val wiped = AtomicInteger()
         var broken = true
         val fresh = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), SmsDatabase::class.java).build()
