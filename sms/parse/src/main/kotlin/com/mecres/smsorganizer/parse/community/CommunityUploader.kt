@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.parse.community
 
+import com.mecres.core.common.reporting
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -49,7 +50,7 @@ class CommunityUploader(
         return if (retry) Outcome.RETRY else Outcome.DONE
     }
 
-    private fun safe(e: ShareEntry): Boolean = runCatching {
+    private fun safe(e: ShareEntry): Boolean = reporting("CommunityUploader.safe") {
         when (e.kind) {
             ShareKind.MESSAGE -> {
                 val o = Json.parseToJsonElement(e.payload).jsonObject

@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.parse.community
 
+import com.mecres.core.common.reporting
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
@@ -76,7 +77,7 @@ class ConsentLog(private val kv: KeyValue) {
 
     fun latest(): ConsentRecord? = all().firstOrNull()
 
-    fun all(): List<ConsentRecord> = runCatching {
+    fun all(): List<ConsentRecord> = reporting("CommunityConsent.all") {
         Json.parseToJsonElement(kv.get(KEY) ?: return emptyList()).jsonArray.map { e ->
             val o = e.jsonObject
             ConsentRecord(

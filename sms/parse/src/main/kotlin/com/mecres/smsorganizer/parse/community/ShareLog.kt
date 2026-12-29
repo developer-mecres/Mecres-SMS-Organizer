@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.parse.community
 
+import com.mecres.core.common.reporting
 import java.io.File
 import java.util.UUID
 import java.util.concurrent.locks.ReentrantLock
@@ -111,7 +112,7 @@ class ShareLog(private val file: File, private val clock: () -> Long = System::c
     private fun load(): MutableList<ShareEntry> {
         cache?.let { return it }
         val read = if (!file.exists()) mutableListOf() else file.readLines().mapNotNullTo(mutableListOf()) { line ->
-            runCatching { fromJson(Json.parseToJsonElement(line).jsonObject) }.getOrNull()
+            reporting("ShareLog.load") { fromJson(Json.parseToJsonElement(line).jsonObject) }.getOrNull()
         }
         cache = read
         return read

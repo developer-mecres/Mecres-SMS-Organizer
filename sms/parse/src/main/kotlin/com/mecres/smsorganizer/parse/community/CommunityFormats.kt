@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.parse.community
 
+import com.mecres.core.common.reporting
 import com.mecres.smsorganizer.model.Category
 import com.mecres.smsorganizer.parse.NormalizedSender
 import java.io.ByteArrayOutputStream
@@ -70,7 +71,7 @@ class CommunityFormats internal constructor(
         fun newest(current: CommunityFormats?, incoming: CommunityFormats): CommunityFormats =
             if (current != null && current.version >= incoming.version) current else incoming
 
-        internal fun parse(text: String): CommunityFormats? = runCatching {
+        internal fun parse(text: String): CommunityFormats? = reporting("CommunityFormats.parse") {
             val root = Json.parseToJsonElement(text).jsonObject
             val version = root["version"]?.jsonPrimitive?.longOrNull ?: return null
             val out = HashMap<String, HashMap<String, Category>>()
@@ -133,7 +134,7 @@ class CommunityFormats internal constructor(
             return out
         }
 
-        private fun verify(body: ByteArray, signatureBase64: String, publicKeyBase64: String): Boolean = runCatching {
+        private fun verify(body: ByteArray, signatureBase64: String, publicKeyBase64: String): Boolean = reporting("CommunityFormats.verify") {
             val raw = Base64.getDecoder().decode(signatureBase64.trim())
             if (raw.size != 64) return false
             val key = KeyFactory.getInstance("EC").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(publicKeyBase64.trim())))
