@@ -143,6 +143,9 @@ class AccountScreenTest {
         var opened = 0
         compose.setContent { CompositionLocalProvider(LocalStrings provides strings) { FinanceScreen(OrganizerState(), {}, {}, {}, onMenu = { opened++ }) } }
         compose.onNodeWithTag("finance_overflow").assertIsDisplayed().performClick()
+        // The three dots open a menu (sorting, 29 Dec 2026); Settings is its last item.
+        assertThat(opened).isEqualTo(0)
+        compose.onNodeWithTag("menu_settings").assertIsDisplayed().performClick()
         assertThat(opened).isEqualTo(1)
     }
 
