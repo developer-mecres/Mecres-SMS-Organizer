@@ -63,7 +63,9 @@ class AccountScreenTest {
         compose.onNodeWithTag("total_debit_USD", useUnmergedTree = true).onChildAt(1).assertTextContains(moneyText(debit, "USD")!!)
     }
 
-    @Test fun showsOnlyThisAccountWithTotalsAndTabs() {
+    // A popular phone size: the default test screen (320x470dp) is smaller than any phone in the size list, and the
+    // amounts note now sits above the list.
+    @Test @org.robolectric.annotation.Config(qualifiers = "w411dp-h891dp") fun showsOnlyThisAccountWithTotalsAndTabs() {
         show()
         totals(5_000, 2_700)
         for (id in 1..3) compose.onNodeWithTag("txn_$id").assertIsDisplayed()
