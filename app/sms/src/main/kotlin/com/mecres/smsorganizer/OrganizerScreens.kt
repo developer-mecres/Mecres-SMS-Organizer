@@ -107,17 +107,26 @@ fun reminderTitle(strings: StringLookup, kind: String, title: String): String = 
     else -> title
 }
 
-/** Shown above either tab when its data is missing or cannot update. The buttons do not scroll. */
+/**
+ * Shown above either tab when its data is missing or cannot update. The buttons do not scroll.
+ * [onRestoreBackup] opens the backup screen; restoring needs a working database, so it is offered only together with
+ * starting fresh (for example after a reinstall whose kept data cannot be opened, docs/keep-app-data.md).
+ */
 @Composable
-private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () -> Unit, onRebuild: () -> Unit) {
+private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () -> Unit, onRebuild: () -> Unit, onRestoreBackup: (() -> Unit)? = null) {
     var confirm by remember { mutableStateOf(false) }
+    var confirmRestore by remember { mutableStateOf(false) }
     if (!state.isDefault) TextButton(onClick = onMakeDefault, modifier = Modifier.padding(horizontal = 8.dp)) { Text(str("perm_set_default")) }
     if (state.db == DbState.KeyLost || state.db == DbState.Failed) {
         Column(Modifier.padding(16.dp)) {
             Text(str("db_error"))
             Row {
                 TextButton(onClick = onRetry, modifier = Modifier.testTag("db_retry")) { Text(str("db_retry")) }
-                if (state.db == DbState.KeyLost) TextButton(onClick = { confirm = true }) { Text(str("db_rebuild")) }
+                if (state.db == DbState.KeyLost) TextButton(onClick = { confirm = true }, modifier = Modifier.testTag("db_rebuild")) { Text(str("db_rebuild")) }
+            }
+            // Its own line: three buttons in one row do not fit small phones or large text.
+            if (state.db == DbState.KeyLost && onRestoreBackup != null) {
+                TextButton(onClick = { confirmRestore = true }, modifier = Modifier.testTag("db_restore")) { Text(str("db_restore")) }
             }
         }
     }
@@ -125,8 +134,18 @@ private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: 
         onDismissRequest = { confirm = false },
         title = { Text(str("db_rebuild")) },
         text = { Text(str("db_rebuild_confirm")) },
-        confirmButton = { TextButton(onClick = { confirm = false; onRebuild() }) { Text(str("common_ok")) } },
+        confirmButton = { TextButton(onClick = { confirm = false; onRebuild() }, modifier = Modifier.testTag("db_rebuild_confirm")) { Text(str("common_ok")) } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text(str("common_cancel")) } },
+    )
+    if (confirmRestore && onRestoreBackup != null) AlertDialog(
+        onDismissRequest = { confirmRestore = false },
+        title = { Text(str("db_restore")) },
+        // Scrolls on small screens and large text, so the buttons stay in view.
+        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(str("db_restore_body")) } },
+        confirmButton = {
+            TextButton(onClick = { confirmRestore = false; onRebuild(); onRestoreBackup() }, modifier = Modifier.testTag("db_restore_confirm")) { Text(str("common_ok")) }
+        },
+        dismissButton = { TextButton(onClick = { confirmRestore = false }, modifier = Modifier.testTag("db_restore_cancel")) { Text(str("common_cancel")) } },
     )
 }
 
@@ -143,6 +162,8 @@ fun RemindersScreen(
     onMakeDefault: () -> Unit,
     onRetry: () -> Unit,
     onRebuild: () -> Unit,
+    /** Start fresh, then open the backup screen (unreadable data only). */
+    onRestoreBackup: (() -> Unit)? = null,
 ) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -152,7 +173,7 @@ fun RemindersScreen(
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Text(str("nav_reminders"), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(18.dp, 14.dp, 16.dp, 8.dp))
-            Problems(state, onMakeDefault, onRetry, onRebuild)
+            Problems(state, onMakeDefault, onRetry, onRebuild, onRestoreBackup)
             val sections = listOf("rem_overdue" to state.reminders.overdue, "rem_today" to state.reminders.today, "rem_upcoming" to state.reminders.upcoming)
             if (state.db is DbState.Ready && sections.all { it.second.isEmpty() }) Text(str("rem_empty"), Modifier.padding(16.dp))
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 96.dp)) {
@@ -282,6 +303,8 @@ fun FinanceScreen(
     /** The saved sort order of each list of transactions; a missing one is newest first. */
     sortOrders: Map<TxnListView, TxnOrder> = emptyMap(),
     onSort: (TxnListView, TxnOrder) -> Unit = { _, _ -> },
+    /** Start fresh, then open the backup screen (unreadable data only). */
+    onRestoreBackup: (() -> Unit)? = null,
 ) {
     fun orderOf(v: TxnListView) = sortOrders[v] ?: TxnOrder.DEFAULT
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
@@ -325,7 +348,7 @@ fun FinanceScreen(
             }
         }
         if (view != "budget") PeriodChips(range) { range = it }
-        Problems(state, onMakeDefault, onRetry, onRebuild)
+        Problems(state, onMakeDefault, onRetry, onRebuild, onRestoreBackup)
         val finance = state.finance
         val recentOrder = orderOf(TxnListView.RECENT)
         val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())

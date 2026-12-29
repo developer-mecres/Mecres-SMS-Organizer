@@ -304,7 +304,7 @@ class MainActivity : AppCompatActivity() {
                 val saved = rememberSaveableStateHolder()
                 MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
-                        var stage by rememberSaveable { mutableStateOf(if (prefs.done) Stage.MAIN else Stage.WELCOME) }
+                        var stage by rememberSaveable { mutableStateOf(startStage(prefs.done, DefaultSmsRole.canRead(this@MainActivity))) }
                         SideEffect {
                             // Declining the role still leaves reading: ask for that, and go on to the messages.
                             onRoleResult = { held ->
@@ -533,12 +533,14 @@ class MainActivity : AppCompatActivity() {
                     val data by organizer.state.collectAsStateWithLifecycle()
                     val makeDefault: () -> Unit = { handle(SystemRequest.SmsRole) }
                     if (tab == "reminders") {
-                        RemindersScreen(data, onDone = { r, done -> organizer.setDone(r.id, r.kind, done) }, onAdd = { screen = "new_reminder" }, makeDefault, organizer::onResume, organizer::rebuild)
+                        RemindersScreen(data, onDone = { r, done -> organizer.setDone(r.id, r.kind, done) }, onAdd = { screen = "new_reminder" }, makeDefault, organizer::onResume, organizer::rebuild,
+                            onRestoreBackup = { screen = "backup" })
                     } else {
                         FinanceScreen(data, makeDefault, organizer::onResume, organizer::rebuild, organizer.currency, organizer::setLimit, organizer::setCategory, onMenu = { screen = "settings" },
                             showBalance = settings.showBalance, onShowBalance = { inbox.settings.save(settings.copy(showBalance = it)) },
                             shares = Community.isOn(this@MainActivity, settings),
-                            sortOrders = txnSort.orders.collectAsStateWithLifecycle().value, onSort = txnSort::set)
+                            sortOrders = txnSort.orders.collectAsStateWithLifecycle().value, onSort = txnSort::set,
+                            onRestoreBackup = { screen = "backup" })
                     }
                 }
             }

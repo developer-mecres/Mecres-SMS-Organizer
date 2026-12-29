@@ -17,3 +17,7 @@ the battery and Xiaomi rows. Copied unchanged into `app/sms/src/main/res/` (`val
 
 `sort_by`, `sort_date_newest`, `sort_date_oldest`, `sort_amount_low_high`, `sort_amount_high_low`. The menu's
 Settings line reuses the translated `common_settings`.
+
+## Keep app data when uninstalling (English only, strings_keep_data.xml, 29 Dec 2026)
+
+`db_restore`, `db_restore_body`, `backup_keep_data`. The dialog buttons reuse the translated `common_ok` and `common_cancel`.

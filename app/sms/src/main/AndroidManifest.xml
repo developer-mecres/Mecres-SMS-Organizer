@@ -25,9 +25,12 @@
 
     <uses-feature android:name="android.hardware.telephony" android:required="true" />
 
+    <!-- hasFragileUserData (Android 10+): the uninstall dialog offers "Keep app data", so a reinstall finds reminders,
+         Finance data and settings again (docs/keep-app-data.md). Android's own cloud backup stays off. -->
     <application
         android:name=".MecresSmsApplication"
         android:allowBackup="false"
+        android:hasFragileUserData="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"

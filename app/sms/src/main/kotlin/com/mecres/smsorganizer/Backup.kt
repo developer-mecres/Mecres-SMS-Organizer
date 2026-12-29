@@ -120,6 +120,8 @@ fun BackupScreen(status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, o
             PassphraseField(passphrase, "backup_pass", "backup_pass") { passphrase = it }
             PassphraseField(again, "backup_pass_again", "backup_pass_again") { again = it }
             Text(str("backup_pass_hint"), style = MaterialTheme.typography.bodySmall)
+            // Uninstall can keep the app's data (hasFragileUserData); a backup file still covers a reset or a new phone.
+            Text(str("backup_keep_data"), Modifier.padding(top = 16.dp).testTag("backup_keep_data"), style = MaterialTheme.typography.bodySmall)
         }
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             if (status.working) {
