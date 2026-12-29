@@ -42,7 +42,7 @@ class CategoryChoicesTest {
 
     private suspend fun shown(txns: List<Txn>) = CategoryChoices.categorizer(db).let { c -> txns.map { c.categoryOf(it) } }
 
-    @Test fun oneChangeReachesEveryPaymentToThatVendorAndUndoTakesItBack() = runBlocking {
+    @Test fun oneChangeReachesEveryPaymentToThatVendorAndUndoTakesItBack() = runBlocking<Unit> {
         val txns = seed("SWIGGY*ORDER 1", "Swiggy", "SWIGGY INDIA", "Corner Store")
         val change = CategoryChoices.apply(db, txns[0], SpendCategory.GROCERIES)
         assertThat(change.vendorWide).isTrue()
@@ -52,7 +52,7 @@ class CategoryChoicesTest {
         assertThat(db.financeDao().merchants().first()).isEmpty()
     }
 
-    @Test fun theMerchantTableTellsFinanceAtOnce() = runBlocking {
+    @Test fun theMerchantTableTellsFinanceAtOnce() = runBlocking<Unit> {
         val txns = seed("BLOCK A GROCERY", "Block A Grocery")
         val next = async { withTimeout(5_000) { db.financeDao().merchants().drop(1).map { it.size }.first() } }
         CategoryChoices.apply(db, txns[1], SpendCategory.HEALTH)
@@ -60,14 +60,14 @@ class CategoryChoicesTest {
         assertThat(shown(txns).distinct()).containsExactly(SpendCategory.HEALTH)
     }
 
-    @Test fun manyChangesAtOnceLeaveOneConsistentChoice() = runBlocking {
+    @Test fun manyChangesAtOnceLeaveOneConsistentChoice() = runBlocking<Unit> {
         val txns = seed("GAME ON", "Game On")
         (1..40).map { i -> async { CategoryChoices.apply(db, txns[i % 2], if (i % 2 == 0) SpendCategory.SHOPPING else SpendCategory.ENTERTAINMENT) } }.awaitAll()
         assertThat(db.financeDao().merchants().first()).hasSize(1)
         assertThat(shown(txns).distinct()).hasSize(1)
     }
 
-    @Test fun anOldUndoKeepsTheNewerChoice() = runBlocking {
+    @Test fun anOldUndoKeepsTheNewerChoice() = runBlocking<Unit> {
         val txns = seed("GAME ON")
         val first = CategoryChoices.apply(db, txns[0], SpendCategory.SHOPPING)
         CategoryChoices.apply(db, txns[0], SpendCategory.TRAVEL)
@@ -75,7 +75,7 @@ class CategoryChoicesTest {
         assertThat(shown(txns)).containsExactly(SpendCategory.TRAVEL)
     }
 
-    @Test fun anAlreadyChosenVendorIsNotAskedAboutAgain() = runBlocking {
+    @Test fun anAlreadyChosenVendorIsNotAskedAboutAgain() = runBlocking<Unit> {
         val txns = seed("Amazon Pa", "AMAZON PAY INDIA PRIVA")
         assertThat(CategoryChoices.isChosen(db, txns[1])).isFalse()
         CategoryChoices.apply(db, txns[0], SpendCategory.SHOPPING)
