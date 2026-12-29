@@ -28,6 +28,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.mecres.core.ui.SubHeader
 import com.mecres.core.ui.str
+import com.mecres.smsorganizer.messages.CommunityMark
+import com.mecres.smsorganizer.messages.communityMarkColor
+import com.mecres.smsorganizer.model.CategoryOrigin
 import com.mecres.smsorganizer.parse.community.ShareEntry
 import com.mecres.smsorganizer.parse.community.ShareKind
 import com.mecres.smsorganizer.parse.community.ShareLog
@@ -58,6 +61,10 @@ fun SharedDataScreen(log: ShareLog, contributing: Boolean, onBack: () -> Unit, o
         SubHeader(str("set_shared_data"), onBack)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, modifier = Modifier.padding(bottom = 6.dp)) {
+                    CommunityMark(CategoryOrigin.SHARED, Modifier.padding(end = 8.dp), size = 20.dp, decorative = true)
+                    Text(str("mark_you_shared"), style = MaterialTheme.typography.labelLarge, color = communityMarkColor(CategoryOrigin.SHARED))
+                }
                 Text(str("shared_intro"), style = MaterialTheme.typography.bodyMedium)
                 Text(str(if (contributing) "shared_on" else "shared_off"), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp).testTag("shared_state"))
                 TextButton(onClick = onPrivacyPolicy) { Text(str("common_privacy_policy")) }
@@ -96,7 +103,11 @@ fun SharedDataScreen(log: ShareLog, contributing: Boolean, onBack: () -> Unit, o
 private fun SharedItem(e: ShareEntry) {
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().background(c.surfaceVariant, RoundedCornerShape(12.dp)).padding(12.dp).testTag("shared_${e.id}")) {
-        Text(str(if (e.kind == ShareKind.MESSAGE) "shared_kind_message" else "shared_kind_spend"), style = MaterialTheme.typography.titleSmall)
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            // Teal once it has gone (or is waiting to); a refused item never reached the community, so it has no mark.
+            if (e.status != ShareStatus.REJECTED) CommunityMark(CategoryOrigin.SHARED, Modifier.padding(end = 6.dp), decorative = true)
+            Text(str(if (e.kind == ShareKind.MESSAGE) "shared_kind_message" else "shared_kind_spend"), style = MaterialTheme.typography.titleSmall)
+        }
         val whenText = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(e.sentAt ?: e.createdAt))
         Text(
             when (e.status) {

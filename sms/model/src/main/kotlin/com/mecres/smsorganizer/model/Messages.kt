@@ -5,6 +5,13 @@ enum class Category { PERSONAL, TRANSACTIONS, PROMOTIONS, OTP, SERVICES, GOVERNM
 
 enum class MessageKind { SMS, MMS }
 
+/**
+ * Where a shown category came from, for the handshake mark (Arif, 29 Dec 2026). [COMMUNITY]: the community's agreed
+ * format, not touched by the user (grey handshake). [SHARED]: the user's own choice, which they shared with the
+ * community (teal handshake with an up arrow). [NONE]: the rules, or the user's own choice that was not shared.
+ */
+enum class CategoryOrigin { NONE, COMMUNITY, SHARED }
+
 data class MessageId(val kind: MessageKind, val providerId: Long)
 
 /** What the Messages list needs about one message (from the Room index + provider). */
@@ -21,6 +28,7 @@ data class MessageSummary(
     val dateMillis: Long,
     val snippet: String,
     val unread: Boolean,
+    val categoryOrigin: CategoryOrigin = CategoryOrigin.NONE,
 )
 
 data class SearchHit(val id: Long, val threadId: Long, val title: String, val snippet: String, val dateMillis: Long)

@@ -56,6 +56,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -202,7 +203,11 @@ class InboxViewModel @Inject constructor(
         val to: Category, internal val undo: com.mecres.smsorganizer.parse.community.CategoryCorrections.Undo,
         internal val senderBefore: Category?, internal val allFromSender: Boolean, internal val address: String,
         @Volatile internal var shareId: String? = null,
-    )
+    ) {
+        /** Orders the queuing of the report and an Undo, so an Undo pressed while the report is being queued still takes it back. */
+        internal val lock = kotlinx.coroutines.sync.Mutex()
+        internal var undone = false
+    }
     private val changes = MutableStateFlow<CategoryChange?>(null)
     /** The change the snackbar offers to undo; null once it is gone. */
     val lastCategoryChange: StateFlow<CategoryChange?> = changes
@@ -222,7 +227,14 @@ class InboxViewModel @Inject constructor(
         val change = CategoryChange(category, undo, senderBefore, allFromSender, address)
         changes.value = change
         viewModelScope.launch {
-            change.shareId = Community.reportMessage(context, settings.settings.value, target, target.current, category)
+            change.lock.withLock {
+                if (change.undone) return@withLock
+                val id = Community.reportMessage(context, settings.settings.value, target, target.current, category) ?: return@withLock
+                change.shareId = id
+                // Teal handshake: this choice went (or is about to go) to the community.
+                store.markShared(target.correction)
+                com.mecres.smsorganizer.telephony.MessageCategories.changed()
+            }
         }
     }
 
@@ -233,7 +245,12 @@ class InboxViewModel @Inject constructor(
         store.undo(change.undo)
         if (change.allFromSender && senderCategories.of(change.address) == change.to) senderCategories.set(change.address, change.senderBefore)
         com.mecres.smsorganizer.telephony.MessageCategories.changed()
-        viewModelScope.launch { change.shareId?.let { Community.cancel(context, it) } }
+        viewModelScope.launch {
+            change.lock.withLock {
+                change.undone = true
+                change.shareId?.let { Community.cancel(context, it) }
+            }
+        }
     }
 
     fun categoryChangeShown(change: CategoryChange) { if (changes.value === change) changes.value = null }

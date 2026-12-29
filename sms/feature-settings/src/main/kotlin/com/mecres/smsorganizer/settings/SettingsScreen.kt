@@ -54,6 +54,8 @@ fun SettingsScreen(
     shareCategories: Boolean = settings.shareCategories == true,
     /** Shown under the sharing switch while it is on. */
     community: @Composable () -> Unit = {},
+    /** The "you shared" handshake, shown on the What I've shared row (the app supplies it). */
+    sharedMark: (@Composable () -> Unit)? = null,
 ) {
     // A plain scrolling Column (not lazy) so every row exists for tests and accessibility scanners.
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
@@ -109,7 +111,13 @@ fun SettingsScreen(
                 if (shareCategories) community()
             }
             // Always there, so what was shared can be seen, exported and deleted after the switch is off too.
-            if ("shared_data" !in hidden) row("shared_data", "set_shared_data", "set_shared_data_sub") { onOpen(SettingsTarget.SHARED_DATA) }
+            if ("shared_data" !in hidden) ListItem(
+                leadingContent = sharedMark,
+                headlineContent = { Text(str("set_shared_data")) },
+                supportingContent = { Text(str("set_shared_data_sub"), modifier = Modifier.testTag("settings_shared_data_value")) },
+                trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                modifier = Modifier.testTag("settings_shared_data").clickable { onOpen(SettingsTarget.SHARED_DATA) },
+            )
         }
         if ("household" !in hidden) Group {
             row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }

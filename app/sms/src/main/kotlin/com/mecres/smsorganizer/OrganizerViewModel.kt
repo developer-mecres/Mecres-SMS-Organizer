@@ -5,6 +5,7 @@ import kotlinx.coroutines.Dispatchers
 import com.mecres.smsorganizer.finance.Budget
 import com.mecres.smsorganizer.finance.BudgetScope
 import com.mecres.smsorganizer.finance.Categorizer
+import com.mecres.smsorganizer.finance.SpendOrigin
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.data.BudgetEntity
 import com.mecres.smsorganizer.data.MerchantEntity
@@ -176,9 +177,10 @@ class OrganizerViewModel @Inject constructor(
                 ),
             )
         }
-        return combine(data, choices, Community.categories(context)) { state, (budgets, merchants), shared ->
-            val categorizer = Categorizer(merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap(), shared.orEmpty())
-            val txns = state.finance.txns.map { it.copy(categoryId = categorizer.categoryOf(it).id) }
+        return combine(data, choices, Community.categories(context), Community.sharedVendors(context)) { state, (budgets, merchants), shared, mine ->
+            val chosen = merchants.mapNotNull { m -> m.categoryId?.let { m.nameNorm to it } }.toMap()
+            val categorizer = Categorizer(chosen, shared.orEmpty())
+            val txns = state.finance.txns.map { it.copy(categoryId = categorizer.categoryOf(it).id, categoryOrigin = SpendOrigin.of(it, chosen, shared.orEmpty(), mine)) }
             state.copy(
                 finance = state.finance.copy(
                     txns = txns,

@@ -195,7 +195,23 @@ object Community {
         val payload = vote(merchant, sellerId, rail, category) ?: return
         val key = JSONObject(payload).let { "s|${it.optString("vendor")}|${it.optString("sellerId")}|$rail" }
         val id = withContext(Dispatchers.IO) { reporting("Community.3") { log(context).enqueue(ShareKind.SPEND, key, payload, holdMillis = 0) }.getOrNull() }
-        if (id != null) scheduleUpload(context, 0)
+        if (id != null) {
+            JSONObject(payload).let { o -> markVendorShared(context, listOfNotNull(o.optString("vendor").ifEmpty { null }, o.optString("sellerId").ifEmpty { null })) }
+            scheduleUpload(context, 0)
+        }
+    }
+
+    private fun vendors(context: Context) = context.getSharedPreferences("community_shared_vendors", Context.MODE_PRIVATE)
+    private val vendorsChanged = MutableStateFlow(0)
+
+    /** The merchant names and ids this phone shared, for the teal handshake on payments. Updates when one is added. */
+    fun sharedVendors(context: Context): kotlinx.coroutines.flow.Flow<Set<String>> =
+        kotlinx.coroutines.flow.flow { vendorsChanged.collect { emit(vendors(context).all.keys.toSet()) } }
+
+    private fun markVendorShared(context: Context, keys: List<String>) {
+        if (keys.isEmpty()) return
+        vendors(context).edit().apply { keys.forEach { putBoolean(it, true) } }.apply()
+        vendorsChanged.value++
     }
 
     /**
@@ -249,6 +265,11 @@ object Community {
             if (status != 200) return@reporting false
             log(context).clear()
             id.replace()
+            // Nothing is marked as shared any more; the user's own choices stay.
+            vendors(context).edit().clear().apply()
+            vendorsChanged.value++
+            MessageCategories.store(context).clearShared()
+            MessageCategories.changed()
             true
         }.getOrDefault(false)
     }

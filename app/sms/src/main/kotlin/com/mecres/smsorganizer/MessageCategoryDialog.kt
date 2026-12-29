@@ -27,6 +27,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.model.CategoryOrigin
+import com.mecres.smsorganizer.messages.CommunityMark
+import com.mecres.smsorganizer.messages.communityMarkColor
+import com.mecres.smsorganizer.messages.communityMarkText
 
 /** The categories a message can be moved to, in the order of the filter chips. */
 internal val MOVABLE = listOf(Category.PERSONAL, Category.TRANSACTIONS, Category.PROMOTIONS, Category.OTP, Category.SERVICES, Category.GOVERNMENT)
@@ -37,7 +41,10 @@ internal val MOVABLE = listOf(Category.PERSONAL, Category.TRANSACTIONS, Category
  * [shares] adds the line that only the format is shared with the community.
  */
 @Composable
-fun MessageCategoryDialog(sender: String, current: Category, shares: Boolean, onMove: (Category, allFromSender: Boolean) -> Unit, onDismiss: () -> Unit) {
+fun MessageCategoryDialog(
+    sender: String, current: Category, shares: Boolean, onMove: (Category, allFromSender: Boolean) -> Unit, onDismiss: () -> Unit,
+    origin: CategoryOrigin = CategoryOrigin.NONE,
+) {
     var picked by rememberSaveable { mutableStateOf(current.takeIf { it in MOVABLE } ?: Category.PERSONAL) }
     var allFromSender by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
@@ -47,6 +54,12 @@ fun MessageCategoryDialog(sender: String, current: Category, shares: Boolean, on
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(sender, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 4.dp))
+                communityMarkText(origin)?.let { text ->
+                    Row(Modifier.padding(bottom = 6.dp).testTag("cat_origin"), verticalAlignment = Alignment.CenterVertically) {
+                        CommunityMark(origin, Modifier.padding(end = 6.dp))
+                        Text(text, style = MaterialTheme.typography.bodySmall, color = communityMarkColor(origin))
+                    }
+                }
                 for (c in MOVABLE) {
                     Row(
                         Modifier.fillMaxWidth().selectable(picked == c, role = Role.RadioButton) { picked = c }.padding(vertical = 10.dp).testTag("cat_${c.name.lowercase()}"),
@@ -70,7 +83,7 @@ fun MessageCategoryDialog(sender: String, current: Category, shares: Boolean, on
             }
         },
         confirmButton = {
-            TextButton(onClick = { onMove(picked, allFromSender) }, enabled = picked != current || allFromSender, modifier = Modifier.testTag("cat_move")) { Text(str("cat_move")) }
+            TextButton(onClick = { onMove(picked, allFromSender) }, enabled = picked != current || allFromSender || origin == CategoryOrigin.COMMUNITY, modifier = Modifier.testTag("cat_move")) { Text(str("cat_move")) }
         },
         dismissButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("cat_cancel")) { Text(str("common_cancel")) } },
     )

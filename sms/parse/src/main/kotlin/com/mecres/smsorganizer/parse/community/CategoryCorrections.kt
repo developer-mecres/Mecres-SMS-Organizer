@@ -48,7 +48,11 @@ class CategoryCorrections(private val kv: KeyValue) {
     class Undo internal constructor(
         val target: CorrectionTarget, val category: Category,
         internal val previousMessage: Category?, internal val previousFormat: Category?,
+        internal val previousShared: Boolean, internal val previousFormatShared: Boolean,
     )
+
+    /** The user's choice and whether they shared it with the community (teal handshake). */
+    data class Choice(val category: Category, val shared: Boolean)
 
     private val lock = Any()
     /** Rule count per sender key, so senders without rules are answered without masking their texts. */
@@ -70,16 +74,35 @@ class CategoryCorrections(private val kv: KeyValue) {
      * Like [categoryFor], for the inbox: the text is masked only when this sender has format rules, so a list of a
      * thousand conversations costs a thousand short hashes, not a thousand maskings.
      */
-    fun lookup(address: String, senderKey: String, body: String): Category? {
-        messageCategory(CorrectionTarget.messageKeyOf(address, body))?.let { return it }
+    fun lookup(address: String, senderKey: String, body: String): Category? = lookupChoice(address, senderKey, body)?.category
+
+    /** Like [lookup], with whether the choice was shared. */
+    fun lookupChoice(address: String, senderKey: String, body: String): Choice? {
+        val key = CorrectionTarget.messageKeyOf(address, body)
+        messageCategory(key)?.let { return Choice(it, kv.get(SHARED + key) != null) }
         if (!hasRules(senderKey)) return null
-        return CorrectionTarget.formatHashOf(body)?.let { formatCategory(senderKey, it) }
+        val hash = CorrectionTarget.formatHashOf(body) ?: return null
+        return formatCategory(senderKey, hash)?.let { Choice(it, kv.get(SHARED + formatKey(senderKey, hash)) != null) }
     }
 
+    /** The report of [target]'s choice went to (or is queued for) the community. */
+    fun markShared(target: CorrectionTarget) = synchronized(lock) {
+        kv.put(SHARED + target.messageKey, "1")
+        target.templateHash?.let { kv.put(SHARED + formatKey(target.senderKey, it), "1") }
+    }
+
+    /** "Delete my shared data": the choices stay on this phone, but nothing is marked shared any more. */
+    fun clearShared() = synchronized(lock) { kv.keys(SHARED).forEach { kv.put(it, null) } }
+
     fun set(target: CorrectionTarget, category: Category): Undo = synchronized(lock) {
-        val undo = Undo(target, category, messageCategory(target.messageKey), target.templateHash?.let { formatCategory(target.senderKey, it) })
+        val undo = Undo(
+            target, category, messageCategory(target.messageKey), target.templateHash?.let { formatCategory(target.senderKey, it) },
+            kv.get(SHARED + target.messageKey) != null, target.templateHash?.let { kv.get(SHARED + formatKey(target.senderKey, it)) != null } ?: false,
+        )
         kv.put(MESSAGE + target.messageKey, category.name)
-        target.templateHash?.let { putFormat(target.senderKey, it, category) }
+        // A new choice is not shared until its report is queued.
+        kv.put(SHARED + target.messageKey, null)
+        target.templateHash?.let { putFormat(target.senderKey, it, category); kv.put(SHARED + formatKey(target.senderKey, it), null) }
         undo
     }
 
@@ -88,7 +111,13 @@ class CategoryCorrections(private val kv: KeyValue) {
         val t = undo.target
         if (messageCategory(t.messageKey) != undo.category) return false
         kv.put(MESSAGE + t.messageKey, undo.previousMessage?.name)
-        t.templateHash?.let { hash -> if (formatCategory(t.senderKey, hash) == undo.category) putFormat(t.senderKey, hash, undo.previousFormat) }
+        kv.put(SHARED + t.messageKey, if (undo.previousShared && undo.previousMessage != null) "1" else null)
+        t.templateHash?.let { hash ->
+            if (formatCategory(t.senderKey, hash) == undo.category) {
+                putFormat(t.senderKey, hash, undo.previousFormat)
+                kv.put(SHARED + formatKey(t.senderKey, hash), if (undo.previousFormatShared && undo.previousFormat != null) "1" else null)
+            }
+        }
         true
     }
 
@@ -96,7 +125,7 @@ class CategoryCorrections(private val kv: KeyValue) {
     fun keepsFromOtpCleanup(messageKey: String): Boolean = messageCategory(messageKey)?.let { it != Category.OTP } ?: false
 
     fun clearAll() = synchronized(lock) {
-        (kv.keys(MESSAGE) + kv.keys(FORMAT)).forEach { kv.put(it, null) }
+        (kv.keys(MESSAGE) + kv.keys(FORMAT) + kv.keys(SHARED)).forEach { kv.put(it, null) }
         senders.clear()
     }
 
@@ -116,6 +145,7 @@ class CategoryCorrections(private val kv: KeyValue) {
     private companion object {
         const val MESSAGE = "m:"
         const val FORMAT = "f:"
+        const val SHARED = "s:"
         fun formatKey(sender: String, hash: String) = "$FORMAT$sender:$hash"
         fun senderOf(key: String): String? = key.removePrefix(FORMAT).substringBeforeLast(':', "").ifEmpty { null }
     }

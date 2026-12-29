@@ -20,6 +20,7 @@ import com.mecres.smsorganizer.parse.community.CorrectionTarget
 import com.mecres.smsorganizer.model.Attachment
 import com.mecres.smsorganizer.model.DownloadState
 import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.model.CategoryOrigin
 import com.mecres.smsorganizer.model.Conversation
 import com.mecres.smsorganizer.model.SendState
 import com.mecres.smsorganizer.model.ConversationMessage
@@ -52,6 +53,7 @@ import kotlinx.coroutines.withContext
 class CategoryTarget(
     val correction: CorrectionTarget, val sender: NormalizedSender, val isContact: Boolean, val current: Category,
     val title: String, val messageId: Long,
+    val origin: CategoryOrigin = CategoryOrigin.NONE,
 )
 
 /** [complete] is false while only the newest conversations have been read. */
@@ -256,7 +258,7 @@ class InboxRepository @Inject constructor(
                 val attachments = pictureParts[newest.id]?.attachments.orEmpty()
                 MessageSummary(
                     MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, category.category,
-                    isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = category.isOtp,
+                    isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = category.isOtp, categoryOrigin = category.origin,
                     dateMillis = newest.date, snippet = textOf(newest).orEmpty().ifEmpty { if (attachments.any { it.isAudio }) VOICE else if (attachments.any { it.isVideo }) "\uD83C\uDFA5" else if (attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                     unread = thread.messages.any { it.unread },
                 )
@@ -271,7 +273,7 @@ class InboxRepository @Inject constructor(
     }
 
     /** The category a conversation is shown under, and whether it counts as a code. */
-    private class Decided(val category: Category, val isOtp: Boolean)
+    private class Decided(val category: Category, val isOtp: Boolean, val origin: CategoryOrigin = CategoryOrigin.NONE)
 
     /**
      * Who decides, most specific first: the user's choice for this message or its format, their choice for the
@@ -283,11 +285,13 @@ class InboxRepository @Inject constructor(
     ): Decided {
         if (text != null) {
             val senderKey = SenderNormalizer.normalize(address, home).addressNorm
-            corrected.lookup(address, senderKey, text)?.let { return Decided(it, it == Category.OTP) }
+            corrected.lookupChoice(address, senderKey, text)?.let {
+                return Decided(it.category, it.category == Category.OTP, if (it.shared) CategoryOrigin.SHARED else CategoryOrigin.NONE)
+            }
         }
         senderChoice?.let { return Decided(it, sorted?.isOtp == true) }
         if (text != null && sorted?.isOtp != true) {
-            community.lookup(SenderNormalizer.normalize(address, home), isContact, text)?.let { return Decided(it, it == Category.OTP) }
+            community.lookup(SenderNormalizer.normalize(address, home), isContact, text)?.let { return Decided(it, it == Category.OTP, CategoryOrigin.COMMUNITY) }
         }
         return Decided(sorted?.category ?: unanswered, sorted?.isOtp == true)
     }
@@ -307,7 +311,7 @@ class InboxRepository @Inject constructor(
             val sorted = sorter.sort(m.id, c.address, m.body, isContact)
             val unanswered = if (!isContact && MachineText.matches(m.body)) Category.SERVICES else Category.PERSONAL
             val current = decide(MessageCategories.store(context), CommunityState.formats, c.address, m.body, isContact, sorted, SenderCategories(context).of(c.address), unanswered, home)
-            CategoryTarget(CorrectionTarget.of(c.address, sender.addressNorm, m.body), sender, isContact, current.category, c.title, m.id)
+            CategoryTarget(CorrectionTarget.of(c.address, sender.addressNorm, m.body), sender, isContact, current.category, c.title, m.id, current.origin)
         }.getOrNull()
     }
 

@@ -15,6 +15,10 @@
     <string name="cat_label_a11y">Category: %1$s. Tap to change.</string>
     <string name="cat_no_text">This conversation has no received text to move.</string>
 
+    <!-- The handshake mark beside a category -->
+    <string name="mark_from_community">From the community. Tap to change.</string>
+    <string name="mark_you_shared">You shared this with the community.</string>
+
     <!-- Settings -->
     <string name="set_community">Community</string>
     <string name="set_contribute">Contribute to community</string>

@@ -77,7 +77,11 @@ fun TxnRow(t: Txn, accountNames: Map<Long, String>, index: Int = 0, onCategorize
                         shape = MaterialTheme.shapes.small,
                         modifier = Modifier.padding(top = 4.dp).testTag("tag_${t.id}"),
                     ) {
-                        Text(str("fin_cat_${category.key}"), Modifier.padding(horizontal = 8.dp, vertical = 2.dp), style = MaterialTheme.typography.labelMedium)
+                        androidx.compose.foundation.layout.Row(Modifier.padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            // The handshake: grey when the community suggested it, teal with an arrow when the user shared it.
+                            com.mecres.smsorganizer.messages.CommunityMark(t.categoryOrigin, Modifier.padding(end = 4.dp))
+                            Text(str("fin_cat_${category.key}"), style = MaterialTheme.typography.labelMedium)
+                        }
                     }
                 }
             }

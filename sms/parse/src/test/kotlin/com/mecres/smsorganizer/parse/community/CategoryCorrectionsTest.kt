@@ -111,3 +111,36 @@ class CategoryCorrectionsLookupTest {
         assertThat(store.lookup("VM-SBIINB", "SBIINB", body)).isNull()
     }
 }
+
+class CategoryCorrectionsSharedTest {
+    private val store = CategoryCorrections(MemoryKeyValue())
+    private val body = "Rs.500 debited from A/c XX1234 on 12-12-26. Avl Bal Rs.900"
+    private val target = CorrectionTarget.of("VM-HDFCBK", "HDFCBK", body)
+
+    @Test fun aChoiceIsMarkedSharedOnlyAfterItWasShared() {
+        store.set(target, Category.SERVICES)
+        assertThat(store.lookupChoice("VM-HDFCBK", "HDFCBK", body)!!.shared).isFalse()
+        store.markShared(target)
+        assertThat(store.lookupChoice("VM-HDFCBK", "HDFCBK", body)!!.shared).isTrue()
+        // The same format from the same sender was shared too.
+        assertThat(store.lookupChoice("AX-HDFCBK", "HDFCBK", "Rs.7 debited from A/c XX0000 on 01-01-27. Avl Bal Rs.1")!!.shared).isTrue()
+    }
+
+    @Test fun undoTakesBackTheSharedMark() {
+        val undo = store.set(target, Category.SERVICES)
+        store.markShared(target)
+        store.undo(undo)
+        assertThat(store.lookupChoice("VM-HDFCBK", "HDFCBK", body)).isNull()
+        store.set(target, Category.PROMOTIONS)
+        assertThat(store.lookupChoice("VM-HDFCBK", "HDFCBK", body)!!.shared).isFalse()
+    }
+
+    @Test fun deletingSharedDataClearsEveryMarkButKeepsTheChoices() {
+        store.set(target, Category.SERVICES)
+        store.markShared(target)
+        store.clearShared()
+        val c = store.lookupChoice("VM-HDFCBK", "HDFCBK", body)!!
+        assertThat(c.category).isEqualTo(Category.SERVICES)
+        assertThat(c.shared).isFalse()
+    }
+}

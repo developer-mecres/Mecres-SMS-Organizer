@@ -43,6 +43,7 @@ import com.mecres.core.designsystem.LocalMecresColors
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.Conversation
 import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.model.CategoryOrigin
 import androidx.compose.material3.AssistChip
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.ui.semantics.contentDescription
@@ -106,6 +107,8 @@ fun ConversationScreen(
     onOpenLink: (url: String, scam: Boolean) -> Unit = { _, _ -> },
     /** The category the conversation is filed under; shown as a label that can be tapped to change it. */
     category: Category? = null,
+    /** Where [category] came from, for the handshake mark. */
+    categoryOrigin: CategoryOrigin = CategoryOrigin.NONE,
     /** Opens "Change category": for one message by id, or for the conversation's deciding message with null. Null hides it. */
     onChangeCategory: ((messageId: Long?) -> Unit)? = null,
 ) {
@@ -133,10 +136,12 @@ fun ConversationScreen(
         // The category, visible and tappable, so changing it is easy to find (a long press is hidden by nature).
         if (category != null && onChangeCategory != null) {
             val name = str("chip_${category.name.lowercase()}")
-            val spoken = str("cat_label_a11y", name)
+            val mark = communityMarkText(categoryOrigin)
+            val spoken = listOfNotNull(str("cat_label_a11y", name), mark).joinToString(" ")
             AssistChip(
                 onClick = { onChangeCategory(null) },
                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                leadingIcon = if (categoryOrigin != CategoryOrigin.NONE) ({ CommunityMark(categoryOrigin, decorative = true) }) else null,
                 trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },
                 modifier = Modifier.padding(start = 16.dp, bottom = 4.dp).semantics { contentDescription = spoken }.testTag("category_label"),
             )

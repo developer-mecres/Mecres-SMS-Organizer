@@ -276,7 +276,7 @@ class MainActivity : AppCompatActivity() {
             val shares = Community.isOn(this, settings) &&
                 com.mecres.smsorganizer.parse.community.CommunityPayloads.communitySender(t.sender, t.isContact) != null
             key(t.correction.messageKey) {
-                MessageCategoryDialog(t.title, t.current, shares, onMove = { c, all -> inbox.changeCategory(t, c, all) }, onDismiss = inbox::dismissCategoryPicker)
+                MessageCategoryDialog(t.title, t.current, shares, onMove = { c, all -> inbox.changeCategory(t, c, all) }, onDismiss = inbox::dismissCategoryPicker, origin = t.origin)
             }
         }
         val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
@@ -457,7 +457,8 @@ class MainActivity : AppCompatActivity() {
             val mmsText = mmsKey?.let { str(it) }
             val blockable = shown?.address?.takeIf { ',' !in it && it.isNotBlank() }
             val listed by inbox.messages.collectAsStateWithLifecycle()
-            val threadCategory = remember(listed, openThread) { listed.items.firstOrNull { it.threadId == openThread }?.category?.takeIf { it != com.mecres.smsorganizer.model.Category.UNKNOWN } }
+            val listedThread = remember(listed, openThread) { listed.items.firstOrNull { it.threadId == openThread } }
+            val threadCategory = listedThread?.category?.takeIf { it != com.mecres.smsorganizer.model.Category.UNKNOWN }
             Insets {
                 ConversationScreen(
                     shown, reply = reply, onReply = inbox::onReply,
@@ -481,6 +482,7 @@ class MainActivity : AppCompatActivity() {
                     },
                     onSave = { inbox.onSaveRequested(it); saveFile.launch(it.name) },
                     category = threadCategory,
+                    categoryOrigin = listedThread?.categoryOrigin ?: com.mecres.smsorganizer.model.CategoryOrigin.NONE,
                     onChangeCategory = { messageId -> inbox.pickCategory(openThread!!, messageId) },
                 )
             }
@@ -668,6 +670,7 @@ class MainActivity : AppCompatActivity() {
                 TelemetryInit.setChoice(this, if (on) ConsentChoice.ALLOWED else ConsentChoice.DENIED)
             },
             shareCategories = Community.isOn(this, settings),
+            sharedMark = { com.mecres.smsorganizer.messages.CommunityMark(com.mecres.smsorganizer.model.CategoryOrigin.SHARED, size = 20.dp, decorative = true) },
             community = { CommunityRow({ Community.lastRefresh(this) }) { force -> Community.refresh(this, inbox.settings.settings.value, force) } },
             simSlots = sims.associate { it.subId to it.slot },
             hidden = buildSet {

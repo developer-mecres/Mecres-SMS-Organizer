@@ -38,4 +38,6 @@ data class Txn(
     val owner: Owner = Owner.ME,
     val isJointShared: Boolean = false,
     val dedupeKey: String? = null,
+    /** Where [categoryId] came from, for the handshake mark; see [SpendOrigin]. */
+    val categoryOrigin: com.mecres.smsorganizer.model.CategoryOrigin = com.mecres.smsorganizer.model.CategoryOrigin.NONE,
 )
