@@ -20,8 +20,16 @@ import org.robolectric.RobolectricTestRunner
 class MainActivityTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    @Test fun firstStartShowsWelcomeThenPermissions() {
+    /** The community screens (29 Dec 2026) come between the welcome and the permissions. Test phones are in the US. */
+    private fun passCommunity() {
+        compose.onNodeWithTag("comm_next").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("comm_next").performClick()
+        compose.onNodeWithTag("comm_continue").performClick()
+    }
+
+    @Test fun firstStartShowsWelcomeThenCommunityThenPermissions() {
         compose.onNodeWithTag("get_started").assertIsDisplayed().performClick()
+        passCommunity()
         compose.onNodeWithTag("perm_title").assertIsDisplayed()
         compose.onNodeWithTag("row_default_sms").assertExists()
         // Finish stays off until the Needed rows are done (no SMS role in a fresh test phone).
@@ -30,6 +38,8 @@ class MainActivityTest {
 
     @Test fun recreatingTheActivityKeepsTheStep() {
         compose.onNodeWithTag("get_started").performClick()
+        compose.activityRule.scenario.recreate()
+        passCommunity()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithTag("perm_title").assertIsDisplayed()
     }

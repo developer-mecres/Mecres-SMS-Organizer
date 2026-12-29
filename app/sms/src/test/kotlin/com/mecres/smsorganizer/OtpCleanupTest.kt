@@ -25,7 +25,7 @@ class SmsRowsProvider : ContentProvider() {
     private lateinit var db: SQLiteDatabase
     override fun onCreate(): Boolean {
         db = SQLiteDatabase.create(null)
-        db.execSQL("CREATE TABLE sms(_id INTEGER PRIMARY KEY, body TEXT, type INTEGER)")
+        db.execSQL("CREATE TABLE sms(_id INTEGER PRIMARY KEY, body TEXT, type INTEGER, address TEXT)")
         return true
     }
     override fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, sort: String?): Cursor = db.query("sms", projection, selection, args, null, null, sort)
@@ -48,7 +48,7 @@ class OtpCleanupTest {
     }
 
     private fun add(id: Long, text: String = body) {
-        ctx.contentResolver.insert(Sms.CONTENT_URI, ContentValues().apply { put("_id", id); put("body", text); put("type", Sms.MESSAGE_TYPE_INBOX) })
+        ctx.contentResolver.insert(Sms.CONTENT_URI, ContentValues().apply { put("_id", id); put("body", text); put("type", Sms.MESSAGE_TYPE_INBOX); put("address", "VM-HDFCBK") })
     }
 
     @Test fun deletesOnlyTheSameUnstarredCode() {
@@ -57,6 +57,14 @@ class OtpCleanupTest {
         assertThat(OtpCleanup.delete(ctx, 1, hash)).isTrue()
         assertThat(OtpCleanup.delete(ctx, 2, hash)).isFalse() // starred
         assertThat(OtpCleanup.delete(ctx, 3, hash)).isFalse() // the id now holds another message
+    }
+
+    @Test fun aCodeTheUserMovedOutOfOtpIsKept() {
+        add(1)
+        val store = com.mecres.smsorganizer.telephony.MessageCategories.store(ctx)
+        store.set(com.mecres.smsorganizer.parse.community.CorrectionTarget.of("VM-HDFCBK", "HDFCBK", body), com.mecres.smsorganizer.model.Category.TRANSACTIONS)
+        assertThat(OtpCleanup.delete(ctx, 1, hash)).isFalse()
+        store.clearAll()
     }
 
     @Test fun turningItOffKeepsEverything() {

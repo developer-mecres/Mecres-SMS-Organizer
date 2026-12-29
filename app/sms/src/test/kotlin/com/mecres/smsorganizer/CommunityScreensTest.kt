@@ -8,6 +8,7 @@ import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.mecres.core.ui.LocalStrings
@@ -40,7 +41,7 @@ class CommunityScreensTest {
         var moved: Pair<Category, Boolean>? = null
         dialog { c, all -> moved = c to all }
         compose.onNodeWithTag("cat_services").performClick()
-        compose.onNodeWithTag("cat_all_from_sender").performClick()
+        compose.onNodeWithTag("cat_all_from_sender").performScrollTo().performClick()
         compose.onNodeWithTag("cat_move").performClick()
         assertThat(moved).isEqualTo(Category.SERVICES to true)
     }
