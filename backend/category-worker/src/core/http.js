@@ -1,8 +1,10 @@
 // The whole HTTP behaviour, on web-standard Request and Response. A host supplies:
 //   clientIp(request), limit(kind, key) -> Promise<boolean>, store { list(), vote(network, votes), exportPage(offset) },
-//   cache { match(url) -> Response | undefined, put(url, response) }, adminToken (optional).
+//   cache { match(url) -> Response | undefined, put(url, response) }, adminToken (optional),
+//   sign(text) -> Promise<base64> (optional; without it /v1/formats is not served).
+//   store also: reportFormats(network, device, consent, reports), formats(), mine(device), forget(device).
 import { PRIVACY_HTML } from "./privacy.js";
-import { MAX_BYTES, networksOf, parseVotes } from "./rules.js";
+import { MAX_BYTES, consentOf, deviceOf, deviceOfSecret, networksOf, parseReports, parseVotes } from "./rules.js";
 
 const SAFE = {
   "x-content-type-options": "nosniff",
@@ -16,7 +18,11 @@ const json = (status, body, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...SAFE, ...extra } });
 const slowDown = () => json(429, { error: "slow_down" }, { "retry-after": "60" });
 
-const ROUTES = { "/privacy": "GET", "/v1/categories": "GET", "/v1/votes": "POST", "/v1/admin/export": "GET" };
+const ROUTES = {
+  "/privacy": "GET", "/v1/categories": "GET", "/v1/votes": "POST", "/v1/admin/export": "GET",
+  "/v1/formats": "GET", "/v1/message-categories": "POST", "/v1/mine": "POST", "/v1/forget": "POST",
+};
+const SIGNATURE = "x-mecres-signature";
 
 export async function handle(request, host) {
   try {
@@ -39,13 +45,22 @@ async function route(request, host) {
   if (url.pathname === "/privacy") {
     return new Response(PRIVACY_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", ...SAFE } });
   }
-  if (url.pathname === "/v1/categories") {
-    // The whole list goes to everyone, so the service never learns which shop a phone asks about. One cache key,
-    // whatever the query string, so a flood cannot go around the cache to the database.
-    const key = `${url.origin}/v1/categories`;
+  if (url.pathname === "/v1/categories" || url.pathname === "/v1/formats") {
+    // The whole list goes to everyone, so the service never learns which shop or sender a phone asks about. One cache
+    // key per list, whatever the query string, so a flood cannot go around the cache to the database.
+    const formats = url.pathname === "/v1/formats";
+    // Formats re-file people's messages, so an unsigned list is never served; the app would ignore it anyway.
+    if (formats && !host.sign) return json(503, { error: "unsigned" });
+    const key = `${url.origin}${url.pathname}`;
     const hit = await host.cache.match(key);
     if (hit) return hit;
-    const fresh = json(200, { items: await host.store.list() }, { "cache-control": "public, max-age=300" });
+    const body = JSON.stringify(formats ? await host.store.formats() : { items: await host.store.list() });
+    const signature = host.sign ? await host.sign(body) : null;
+    if (formats && !signature) return json(503, { error: "unsigned" });
+    const fresh = new Response(body, {
+      status: 200,
+      headers: { "content-type": "application/json", "cache-control": "public, max-age=300", ...SAFE, ...(signature ? { [SIGNATURE]: signature } : {}) },
+    });
     await host.cache.put(key, fresh.clone());
     return fresh;
   }
@@ -62,15 +77,30 @@ async function route(request, host) {
   if (!(await host.limit("global", "all"))) return slowDown();
   const text = await readLimited(request, MAX_BYTES);
   if (text === null) return json(413, { error: "too_large" });
-  let votes = null;
+  let body = null;
   try {
-    votes = parseVotes(JSON.parse(text));
+    body = JSON.parse(text);
   } catch (e) {
     if (!(e instanceof SyntaxError)) throw e;
   }
-  if (votes === null) return json(400, { error: "invalid" });
-  if (votes.length) await host.store.vote(network.wide, votes);
-  return json(202, { ok: true });
+  if (url.pathname === "/v1/votes") {
+    const votes = parseVotes(body);
+    if (votes === null || (body.device !== undefined && deviceOf(body) === null)) return json(400, { error: "invalid" });
+    if (votes.length) await host.store.vote(network.wide, votes, deviceOf(body), consentOf(body));
+    return json(202, { ok: true });
+  }
+  if (url.pathname === "/v1/message-categories") {
+    const parsed = parseReports(body);
+    if (parsed === null) return json(400, { error: "invalid" });
+    await host.store.reportFormats(network.wide, parsed.device, parsed.consent, parsed.reports);
+    return json(202, { ok: true });
+  }
+  // /v1/mine and /v1/forget: the phone proves it is the one that shared by sending the secret behind its hash.
+  const device = deviceOfSecret(body);
+  if (device === null) return json(400, { error: "invalid" });
+  if (url.pathname === "/v1/mine") return json(200, await host.store.mine(device));
+  await host.store.forget(device);
+  return json(200, { ok: true });
 }
 
 /** Compares digests, so the time taken says nothing about the secret. */

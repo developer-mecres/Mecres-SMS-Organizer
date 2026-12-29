@@ -1,20 +1,41 @@
 package com.mecres.smsorganizer
 
 import android.content.Context
+import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.mecres.core.common.reporting
-import com.mecres.core.telemetry.ConsentRegion
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.model.AppSettings
+import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.parse.community.CommunityConsent
+import com.mecres.smsorganizer.parse.community.CommunityFormats
+import com.mecres.smsorganizer.parse.community.CommunityJurisdiction
+import com.mecres.smsorganizer.parse.community.CommunityPayloads
+import com.mecres.smsorganizer.parse.community.CommunityState
+import com.mecres.smsorganizer.parse.community.CommunityUploader
+import com.mecres.smsorganizer.parse.community.ConsentLog
+import com.mecres.smsorganizer.parse.community.ContributorId
+import com.mecres.smsorganizer.parse.community.Jurisdiction
+import com.mecres.smsorganizer.parse.community.MerchantVpa
+import com.mecres.smsorganizer.parse.community.ShareKind
+import com.mecres.smsorganizer.parse.community.ShareLog
+import com.mecres.smsorganizer.parse.community.ShareStatus
+import com.mecres.smsorganizer.telephony.CategoryTarget
+import com.mecres.smsorganizer.telephony.MessageCategories
+import com.mecres.smsorganizer.telephony.PrefsKeyValue
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,25 +48,50 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Spending categories shared between users. Only a shop or payee name, a seller id, the payment type and a category are
- * ever sent; the whole shared list is downloaded, so the server does not learn which shops this phone deals with.
+ * "Contribute to community": one switch for two kinds of correction (a payment's spending category, a message's
+ * category) and for the daily download of what the community agreed on. Only contributors get the download
+ * (Arif, 29 Dec 2026). Nothing from a message leaves the phone except its masked format ([CommunityPayloads]); every
+ * payload is kept in the [ShareLog] and shown, exactly as sent, in "What I've shared".
  */
 object Community {
-    const val EVERY_MILLIS = 3_600_000L
+    const val EVERY_MILLIS = 24 * 3_600_000L
+    /** Time to press Undo before a correction is sent. Longer than the snackbar. */
+    const val HOLD_MILLIS = 60_000L
     private const val BASE = "https://sms-categories.mecres.com"
     private const val MAX_DOWNLOAD = 3_000_000
     private const val WORK = "community_categories"
+    private const val UPLOAD = "community_upload"
+
+    /** A GET's body and signature header. */
+    class Fetched(val body: ByteArray, val signature: String?)
 
     /** Method, path and body to the response text, or null when it failed. Replaced in tests: nothing leaves a test. */
-    @Volatile var http: (String, String, String?) -> String? = { method, path, body -> if (TelemetryInit.underTest) null else request(method, path, body) }
+    @Volatile var http: (String, String, String?) -> String? = { method, path, body -> if (TelemetryInit.underTest) null else request(method, path, body)?.let { String(it.body) } }
+    /** A signed list. Replaced in tests. */
+    @Volatile var fetch: (String) -> Fetched? = { path -> if (TelemetryInit.underTest) null else request("GET", path, null) }
+    /** A POST's status code, or null with no answer. Replaced in tests. */
+    @Volatile var post: (String, String) -> Int? = { path, body -> if (TelemetryInit.underTest) null else status(path, body) }
 
     private val shared = MutableStateFlow<Map<String, Long>?>(null)
     private val lock = Mutex()
+    private val logs = ConcurrentHashMap<String, ShareLog>()
 
-    fun isOn(context: Context, settings: AppSettings): Boolean =
-        settings.shareCategories ?: !ConsentRegion.requiresOptIn(TelemetryInit.gate(context).region)
+    fun jurisdiction(context: Context): Jurisdiction = CommunityJurisdiction.of(TelemetryInit.gate(context).region)
+
+    fun isOn(context: Context, settings: AppSettings): Boolean = CommunityConsent.isOn(settings.shareCategories, jurisdiction(context))
+
+    /** True when the user still has to be asked or told about community sharing (once per policy version). */
+    fun needsNotice(context: Context): Boolean = consent(context).latest()?.policyVersion != CommunityConsent.POLICY_VERSION
+
+    fun consent(context: Context) = ConsentLog(PrefsKeyValue(context, "community_consent"))
+    fun contributor(context: Context) = ContributorId(PrefsKeyValue(context, "community_id"))
+    /** One log per process, so its lock serialises every writer. */
+    fun log(context: Context): ShareLog =
+        logs.getOrPut("log") { ShareLog(File(context.applicationContext.noBackupFilesDir, "community/shared.jsonl")) }
 
     private fun file(context: Context) = File(context.noBackupFilesDir, "community.json")
+    private fun formatsFile(context: Context) = File(context.noBackupFilesDir, "community_formats.json")
+    private fun formatsSignature(context: Context) = File(context.noBackupFilesDir, "community_formats.sig")
 
     /** The shared list as last downloaded: payee name to category id. */
     fun categories(context: Context): StateFlow<Map<String, Long>?> {
@@ -55,22 +101,47 @@ object Community {
 
     fun lastRefresh(context: Context): Long = file(context).lastModified()
 
-    /** Downloads the list when an hour has passed, or now with [force]. False when it could not. */
+    /** Puts the last verified formats list in use, when the user contributes. Blocking; call off the main thread. */
+    fun loadFormats(context: Context, settings: AppSettings) {
+        if (!isOn(context, settings)) { CommunityState.formats = CommunityFormats.EMPTY; return }
+        reporting("Community.5") {
+            val body = formatsFile(context).takeIf { it.exists() }?.readBytes() ?: return@reporting
+            val list = CommunityFormats.verifyAndParse(body, formatsSignature(context).takeIf { it.exists() }?.readText(), BuildConfig.COMMUNITY_PUBLIC_KEY)
+            if (list != null) CommunityState.formats = CommunityFormats.newest(CommunityState.formats.takeIf { it.size > 0 }, list)
+        }
+    }
+
+    /** Downloads both lists when a day has passed, or now with [force]. False when it could not. */
     suspend fun refresh(context: Context, settings: AppSettings, force: Boolean = false): Boolean = lock.withLock {
         if (!isOn(context, settings)) return@withLock false
         if (!force && System.currentTimeMillis() - lastRefresh(context) < EVERY_MILLIS) return@withLock true
         withContext(Dispatchers.IO) {
-            reporting("Community.2") {
+            val spends = reporting("Community.2") {
                 val text = withTimeoutOrNull(20_000) { http("GET", "/v1/categories", null) } ?: return@reporting false
                 val map = parse(text) ?: return@reporting false
-                val next = File(file(context).path + ".new")
-                next.writeText(text)
-                file(context).delete()
-                check(next.renameTo(file(context))) { "not saved" }
+                writeAtomically(file(context), text.toByteArray())
                 shared.value = map
                 true
             }.getOrDefault(false)
+            reporting("Community.6") {
+                val got = withTimeoutOrNull(20_000) { fetch("/v1/formats") } ?: return@reporting
+                // Kept only when it verifies, and only when it is newer than what is in use (no replay of old lists).
+                val list = CommunityFormats.verifyAndParse(got.body, got.signature, BuildConfig.COMMUNITY_PUBLIC_KEY) ?: return@reporting
+                if (CommunityState.formats.size > 0 && list.version <= CommunityState.formats.version) return@reporting
+                writeAtomically(formatsSignature(context), got.signature!!.toByteArray())
+                writeAtomically(formatsFile(context), got.body)
+                CommunityState.formats = list
+                MessageCategories.changed()
+            }
+            spends
         }
+    }
+
+    private fun writeAtomically(target: File, bytes: ByteArray) {
+        val next = File(target.path + ".new")
+        next.writeBytes(bytes)
+        target.delete()
+        check(next.renameTo(target)) { "not saved" }
     }
 
     private fun parse(text: String?): Map<String, Long>? {
@@ -102,39 +173,159 @@ object Community {
         }
     }
 
-    /** The request body, or null when there is nothing that may be shared. Transfers are between people, never sent. */
+    /**
+     * One spending vote exactly as it is sent, or null when nothing may be shared. Transfers are between people and
+     * are never sent. A payment to a UPI id that is not clearly a business is person-to-person: nothing is sent, not
+     * even the payee's name (Arif, 29 Dec 2026).
+     */
     fun vote(merchant: String?, sellerId: String?, rail: String, category: SpendCategory): String? {
         if (category == SpendCategory.TRANSFER) return null
+        if (sellerId != null && !MerchantVpa.isLikelyMerchant(sellerId)) return null
         val name = cleanName(merchant)
         val id = cleanName(sellerId)
         if (name == null && id == null) return null
-        val vote = JSONObject().put("rail", rail).put("category", category.key)
-        name?.let { vote.put("vendor", it) }
-        id?.let { vote.put("sellerId", it) }
-        return JSONObject().put("votes", JSONArray().put(vote)).toString()
+        return JSONObject().put("rail", rail).put("category", category.key).apply {
+            name?.let { put("vendor", it) }
+            id?.let { put("sellerId", it) }
+        }.toString()
     }
 
     suspend fun submit(context: Context, settings: AppSettings, merchant: String?, sellerId: String?, rail: String, category: SpendCategory) {
         if (!isOn(context, settings)) return
-        val body = vote(merchant, sellerId, rail, category) ?: return
-        withContext(Dispatchers.IO) { reporting("Community.3") { http("POST", "/v1/votes", body) } }
+        val payload = vote(merchant, sellerId, rail, category) ?: return
+        val key = JSONObject(payload).let { "s|${it.optString("vendor")}|${it.optString("sellerId")}|$rail" }
+        val id = withContext(Dispatchers.IO) { reporting("Community.3") { log(context).enqueue(ShareKind.SPEND, key, payload, holdMillis = 0) }.getOrNull() }
+        if (id != null) scheduleUpload(context, 0)
     }
 
-    /** Keeps the hourly download running while sharing is on. */
+    /**
+     * Queues the report of a message moved from [from] to [to]; sent after [HOLD_MILLIS] unless undone. Returns the
+     * entry's id (to cancel it on undo), or null when nothing is shared: sharing off, a person or contact, no change,
+     * or a format that says too little.
+     */
+    suspend fun reportMessage(context: Context, settings: AppSettings, target: CategoryTarget, from: Category, to: Category): String? {
+        if (!isOn(context, settings)) return null
+        val report = CommunityPayloads.messageReport(
+            target.sender, target.isContact, target.correction.body, from, to,
+            country = TelemetryInit.gate(context).region, locale = Locale.getDefault().language, app = BuildConfig.VERSION_NAME,
+        ) ?: return null
+        val id = withContext(Dispatchers.IO) { reporting("Community.7") { log(context).enqueue(ShareKind.MESSAGE, report.dedupeKey, report.toJson(), HOLD_MILLIS) }.getOrNull() }
+        if (id != null) scheduleUpload(context, HOLD_MILLIS + 5_000)
+        return id
+    }
+
+    /** Takes back a report that has not gone yet (Undo). */
+    suspend fun cancel(context: Context, id: String) {
+        withContext(Dispatchers.IO) { reporting("Community.8") { log(context).cancel(id) } }
+    }
+
+    /**
+     * The switch changed, or the community question was answered: the choice is recorded with its time, policy
+     * version, region and law. Off stops everything at once: what waits is dropped and the community list is no
+     * longer used. The caller saves the setting and calls [schedule].
+     */
+    fun onChoice(context: Context, allowed: Boolean, source: String) {
+        reporting("Community.9") {
+            consent(context).record(allowed, TelemetryInit.gate(context).region, source)
+            if (!allowed) {
+                log(context).dropPending()
+                formatsFile(context).delete()
+                formatsSignature(context).delete()
+                CommunityState.formats = CommunityFormats.EMPTY
+                MessageCategories.changed()
+            }
+        }
+    }
+
+    /**
+     * "Delete my shared data": asks the server to delete everything this phone shared, then forgets the record here
+     * and starts a new random code. False when the server could not be reached; nothing here is deleted then, so the
+     * user can try again.
+     */
+    suspend fun deleteSharedData(context: Context): Boolean = withContext(Dispatchers.IO) {
+        reporting("Community.10") {
+            val id = contributor(context)
+            val status = withTimeoutOrNull(20_000) { post("/v1/forget", CommunityUploader.secretBody(id.secret())) }
+            if (status != 200) return@reporting false
+            log(context).clear()
+            id.replace()
+            true
+        }.getOrDefault(false)
+    }
+
+    /** "Export what I shared": the record on this phone, the consent history and, when reachable, the server's copy. */
+    suspend fun export(context: Context): String = withContext(Dispatchers.IO) {
+        val consent = JSONArray(consent(context).all().map { r ->
+            JSONObject().put("allowed", r.allowed).put("at", r.at).put("version", r.policyVersion).put("region", r.region ?: JSONObject.NULL).put("law", r.law).put("source", r.source)
+        })
+        val server = if (TelemetryInit.underTest) null else reporting("Community.11") {
+            withTimeoutOrNull(20_000) { request("POST", "/v1/mine", CommunityUploader.secretBody(contributor(context).secret()))?.let { JSONObject(String(it.body)) } }
+        }.getOrNull()
+        JSONObject()
+            .put("shared", JSONArray(log(context).export()))
+            .put("consent", consent)
+            .put("server", server ?: JSONObject.NULL)
+            .toString(2)
+    }
+
+    /** Keeps the daily download running while sharing is on, and stops all community work when it is off. */
     fun schedule(context: Context, settings: AppSettings) {
         reporting("Community.4") {
             val work = WorkManager.getInstance(context)
             if (!isOn(context, settings)) {
                 work.cancelUniqueWork(WORK)
+                work.cancelUniqueWork(UPLOAD)
             } else {
-                val request = PeriodicWorkRequestBuilder<CommunityWorker>(1, TimeUnit.HOURS)
+                val request = PeriodicWorkRequestBuilder<CommunityWorker>(1, TimeUnit.DAYS)
                     .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).build()
-                work.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
+                work.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE, request)
+                if (nextDue(context) != null) scheduleUpload(context, 0)
             }
         }
     }
 
-    private fun request(method: String, path: String, body: String?): String? {
+    /**
+     * Sends what is due once there is a network. WorkManager keeps it across app kills and reboots and backs off when
+     * the server is busy. Only one run is ever queued; a later call replaces a waiting one.
+     */
+    fun scheduleUpload(context: Context, delayMillis: Long, policy: ExistingWorkPolicy = ExistingWorkPolicy.REPLACE) {
+        reporting("Community.12") {
+            val request = OneTimeWorkRequestBuilder<CommunityUploadWorker>()
+                .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.MINUTES)
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork(UPLOAD, policy, request)
+        }
+    }
+
+    internal fun upload(context: Context): CommunityUploader.Outcome {
+        if (!isOn(context, SettingsStore(context).settings.value)) return CommunityUploader.Outcome.DONE
+        return CommunityUploader(log(context), contributor(context)) { path, body -> post(path, body) }.run()
+    }
+
+    /** The soonest time a waiting entry is due, or null when nothing waits. */
+    internal fun nextDue(context: Context): Long? = log(context).entries().filter { it.status == ShareStatus.WAITING }.minOfOrNull { it.dueAt }
+
+    private fun status(path: String, body: String): Int? {
+        val connection = URL(BASE + path).openConnection() as HttpURLConnection
+        return try {
+            connection.requestMethod = "POST"
+            connection.connectTimeout = 10_000
+            connection.readTimeout = 10_000
+            connection.instanceFollowRedirects = false
+            connection.doOutput = true
+            connection.setRequestProperty("content-type", "application/json")
+            connection.outputStream.use { it.write(body.toByteArray()) }
+            connection.responseCode
+        } catch (e: java.io.IOException) {
+            null // offline or cut off: kept and tried again later, so not a crash to report
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private fun request(method: String, path: String, body: String?): Fetched? {
         val connection = URL(BASE + path).openConnection() as HttpURLConnection
         try {
             connection.requestMethod = method
@@ -147,17 +338,18 @@ object Community {
                 connection.outputStream.use { it.write(body.toByteArray()) }
             }
             if (connection.responseCode !in 200..299) return null
-            return connection.inputStream.use { input ->
-                val bytes = java.io.ByteArrayOutputStream()
+            val bytes = connection.inputStream.use { input ->
+                val out = java.io.ByteArrayOutputStream()
                 val buffer = ByteArray(8192)
                 while (true) {
                     val n = input.read(buffer)
                     if (n < 0) break
-                    bytes.write(buffer, 0, n)
-                    if (bytes.size() > MAX_DOWNLOAD) return null
+                    out.write(buffer, 0, n)
+                    if (out.size() > MAX_DOWNLOAD) return null
                 }
-                bytes.toString("UTF-8")
+                out.toByteArray()
             }
+            return Fetched(bytes, connection.getHeaderField("x-mecres-signature"))
         } finally {
             connection.disconnect()
         }
@@ -167,6 +359,18 @@ object Community {
 class CommunityWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         Community.refresh(applicationContext, SettingsStore(applicationContext).settings.value)
-        return Result.success() // the next hour tries again
+        return Result.success() // tomorrow tries again
+    }
+}
+
+class CommunityUploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        val outcome = reporting("Community.13") { Community.upload(applicationContext) }.getOrDefault(com.mecres.smsorganizer.parse.community.CommunityUploader.Outcome.RETRY)
+        if (outcome == com.mecres.smsorganizer.parse.community.CommunityUploader.Outcome.RETRY) return@withContext Result.retry()
+        // Entries still inside their undo time: come back when the first is due, after this run ends.
+        Community.nextDue(applicationContext)?.let { due ->
+            Community.scheduleUpload(applicationContext, (due - System.currentTimeMillis()).coerceAtLeast(0) + 1_000, ExistingWorkPolicy.APPEND_OR_REPLACE)
+        }
+        Result.success()
     }
 }

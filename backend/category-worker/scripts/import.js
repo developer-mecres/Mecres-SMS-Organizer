@@ -9,5 +9,5 @@ if (!file || !path) throw new Error("usage: node scripts/import.js <file> <datab
 const db = sqlite(path);
 const store = new VoteStore(db);
 for (const line of readFileSync(file, "utf8").split("\n")) if (line.trim()) store.importPage(JSON.parse(line));
-console.log(`${store.count()} votes`);
+console.log(`${store.count()} votes, ${store.countFormats()} format votes`);
 db.close();

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Change category, Contribute to community, What I've shared, community onboarding (29 Dec 2026).
+     English only until Mecres's translator sends these. Do not machine-translate. Example texts are made up. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Change category -->
+    <string name="cat_change">Change category</string>
+    <string name="cat_change_title">Move to category</string>
+    <string name="cat_now">Now</string>
+    <string name="cat_move">Move</string>
+    <string name="cat_all_from_sender">All messages from this sender</string>
+    <string name="cat_note_format">Messages in the same format from this sender will go there too.</string>
+    <string name="cat_note_sender">Every message from this sender will go there, now and later.</string>
+    <string name="cat_note_shared">This helps the community: only the message\'s format is shared, never the message. See Settings, What I\'ve shared.</string>
+    <string name="cat_moved">Moved to %1$s</string>
+    <string name="cat_label_a11y">Category: %1$s. Tap to change.</string>
+    <string name="cat_no_text">This conversation has no received text to move.</string>
+
+    <!-- Settings -->
+    <string name="set_community">Community</string>
+    <string name="set_contribute">Contribute to community</string>
+    <string name="set_contribute_sub">Help everyone sort messages and spends. When you move a message or tag a payment, only its format or the shop\'s name is shared, never your messages, names, numbers, amounts or account details. In return you get the community\'s updates once a day. Off: nothing is shared and nothing is downloaded.</string>
+    <string name="set_shared_data">What I\'ve shared</string>
+    <string name="set_shared_data_sub">See exactly what this phone sent, export it or delete it</string>
+
+    <!-- What I've shared -->
+    <string name="shared_intro">Everything this phone shared with the community, or is about to share, exactly as it is sent. Names, numbers, amounts, codes and account details are removed on your phone before anything goes.</string>
+    <string name="shared_on">Contribute to community is on.</string>
+    <string name="shared_off">Contribute to community is off: nothing more is shared or downloaded.</string>
+    <string name="shared_empty">Nothing shared yet.</string>
+    <string name="shared_kind_message">Message category</string>
+    <string name="shared_kind_spend">Spending category</string>
+    <string name="shared_status_sent">Sent %1$s</string>
+    <string name="shared_status_waiting">Waiting to be sent (you can still undo it)</string>
+    <string name="shared_status_rejected">Not accepted by the server, not sent again</string>
+    <string name="shared_export">Export</string>
+    <string name="shared_exported">Saved.</string>
+    <string name="shared_export_failed">Couldn\'t save the file. Please try again.</string>
+    <string name="shared_delete">Delete my shared data</string>
+    <string name="shared_delete_title">Delete your shared data?</string>
+    <string name="shared_delete_body">This deletes everything this phone shared from our server and this list, and starts a new random code for anything you share later. Formats the community already agreed on stay in the shared list, without anything that links them to you.</string>
+    <string name="shared_deleted">Deleted from our server and from this phone.</string>
+    <string name="shared_delete_failed">Couldn\'t reach our server. Nothing was deleted. Check your connection and try again.</string>
+
+    <!-- Community onboarding (shown to everyone; asks first in the EU, UK and other regions that need a yes) -->
+    <string name="comm_p1_title">Help everyone\'s messages sort themselves</string>
+    <string name="comm_p1_body">Banks and shops change how their messages look. When one person moves a message to the right category, everyone\'s app can learn the new format within a day.</string>
+    <string name="comm_p1_body2">The same works for spends: when you tag a shop as Food or Travel, others get it right automatically.</string>
+    <string name="comm_p2_title">Only the format, never your message</string>
+    <string name="comm_p2_body">Your phone removes names, amounts, account digits, phone numbers, codes and links before anything is shared. For example:</string>
+    <string name="comm_p2_before">Your message (made-up example)</string>
+    <string name="comm_p2_example_before">Rs.1,250.00 debited from A/c XX4821 on 12-12-26 to VPA asha.rao@okaxis. Avl Bal Rs.5,000.50 - HDFC Bank</string>
+    <string name="comm_p2_after">What is shared</string>
+    <string name="comm_p2_example_after">HDFCBK: &lt;AMT&gt; debited from a/c &lt;ACCT&gt; on &lt;DATE&gt; to vpa &lt;UPI&gt;. avl bal &lt;AMT&gt; - hdfc bank</string>
+    <string name="comm_p2_never">Messages from people and from your contacts are never shared, and nor are payments to people.</string>
+    <string name="comm_p3_title">You can see everything</string>
+    <string name="comm_p3_body">It\'s completely transparent: Settings, What I\'ve shared shows every item exactly as it leaves your phone. You can export it, delete it from our server, or stop at any time.</string>
+    <string name="comm_p3_ask">Would you like to contribute? Only people who contribute get the community\'s updates. You can change this any time in Settings.</string>
+    <string name="comm_p3_on">Contribute to community is on. You can turn it off now or any time in Settings.</string>
+    <string name="comm_next">Next</string>
+    <string name="comm_share">Share</string>
+    <string name="comm_not_now">Not now</string>
+    <string name="comm_continue">Continue</string>
+    <string name="comm_turn_off">Turn off</string>
+</resources>

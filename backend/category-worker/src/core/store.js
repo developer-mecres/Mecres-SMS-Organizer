@@ -1,7 +1,7 @@
 // Every query, against a tiny database interface so any host can supply one:
 //   db.run(sql, ...params)  and  db.all(sql, ...params) -> rows
 import { MIGRATIONS } from "./migrations.js";
-import { MIN_VOTERS, consensus } from "./rules.js";
+import { MIN_FORMAT_VOTERS, MIN_VOTERS, consensus, formatConsensus } from "./rules.js";
 
 const DAY = 86_400_000;
 const PER_VOTER_PER_DAY = 100;
@@ -9,6 +9,9 @@ const MAX_ITEMS = 20_000;
 /** When full, unconfirmed entries older than this make room, so junk cannot fill the database for good. */
 const STALE = 30 * DAY;
 const CACHE_MILLIS = 300_000;
+/** Contributions older than this are deleted (privacy policy: "kept for one year"). */
+export const RETENTION = 365 * DAY;
+const MAX_FORMAT_ITEMS = 50_000;
 
 export class VoteStore {
   constructor(db, { now = Date.now, maxRows = 200_000 } = {}) {
@@ -16,6 +19,8 @@ export class VoteStore {
     this.now = now;
     this.maxRows = maxRows;
     this.cached = null;
+    this.cachedFormats = null;
+    this.expiredAt = 0;
     this.migrate();
   }
 
@@ -46,9 +51,10 @@ export class VoteStore {
     return Number(this.db.all(`SELECT COUNT(*) AS n FROM votes ${where}`, ...params)[0].n);
   }
 
-  async vote(network, votes) {
+  async vote(network, votes, device = null, consent = null) {
     const voter = await this.voterOf(network);
     const now = this.now();
+    this.expireDaily(now);
     let used = this.count("WHERE voter = ? AND at > ?", voter, now - DAY);
     let rows = this.count();
     if (rows >= this.maxRows) {
@@ -58,8 +64,8 @@ export class VoteStore {
     for (const v of votes) {
       if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
       this.db.run(
-        "INSERT INTO votes (name, rail, voter, category, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET category = excluded.category, at = excluded.at",
-        v.name, v.rail, voter, v.category, now,
+        "INSERT INTO votes (name, rail, voter, category, at, device, consent) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent",
+        v.name, v.rail, voter, v.category, now, device, consent,
       );
       used++;
       rows++;
@@ -81,16 +87,104 @@ export class VoteStore {
   exportPage(offset, limit = 5000) {
     return {
       salt: this.meta("salt") || null,
-      votes: this.db.all("SELECT name, rail, voter, category, at FROM votes ORDER BY name, rail, voter LIMIT ? OFFSET ?", limit, offset),
+      votes: this.db.all("SELECT name, rail, voter, category, at, device, consent FROM votes ORDER BY name, rail, voter LIMIT ? OFFSET ?", limit, offset),
+      formatVotes: this.db.all("SELECT sender, hash, voter, device, category, from_category, country, locale, app, consent, at FROM format_votes ORDER BY sender, hash, voter LIMIT ? OFFSET ?", limit, offset),
+      templates: this.db.all("SELECT hash, template, at FROM templates ORDER BY hash LIMIT ? OFFSET ?", limit, offset),
     };
   }
 
   /** Loads an exported page. Running it again changes nothing. */
-  importPage({ salt, votes }) {
+  importPage({ salt, votes = [], formatVotes = [], templates = [] }) {
     if (salt) this.setMeta("salt", salt);
     for (const v of votes) {
-      this.db.run("INSERT INTO votes (name, rail, voter, category, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO NOTHING", v.name, v.rail, v.voter, v.category, v.at);
+      this.db.run("INSERT INTO votes (name, rail, voter, category, at, device, consent) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO NOTHING", v.name, v.rail, v.voter, v.category, v.at, v.device ?? null, v.consent ?? null);
     }
+    for (const f of formatVotes) {
+      this.db.run(
+        "INSERT INTO format_votes (sender, hash, voter, device, category, from_category, country, locale, app, consent, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO NOTHING",
+        f.sender, f.hash, f.voter, f.device ?? null, f.category, f.from_category, f.country ?? null, f.locale ?? null, f.app ?? null, f.consent ?? null, f.at,
+      );
+    }
+    for (const t of templates) this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", t.hash, t.template, t.at);
     this.cached = null;
+    this.cachedFormats = null;
+  }
+
+  countFormats() {
+    return Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes")[0].n);
+  }
+
+  /** Stores message format corrections; one network's latest choice per format counts once. */
+  async reportFormats(network, device, consent, reports) {
+    const voter = await this.voterOf(network);
+    const now = this.now();
+    this.expireDaily(now);
+    let used = Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes WHERE voter = ? AND at > ?", voter, now - DAY)[0].n);
+    let rows = this.countFormats();
+    if (rows >= this.maxRows) {
+      this.db.run("DELETE FROM format_votes WHERE at < ? AND (sender, hash) IN (SELECT sender, hash FROM format_votes GROUP BY sender, hash HAVING COUNT(*) < ?)", now - STALE, MIN_FORMAT_VOTERS);
+      this.dropOrphanTemplates();
+      rows = this.countFormats();
+    }
+    for (const r of reports) {
+      if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
+      this.db.run(
+        "INSERT INTO format_votes (sender, hash, voter, device, category, from_category, country, locale, app, consent, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at",
+        r.sender, r.hash, voter, device, r.to, r.from, r.country, r.locale, r.app, consent, now,
+      );
+      this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", r.hash, r.template, now);
+      used++;
+      rows++;
+    }
+  }
+
+  /** The published formats: {version, items: [[sender, hash, category]]}. Only formats enough networks agree on. */
+  formats() {
+    if (this.cachedFormats && this.now() - this.cachedFormats.at < CACHE_MILLIS) return this.cachedFormats.list;
+    const rows = this.db.all(
+      "SELECT sender, hash, category, COUNT(*) AS voters, MAX(at) AS last FROM format_votes WHERE (sender, hash) IN (SELECT sender, hash FROM format_votes GROUP BY sender, hash HAVING COUNT(*) >= ?) GROUP BY sender, hash, category",
+      MIN_FORMAT_VOTERS,
+    );
+    const items = formatConsensus(rows.map((r) => ({ ...r, voters: Number(r.voters) }))).slice(0, MAX_FORMAT_ITEMS);
+    const version = rows.reduce((m, r) => Math.max(m, Number(r.last)), 0);
+    const list = { version, items };
+    this.cachedFormats = { at: this.now(), list };
+    return list;
+  }
+
+  /** Everything one phone shared (by the hash of its secret), for "see what I shared" and access requests. */
+  mine(device) {
+    return {
+      reports: this.db.all(
+        "SELECT f.sender, f.category AS \"to\", f.from_category AS \"from\", f.country, f.locale, f.app, f.consent, f.at, t.template FROM format_votes f LEFT JOIN templates t ON t.hash = f.hash WHERE f.device = ? ORDER BY f.at",
+        device,
+      ),
+      votes: this.db.all("SELECT name, rail, category, consent, at FROM votes WHERE device = ? ORDER BY at", device),
+    };
+  }
+
+  /** Deletes everything one phone shared. Templates nobody else sent go too. */
+  forget(device) {
+    this.db.run("DELETE FROM format_votes WHERE device = ?", device);
+    this.db.run("DELETE FROM votes WHERE device = ?", device);
+    this.dropOrphanTemplates();
+    this.cached = null;
+    this.cachedFormats = null;
+  }
+
+  /** Deletes contributions older than [RETENTION]. */
+  expire(now = this.now()) {
+    this.db.run("DELETE FROM format_votes WHERE at < ?", now - RETENTION);
+    this.db.run("DELETE FROM votes WHERE at < ?", now - RETENTION);
+    this.dropOrphanTemplates();
+    this.expiredAt = now;
+  }
+
+  expireDaily(now) {
+    if (now - this.expiredAt >= DAY) this.expire(now);
+  }
+
+  dropOrphanTemplates() {
+    this.db.run("DELETE FROM templates WHERE hash NOT IN (SELECT hash FROM format_votes)");
   }
 }

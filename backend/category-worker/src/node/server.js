@@ -1,16 +1,19 @@
 // Plain Node host, for an Azure or Oracle container or VM. Put it behind the provider's HTTPS load balancer.
-//   DB_PATH, PORT, ADMIN_TOKEN, TRUST_PROXY=1 (read the client address the proxy adds).
+//   DB_PATH, PORT, ADMIN_TOKEN, SIGNING_KEY (see scripts/make-signing-key.js), TRUST_PROXY=1 (read the client address the proxy adds).
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
 import { handle } from "../core/http.js";
 import { VoteStore } from "../core/store.js";
+import { signerFromJwk } from "../core/signing.js";
 import { sqlite } from "./db.js";
 import { fixedWindow, ttlCache } from "./limits.js";
 
-export function createApp({ db, adminToken, trustProxy = false }) {
+export function createApp({ db, adminToken, signingKey, trustProxy = false }) {
   const store = new VoteStore(db);
   const limiters = { read: fixedWindow(30), write: fixedWindow(10), global: fixedWindow(1000) };
   const cache = ttlCache(300_000);
+  const signer = signerFromJwk(signingKey);
+  const sign = signingKey ? async (text) => (await signer)?.(text) ?? null : undefined;
 
   const server = createServer(async (req, res) => {
     try {
@@ -19,7 +22,7 @@ export function createApp({ db, adminToken, trustProxy = false }) {
       const ip = forwarded || req.socket.remoteAddress;
       const hasBody = req.method !== "GET" && req.method !== "HEAD";
       const request = new Request(new URL(req.url, "http://service"), { method: req.method, headers: req.headers, ...(hasBody ? { body: Readable.toWeb(req), duplex: "half" } : {}) });
-      const response = await handle(request, { clientIp: () => ip, limit: async (kind, key) => limiters[kind](key), store, cache, adminToken });
+      const response = await handle(request, { clientIp: () => ip, limit: async (kind, key) => limiters[kind](key), store, cache, adminToken, sign });
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (e) {
@@ -38,6 +41,6 @@ export function createApp({ db, adminToken, trustProxy = false }) {
 }
 
 if (process.argv[1] && import.meta.url.endsWith("/src/node/server.js") && process.argv[1].replaceAll("\\", "/").endsWith("src/node/server.js")) {
-  createApp({ db: sqlite(process.env.DB_PATH || "categories.db"), adminToken: process.env.ADMIN_TOKEN, trustProxy: process.env.TRUST_PROXY === "1" })
+  createApp({ db: sqlite(process.env.DB_PATH || "categories.db"), adminToken: process.env.ADMIN_TOKEN, signingKey: process.env.SIGNING_KEY, trustProxy: process.env.TRUST_PROXY === "1" })
     .listen(Number(process.env.PORT || 8080));
 }

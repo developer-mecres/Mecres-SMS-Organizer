@@ -1,9 +1,21 @@
 // Cloudflare adapter: rate limit bindings, the edge cache and one Durable Object holding the SQLite database.
 import { DurableObject } from "cloudflare:workers";
 import { handle } from "../core/http.js";
+import { signerFromJwk } from "../core/signing.js";
 import { VoteStore } from "../core/store.js";
 
 const LIMITERS = { read: "READ_LIMITER", write: "WRITE_LIMITER", global: "GLOBAL_LIMITER" };
+
+let signer = null;
+let signerKey = null;
+function signing(env) {
+  if (!env.SIGNING_KEY) return undefined;
+  if (signerKey !== env.SIGNING_KEY) {
+    signerKey = env.SIGNING_KEY;
+    signer = signerFromJwk(env.SIGNING_KEY);
+  }
+  return async (text) => (await signer)?.(text) ?? null;
+}
 
 export default {
   fetch(request, env, ctx) {
@@ -12,10 +24,15 @@ export default {
       clientIp: (r) => r.headers.get("cf-connecting-ip"),
       limit: async (kind, key) => (await env[LIMITERS[kind]].limit({ key })).success,
       adminToken: env.ADMIN_TOKEN,
+      sign: signing(env),
       store: {
         list: () => stub().list(),
-        vote: (network, votes) => stub().vote(network, votes),
+        vote: (network, votes, device, consent) => stub().vote(network, votes, device, consent),
         exportPage: (offset) => stub().exportPage(offset),
+        reportFormats: (network, device, consent, reports) => stub().reportFormats(network, device, consent, reports),
+        formats: () => stub().formats(),
+        mine: (device) => stub().mine(device),
+        forget: (device) => stub().forget(device),
       },
       cache: {
         match: (url) => caches.default.match(url),
@@ -36,8 +53,24 @@ export class Store extends DurableObject {
     return this.store.list();
   }
 
-  vote(network, votes) {
-    return this.store.vote(network, votes);
+  vote(network, votes, device, consent) {
+    return this.store.vote(network, votes, device, consent);
+  }
+
+  reportFormats(network, device, consent, reports) {
+    return this.store.reportFormats(network, device, consent, reports);
+  }
+
+  formats() {
+    return this.store.formats();
+  }
+
+  mine(device) {
+    return this.store.mine(device);
+  }
+
+  forget(device) {
+    return this.store.forget(device);
   }
 
   exportPage(offset) {

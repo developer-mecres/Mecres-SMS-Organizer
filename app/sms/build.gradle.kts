@@ -36,6 +36,9 @@ android {
     defaultConfig.buildConfigField("String", "SENTRY_DSN", "\"${providers.gradleProperty("mecresSmsSentryDsn").getOrElse("")}\"")
     defaultConfig.buildConfigField("String", "POSTHOG_KEY", "\"${providers.gradleProperty("mecresSmsPosthogKey").getOrElse("")}\"")
     defaultConfig.buildConfigField("String", "POSTHOG_HOST", "\"https://eu.i.posthog.com\"")
+    // The public half of the key that signs the community lists (backend/category-worker/scripts/make-signing-key.js).
+    // Empty: community updates are ignored, because an unsigned list could re-file messages.
+    defaultConfig.buildConfigField("String", "COMMUNITY_PUBLIC_KEY", "\"${providers.gradleProperty("mecresSmsCommunityPublicKey").getOrElse("")}\"")
     buildFeatures.buildConfig = true // we ship res/xml/locales_config.xml, checked by AppLanguagesTest
 }
 

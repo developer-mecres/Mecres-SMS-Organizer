@@ -42,6 +42,11 @@ import androidx.compose.ui.unit.dp
 import com.mecres.core.designsystem.LocalMecresColors
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.Conversation
+import com.mecres.smsorganizer.model.Category
+import androidx.compose.material3.AssistChip
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.mecres.smsorganizer.model.Attachment
 import com.mecres.smsorganizer.model.DownloadState
 import androidx.compose.foundation.Image
@@ -99,6 +104,10 @@ fun ConversationScreen(
     /** Null hides the call icon (groups, and senders that are not a phone number). */
     onCall: (() -> Unit)? = null,
     onOpenLink: (url: String, scam: Boolean) -> Unit = { _, _ -> },
+    /** The category the conversation is filed under; shown as a label that can be tapped to change it. */
+    category: Category? = null,
+    /** Opens "Change category": for one message by id, or for the conversation's deciding message with null. Null hides it. */
+    onChangeCategory: ((messageId: Long?) -> Unit)? = null,
 ) {
     var confirmBlock by remember { mutableStateOf(false) }
     val colors = LocalMecresColors.current
@@ -112,13 +121,25 @@ fun ConversationScreen(
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(state?.title.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             if (onCall != null) IconButton(onClick = onCall, modifier = Modifier.testTag("call")) { Icon(Icons.Filled.Call, contentDescription = str("msg_call")) }
-            if (onBlock != null) Box {
+            if (onBlock != null || onChangeCategory != null) Box {
                 var menu by remember { mutableStateOf(false) }
                 IconButton(onClick = { menu = true }, modifier = Modifier.testTag("conversation_more")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(str("scam_block_sender")) }, onClick = { menu = false; confirmBlock = true }, modifier = Modifier.testTag("block"))
+                    if (onChangeCategory != null) DropdownMenuItem(text = { Text(str("cat_change")) }, onClick = { menu = false; onChangeCategory(null) }, modifier = Modifier.testTag("menu_change_category"))
+                    if (onBlock != null) DropdownMenuItem(text = { Text(str("scam_block_sender")) }, onClick = { menu = false; confirmBlock = true }, modifier = Modifier.testTag("block"))
                 }
             }
+        }
+        // The category, visible and tappable, so changing it is easy to find (a long press is hidden by nature).
+        if (category != null && onChangeCategory != null) {
+            val name = str("chip_${category.name.lowercase()}")
+            val spoken = str("cat_label_a11y", name)
+            AssistChip(
+                onClick = { onChangeCategory(null) },
+                label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },
+                modifier = Modifier.padding(start = 16.dp, bottom = 4.dp).semantics { contentDescription = spoken }.testTag("category_label"),
+            )
         }
         if (state?.messages?.any { it.isScam } == true) {
             Text(str("scam_warning"), Modifier.fillMaxWidth().background(colors.dangerBg).padding(12.dp).testTag("scam_banner"), color = colors.dangerInk)
@@ -148,6 +169,9 @@ fun ConversationScreen(
                                 if (reactionSends && m.incoming) Text(str("react_sends"), Modifier.padding(horizontal = 16.dp).testTag("react_note"), style = MaterialTheme.typography.labelSmall)
                                 if (m.body.isNotEmpty()) {
                                     DropdownMenuItem(text = { Text(str("react_copy")) }, onClick = { picking = false; clipboard.setText(AnnotatedString(m.body)) }, modifier = Modifier.testTag("copy"))
+                                }
+                                if (onChangeCategory != null && m.incoming && m.body.isNotBlank()) {
+                                    DropdownMenuItem(text = { Text(str("cat_change")) }, onClick = { picking = false; onChangeCategory(m.id) }, modifier = Modifier.testTag("bubble_change_category"))
                                 }
                             }
                             m.sender?.let { Text(it, style = MaterialTheme.typography.labelMedium) }

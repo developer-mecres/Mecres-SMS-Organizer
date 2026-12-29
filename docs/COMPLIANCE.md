@@ -1,0 +1,73 @@
+# Privacy compliance: community sharing (29 Dec 2026)
+
+Not legal advice. This maps what the app now does to each law Arif asked about, and lists what only a lawyer or
+Mecres itself can do. Every row marked **Lawyer** must be signed off before release.
+
+## What leaves the phone
+
+| Data | When | Kept on server |
+|---|---|---|
+| Message format (masked on the phone), business sender id, old and new category, country, language, app version | User moves a message from a business sender (not a person, not a contact) and Contribute to community is on | 1 year, with salted network hash, consent version and device hash |
+| Shop name, shop's business payment id, payment type, spending category | User tags a payment (never a transfer, never a person's UPI id) and the switch is on | 1 year, same |
+| Random device secret | Only in "see what I shared" and "Delete my shared data" requests | Never stored; only its SHA-256 is |
+| Download of community lists | About once a day, only while the switch is on | Nothing about the phone |
+
+Masking is an allow list (`sms/parse/.../community/TemplateMasker.kt`): only common message words stay; every name,
+place, shop, word in another script and every value becomes a placeholder. The server re-checks every template
+(`backend/category-worker/src/core/rules.js`) and refuses digits, `@`, links, capitals outside placeholders.
+Masked templates plus a device hash are still **pseudonymous personal data** under GDPR-style laws, so the rows below
+treat them as personal data.
+
+## Built in the app
+
+- **Consent before sharing where required** (`CommunityJurisdiction`): ask first in EEA, UK, CH, KR, TR, CA, AE, VN, ID,
+  CN and when the region is unknown. "Share" and "Not now" are the same size and style, nothing is pre-chosen.
+  Elsewhere: on by default with a notice screen at first launch and an equally prominent "Turn off".
+- **Notice at collection**: three onboarding screens for everyone (why, a made-up before/after example, transparency),
+  the Settings switch text, the line in the Change category dialog, privacy policy section with worked examples.
+- **Consent records** (`ConsentLog`): every yes/no with time, policy version, region, law and where it was given
+  (onboarding or settings), on the phone; every upload carries the consent version.
+- **Withdraw any time**: the switch. Off stops uploads at once, drops anything waiting, stops the downloads and
+  stops using community lists.
+- **Access and portability**: "What I've shared" lists every payload exactly as sent; Export writes the phone's record,
+  the consent history and the server's own copy (`/v1/mine`) to a JSON file the user saves.
+- **Erasure**: "Delete my shared data" deletes the phone's rows on the server (`/v1/forget`, proven by the secret),
+  then the local record, and starts a new random code.
+- **Minimisation**: person-to-person data never sent; contacts never sent; no phone numbers, amounts, account digits,
+  names. Network address never stored (salted hash only). 1-year retention, enforced daily.
+- **Integrity**: community lists are signed (ECDSA P-256); unsigned or older lists are ignored. Only 5+ distinct
+  networks agreeing publish a format (3 for shop names), and only a majority.
+- **Only contributors get updates** (Arif's rule).
+
+## Per law
+
+| Law | Region | What the app does | Open, for a lawyer or Mecres |
+|---|---|---|---|
+| GDPR | EEA | Opt-in, records, withdraw, access, export, erase, retention | **Lawyer**: confirm "updates only for contributors" is not a forced consent (Art. 7(4)); legal basis text; DPIA; Art. 27 EU representative; Cloudflare DPA + SCCs; record of processing |
+| UK GDPR | GB | Same as GDPR | **Lawyer**: same; UK representative; UK IDTA/addendum |
+| FADP | CH | Opt-in | **Lawyer**: notice wording; transfer basis |
+| DPDP Act 2023 | IN | On by default with notice + equal "Turn off" (Arif's decision, 19 Dec) | **Lawyer, biggest open point**: DPDP is consent-based; a default-on switch may not be valid consent once the consent rules apply. Changing India to ask-first is one line in `CommunityJurisdiction`. Grievance officer, notice in English + scheduled languages, Consent Manager rules |
+| LGPD | BR | On with notice | **Lawyer**: legitimate interest assessment or switch to ask-first; DPO (encarregado) contact |
+| CCPA/CPRA + state laws | US | On with notice; no sale, no sharing for ads | **Lawyer**: notice at collection wording, privacy policy CCPA section |
+| PIPEDA / Quebec Law 25 | CA | Ask first (Quebec wants privacy by default; provinces can't be told apart offline) | **Lawyer**: privacy officer, PIA for transfer outside Quebec |
+| PIPA | KR | Ask first | **Lawyer**: PIPA wants separate consent items (collection, transfer abroad) with listed purposes, items, retention; may need two ticks, not one |
+| APPI | JP | On with notice | **Lawyer**: whether masked templates are "pseudonymised information"; cross-border notice |
+| Saudi PDPL | SA | On with notice | **Lawyer**: transfer outside KSA rules; registration with SDAIA if required |
+| UAE PDPL | AE | Ask first | **Lawyer**: executive regulations status |
+| KVKK | TR | Ask first | **Lawyer**: explicit consent for transfer abroad; VERBIS registration |
+| POPIA | ZA | On with notice | **Lawyer**: Information Officer registration |
+| PDP Law | ID | Ask first | **Lawyer**: notice wording |
+| Decree 13/2023 | VN | Ask first | **Lawyer**: impact assessment dossier filing with A05 |
+| PIPL | CN | Ask first | **Lawyer**: separate consent for transfer abroad; likely not targeting CN at all |
+
+## Cannot be done in code
+
+- Lawyer review and final privacy policy (the in-app Legal tab and the worker's `/privacy` page are drafts; the
+  website page `mecres.com/privacy-sms-organizer` lives in another repo and is **not updated** here).
+- DPO / grievance officer / representatives, registrations (VERBIS, SDAIA, POPIA, A05), DPIA/PIA documents,
+  Cloudflare DPA and transfer mechanisms, record of processing.
+- Region is guessed from SIM, then locale; a lawyer should confirm that is acceptable.
+
+## Google Play
+
+See [play-sms-declaration.md](play-sms-declaration.md).

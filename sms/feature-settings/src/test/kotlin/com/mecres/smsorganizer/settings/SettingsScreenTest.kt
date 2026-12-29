@@ -5,6 +5,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsDisplayed
 import com.mecres.smsorganizer.model.AppSettings
 import org.junit.Rule
 import org.junit.Test
@@ -74,5 +75,13 @@ class SettingsReviewTest {
         show(AppSettings(appLock = false), onChange = { changed = it })
         compose.onNodeWithTag("settings_app_lock").performScrollTo().performClick()
         com.google.common.truth.Truth.assertThat(changed?.appLock).isTrue()
+    }
+
+    @Test fun communityHasOneSwitchAndWhatIveSharedStaysWhenOff() {
+        var opened: SettingsTarget? = null
+        compose.setContent { SettingsScreen(AppSettings(), false, {}, { opened = it }, shareCategories = false) }
+        compose.onNodeWithTag("settings_share_categories").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("settings_shared_data").performScrollTo().assertIsDisplayed().performClick()
+        com.google.common.truth.Truth.assertThat(opened).isEqualTo(SettingsTarget.SHARED_DATA)
     }
 }

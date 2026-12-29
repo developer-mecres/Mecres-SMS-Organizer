@@ -32,7 +32,7 @@ import com.mecres.smsorganizer.model.ThemeMode
 /** Things a row can open (pickers, sub-screens, system settings). */
 enum class SettingsTarget {
     THEME, DENSITY, LANGUAGE, DEFAULT_FILTER, DEFAULT_SIM, VOICE_SPEED, BLOCKED, OTP_AUTO_DELETE, LOCK_SCREEN, HOUSEHOLD, BACKUP,
-    HELP_AND_SUPPORT, PRIVACY_POLICY, PERMISSION_BATTERY, PERMISSION_XIAOMI_AUTOSTART, PERMISSION_XIAOMI_SHORTCUTS,
+    HELP_AND_SUPPORT, PRIVACY_POLICY, PERMISSION_BATTERY, PERMISSION_XIAOMI_AUTOSTART, PERMISSION_XIAOMI_SHORTCUTS, SHARED_DATA,
 }
 
 /**
@@ -99,10 +99,17 @@ fun SettingsScreen(
         section("set_finance")
         Group {
             if ("ask_spend" !in hidden) toggle("ask_spend", "set_ask_category", "set_ask_category_sub", settings.askSpendCategory) { onChange(settings.copy(askSpendCategory = it)) }
+        }
+
+        // One switch for both kinds of contribution (spending and message categories) and for the community's updates.
+        section("set_community")
+        Group {
             if ("share_categories" !in hidden) {
-                toggle("share_categories", "set_share_categories", "set_share_categories_sub", shareCategories) { onChange(settings.copy(shareCategories = it)) }
+                toggle("share_categories", "set_contribute", "set_contribute_sub", shareCategories) { onChange(settings.copy(shareCategories = it)) }
                 if (shareCategories) community()
             }
+            // Always there, so what was shared can be seen, exported and deleted after the switch is off too.
+            if ("shared_data" !in hidden) row("shared_data", "set_shared_data", "set_shared_data_sub") { onOpen(SettingsTarget.SHARED_DATA) }
         }
         if ("household" !in hidden) Group {
             row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }

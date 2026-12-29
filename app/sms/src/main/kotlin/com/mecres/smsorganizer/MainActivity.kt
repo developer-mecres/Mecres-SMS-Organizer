@@ -1,5 +1,9 @@
 package com.mecres.smsorganizer
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.key
 import com.mecres.smsorganizer.telephony.MmsHealth
 import com.mecres.smsorganizer.messages.VoiceState
 import com.mecres.smsorganizer.messages.VideoControls
@@ -111,7 +115,7 @@ import com.mecres.smsorganizer.telephony.DefaultSmsRole
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Where the app is in the first-run flow. Saved, so rotation or process death keeps the step. */
-enum class Stage { WELCOME, PERMISSIONS, CANT_WORK_YET, MAIN }
+enum class Stage { WELCOME, COMMUNITY, PERMISSIONS, CANT_WORK_YET, MAIN }
 
 /** Remembers that onboarding finished, and the "Yes, it's on" answers for rows Android cannot read. */
 class OnboardingPrefs(context: Context) : ConfirmStore {
@@ -236,6 +240,58 @@ class MainActivity : AppCompatActivity() {
     private val photoPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { inbox.onPhoto(it) }
     private val saveFile = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { inbox.saveTo(it) }
 
+    /** "Export what I shared": the user picks where the JSON file goes. */
+    private val exportShared = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { target ->
+        if (target == null) return@registerForActivityResult
+        lifecycleScope.launch {
+            val ok = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                reporting("MainActivity.export") {
+                    val text = Community.export(this@MainActivity)
+                    contentResolver.openOutputStream(target)!!.use { it.write(text.toByteArray()) }
+                }.isSuccess
+            }
+            Toast.makeText(this@MainActivity, ResourceStrings(this@MainActivity).get(if (ok) "shared_exported" else "shared_export_failed"), Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun openPrivacyPolicy() {
+        reporting("MainActivity.privacy") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://mecres.com/privacy-sms-organizer"))) }
+    }
+
+    /** The community question was answered: saved, recorded with time and policy version, and work started or stopped. */
+    private fun chooseCommunity(share: Boolean, source: String) {
+        val new = inbox.settings.settings.value.copy(shareCategories = share)
+        inbox.settings.save(new)
+        Community.onChoice(this, share, source)
+        Community.schedule(this, new)
+        if (share) lifecycleScope.launch { Community.refresh(this@MainActivity, new, force = true) }
+    }
+
+    /** The "Change category" picker and the Undo snackbar, over every screen of the app. */
+    @androidx.compose.runtime.Composable
+    private fun CategoryChangeUi(modifier: Modifier) {
+        val target by inbox.categoryPicker.collectAsStateWithLifecycle()
+        val settings by inbox.settings.settings.collectAsStateWithLifecycle()
+        target?.let { t ->
+            val shares = Community.isOn(this, settings) &&
+                com.mecres.smsorganizer.parse.community.CommunityPayloads.communitySender(t.sender, t.isContact) != null
+            key(t.correction.messageKey) {
+                MessageCategoryDialog(t.title, t.current, shares, onMove = { c, all -> inbox.changeCategory(t, c, all) }, onDismiss = inbox::dismissCategoryPicker)
+            }
+        }
+        val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
+        val change by inbox.lastCategoryChange.collectAsStateWithLifecycle()
+        val movedTo = change?.let { str("cat_moved", str("chip_${it.to.name.lowercase()}")) }
+        val undo = str("common_undo")
+        LaunchedEffect(change) {
+            val c = change ?: return@LaunchedEffect
+            val result = snackbar.showSnackbar(movedTo!!, undo, withDismissAction = true, duration = androidx.compose.material3.SnackbarDuration.Long)
+            if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) inbox.undoCategoryChange(c) else inbox.categoryChangeShown(c)
+        }
+        // Above the reply box, the floating button and the navigation bar.
+        androidx.compose.material3.SnackbarHost(snackbar, modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(bottom = 88.dp).testTag("category_snackbar"))
+    }
+
     override fun onStart() {
         super.onStart()
         lock.onStart()
@@ -252,7 +308,12 @@ class MainActivity : AppCompatActivity() {
         onboarding.onResume() // rows done in system settings turn Done on return
         inbox.onResume()
         Community.schedule(this, inbox.settings.settings.value)
-        lifecycleScope.launch { Community.refresh(this@MainActivity, inbox.settings.settings.value) }
+        lifecycleScope.launch {
+            // The last verified list first (offline too), then the daily download if it is due.
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Community.loadFormats(this@MainActivity, inbox.settings.settings.value) }
+            com.mecres.smsorganizer.telephony.MessageCategories.changed()
+            Community.refresh(this@MainActivity, inbox.settings.settings.value)
+        }
         lifecycleScope.launch {
             inbox.awaitLoaded()
             organizer.onResume()
@@ -304,6 +365,7 @@ class MainActivity : AppCompatActivity() {
                 MecresTheme(dark = dark, compact = look.density == Density.COMPACT) {
                     Surface(color = MaterialTheme.colorScheme.background) {
                         var stage by rememberSaveable { mutableStateOf(if (prefs.done) Stage.MAIN else Stage.WELCOME) }
+                        var communityNotice by rememberSaveable { mutableStateOf(prefs.done && Community.needsNotice(this@MainActivity)) }
                         SideEffect {
                             // Declining the role still leaves reading: ask for that, and go on to the messages.
                             onRoleResult = { held ->
@@ -317,16 +379,37 @@ class MainActivity : AppCompatActivity() {
                             }
                         }
                         when (stage) {
-                            Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = {}, logo = { MecresBrandMark() }) }
+                            Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = if (Community.needsNotice(this@MainActivity)) Stage.COMMUNITY else Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = ::openPrivacyPolicy, logo = { MecresBrandMark() }) }
+                            Stage.COMMUNITY -> Insets {
+                                CommunityOnboarding(
+                                    askFirst = Community.jurisdiction(this@MainActivity).askFirst,
+                                    onChoice = { share -> chooseCommunity(share, "onboarding"); stage = Stage.PERMISSIONS },
+                                    onPrivacyPolicy = ::openPrivacyPolicy,
+                                )
+                            }
                             Stage.PERMISSIONS -> Insets {
                                 OnboardingPermissions(onboarding, onRequest = { r -> if (!handle(r)) stage = Stage.CANT_WORK_YET }, onFinish = { Analytics.track(TelemetryEvent.ONBOARDING_DONE); prefs.done = true; stage = Stage.MAIN })
                             }
                             Stage.CANT_WORK_YET -> Insets { OnboardingCantWorkYet(onRetry = { stage = Stage.PERMISSIONS; handle(SystemRequest.SmsRole) }, onClose = ::finish) }
                             Stage.MAIN -> if (appLocked) {
                                 Insets { LockScreen(str("lock_title")) { unlocker.authenticate(LockAction.OpenApp) } }
+                            } else if (communityNotice) {
+                                // People who set the app up before community sharing changed are told (or asked) once.
+                                Insets {
+                                    CommunityOnboarding(
+                                        askFirst = Community.jurisdiction(this@MainActivity).askFirst,
+                                        onChoice = { share -> chooseCommunity(share, "notice"); communityNotice = false },
+                                        onPrivacyPolicy = ::openPrivacyPolicy,
+                                    )
+                                }
                             } else {
                                 // Keeps the open screen and scroll position while locked.
-                                saved.SaveableStateProvider("main") { Main() }
+                                saved.SaveableStateProvider("main") {
+                                    Box(Modifier.fillMaxSize()) {
+                                        Main()
+                                        CategoryChangeUi(Modifier.align(Alignment.BottomCenter))
+                                    }
+                                }
                             }
                         }
                     }
@@ -373,6 +456,8 @@ class MainActivity : AppCompatActivity() {
             }
             val mmsText = mmsKey?.let { str(it) }
             val blockable = shown?.address?.takeIf { ',' !in it && it.isNotBlank() }
+            val listed by inbox.messages.collectAsStateWithLifecycle()
+            val threadCategory = remember(listed, openThread) { listed.items.firstOrNull { it.threadId == openThread }?.category?.takeIf { it != com.mecres.smsorganizer.model.Category.UNKNOWN } }
             Insets {
                 ConversationScreen(
                     shown, reply = reply, onReply = inbox::onReply,
@@ -395,6 +480,8 @@ class MainActivity : AppCompatActivity() {
                         reporting("MainActivity.link") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)) }
                     },
                     onSave = { inbox.onSaveRequested(it); saveFile.launch(it.name) },
+                    category = threadCategory,
+                    onChangeCategory = { messageId -> inbox.pickCategory(openThread!!, messageId) },
                 )
             }
             sims?.let { list ->
@@ -403,8 +490,8 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val settings by inbox.settings.settings.collectAsStateWithLifecycle()
-        if (screen == "settings" || screen == "blocked" || screen == "search" || screen == "backup") {
-            val back = { screen = if (screen == "blocked" || screen == "backup") "settings" else "main" }
+        if (screen == "settings" || screen == "blocked" || screen == "search" || screen == "backup" || screen == "shared") {
+            val back = { screen = if (screen == "blocked" || screen == "backup" || screen == "shared") "settings" else "main" }
             BackHandler(onBack = back)
             Insets {
                 when (screen) {
@@ -421,6 +508,12 @@ class MainActivity : AppCompatActivity() {
                             onRestore = { backup.prepare(it); openBackup.launch(arrayOf("*/*")) },
                         )
                     }
+                    "shared" -> SharedDataScreen(
+                        log = Community.log(this@MainActivity), contributing = Community.isOn(this@MainActivity, settings), onBack = back,
+                        onExport = { exportShared.launch("mecres-sms-shared-${java.time.LocalDate.now()}.json") },
+                        onDelete = { Community.deleteSharedData(this@MainActivity) },
+                        onPrivacyPolicy = ::openPrivacyPolicy,
+                    )
                     "blocked" -> {
                         val blocked by inbox.blocked.collectAsStateWithLifecycle()
                         LaunchedEffect(Unit) { inbox.loadBlocked() }
@@ -512,18 +605,11 @@ class MainActivity : AppCompatActivity() {
             when (tab) {
                 "messages" -> {
                     val state by inbox.messages.collectAsStateWithLifecycle()
-                    var sorting by remember { mutableStateOf<com.mecres.smsorganizer.model.MessageSummary?>(null) }
-                    sorting?.let { m ->
-                        SenderCategoryDialog(
-                            state.senderNames[m.address] ?: m.address, inbox.senderCategory(m.address),
-                            onPick = { inbox.setSenderCategory(m.address, it); sorting = null }, onDismiss = { sorting = null },
-                        )
-                    }
                     MessagesScreen(
                         state, onFilter = inbox::onFilter, onSearch = { Analytics.track(TelemetryEvent.SEARCH_USED); screen = "search" }, onMenu = { screen = "settings" }, onOpen = { inbox.open(it.threadId) },
                         onMakeDefault = { handle(SystemRequest.SmsRole) }, onAllowReading = ::allowReading, listState = listState,
                         onNew = { ifDefault { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) } },
-                        onLongPress = { sorting = it },
+                        onLongPress = { inbox.pickCategory(it.threadId) },
                     )
                 }
                 else -> if (tab == "finance" && settings.financeLock && !lock.financeOpen.collectAsStateWithLifecycle().value) {
@@ -552,8 +638,12 @@ class MainActivity : AppCompatActivity() {
             settings, isXiaomiFamily = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco"),
             onChange = { new ->
                 if (new.appLock != settings.appLock || new.financeLock != settings.financeLock) unlocker.authenticate(LockAction.Change(new)) else {
+                    val was = Community.isOn(this, settings)
                     inbox.settings.save(new)
+                    val now = Community.isOn(this, new)
+                    if (was != now) Community.onChoice(this, now, "settings")
                     Community.schedule(this, new)
+                    if (now && !was) lifecycleScope.launch { Community.refresh(this@MainActivity, new, force = true) }
                 }
                 // Turning the question on is useless as a pop-up without this, so offer it.
                 if (new.askSpendCategory && !settings.askSpendCategory && !Settings.canDrawOverlays(this)) handle(SystemRequest.OverlaySettings)
@@ -561,9 +651,8 @@ class MainActivity : AppCompatActivity() {
             onOpen = { target ->
                 when (target) {
                     SettingsTarget.LANGUAGE -> openLanguageSettings()
-                    SettingsTarget.PRIVACY_POLICY -> reporting("MainActivity.privacy") {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://mecres.com/privacy-sms-organizer")))
-                    }
+                    SettingsTarget.PRIVACY_POLICY -> openPrivacyPolicy()
+                    SettingsTarget.SHARED_DATA -> onOpenScreen("shared")
                     SettingsTarget.BLOCKED -> onOpenScreen("blocked")
                     SettingsTarget.BACKUP -> onOpenScreen("backup")
                     SettingsTarget.HELP_AND_SUPPORT -> onOpenScreen("help")

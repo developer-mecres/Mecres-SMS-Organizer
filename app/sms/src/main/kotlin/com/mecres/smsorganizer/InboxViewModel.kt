@@ -182,10 +182,63 @@ class InboxViewModel @Inject constructor(
 
     fun toggleStar(id: Long) = Stars(context).toggle(id)
 
+    /** A message being moved to another category: what the picker shows and what the change acts on. */
+    private val picking = MutableStateFlow<com.mecres.smsorganizer.telephony.CategoryTarget?>(null)
+    val categoryPicker: StateFlow<com.mecres.smsorganizer.telephony.CategoryTarget?> = picking
+
+    /** Opens the picker for [messageId] in [threadId], or for the message that decides the conversation's category. */
+    fun pickCategory(threadId: Long, messageId: Long? = null) {
+        viewModelScope.launch {
+            val target = repo.categoryTarget(threadId, messageId)
+            if (target == null) Toast.makeText(context, ResourceStrings(context).get("cat_no_text"), Toast.LENGTH_SHORT).show()
+            picking.value = target
+        }
+    }
+
+    fun dismissCategoryPicker() { picking.value = null }
+
+    /** What the last change did, for the Undo on the snackbar. */
+    class CategoryChange internal constructor(
+        val to: Category, internal val undo: com.mecres.smsorganizer.parse.community.CategoryCorrections.Undo,
+        internal val senderBefore: Category?, internal val allFromSender: Boolean, internal val address: String,
+        @Volatile internal var shareId: String? = null,
+    )
+    private val changes = MutableStateFlow<CategoryChange?>(null)
+    /** The change the snackbar offers to undo; null once it is gone. */
+    val lastCategoryChange: StateFlow<CategoryChange?> = changes
+
+    /**
+     * Files the picked message under [category] at once (the list moves it straight away) and, when the user
+     * contributes, queues the masked report, which waits long enough for Undo. With [allFromSender] the whole sender
+     * is filed there too, as the older sender choice did.
+     */
+    fun changeCategory(target: com.mecres.smsorganizer.telephony.CategoryTarget, category: Category, allFromSender: Boolean) {
+        picking.value = null
+        val address = target.correction.address
+        val store = com.mecres.smsorganizer.telephony.MessageCategories.store(context)
+        val undo = store.set(target.correction, category)
+        val senderBefore = senderCategories.of(address)
+        if (allFromSender) senderCategories.set(address, category) else com.mecres.smsorganizer.telephony.MessageCategories.changed()
+        val change = CategoryChange(category, undo, senderBefore, allFromSender, address)
+        changes.value = change
+        viewModelScope.launch {
+            change.shareId = Community.reportMessage(context, settings.settings.value, target, target.current, category)
+        }
+    }
+
+    /** Puts back what [change] did, unless a newer choice was made since; the queued report is taken back too. */
+    fun undoCategoryChange(change: CategoryChange) {
+        if (changes.value === change) changes.value = null
+        val store = com.mecres.smsorganizer.telephony.MessageCategories.store(context)
+        store.undo(change.undo)
+        if (change.allFromSender && senderCategories.of(change.address) == change.to) senderCategories.set(change.address, change.senderBefore)
+        com.mecres.smsorganizer.telephony.MessageCategories.changed()
+        viewModelScope.launch { change.shareId?.let { Community.cancel(context, it) } }
+    }
+
+    fun categoryChangeShown(change: CategoryChange) { if (changes.value === change) changes.value = null }
+
     private val senderCategories = SenderCategories(context)
-    fun senderCategory(address: String): Category? = senderCategories.of(address)
-    /** A null [category] goes back to the automatic sorting. */
-    fun setSenderCategory(address: String, category: Category?) = senderCategories.set(address, category)
 
     /**
      * Whether reacting also texts the other side. Never to short codes (a text to one can be charged at a premium),

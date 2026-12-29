@@ -99,3 +99,26 @@ class Blocking(private val context: Context) {
         context.contentResolver.delete(BlockedNumbers.CONTENT_URI, "${BlockedNumbers.COLUMN_ORIGINAL_NUMBER} = ?", arrayOf(address)) > 0
     }.getOrDefault(false).also { marksChanged.update { it + 1 } }
 }
+
+/** [com.mecres.smsorganizer.parse.community.KeyValue] on SharedPreferences (thread safe; writes are applied in the background). */
+class PrefsKeyValue(context: Context, name: String) : com.mecres.smsorganizer.parse.community.KeyValue {
+    private val prefs = context.getSharedPreferences(name, Context.MODE_PRIVATE)
+    override fun get(key: String): String? = prefs.getString(key, null)
+    override fun put(key: String, value: String?) { prefs.edit().apply { if (value == null) remove(key) else putString(key, value) }.apply() }
+    override fun keys(prefix: String): Set<String> = prefs.all.keys.filterTo(HashSet()) { it.startsWith(prefix) }
+}
+
+/**
+ * The categories the user chose for single messages (and so for their formats). One store per process, so the cache
+ * of senders with rules is shared. Changes bump [marksChanged], so open lists move the message at once.
+ */
+object MessageCategories {
+    @Volatile private var store: com.mecres.smsorganizer.parse.community.CategoryCorrections? = null
+
+    fun store(context: Context): com.mecres.smsorganizer.parse.community.CategoryCorrections =
+        store ?: synchronized(this) {
+            store ?: com.mecres.smsorganizer.parse.community.CategoryCorrections(PrefsKeyValue(context.applicationContext, "message_categories")).also { store = it }
+        }
+
+    fun changed() = marksChanged.update { it + 1 }
+}

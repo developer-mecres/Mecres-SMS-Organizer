@@ -4,6 +4,26 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Change a message's category, community sharing and privacy compliance (asked 29 Dec 2026, on a call)
+
+Branch `feat/message-category-community`. Not merged, Worker not deployed: both wait for Arif.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| C-01 | Change a message's category X to Y | Done in code + Needs a phone | Picker with all six categories, current one ticked, "All messages from this sender" option. The message moves at once; same format from the same sender follows (learned on the phone). Undo on a snackbar takes back the change and the queued report. App UI not compiled here (no Android SDK in the cloud). |
+| C-02 | Entry points: three-dot menu, long press, visible label | Done in code + Needs a phone | Long press on a list row (replaces the old sender-only dialog, whose choice is now the "All messages from this sender" tick), long press on a received bubble, "Change category" in the conversation's three-dot menu, tappable category label under the conversation title. |
+| C-03 | Send the correction to the Cloudflare Worker and store it | Done (Worker tests pass) | `POST /v1/message-categories`: masked template + sender id + old/new category + country/language/app version. Strict validation, size and rate limits, stored by template hash with a salted network hash. Never raw text. Not deployed. |
+| C-04 | Never send the SMS, only its template | Done | Allow-list masker on the phone (`TemplateMasker`); server re-checks. 1,354 library bank texts: 0 leaks, 86% give a usable format. People, contacts and person-to-person payments are never sent. |
+| C-05 | Everyone pulls community formats about once a day and applies them | Done in code + Needs a phone | Daily WorkManager job + on launch if due; whole signed list (ECDSA), size-capped, older lists ignored, works offline from the last verified list. A format is published after 5 different networks agree (3 for shop names) and only by majority. **Needs Arif:** signing key (see C-12). |
+| C-06 | Only contributors get community updates | Done | One switch gates both sending and downloading; off clears the list in use. |
+| C-07 | Two kinds of contribution: transaction category and message category | Done | Spending votes now go through the same record; a UPI id is sent only when it is clearly a business id; payments to people send nothing. |
+| C-08 | Setting "Contribute to community" with plain wording | Done in code | Own Settings section; text says only formats or shop names go, never messages, names, numbers, amounts or account details. New English strings only. |
+| C-09 | "What I've shared": exactly what left the phone | Done in code + Needs a phone | Every payload as sent or waiting, with status and time; Export to a JSON file (record, consent history, server copy). |
+| C-10 | Privacy policy with worked examples | Partial | Worker `/privacy` and in-app Legal draft (section 9) updated with made-up before/after examples. **Left:** lawyer review; the website page `mecres.com/privacy-sms-organizer` is in another repo, not changed. |
+| C-11 | EU/UK onboarding screens explaining community sharing | Done in code + Needs a phone | Three screens (why, example, transparency) for everyone; where a yes is needed the last screen has "Share" and "Not now" equal, nothing pre-chosen; elsewhere "Continue" and "Turn off" equal. |
+| C-12 | Compliance: consent records, withdraw, delete, export, per-country rules | Partial | Built: consent log (time, policy version, region, law, where), withdraw any time, `/v1/mine` + `/v1/forget` with a device secret, 1-year retention, ask-first regions. Written: `docs/COMPLIANCE.md` (16 laws, what's open), `docs/play-sms-declaration.md`. **Left for a lawyer/Arif:** India default (DPDP), legal basis per country, representatives, registrations, DPA/transfers, final policy text. |
+| C-13 | Signing key for community lists | Not done (Arif's step) | `node backend/category-worker/scripts/make-signing-key.js`, then `wrangler secret put SIGNING_KEY` and `mecresSmsCommunityPublicKey` in Gradle properties. Without it the app ignores community updates and the Worker refuses to serve formats. |
+
 ## Offline resilience review (asked 21 Dec 2026)
 
 Findings and details: [docs/review-2026-12-21-offline.md](docs/review-2026-12-21-offline.md).

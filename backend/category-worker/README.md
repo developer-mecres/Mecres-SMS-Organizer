@@ -10,9 +10,21 @@
 `npm test` runs the tests. `npm run deploy` publishes to Cloudflare.
 
 ## API
-- `GET /v1/categories` returns `{"items": [[name, rail, category]]}`; only entries three networks agree on.
-- `POST /v1/votes` takes `{"votes": [{"vendor", "sellerId", "rail", "category"}]}`.
+- `GET /v1/categories` returns `{"items": [[name, rail, category]]}`; only entries three networks agree on. Signed when a key is set.
+- `POST /v1/votes` takes `{"votes": [{"vendor", "sellerId", "rail", "category"}], "consent", "device"}`.
+- `GET /v1/formats` returns `{"version", "items": [[sender, templateHash, category]]}`, signed (`x-mecres-signature`,
+  ECDSA P-256 over the body). Only formats five networks agree on, by majority. Refused (503) without a signing key.
+- `POST /v1/message-categories` takes `{"reports": [{"sender", "template", "from", "to", "country", "locale", "app"}], "consent", "device"}`.
+  Templates are what the app's masker writes (no digits, no `@`, lower-case words and placeholders only).
+- `POST /v1/mine` and `POST /v1/forget` take `{"secret"}` (the phone's random code; only its SHA-256 is stored as `device`).
 - `GET /privacy` the privacy policy.
+
+Contributions are deleted after one year (`RETENTION` in `src/core/store.js`).
+
+## Signing key (before the first deploy with formats)
+1. `node scripts/make-signing-key.js`
+2. `npx wrangler secret put SIGNING_KEY` and paste the private key line.
+3. Put the public key line in `~/.gradle/gradle.properties` as `mecresSmsCommunityPublicKey=...` for app builds.
 
 ## Database migrations
 `src/core/migrations.js` holds the schema. Every host applies missing steps on start. Add new steps at the end.
