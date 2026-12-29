@@ -37,9 +37,13 @@ class TransferTest {
         assertThat(s.moneyOut).isEqualTo(Money.zero("INR"))
     }
 
-    @Test fun aCreditTaggedTransferByItsSenderIsATransfer() {
-        val c = Categorizer(mapOf("ib funds transfer" to t))
-        assertThat(c.categoryOf(txns[1].copy(categoryId = null))).isEqualTo(SpendCategory.TRANSFER)
+    // Changed 29 Dec 2026 (Arif): a Transfer is for one payment; the sender only suggests it next time
+    // (TransferSuggestionsTest), because one person can send both transfers and real income.
+    @Test fun aTransferIsForThatOnePaymentNotTheWholeSender() {
+        val credit = txns[1].copy(categoryId = null)
+        val c = Categorizer(Categorizer.writesFor(credit, SpendCategory.TRANSFER, SpendCategory.OTHER).filter { it.second != null }.associate { it.first to it.second!! })
+        assertThat(c.categoryOf(credit)).isEqualTo(SpendCategory.TRANSFER)
+        assertThat(c.categoryOf(credit.copy(id = 9, postedAtMillis = credit.postedAtMillis + 86_400_000))).isNotEqualTo(SpendCategory.TRANSFER)
     }
 
     @Test fun transfersAreNeverSpendingButCardPurchasesAre() {
