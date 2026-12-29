@@ -22,10 +22,13 @@ import com.mecres.smsorganizer.finance.CategorySpend
 import com.mecres.smsorganizer.finance.Direction
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
+import com.mecres.smsorganizer.finance.TxnOrder
+import com.mecres.smsorganizer.finance.TxnSort
 
 /**
  * One horizontal bar per spending category, drawn against the biggest one. Tapping a bar lists its payments under it
  * ([open] names the bar that is open); [onCategorize] is asked to change a payment's category.
+ * The payments show in [order] (newest first unless the user sorted them).
  */
 fun LazyListScope.spendBars(
     bars: List<CategorySpend>,
@@ -33,6 +36,7 @@ fun LazyListScope.spendBars(
     accountNames: Map<Long, String>,
     open: String?,
     onOpen: (String?) -> Unit,
+    order: TxnOrder = TxnOrder.DEFAULT,
     onCategorize: (Long) -> Unit,
 ) {
     item("spend_$currency") {
@@ -55,7 +59,8 @@ fun LazyListScope.spendBars(
                 modifier = Modifier.testTag("bar_${bar.category.key}").clickable { onOpen(if (open == key) null else key) },
             )
         }
-        if (open == key) itemsIndexed(bar.items, key = { _, t -> "spent_${t.id}" }) { i, t -> TxnRow(t, accountNames, i) { onCategorize(t.id) } }
+        // Only the open bar's payments are sorted; one bar holds one currency.
+        if (open == key) itemsIndexed(TxnSort.sort(bar.items, order, currency), key = { _, t -> "spent_${t.id}" }) { i, t -> TxnRow(t, accountNames, i) { onCategorize(t.id) } }
     }
 }
 

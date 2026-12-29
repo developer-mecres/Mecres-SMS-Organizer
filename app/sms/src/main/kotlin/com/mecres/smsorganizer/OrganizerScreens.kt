@@ -2,6 +2,9 @@ package com.mecres.smsorganizer
 
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
+import com.mecres.smsorganizer.finance.TxnOrder
+import com.mecres.smsorganizer.finance.TxnSort
+import androidx.compose.foundation.lazy.rememberLazyListState
 import java.time.YearMonth
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -11,8 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Flight
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Train
 import androidx.compose.material3.ListItemDefaults
@@ -278,7 +279,11 @@ fun FinanceScreen(
     onShowBalance: (Boolean) -> Unit = {},
     /** Whether shop names and categories are shared, so the footer says what really happens. */
     shares: Boolean = false,
+    /** The saved sort order of each list of transactions; a missing one is newest first. */
+    sortOrders: Map<TxnListView, TxnOrder> = emptyMap(),
+    onSort: (TxnListView, TxnOrder) -> Unit = { _, _ -> },
 ) {
+    fun orderOf(v: TxnListView) = sortOrders[v] ?: TxnOrder.DEFAULT
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
     var categorizing by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -291,11 +296,17 @@ fun FinanceScreen(
         val opened = account?.takeIf { it in state.finance.accountNames }
         if (opened != null) {
             BackHandler { account = null }
-            AccountScreen(opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f))
+            AccountScreen(
+                opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f),
+                order = orderOf(TxnListView.ACCOUNT), onOrder = { onSort(TxnListView.ACCOUNT, it) }, onSettings = onMenu,
+            )
         } else {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(str("nav_finance"), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-            IconButton(onClick = onMenu, modifier = Modifier.testTag("finance_overflow")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
+            // Sorting where the view lists transactions (Recent Transactions; the payments under a spending bar on the
+            // overview); the budget view lists none, so its menu has only Settings.
+            val sortView = when (view) { "txns" -> TxnListView.RECENT; "overview" -> TxnListView.CATEGORY; else -> null }
+            TxnOverflowMenu(sortView?.let(::orderOf), { o -> sortView?.let { onSort(it, o) } }, onMenu, "finance_overflow")
         }
         Row(Modifier.padding(horizontal = 16.dp)) {
             FilterChip(view == "overview", { view = "overview" }, { Text(str("fin_overview")) })
@@ -316,13 +327,20 @@ fun FinanceScreen(
         if (view != "budget") PeriodChips(range) { range = it }
         Problems(state, onMakeDefault, onRetry, onRebuild)
         val finance = state.finance
-        LazyColumn(Modifier.weight(1f)) {
+        val recentOrder = orderOf(TxnListView.RECENT)
+        val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
+        // Filtered and sorted once per change, not on every recomposition, and only while that view is open.
+        val recent = remember(view, finance.txns, period, recentOrder, currency) {
+            if (view == "txns") TxnSort.sort(finance.txns.filter { it.postedAtMillis in period }, recentOrder, currency) else emptyList()
+        }
+        val listState = rememberLazyListState()
+        ScrollToTopOnOrderChange(listState, recentOrder)
+        LazyColumn(Modifier.weight(1f), state = listState) {
             if (view == "budget") {
                 budgetRows(finance.spending, finance.budgets, shownCurrency, YearMonth.now(), ZoneId.systemDefault()) { editing = it?.id ?: 0L }
             } else if (view == "overview") {
                 val o = finance.overview
                 if (state.db is DbState.Ready && o.rows.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
-                val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
                 if (o.rows.isNotEmpty()) {
                     item("balance_switch") { BalanceSwitch(showBalance, onShowBalance) }
                     if (state.db is DbState.Ready) item("updated") { RecentlyUpdated() }
@@ -334,11 +352,10 @@ fun FinanceScreen(
                 }
                 accountSections(o.rows, finance, period, showBalance) { account = it }
                 for (code in finance.spending.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()) {
-                    spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }) { categorizing = it }
+                    spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }, orderOf(TxnListView.CATEGORY)) { categorizing = it }
                 }
             } else {
-                val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
-                val inRange = finance.txns.filter { it.postedAtMillis in period }
+                val inRange = recent
                 if (state.db is DbState.Ready && inRange.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
                 for (currency in inRange.map { it.money.currency }.distinct()) {
                     val summary = RecentTransactions.summarize(inRange, period, currency)

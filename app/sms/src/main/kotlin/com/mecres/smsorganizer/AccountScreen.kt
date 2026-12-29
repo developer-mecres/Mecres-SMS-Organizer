@@ -33,6 +33,11 @@ import com.mecres.smsorganizer.finance.RangeKind
 import com.mecres.smsorganizer.finance.RecentTransactions
 import com.mecres.smsorganizer.finance.TimeRange
 import com.mecres.smsorganizer.finance.Txn
+import com.mecres.smsorganizer.finance.TxnOrder
+import com.mecres.smsorganizer.finance.TxnSort
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -53,7 +58,8 @@ private val TABS = listOf("account_all" to null, "account_credit" to Direction.I
 
 /**
  * The payments of one account. The period, its total credit and debit and the tabs stay at the top; only the list
- * scrolls. The totals cover the whole period, whichever tab is open.
+ * scrolls. The totals cover the whole period, whichever tab is open. The top-right three dots sort the list
+ * ([order], newest first by default); amounts sort with the account's own currency first.
  */
 @Composable
 internal fun AccountScreen(
@@ -66,17 +72,28 @@ internal fun AccountScreen(
     modifier: Modifier = Modifier,
     today: LocalDate = LocalDate.now(),
     zone: ZoneId = ZoneId.systemDefault(),
+    order: TxnOrder = TxnOrder.DEFAULT,
+    onOrder: (TxnOrder) -> Unit = {},
+    /** Adds Settings to the three dots' menu when given. */
+    onSettings: (() -> Unit)? = null,
 ) {
     var tab by rememberSaveable { mutableStateOf(0) }
     val period = RecentTransactions.range(range, today, zone)
     val mine = finance.txns.filter { it.accountId == accountId }
-    val inPeriod = mine.filter { it.postedAtMillis in period }.sortedByDescending { it.postedAtMillis }
-    val shown = TABS[tab].second.let { wanted -> if (wanted == null) inPeriod else inPeriod.filter { it.direction == wanted } }
+    val inPeriod = mine.filter { it.postedAtMillis in period }
     // The account's own currency when the period is empty, so the totals read zero instead of disappearing.
     val own = finance.overview.rows.firstOrNull { it.account.id == accountId }?.account?.currency
+    // Sorted once per change of data, tab, period or order, not on every recomposition.
+    val shown = remember(finance.txns, accountId, period, tab, order, own) {
+        val wanted = TABS[tab].second
+        TxnSort.sort(if (wanted == null) inPeriod else inPeriod.filter { it.direction == wanted }, order, own)
+    }
     val currencies = inPeriod.map { it.money.currency }.distinct().ifEmpty { listOfNotNull(own) }
     Column(modifier.fillMaxSize()) {
-        SubHeader(finance.accountNames[accountId].orEmpty(), onBack, Modifier.testTag("account_back"))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { SubHeader(finance.accountNames[accountId].orEmpty(), onBack, Modifier.testTag("account_back")) }
+            TxnOverflowMenu(order, onOrder, onSettings, "account_overflow")
+        }
         PeriodChips(range, onRange)
         PeriodTotals(inPeriod, period, currencies)
         TabRow(tab) {
@@ -85,8 +102,8 @@ internal fun AccountScreen(
             }
         }
         if (shown.isEmpty()) Text(str("fin_empty"), Modifier.padding(16.dp).testTag("account_empty"))
-        // A new list per tab and period, so each starts at the newest.
-        androidx.compose.runtime.key(tab, range) {
+        // A new list per tab, period and order, so each starts at its top.
+        androidx.compose.runtime.key(tab, range, order) {
             LazyColumn(Modifier.weight(1f), state = rememberLazyListState()) {
                 itemsIndexed(shown, key = { _, t -> t.id }) { i, t -> TxnRow(t, finance.accountNames, i) { onCategorize(t) } }
             }

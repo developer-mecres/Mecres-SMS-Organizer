@@ -147,6 +147,7 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var notifier: SmsNotifier
 
     @Inject lateinit var lock: LockController
+    @Inject lateinit var txnSort: TxnSortStore
     private lateinit var unlocker: Unlocker
 
     /** Set from composition so the role result can move the flow; read only on the main thread. */
@@ -536,7 +537,8 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         FinanceScreen(data, makeDefault, organizer::onResume, organizer::rebuild, organizer.currency, organizer::setLimit, organizer::setCategory, onMenu = { screen = "settings" },
                             showBalance = settings.showBalance, onShowBalance = { inbox.settings.save(settings.copy(showBalance = it)) },
-                            shares = Community.isOn(this@MainActivity, settings))
+                            shares = Community.isOn(this@MainActivity, settings),
+                            sortOrders = txnSort.orders.collectAsStateWithLifecycle().value, onSort = txnSort::set)
                     }
                 }
             }

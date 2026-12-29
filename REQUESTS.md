@@ -4,6 +4,23 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Sort transactions from the three-dot menu (asked 29 Dec 2026)
+
+Arif: four sort choices in the top-right three dots of every view that lists transactions: amount low to high,
+amount high to low, date newest first, date oldest first.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| S-01 | Four orders (amount low to high, high to low; date newest, oldest) | Done | `TxnSort` in `sms:finance`. Amount = size of the amount, money in and out together. Each currency is its own block (phone's or account's currency first, then by code), because amounts in different currencies cannot be compared. Ties: newest first, then the later-recorded id. |
+| S-02 | In the top-right three dots of every view that lists transactions | Done | Finance > Recent Transactions, an account's own screen, and the payments under a spending bar on the overview. The budget view lists no transactions, so its menu has only Settings. There is no transaction search yet, so nothing to add there. Right to left (Arabic, Urdu, Persian, Hebrew): the dots sit top left, as Android mirrors them. |
+| S-03 | Default stays date newest first; the active choice is ticked | Done | Check mark and "selected" for screen readers. |
+| S-04 | The choice is remembered per view across restarts | Done | `TxnSortStore`, its own preferences file. Every account shares the account-screen choice. |
+| S-05 | Settings still reachable | Done | The Finance three dots now open a menu; Settings is its last line (it used to open Settings directly). |
+| S-06 | Strings through resources, English only | Done | 5 new keys in `values/strings_txn_sort.xml`, listed in docs/translations-todo.md. Not translated (translator's job). |
+| S-07 | Tests first: sort edge cases, menu on every view, persistence, screen sizes, RTL | Done | `TxnSortTest` (15), `TxnSortStoreTest`, `TxnSortMenuTest`, `TxnSortRenderingTest` (5 sizes x 2 font sizes x English and Arabic). |
+| S-08 | Analytics event when a sort is picked | Not done | The event list is in shared `core/telemetry` (kept in step with Security Advisor by hand); not changed without Arif's say. |
+| S-09 | Seen on a real phone | Needs a phone | |
+
 ## Offline resilience review (asked 21 Dec 2026)
 
 Findings and details: [docs/review-2026-12-21-offline.md](docs/review-2026-12-21-offline.md).
