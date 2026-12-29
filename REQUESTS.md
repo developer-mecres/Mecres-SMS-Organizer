@@ -4,6 +4,18 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Merge PRs 10 and 11 into PR 12, review, deploy prep (asked 29 Dec 2026 21:45 UTC)
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| M-01 | Merge PR 10 into PR 11, test, fix | Done | 6 conflicts. Ignore, Transfer and Income stay per payment; spending choices cover the vendor under every spelling; every write goes through one transaction with Undo. CI green on PR 11. |
+| M-02 | Merge both into PR 12, test, fix | Done | 6 more conflicts. Fixed on the way: the handshake mark missed vendor-wide choices; dispute tiles could offer Income for money out. |
+| M-03 | In-depth review against CLAUDE.md | Done in code + Needs a phone | Fixed: Undo of a spending choice now takes back its queued vote; rent and insurance get their own categories; five silent catches now reach Sentry; Worker errors reach Sentry. Not checked here: screens on a real phone (no Android SDK in the cloud; CI runs the screen tests). |
+| M-04 | Worker findings from the first deploy | Done (code) | Windows test path fixed; Sentry added (needs `SENTRY_DSN`); 4-hour browser cache noted, not changed; hashed shop questions assessed as low risk (docs/COMPLIANCE.md). |
+| M-05 | Translate the 13 transfer-suggestion strings | Done | All 34 languages, natural wording; native review advised. |
+| M-06 | Deploy from the laptop, then end-to-end tests | Not done (Arif's tap) | `DEPLOY.md`: second deploy, `scripts/live-check.js` (9 live checks, cleans up), emulator steps. |
+| M-07 | PR 10 leftovers | Not done | Matching a card bill against its due-date reminder; US "payment received" card texts. |
+
 ## Change a message's category, community sharing and privacy compliance (asked 29 Dec 2026, on a call)
 
 Branch `feat/message-category-community`. Not merged, Worker not deployed: both wait for Arif.
