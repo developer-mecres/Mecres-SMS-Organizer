@@ -46,6 +46,17 @@ import kotlinx.coroutines.launch
 
 private const val MIN_PASSPHRASE = 8
 
+/** Checks that a file the user picked is one of this app's backups, before anything deletes it. */
+object BackupFiles {
+    /** True only when [open] gives a stream that starts with a valid backup header. Never throws. */
+    fun isBackup(open: () -> java.io.InputStream?): Boolean = runCatching {
+        open()?.use { com.mecres.smsorganizer.backup.BackupArchive.readHeader(it); true } ?: false
+    }.getOrDefault(false)
+}
+
+/** A backup file the user picked to delete: shown by name in the confirmation. */
+data class PickedBackup(val uri: Uri, val name: String)
+
 /** What to tell the user: a string key and, for counts, its number. */
 data class BackupStatus(val working: Boolean = false, val message: String? = null, val count: Int = 0)
 
@@ -73,6 +84,45 @@ class BackupViewModel @Inject constructor(
             throw e
         }
     }
+
+    private val deleting = MutableStateFlow<PickedBackup?>(null)
+    /** The backup file waiting for the user to confirm its deletion, or null. */
+    val pickedForDelete: StateFlow<PickedBackup?> = deleting
+
+    /**
+     * The user picked a file to delete (in their Google Drive or anywhere else). Only one of this app's own backups is
+     * offered for deletion; anything else is refused with a message, so a wrong pick can never delete another file.
+     */
+    fun pickToDelete(uri: Uri?) {
+        if (uri == null) return
+        viewModelScope.launch {
+            val picked = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                if (!BackupFiles.isBackup { context.contentResolver.openInputStream(uri) }) null
+                else PickedBackup(uri, displayName(uri) ?: uri.lastPathSegment.orEmpty())
+            }
+            if (picked == null) state.value = BackupStatus(message = "backup_not_ours") else deleting.value = picked
+        }
+    }
+
+    /** Deletes the picked backup file, after the user confirmed. */
+    fun confirmDelete() {
+        val picked = deleting.value ?: return
+        deleting.value = null
+        viewModelScope.launch {
+            val ok = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                reporting("Backup.6") { android.provider.DocumentsContract.deleteDocument(context.contentResolver, picked.uri) }.getOrDefault(false)
+            }
+            state.value = BackupStatus(message = if (ok) "backup_file_deleted" else "backup_delete_failed")
+        }
+    }
+
+    fun cancelDelete() { deleting.value = null }
+
+    private fun displayName(uri: Uri): String? = reporting("Backup.7") {
+        context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    }.getOrNull()
 
     fun restore(uri: Uri?) = run(uri, "backup_restored") { source, pass ->
         backup.restore({ context.contentResolver.openInputStream(source)!! }, pass).also { OrganizerWork.read(context, newMessage = true) }
@@ -107,7 +157,7 @@ class BackupViewModel @Inject constructor(
 
 /** The text and fields scroll; both actions stay above the keyboard. */
 @Composable
-fun BackupScreen(status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, onBackUp: (String) -> Unit, onRestore: (String) -> Unit) {
+fun BackupScreen(status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, onBackUp: (String) -> Unit, onRestore: (String) -> Unit, onDeleteFile: () -> Unit = {}) {
     var passphrase by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     val ready = isDefault && !status.working
@@ -120,6 +170,10 @@ fun BackupScreen(status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, o
             PassphraseField(passphrase, "backup_pass", "backup_pass") { passphrase = it }
             PassphraseField(again, "backup_pass_again", "backup_pass_again") { again = it }
             Text(str("backup_pass_hint"), style = MaterialTheme.typography.bodySmall)
+            // Backups live where the user saved them, often their own Google Drive: they can remove one from here.
+            TextButton(onClick = onDeleteFile, enabled = !status.working, modifier = Modifier.padding(top = 8.dp).testTag("backup_delete_file")) {
+                Text(str("backup_delete_file"))
+            }
         }
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             if (status.working) {
@@ -138,6 +192,23 @@ fun BackupScreen(status: BackupStatus, isDefault: Boolean, onBack: () -> Unit, o
             }
         }
     }
+}
+
+/** Asks before deleting [name]; deleting cannot be undone. */
+@Composable
+fun BackupDeleteDialog(name: String, onConfirm: () -> Unit, onCancel: () -> Unit) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text(str("backup_delete_title")) },
+        text = {
+            Column {
+                Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("backup_delete_name"))
+                Text(str("backup_delete_body"), Modifier.padding(top = 8.dp))
+            }
+        },
+        confirmButton = { TextButton(onClick = onConfirm, modifier = Modifier.testTag("backup_delete_confirm")) { Text(str("backup_delete")) } },
+        dismissButton = { TextButton(onClick = onCancel, modifier = Modifier.testTag("backup_delete_cancel")) { Text(str("common_cancel")) } },
+    )
 }
 
 @Composable

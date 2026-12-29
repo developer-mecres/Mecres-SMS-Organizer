@@ -50,10 +50,19 @@ treat them as personal data.
 
 ## Deletion ("Delete my shared data", 29 Dec 2026)
 
+**Kept as plain counts** (Arif, 29 Dec 2026): before the rows go, a vote on a format or shop that at least 3 networks
+reported (live votes plus earlier counts) becomes "this format/shop, this category, one more" in the `folded` table:
+no device hash, network hash, time, country, language, app version or consent version. Anything rarer is deleted
+outright, because a format only 1 or 2 networks ever saw (a small local bank) could point to one person. Plain counts
+never make a question and never count while anyone still votes on the same item, so share, delete, share again with a
+new code cannot stack votes; they only give a starting category once every live vote is gone (3+ and a majority).
+The yearly purge leaves them, as they hold nothing personal. **Lawyer question:** confirm these counts are anonymous
+(outside GDPR) and that the masked template kept with them is too.
+
 **Deleted at once, for good** (no soft delete, nothing waits for a later purge; `/v1/forget`, `VoteStore.forget`):
 - every message-format row and every shop vote carrying this phone's device hash, with what is on those rows: the
   salted network hash, category, old category, country, language, app version, consent version, time;
-- the masked templates that no other phone sent;
+- the masked templates that no other phone sent and no plain count needs;
 - the published lists' cached copies, so they are worked out again without this phone's votes (a format or shop that
   falls below 3 networks stops being given out).
 

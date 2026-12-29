@@ -85,6 +85,12 @@ export const REOPEN_MIN = 3;
 export const RECENT = 90 * 86_400_000;
 /** Before 29 Dec 2026 a format needed 5 networks; Arif's rule confirms at 3, for formats and shops alike. */
 export const MIN_FORMAT_VOTERS = CONFIRM_VOTES;
+/**
+ * On "Delete my shared data" a vote is kept as a plain count only for a format or shop at least this many networks
+ * reported; anything rarer is deleted outright, because a format only one or two networks ever saw (a small local
+ * bank, say) could still point to someone.
+ */
+export const FOLD_MIN_NETWORKS = 3;
 const MAX_COUNTS = 4;
 
 const whole = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.floor(Number(v)) : 0);

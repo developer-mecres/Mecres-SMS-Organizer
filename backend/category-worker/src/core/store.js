@@ -1,7 +1,7 @@
 // Every query, against a tiny database interface so any host can supply one:
 //   db.run(sql, ...params), db.all(sql, ...params) -> rows, and db.transaction(fn) (all or nothing, write lock held).
 import { MIGRATIONS } from "./migrations.js";
-import { MIN_FORMAT_VOTERS, MIN_VOTERS, RECENT, vendorKey, voteState } from "./rules.js";
+import { FOLD_MIN_NETWORKS, MIN_FORMAT_VOTERS, MIN_VOTERS, RECENT, vendorKey, voteState } from "./rules.js";
 
 const DAY = 86_400_000;
 const PER_VOTER_PER_DAY = 100;
@@ -122,10 +122,29 @@ export class VoteStore {
     return [...groups.values()].map((g) => ({ ...g, ...voteState(g.rows) }));
   }
 
+  /**
+   * Starting categories from the plain counts of deleted votes, for formats or shops with no live vote left. They
+   * never make a question and never count while anyone still votes on the same thing, so deleting and sharing again
+   * with a new code cannot stack votes: those counts only matter once every live vote has gone.
+   */
+  foldedDefaults(kind, live) {
+    const groups = new Map();
+    for (const r of this.db.all("SELECT k1, k2, category, n FROM folded WHERE kind = ? ORDER BY k1, k2", kind)) {
+      const id = `${r.k1}\n${r.k2}`;
+      if (live.has(id)) continue;
+      const g = groups.get(id) || { key: [r.k1, r.k2], rows: [] };
+      g.rows.push({ category: r.category, n: Number(r.n), recent: 0 });
+      groups.set(id, g);
+    }
+    return [...groups.values()].map((g) => ({ key: g.key, category: voteState(g.rows).category })).filter((g) => g.category);
+  }
+
   list() {
     if (this.cached && this.now() - this.cached.at < CACHE_MILLIS) return this.cached.items;
     // A shop is named only once it has a starting category: at least 3 networks and more than half of them agree.
-    const items = this.stateRows("votes", ["name", "rail"]).filter((g) => g.category).map((g) => [g.key[0], g.key[1], g.category]);
+    const live = this.stateRows("votes", ["name", "rail"]);
+    const folded = this.foldedDefaults("vendor", new Set(live.map((g) => g.key.join("\n"))));
+    const items = [...live, ...folded].filter((g) => g.category).map((g) => [g.key[0], g.key[1], g.category]);
     this.cached = { at: this.now(), items: items.slice(0, MAX_ITEMS) };
     return this.cached.items;
   }
@@ -137,11 +156,12 @@ export class VoteStore {
       votes: this.db.all("SELECT name, rail, voter, category, at, device, consent FROM votes ORDER BY name, rail, voter LIMIT ? OFFSET ?", limit, offset),
       formatVotes: this.db.all("SELECT sender, hash, voter, device, category, from_category, country, locale, app, consent, at FROM format_votes ORDER BY sender, hash, voter LIMIT ? OFFSET ?", limit, offset),
       templates: this.db.all("SELECT hash, template, at FROM templates ORDER BY hash LIMIT ? OFFSET ?", limit, offset),
+      folded: this.db.all("SELECT kind, k1, k2, category, n FROM folded ORDER BY kind, k1, k2, category LIMIT ? OFFSET ?", limit, offset),
     };
   }
 
   /** Loads an exported page. Running it again changes nothing. */
-  importPage({ salt, votes = [], formatVotes = [], templates = [] }) {
+  importPage({ salt, votes = [], formatVotes = [], templates = [], folded = [] }) {
     if (salt) this.setMeta("salt", salt);
     for (const v of votes) {
       this.db.run("INSERT INTO votes (name, rail, voter, category, at, device, consent) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO NOTHING", v.name, v.rail, v.voter, v.category, v.at, v.device ?? null, v.consent ?? null);
@@ -153,6 +173,7 @@ export class VoteStore {
       );
     }
     for (const t of templates) this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", t.hash, t.template, t.at);
+    for (const f of folded) this.db.run("INSERT INTO folded (kind, k1, k2, category, n) VALUES (?, ?, ?, ?, ?) ON CONFLICT (kind, k1, k2, category) DO NOTHING", f.kind, f.k1, f.k2, f.category, f.n);
     this.cached = null;
     this.cachedFormats = null;
   }
@@ -204,7 +225,8 @@ export class VoteStore {
     // Disputes first, then the most recently voted on, so a full list drops the stalest open questions.
     const byNeed = (a, b) => (b.state === "disputed") - (a.state === "disputed") || b.last - a.last;
     const question = (key, g) => (g.state === "disputed" ? [...key, "disputed", g.counts] : [...key, "open"]);
-    const items = formats.filter((g) => g.category).map((g) => [g.key[0], g.key[1], g.category]).slice(0, MAX_FORMAT_ITEMS);
+    const folded = this.foldedDefaults("format", new Set(formats.map((g) => g.key.join("\n"))));
+    const items = [...formats, ...folded].filter((g) => g.category).map((g) => [g.key[0], g.key[1], g.category]).slice(0, MAX_FORMAT_ITEMS);
     const questions = formats.filter(ask).sort(byNeed).slice(0, MAX_FORMAT_ITEMS).map((g) => question(g.key, g));
     const vendorQuestions = vendors.filter(ask).sort(byNeed).slice(0, MAX_FORMAT_ITEMS).map((g) => question([vendorKey(g.key[0], g.key[1])], g));
     const version = [...formats, ...vendors].reduce((m, g) => Math.max(m, g.last), 0);
@@ -224,13 +246,37 @@ export class VoteStore {
     };
   }
 
-  /** Deletes everything one phone shared. Templates nobody else sent go too. */
+  /**
+   * "Delete my shared data" (Arif, 29 Dec 2026): every row one phone shared goes at once, for good. A vote on a format
+   * or shop that at least [FOLD_MIN_NETWORKS] networks reported (live votes plus earlier plain counts) is first kept as a plain count (what, which
+   * category, how many: no device, network, time, country or language); anything rarer goes without a trace.
+   * Templates nobody else sent and no count needs go too. Running it twice changes nothing more.
+   */
   forget(device) {
-    this.db.run("DELETE FROM format_votes WHERE device = ?", device);
-    this.db.run("DELETE FROM votes WHERE device = ?", device);
-    this.dropOrphanTemplates();
+    this.atomically(() => {
+      for (const r of this.db.all("SELECT sender, hash, category FROM format_votes WHERE device = ?", device)) {
+        if (this.reach("format", "format_votes", "sender = ? AND hash = ?", r.sender, r.hash) >= FOLD_MIN_NETWORKS) this.fold("format", r.sender, r.hash, r.category);
+      }
+      for (const r of this.db.all("SELECT name, rail, category FROM votes WHERE device = ?", device)) {
+        if (this.reach("vendor", "votes", "name = ? AND rail = ?", r.name, r.rail) >= FOLD_MIN_NETWORKS) this.fold("vendor", r.name, r.rail, r.category);
+      }
+      this.db.run("DELETE FROM format_votes WHERE device = ?", device);
+      this.db.run("DELETE FROM votes WHERE device = ?", device);
+      this.dropOrphanTemplates();
+    });
     this.cached = null;
     this.cachedFormats = null;
+  }
+
+  /** How many networks reported a format or shop: its live votes plus the plain counts of earlier deletions. */
+  reach(kind, table, where, k1, k2) {
+    const live = Number(this.db.all(`SELECT COUNT(*) AS n FROM ${table} WHERE ${where}`, k1, k2)[0].n);
+    const kept = Number(this.db.all("SELECT COALESCE(SUM(n), 0) AS n FROM folded WHERE kind = ? AND k1 = ? AND k2 = ?", kind, k1, k2)[0].n);
+    return live + kept;
+  }
+
+  fold(kind, k1, k2, category) {
+    this.db.run("INSERT INTO folded (kind, k1, k2, category, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT (kind, k1, k2, category) DO UPDATE SET n = folded.n + 1", kind, k1, k2, category);
   }
 
   /** Deletes contributions older than [RETENTION]. */
@@ -264,6 +310,6 @@ export class VoteStore {
   }
 
   dropOrphanTemplates() {
-    this.db.run("DELETE FROM templates WHERE hash NOT IN (SELECT hash FROM format_votes)");
+    this.db.run("DELETE FROM templates WHERE hash NOT IN (SELECT hash FROM format_votes) AND hash NOT IN (SELECT k2 FROM folded WHERE kind = 'format')");
   }
 }

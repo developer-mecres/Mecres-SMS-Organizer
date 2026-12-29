@@ -166,6 +166,7 @@ class MainActivity : AppCompatActivity() {
     private val backup: BackupViewModel by viewModels()
     private val createBackup = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { backup.save(it) }
     private val openBackup = registerForActivityResult(ActivityResultContracts.OpenDocument()) { backup.restore(it) }
+    private val pickBackupToDelete = registerForActivityResult(ActivityResultContracts.OpenDocument()) { backup.pickToDelete(it) }
     private val requestedTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
@@ -514,7 +515,10 @@ class MainActivity : AppCompatActivity() {
                             status, backup.isDefault, back,
                             onBackUp = { backup.prepare(it); createBackup.launch("sms-organizer-${java.time.LocalDate.now()}.mbk") },
                             onRestore = { backup.prepare(it); openBackup.launch(arrayOf("*/*")) },
+                            onDeleteFile = { pickBackupToDelete.launch(arrayOf("*/*")) },
                         )
+                        val picked by backup.pickedForDelete.collectAsStateWithLifecycle()
+                        picked?.let { BackupDeleteDialog(it.name, onConfirm = backup::confirmDelete, onCancel = backup::cancelDelete) }
                     }
                     "shared" -> SharedDataScreen(
                         log = Community.log(this@MainActivity), contributing = Community.isOn(this@MainActivity, settings), onBack = back,

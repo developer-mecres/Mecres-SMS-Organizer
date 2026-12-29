@@ -19,4 +19,10 @@ export const MIGRATIONS = [
     // The templates themselves, for improving the bundled rules. Never published.
     "CREATE TABLE IF NOT EXISTS templates (hash TEXT PRIMARY KEY, template TEXT NOT NULL, at INTEGER NOT NULL)",
   ],
+  [
+    // Votes kept as plain counts after "Delete my shared data": what (kind: format or vendor; k1, k2: sender and
+    // format hash, or shop name and payment type), which category, how many. No device, network, time, country or
+    // language: nothing points back to a phone.
+    "CREATE TABLE IF NOT EXISTS folded (kind TEXT NOT NULL, k1 TEXT NOT NULL, k2 TEXT NOT NULL, category TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (kind, k1, k2, category))",
+  ],
 ];

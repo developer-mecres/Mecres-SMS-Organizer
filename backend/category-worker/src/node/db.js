@@ -5,9 +5,10 @@ import { DatabaseSync } from "node:sqlite";
 
 export function sqlite(path) {
   const db = new DatabaseSync(path);
-  db.exec("PRAGMA journal_mode = WAL");
   // Another process holding the write lock (a second host starting at the same time) is waited for, not an error.
+  // Set first: switching to WAL below takes a lock too, and without the wait two hosts opening at once could fail.
   db.exec("PRAGMA busy_timeout = 10000");
+  db.exec("PRAGMA journal_mode = WAL");
   return {
     run: (q, ...p) => void db.prepare(q).run(...p),
     all: (q, ...p) => db.prepare(q).all(...p),

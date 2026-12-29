@@ -15,6 +15,15 @@
     <string name="cat_label_a11y">Category: %1$s. Tap to change.</string>
     <string name="cat_no_text">This conversation has no received text to move.</string>
 
+    <!-- Deleting a backup file (Arif, 29 Dec 2026) -->
+    <string name="backup_delete_file">Delete a backup file</string>
+    <string name="backup_delete_title">Delete this backup?</string>
+    <string name="backup_delete_body">It is deleted from where you saved it, such as your Google Drive. This can\'t be undone.</string>
+    <string name="backup_delete">Delete</string>
+    <string name="backup_file_deleted">Backup file deleted.</string>
+    <string name="backup_delete_failed">Could not delete that file. You can delete it in Google Drive or your Files app.</string>
+    <string name="backup_not_ours">That file is not a backup from this app, so nothing was deleted.</string>
+
     <!-- Once a day (Arif, 29 Dec 2026) -->
     <string name="community_daily_note">Contributions are sent, and community updates downloaded, once every 24 hours.</string>
 
@@ -55,7 +64,7 @@
     <string name="shared_export_failed">Couldn\'t save the file. Please try again.</string>
     <string name="shared_delete">Delete my shared data</string>
     <string name="shared_delete_title">Delete your shared data?</string>
-    <string name="shared_delete_body">This deletes everything this phone shared from our server and this list, and starts a new random code for anything you share later. Categories other people agreed on stay in the shared list, without anything that links them to you. A joint account shared with your partner is separate, in Finance settings.</string>
+    <string name="shared_delete_body">This deletes everything this phone shared from our server and this list, and starts a new random code for anything you share later. Where at least 3 networks reported the same format or shop, your vote stays only as a plain count, with nothing that links it to you or this phone. A joint account shared with your partner is separate, in Finance settings.</string>
     <string name="shared_deleted">Deleted from our server and from this phone.</string>
     <string name="shared_delete_failed">Couldn\'t reach our server. Nothing was deleted. Check your connection and try again.</string>
 
