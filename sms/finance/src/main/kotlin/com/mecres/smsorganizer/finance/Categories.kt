@@ -94,8 +94,11 @@ class Categorizer(private val choices: Map<String, Long> = emptyMap(), private v
         /** Where an Ignore for this one transaction is remembered (with the other choices, so it is in the backup). */
         fun ignoreKey(t: Txn): String = "ignore:${paymentKey(t)}"
 
-        /** Where a Transfer or Income for this one payment is remembered; the direction keeps a debit and a credit at the same moment apart. */
-        fun pickKey(t: Txn): String = "pick:${t.direction}|${paymentKey(t)}"
+        /**
+         * Where a Transfer or Income for this one payment is remembered. The direction and the name keep apart a debit and
+         * a credit at the same moment, and two payments of the same amount at the same moment to different people.
+         */
+        fun pickKey(t: Txn): String = "pick:${t.direction}|${merchantKey(t).orEmpty()}|${paymentKey(t)}"
 
         /** Where the last Transfer or Income for a sender is remembered, to suggest it next time; null when the text names nobody. */
         fun hintKey(t: Txn): String? = merchantKey(t)?.let { "hint:${t.direction}|$it" }

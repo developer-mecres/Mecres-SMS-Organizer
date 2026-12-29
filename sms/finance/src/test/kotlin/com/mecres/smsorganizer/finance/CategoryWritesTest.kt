@@ -57,4 +57,12 @@ class CategoryWritesTest {
         assertThat(Categorizer.hintKey(nobody)).isNull()
         assertThat(Categorizer.writesFor(nobody, SpendCategory.TRANSFER, SpendCategory.OTHER)).containsExactly(Categorizer.pickKey(nobody) to SpendCategory.TRANSFER.id)
     }
+
+    // Found by CI: two payments of the same amount at the same moment to different people are two choices.
+    @Test fun twoPaymentsAtTheSameMomentToDifferentPeopleHaveTheirOwnChoice() {
+        val other = out.copy(id = 3, merchantRaw = "UBER")
+        val c = Categorizer(apply(emptyMap(), Categorizer.writesFor(out, SpendCategory.TRANSFER, SpendCategory.OTHER)))
+        assertThat(c.categoryOf(out)).isEqualTo(SpendCategory.TRANSFER)
+        assertThat(c.categoryOf(other)).isEqualTo(SpendCategory.TRANSPORT)
+    }
 }
