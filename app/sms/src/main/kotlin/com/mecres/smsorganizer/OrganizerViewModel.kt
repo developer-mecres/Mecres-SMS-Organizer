@@ -55,6 +55,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.launch
 
 /** [txns] carry their category; [spending] is what counts against budgets. */
@@ -153,19 +154,24 @@ class OrganizerViewModel @Inject constructor(
      */
     private suspend fun store(db: SmsDatabase, txn: Txn, category: SpendCategory, offerUndo: Boolean) {
         val change = CategoryChoices.apply(db, txn, category)
+        BudgetAlerts.check(context, db)
+        // Money in, transfers and ignored payments stay on the phone (and in the user's own backup); only spending is
+        // ever shared. Queued before the Undo shows, so an Undo always finds the vote to take back.
+        val vote = if (shareableChoice(txn, category)) {
+            val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
+            Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+        } else null
         if (offerUndo) {
             // Shown in one short line, whatever the bank wrote.
             val name = (txn.merchantRaw ?: txn.upiId).orEmpty()
                 // No direction overrides or other invisible characters from the bank's text.
                 .filter { !Character.isISOControl(it) && Character.getType(it) != Character.FORMAT.toInt() }.trim()
                 .let { if (it.length > 40) it.take(39) + "…" else it }
-            _changed.value = CategoryChanged(tokens.incrementAndGet(), name, category, change.vendorWide && name.isNotEmpty(), change.undo)
-        }
-        BudgetAlerts.check(context, db)
-        // Money in, transfers and ignored payments stay on the phone (and in the user's own backup); only spending is ever shared.
-        if (shareableChoice(txn, category)) {
-            val rail = Community.rail(withContext(Dispatchers.IO) { textOf(refs[txn.id]) }, txn.upiId)
-            Community.submit(context, SettingsStore(context).settings.value, txn.merchantRaw, txn.upiId, rail, category)
+            val token = tokens.incrementAndGet()
+            vote?.let { votes[token] = it }
+            val previous = _changed.getAndUpdate { CategoryChanged(token, name, category, change.vendorWide && name.isNotEmpty(), change.undo) }
+            // The older change can no longer be undone from the screen; its vote stays queued.
+            previous?.let { votes.remove(it.token) }
         }
     }
 
@@ -186,13 +192,19 @@ class OrganizerViewModel @Inject constructor(
     fun undoCategory(token: Long) = write { db ->
         val change = _changed.value?.takeIf { it.token == token } ?: return@write
         _changed.compareAndSet(change, null)
-        CategoryChoices.undo(db, change.undo)
+        val vote = votes.remove(token)
+        // The vote is taken back only when the choice itself was (a newer choice for the vendor keeps its own vote).
+        if (CategoryChoices.undo(db, change.undo)) vote?.let { Community.cancelVote(context, it) }
     }
 
     /** The Undo for [token] is gone from the screen. */
     fun categoryChangeShown(token: Long) {
         _changed.update { if (it?.token == token) null else it }
+        votes.remove(token)
     }
+
+    /** The queued community vote of each change still offered for Undo, by token. */
+    private val votes = java.util.concurrent.ConcurrentHashMap<Long, Community.QueuedVote>()
 
     private val _changed = MutableStateFlow<CategoryChanged?>(null)
     val changed: StateFlow<CategoryChanged?> = _changed

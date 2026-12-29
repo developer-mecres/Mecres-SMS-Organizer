@@ -242,7 +242,10 @@ class Categorizer(choices: Map<String, Long> = emptyMap(), private val shared: M
             SpendCategory.GROCERIES to "bigbasket blinkit zepto dmart instamart grofers walmart costco kroger safeway aldi grocery supermarket",
             SpendCategory.SHOPPING to "amazon flipkart myntra ajio meesho nykaa target ebay ikea",
             SpendCategory.TRANSPORT to "uber ola rapido lyft metro fastag petrol fuel shell chevron parking irctc",
-            SpendCategory.BILLS to "electricity bescom airtel jio vodafone verizon at&t comcast xfinity t-mobile broadband recharge insurance rent",
+            SpendCategory.BILLS to "electricity bescom airtel jio vodafone verizon at&t comcast xfinity t-mobile broadband recharge",
+            // Housing and Insurance are categories of their own since 29 Dec 2026 (PR 10).
+            SpendCategory.HOUSING to "rent",
+            SpendCategory.INSURANCE to "insurance lic",
             SpendCategory.ENTERTAINMENT to "netflix spotify hotstar prime bookmyshow pvr inox youtube steam hulu disney",
             SpendCategory.HEALTH to "pharmacy apollo pharmeasy 1mg netmeds cvs walgreens hospital clinic",
             SpendCategory.TRAVEL to "makemytrip goibibo cleartrip indigo airlines airbnb expedia hotel oyo delta united",

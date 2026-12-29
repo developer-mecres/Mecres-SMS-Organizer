@@ -16,6 +16,16 @@ class CategoriesTest {
         assertThat(c.categoryOf(txn(null))).isEqualTo(SpendCategory.OTHER)
     }
 
+    // Found in the merge review: rent and insurance were still filed under Bills after PR 10 added their own categories.
+    @Test fun rentAndInsuranceGoToTheirOwnCategories() {
+        val c = Categorizer()
+        assertThat(c.categoryOf(txn("NOBROKER RENT"))).isEqualTo(SpendCategory.HOUSING)
+        assertThat(c.categoryOf(txn("LIC OF INDIA"))).isEqualTo(SpendCategory.INSURANCE)
+        assertThat(c.categoryOf(txn("STAR HEALTH INSURANCE"))).isEqualTo(SpendCategory.INSURANCE)
+        assertThat(c.categoryOf(txn("PUBLIC PARKING"))).isEqualTo(SpendCategory.TRANSPORT)
+        assertThat(c.categoryOf(txn("AIRTEL"))).isEqualTo(SpendCategory.BILLS)
+    }
+
     @Test fun theUsersChoiceWins() {
         val c = Categorizer(mapOf("swiggy bangalore" to SpendCategory.GROCERIES.id))
         assertThat(c.categoryOf(txn("  Swiggy   Bangalore "))).isEqualTo(SpendCategory.GROCERIES)

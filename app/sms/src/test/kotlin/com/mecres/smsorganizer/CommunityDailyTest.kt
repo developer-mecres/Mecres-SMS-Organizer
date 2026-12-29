@@ -12,6 +12,7 @@ import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.model.AppSettings
 import com.mecres.smsorganizer.parse.community.DailyWindow
 import com.mecres.smsorganizer.parse.community.ShareStatus
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -90,6 +91,36 @@ class CommunityDailyTest {
         val waiting = Community.log(context).entries().filter { it.status == ShareStatus.WAITING }
         assertThat(waiting).hasSize(1)
         assertThat(waiting.single().payload).contains("shopping")
+    }
+
+    // Found in the PR 10/11/12 merge review: Undo of a spending choice must take back its queued vote too.
+    @Test fun undoOfASpendingChoiceTakesBackItsQueuedVoteAndMark(): Unit = runBlocking {
+        val queued = Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.FOOD)!!
+        assertThat(Community.sharedVendors(context).first()).contains("cafe noir")
+        Community.cancelVote(context, queued)
+        assertThat(Community.log(context).entries()).isEmpty()
+        assertThat(Community.sharedVendors(context).first()).doesNotContain("cafe noir")
+        TestListenableWorkerBuilder<CommunityWorker>(context).build().doWork()
+        assertThat(calls).doesNotContain("POST /v1/votes")
+    }
+
+    @Test fun undoAfterTheDailyRunKeepsWhatWasSentAndAnEarlierMark(): Unit = runBlocking {
+        val first = Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.FOOD)!!
+        assertThat(first.newlyMarked).containsExactly("cafe noir")
+        TestListenableWorkerBuilder<CommunityWorker>(context).build().doWork()
+        Community.cancelVote(context, first)
+        assertThat(Community.log(context).entries().single().status).isEqualTo(ShareStatus.SENT)
+        val second = Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.SHOPPING)!!
+        assertThat(second.newlyMarked).isEmpty()
+        Community.cancelVote(context, second)
+        assertThat(Community.sharedVendors(context).first()).contains("cafe noir")
+    }
+
+    @Test fun nothingIsQueuedForIncomeTransfersOrIgnore(): Unit = runBlocking {
+        for (c in listOf(SpendCategory.INCOME, SpendCategory.TRANSFER, SpendCategory.IGNORE)) {
+            assertThat(Community.submit(context, on, "Cafe Noir", null, "CARD", c)).isNull()
+        }
+        assertThat(Community.log(context).entries()).isEmpty()
     }
 
     @Test fun aFailedDailyRunTriesAgainLaterAndKeepsTheQueue(): Unit = runBlocking {

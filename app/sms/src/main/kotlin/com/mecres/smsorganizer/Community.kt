@@ -193,13 +193,32 @@ object Community {
         }.toString()
     }
 
-    suspend fun submit(context: Context, settings: AppSettings, merchant: String?, sellerId: String?, rail: String, category: SpendCategory) {
-        if (!isOn(context, settings)) return
-        val payload = vote(merchant, sellerId, rail, category) ?: return
+    /** A spending vote waiting in the queue, so an Undo can take it back: its queue id and the names it newly marked. */
+    data class QueuedVote(val id: String, val newlyMarked: List<String>)
+
+    /** Queues the spending vote for the daily run; null when nothing is shared (see [vote]). */
+    suspend fun submit(context: Context, settings: AppSettings, merchant: String?, sellerId: String?, rail: String, category: SpendCategory): QueuedVote? {
+        if (!isOn(context, settings)) return null
+        val payload = vote(merchant, sellerId, rail, category) ?: return null
         val key = JSONObject(payload).let { "s|${it.optString("vendor")}|${it.optString("sellerId")}|$rail" }
-        val id = withContext(Dispatchers.IO) { reporting("Community.3") { log(context).enqueue(ShareKind.SPEND, key, payload, holdMillis = 0) }.getOrNull() }
-        if (id != null) {
-            JSONObject(payload).let { o -> markVendorShared(context, listOfNotNull(o.optString("vendor").ifEmpty { null }, o.optString("sellerId").ifEmpty { null })) }
+        val id = withContext(Dispatchers.IO) { reporting("Community.3") { log(context).enqueue(ShareKind.SPEND, key, payload, holdMillis = 0) }.getOrNull() } ?: return null
+        val marked = JSONObject(payload).let { o -> markVendorShared(context, listOfNotNull(o.optString("vendor").ifEmpty { null }, o.optString("sellerId").ifEmpty { null })) }
+        return QueuedVote(id, marked)
+    }
+
+    /**
+     * Undo of a spending choice: its vote is taken back while it still waits, and the teal mark goes from names that
+     * this vote alone marked. A vote already sent stays sent (the daily run took it); it can be deleted with
+     * "Delete my shared data".
+     */
+    suspend fun cancelVote(context: Context, queued: QueuedVote) {
+        withContext(Dispatchers.IO) {
+            reporting("Community.11") {
+                if (log(context).cancel(queued.id) && queued.newlyMarked.isNotEmpty()) {
+                    vendors(context).edit().apply { queued.newlyMarked.forEach { remove(it) } }.apply()
+                    vendorsChanged.value++
+                }
+            }
         }
     }
 
@@ -210,10 +229,14 @@ object Community {
     fun sharedVendors(context: Context): kotlinx.coroutines.flow.Flow<Set<String>> =
         kotlinx.coroutines.flow.flow { vendorsChanged.collect { emit(vendors(context).all.keys.toSet()) } }
 
-    private fun markVendorShared(context: Context, keys: List<String>) {
-        if (keys.isEmpty()) return
-        vendors(context).edit().apply { keys.forEach { putBoolean(it, true) } }.apply()
+    /** Marks [keys] as shared by this phone and returns the ones that were not marked before. */
+    private fun markVendorShared(context: Context, keys: List<String>): List<String> {
+        if (keys.isEmpty()) return emptyList()
+        val prefs = vendors(context)
+        val fresh = keys.filterNot(prefs::contains)
+        prefs.edit().apply { keys.forEach { putBoolean(it, true) } }.apply()
         vendorsChanged.value++
+        return fresh
     }
 
     /**
