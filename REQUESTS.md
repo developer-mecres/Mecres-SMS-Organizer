@@ -4,6 +4,23 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Keep app data when uninstalling (asked 29 Dec 2026)
+
+Arif: let users keep the app's data when they uninstall. Same PR as the sort menu (Arif: "do it in PR 10").
+Background and Android source checks: [docs/keep-app-data.md](docs/keep-app-data.md).
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| K-01 | Uninstall offers "Keep app data" | Done | `android:hasFragileUserData="true"` (Android 10+, our minSdk 29). Android's own cloud backup and device transfer stay off. |
+| K-02 | The encrypted database opens after a kept-data reinstall | Done (checked in Android's source) + Needs a phone | With kept data Android keeps the app's user id and does not clear its Keystore, so the wrapping key, `db.key` and `sms.db` all come back. The key is never stored in plain text. Exception: Android 11 to 14 clear the Keystore if the app stays installed for another user or a work profile; then K-04 applies. |
+| K-03 | Schema changes on reinstall | Done | Room migrations run as on any update (destructive migration stays forbidden). Android refuses to install an older version over kept data. A missing migration or schema mismatch no longer shows a useless Try again: it shows the recovery choices. |
+| K-04 | Unreadable data: restore from backup or start fresh | Done | Recovery screen now offers "Start fresh and restore a backup" (wipes only the unreadable app database, then opens the backup screen) next to "Rebuild from messages". Text messages are never touched. |
+| K-05 | Permissions after reinstall | Done | Android takes back the SMS role and permissions at uninstall; a reinstall with kept data now goes to the permissions step instead of an app that cannot read texts. |
+| K-06 | Community contributor code | Not in this branch | The contributor secret is in PR 12 (SharedPreferences). Kept data keeps it, so a reinstall stays linked to the old contributions and "What I've shared" / delete still work. No code change needed; noted in docs/keep-app-data.md. |
+| K-07 | A line in Settings that uninstall offers "Keep app data" | Done | Settings > Backup, English only (`values/strings_keep_data.xml`), listed in docs/translations-todo.md. |
+| K-08 | Tests first | Done | `KeepDataOnUninstallTest.kt` (manifest, start step, reinstall launch, recovery screen, notice), `KeptDataTest.kt` (key plan, open failures, kept file reopens). |
+| K-09 | Real uninstall with Keep app data, then reinstall | Needs a phone | Steps in docs/keep-app-data.md. CI cannot uninstall an app. |
+
 ## Sort transactions from the three-dot menu (asked 29 Dec 2026)
 
 Arif: four sort choices in the top-right three dots of every view that lists transactions: amount low to high,
