@@ -235,10 +235,28 @@ export class VoteStore {
 
   /** Deletes contributions older than [RETENTION]. */
   expire(now = this.now()) {
-    this.db.run("DELETE FROM format_votes WHERE at < ?", now - RETENTION);
-    this.db.run("DELETE FROM votes WHERE at < ?", now - RETENTION);
-    this.dropOrphanTemplates();
+    this.purge(now);
+  }
+
+  /**
+   * Deletes, for good, every contribution older than [RETENTION] and the templates nobody holds any more, then works
+   * the published lists out again. Hosts call it on a schedule (Cloudflare: a daily cron; Node: a daily timer), so old
+   * data goes even when nobody writes. Returns how many rows went. There is no soft delete anywhere: "Delete my shared
+   * data" ([forget]) is immediate, so nothing waits here for a later purge.
+   */
+  purge(now = this.now()) {
+    const cutoff = now - RETENTION;
+    const formatVotes = Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes WHERE at < ?", cutoff)[0].n);
+    const votes = Number(this.db.all("SELECT COUNT(*) AS n FROM votes WHERE at < ?", cutoff)[0].n);
+    this.atomically(() => {
+      this.db.run("DELETE FROM format_votes WHERE at < ?", cutoff);
+      this.db.run("DELETE FROM votes WHERE at < ?", cutoff);
+      this.dropOrphanTemplates();
+    });
     this.expiredAt = now;
+    this.cached = null;
+    this.cachedFormats = null;
+    return { formatVotes, votes };
   }
 
   expireDaily(now) {

@@ -116,7 +116,9 @@ class CommunityDailyTest {
 
     @Test fun deletingSharedDataAlsoForgetsWhichQuestionsWereAsked(): Unit = runBlocking {
         assertThat(Community.asks(context).tryAsk("f:HDFCBK:x", System.currentTimeMillis())).isTrue()
+        val resets = TelemetryInit.analyticsIdResets
         assertThat(Community.deleteSharedData(context)).isTrue()
         assertThat(Community.asks(context).wasAsked("f:HDFCBK:x")).isFalse()
+        assertThat(TelemetryInit.analyticsIdResets).isEqualTo(resets + 1) // analytics starts over with a new random id
     }
 }

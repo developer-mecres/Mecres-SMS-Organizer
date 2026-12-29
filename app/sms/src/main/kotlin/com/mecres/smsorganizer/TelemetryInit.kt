@@ -109,6 +109,19 @@ object TelemetryInit {
         sdkExecutor.execute { reporting("TelemetryInit.3") { if (postHogStarted) PostHog.capture(event = name, properties = properties) } }
     }
 
+    /** How many times [newAnalyticsId] ran in this process (tests check that a delete asks for one). */
+    @Volatile var analyticsIdResets = 0
+        private set
+
+    /**
+     * Gives analytics a new random id, so nothing sent after a "Delete my shared data" can be linked to what was sent
+     * before. PostHog keeps no person profile and never had a name or number for this phone; Sentry has no user set.
+     */
+    fun newAnalyticsId() {
+        analyticsIdResets++
+        sdkExecutor.execute { reporting("TelemetryInit.4") { if (postHogStarted) PostHog.reset() } }
+    }
+
     /** Marks internal devices and connects caught errors to Sentry. Call before anything can fail. */
     fun prepare(context: Context) {
         val usb = android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.ADB_ENABLED, 0) == 1

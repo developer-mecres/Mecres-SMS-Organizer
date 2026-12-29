@@ -18,6 +18,12 @@ function signing(env) {
 }
 
 export default {
+  // The daily cron in wrangler.toml: deletes contributions older than a year, even when nobody writes. No web address
+  // can start it; only Cloudflare's scheduler calls this.
+  scheduled(event, env, ctx) {
+    ctx.waitUntil(env.STORE.get(env.STORE.idFromName("all")).purge());
+  },
+
   fetch(request, env, ctx) {
     const stub = () => env.STORE.get(env.STORE.idFromName("all"));
     return handle(request, {
@@ -76,6 +82,10 @@ export class Store extends DurableObject {
 
   forget(device) {
     return this.store.forget(device);
+  }
+
+  purge() {
+    return this.store.purge();
   }
 
   exportPage(offset) {

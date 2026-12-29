@@ -299,6 +299,7 @@ object Community {
             log(context).clear()
             asks(context).clear()
             id.replace()
+            TelemetryInit.newAnalyticsId()
             // Nothing is marked as shared any more; the user's own choices stay.
             vendors(context).edit().clear().apply()
             vendorsChanged.value++

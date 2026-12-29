@@ -8,8 +8,19 @@ import { signerFromJwk } from "../core/signing.js";
 import { sqlite } from "./db.js";
 import { fixedWindow, ttlCache } from "./limits.js";
 
-export function createApp({ db, adminToken, signingKey, trustProxy = false }) {
-  const store = new VoteStore(db);
+export function createApp({ db, adminToken, signingKey, trustProxy = false, now = Date.now, purgeEveryMillis = 86_400_000 }) {
+  const store = new VoteStore(db, { now });
+  // The daily purge of contributions older than a year: once at start, then on a timer that never keeps the process up.
+  const purge = () => {
+    try {
+      store.purge();
+    } catch (e) {
+      console.error("purge failed", e?.name);
+    }
+  };
+  purge();
+  const timer = setInterval(purge, purgeEveryMillis);
+  timer.unref?.();
   const limiters = { read: fixedWindow(30), write: fixedWindow(10), global: fixedWindow(1000) };
   const cache = ttlCache(300_000);
   const signer = signerFromJwk(signingKey);
@@ -37,6 +48,7 @@ export function createApp({ db, adminToken, signingKey, trustProxy = false }) {
   server.keepAliveTimeout = 5_000;
   server.maxConnections = 1000;
   server.maxHeadersCount = 50;
+  server.on("close", () => clearInterval(timer));
   return server;
 }
 

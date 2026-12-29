@@ -55,7 +55,7 @@
     <string name="shared_export_failed">Couldn\'t save the file. Please try again.</string>
     <string name="shared_delete">Delete my shared data</string>
     <string name="shared_delete_title">Delete your shared data?</string>
-    <string name="shared_delete_body">This deletes everything this phone shared from our server and this list, and starts a new random code for anything you share later. Formats the community already agreed on stay in the shared list, without anything that links them to you.</string>
+    <string name="shared_delete_body">This deletes everything this phone shared from our server and this list, and starts a new random code for anything you share later. Categories other people agreed on stay in the shared list, without anything that links them to you. A joint account shared with your partner is separate, in Finance settings.</string>
     <string name="shared_deleted">Deleted from our server and from this phone.</string>
     <string name="shared_delete_failed">Couldn\'t reach our server. Nothing was deleted. Check your connection and try again.</string>
 

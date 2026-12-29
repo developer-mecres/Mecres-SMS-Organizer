@@ -4,6 +4,10 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 preview_urls = false
 routes = [{ pattern = "sms-categories.mecres.com", custom_domain = true }]
+# Daily purge of contributions older than a year (src/cloudflare/index.js scheduled()). 03:17 UTC, a quiet hour.
+[triggers]
+crons = ["17 3 * * *"]
+
 # Secrets (not here): ADMIN_TOKEN (export), SIGNING_KEY (signs the published lists; see README).
 
 # Per network: 10 contributions and 30 list downloads a minute.

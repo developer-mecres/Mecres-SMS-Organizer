@@ -48,6 +48,39 @@ treat them as personal data.
   Community row in Settings says so.
 - **Only contributors get updates** (Arif's rule).
 
+## Deletion ("Delete my shared data", 29 Dec 2026)
+
+**Deleted at once, for good** (no soft delete, nothing waits for a later purge; `/v1/forget`, `VoteStore.forget`):
+- every message-format row and every shop vote carrying this phone's device hash, with what is on those rows: the
+  salted network hash, category, old category, country, language, app version, consent version, time;
+- the masked templates that no other phone sent;
+- the published lists' cached copies, so they are worked out again without this phone's votes (a format or shop that
+  falls below 3 networks stops being given out).
+
+**On the phone:** the "What I've shared" record and the queue (nothing waiting goes), the teal marks, the record of
+which community questions were asked, the random code (a new one is made) and the analytics id (PostHog gets a new
+random id, so later events cannot be linked to earlier ones). The phone's own categories stay: they are the user's.
+
+**What stays, and why:**
+- **Consent history**, on the phone only (never sent): it is the record that sharing was allowed when it happened.
+  It leaves with the app's data when the app is removed. **Lawyer question:** keep, or clear it with the delete.
+- **Other people's votes**, and templates other phones also sent: not this user's data.
+- **Analytics and crash reports already sent** (PostHog, Sentry): they carry no name, number, message text or community
+  data, and are linked only to random ids. They expire with each service's retention. A full GDPR request to Mecres
+  support can also ask PostHog and Sentry to delete them in their dashboards; there is no way to do that from the
+  phone without putting an admin key in the app.
+- **Shop votes from the app version on main before PR 12:** they carry no device hash, so nothing can find them to
+  delete; they go with the 1-year purge.
+- **Joint-account sync** (`server/worker`) is a separate service with its own data (encrypted items kept 30 days at
+  most, deleted when a household is removed). The delete screen says so.
+- **Backups and exports:** an export file made with `scripts/export.js` holds everything; delete it after a move
+  (`backend/category-worker/MIGRATION.md`). Cloudflare may also keep restore points of the database for a while; check
+  its current Durable Objects backup window before telling users an exact time.
+
+**The 1-year retention** is a scheduled purge: a daily Cloudflare cron (`wrangler.toml`), or a daily timer on the
+Node host, deletes every contribution older than a year even when nobody writes (before 29 Dec 2026 it ran only on the
+first write of a day).
+
 ## Per law
 
 | Law | Region | What the app does | Open, for a lawyer or Mecres |
