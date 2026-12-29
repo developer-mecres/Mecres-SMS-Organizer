@@ -23,7 +23,7 @@ import com.google.common.truth.Truth.assertWithMessage
 import com.mecres.core.designsystem.MecresTheme
 import com.mecres.core.ui.LocalStrings
 import com.mecres.smsorganizer.finance.Direction
-import com.mecres.smsorganizer.finance.Money
+import com.mecres.core.common.Money
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
 import com.mecres.smsorganizer.messages.CommunityMark
