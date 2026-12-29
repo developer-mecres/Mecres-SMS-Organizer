@@ -391,7 +391,7 @@
     <string name="onb_tagline">तुमचे SMS व्यवस्थित, OTP, बिलं आणि खर्च एका ठिकाणी.</string>
     <string name="onb_card_noads">या अ‍ॅपमध्ये जाहिराती नाहीत आणि नसतीलही.</string>
     <string name="onb_card_phone">फोनवरच राहतं</string>
-    <string name="onb_card_phone_body">तुमचे मेसेज, नाव, फोन नंबर, आर्थिक डेटा आणि OTP कधीच तुमच्या फोनबाहेर जात नाहीत.</string>
+    <string name="onb_card_phone_body">तुमचे मेसेज, OTP, नाव, नंबर आणि व्यवहार कधीच तुमच्या फोनबाहेर जात नाहीत. सेटिंग्ज, बजेट आणि रिमाइंडर फक्त तुमच्या स्वतःच्या एन्क्रिप्टेड Google बॅकअपमध्ये जातात.</string>
     <string name="onb_card_help">सुधारायला मदत करा</string>
     <string name="onb_card_help_body">काही चालत नसेल तर मदत आणि सपोर्टमधून आम्हाला कळवा.</string>
     <string name="onb_off_note">Google Drive बॅकअप आणि जॉइंट अकाउंट शेअरिंग तुम्ही स्वतः चालू करेपर्यंत बंद राहतात.</string>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">日用杂货</string>
+    <string name="fin_cat_shopping">购物</string>
+    <string name="fin_cat_transport">交通和加油</string>
+    <string name="fin_cat_bills">账单和水电</string>
+    <string name="fin_cat_entertainment">娱乐</string>
+    <string name="fin_cat_health">医疗健康</string>
+    <string name="fin_cat_travel">度假旅行</string>
+    <string name="fin_cat_other">其他</string>
+    <string name="fin_cat_transfer">转账（不计入）</string>
+    <string name="fin_cat_income">收入</string>
+    <string name="fin_cat_housing">住房（房租/物业费）</string>
+    <string name="fin_cat_loans_emi">贷款和分期</string>
+    <string name="fin_cat_insurance">保险</string>
+    <string name="fin_cat_education">教育</string>
+    <string name="fin_cat_children">孩子</string>
+    <string name="fin_cat_gifts_donations">礼物和捐款</string>
+    <string name="fin_cat_taxes_fees">税费和银行手续费</string>
+    <string name="fin_cat_cash_atm">现金和取款</string>
+    <string name="fin_cat_personal_care">个人护理</string>
+    <string name="fin_cat_fitness">健身</string>
+    <string name="fin_cat_pets">宠物</string>
+    <string name="fin_cat_business">生意</string>
+    <string name="fin_cat_investment">投资</string>
+    <string name="fin_cat_ignore">忽略</string>
+    <string name="fin_ignored_label">已忽略</string>
+    <string name="fin_ignore_sub">不计入任何统计</string>
+    <string name="fb_top_new_category">建议新类别</string>
+</resources>

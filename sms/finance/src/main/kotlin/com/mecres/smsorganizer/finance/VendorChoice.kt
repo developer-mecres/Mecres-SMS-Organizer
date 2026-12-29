@@ -13,31 +13,38 @@ data class ChoiceUndo(val expected: Map<String, Long?>, val restore: List<Stored
 data class ChoiceChange(val put: List<StoredChoice>, val delete: List<String>, val undo: ChoiceUndo, val vendorWide: Boolean)
 
 /**
- * The user picks a category on one payment: it applies to every payment to that vendor, past and future, under every key
- * that names the vendor (its name and its UPI ID), so a later payment that shows only one of them inherits it. A payment
- * that names nobody is changed alone. Nothing here touches payment rows: the category is worked out when payments are
- * shown, so one tiny write recategorises any number of them at once, and a text parsed at the same moment cannot race it.
+ * The user picks a category on one payment. A spending category applies to every payment to that vendor, past and
+ * future, under every key that names the vendor (its name and its UPI ID), so a later payment that shows only one of them
+ * inherits it; a payment that names nobody is changed alone. Ignore, Transfer and Income are for that one payment only
+ * (see [Categorizer.writesFor]). Nothing here touches payment rows: the category is worked out when payments are shown,
+ * so one tiny write recategorises any number of them at once, and a text parsed at the same moment cannot race it.
  */
 object VendorChoice {
     private const val MAX_DISPLAY = 120
 
     /** The keys whose rows [plan] needs to see and may change. */
-    fun keysTouched(t: Txn): List<String> = (VendorKey.of(t) + Categorizer.paymentKey(t)).distinct()
+    fun keysTouched(t: Txn): List<String> = (
+        VendorKey.of(t) + Categorizer.paymentKey(t) + Categorizer.ignoreKey(t) + Categorizer.pickKey(t) + listOfNotNull(Categorizer.hintKey(t))
+    ).distinct()
 
-    /** [current] are the stored rows for [keysTouched] (others are ignored). */
-    fun plan(t: Txn, category: SpendCategory, current: List<StoredChoice>): ChoiceChange {
-        val vendor = VendorKey.of(t)
-        val payment = Categorizer.paymentKey(t)
-        val writeTo = vendor.ifEmpty { listOf(payment) }
-        val display = (t.merchantRaw?.trim()?.takeIf { it.isNotEmpty() } ?: t.upiId?.trim() ?: "").take(MAX_DISPLAY).ifEmpty { writeTo.first() }
-        // Picking on this very payment again means it follows the vendor from now on.
-        val delete = if (vendor.isEmpty()) emptyList() else listOf(payment).filter { k -> current.any { it.key == k } }
-        val touched = writeTo + delete
+    /** [current] are the stored rows for [keysTouched] (others are ignored); [shown] is what the payment shows now. */
+    fun plan(t: Txn, category: SpendCategory, current: List<StoredChoice>, shown: SpendCategory = SpendCategory.OTHER): ChoiceChange {
+        val touchable = keysTouched(t).toSet()
+        val rows = current.filter { it.key in touchable }
+        // Every row present counts, also one with no category (-1 is only a marker here, never stored).
+        val stored = rows.associate { r -> r.key to (r.categoryId ?: -1L) }
+        val writes = Categorizer.writesFor(t, category, shown, stored)
+            // A delete of a row that is not there changes nothing, so it is left out of the change and its undo.
+            .filter { (key, id) -> id != null || rows.any { it.key == key } }
+        val display = (t.merchantRaw?.trim()?.takeIf { it.isNotEmpty() } ?: t.upiId?.trim() ?: "").take(MAX_DISPLAY)
+        val put = writes.mapNotNull { (key, id) -> id?.let { StoredChoice(0, key, display.ifEmpty { key.take(MAX_DISPLAY) }, it) } }
+        val delete = writes.filter { it.second == null }.map { it.first }
+        val touched = writes.map { it.first }.toSet()
         return ChoiceChange(
-            put = writeTo.map { StoredChoice(0, it, display, category.id) },
+            put = put,
             delete = delete,
-            undo = ChoiceUndo(touched.associateWith { if (it in writeTo) category.id else null }, current.filter { it.key in touched }),
-            vendorWide = vendor.isNotEmpty(),
+            undo = ChoiceUndo(writes.associate { it.first to it.second }, rows.filter { it.key in touched }),
+            vendorWide = category !in Categorizer.PER_PAYMENT && VendorKey.of(t).isNotEmpty(),
         )
     }
 

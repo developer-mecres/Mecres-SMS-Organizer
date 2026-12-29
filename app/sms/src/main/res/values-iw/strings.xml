@@ -392,7 +392,7 @@
     <string name="onb_tagline">ה-SMS שלך מסודרים, עם קודים, חשבונות והוצאות במקום אחד.</string>
     <string name="onb_card_noads">באפליקציה אין פרסומות ולא יהיו.</string>
     <string name="onb_card_phone">הכול נשאר בטלפון</string>
-    <string name="onb_card_phone_body">ההודעות, השם, המספר, המידע הפיננסי והקודים שלך אף פעם לא יוצאים מהטלפון.</string>
+    <string name="onb_card_phone_body">ההודעות, הקודים, השם, המספר והעסקאות שלך אף פעם לא יוצאים מהטלפון. הגדרות, תקציבים ותזכורות נשמרים רק בגיבוי Google המוצפן שלך.</string>
     <string name="onb_card_help">עזרו לנו להשתפר</string>
     <string name="onb_card_help_body">ספרו לנו כשמשהו לא עובד, דרך עזרה ותמיכה.</string>
     <string name="onb_off_note">גיבוי ל-Google Drive ושיתוף חשבון משותף נשארים כבויים עד שמפעילים אותם.</string>

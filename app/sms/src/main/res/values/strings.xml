@@ -435,7 +435,7 @@
     <string name="onb_tagline">Your texts, sorted, with OTPs, bills and spending in one place.</string>
     <string name="onb_card_noads">This app is ad-free and will stay ad-free.</string>
     <string name="onb_card_phone">Stays on your phone</string>
-    <string name="onb_card_phone_body">Your messages, name, phone number, financial data and OTPs never leave your phone.</string>
+    <string name="onb_card_phone_body">Your messages, OTPs, name, number and transactions never leave your phone. Settings, budgets and reminders go only to your own encrypted Google backup.</string>
     <string name="onb_card_help">Help us improve</string>
     <string name="onb_card_help_body">Tell us when something isn\'t working, from Help and support.</string>
     <string name="onb_off_note">Google Drive backup and joint-account sharing stay off unless you turn them on.</string>

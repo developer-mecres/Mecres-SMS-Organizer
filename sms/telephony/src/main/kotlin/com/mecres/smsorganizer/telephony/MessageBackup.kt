@@ -141,24 +141,16 @@ class MessageBackup @Inject constructor(
         }
 
         val db = (database.open() as? DbState.Ready)?.db ?: throw IOException("reminders could not be saved")
-        val existing = db.reminderDao().all().first()
         val list = root.getJSONArray("reminders")
-        for (i in 0 until list.length()) {
+        RestoreMerge.reminders(db, (0 until list.length()).map { i ->
             val r = list.getJSONObject(i)
-            val sourceKey = r.optString("key").takeIf { r.has("key") }
-            val entity = ReminderEntity(
+            ReminderEntity(
                 kind = r.getString("kind"), title = r.getString("title"), dueDay = r.getLong("day"),
                 amountMinor = if (r.has("amount")) r.getLong("amount") else null,
                 currency = if (r.has("currency")) r.getString("currency") else null,
-                // Message ids differ on the restored phone, so the old reference is not kept.
-                status = r.getString("status"), sourceMessageRef = null, sourceKey = sourceKey,
+                status = r.getString("status"), sourceMessageRef = null, sourceKey = r.optString("key").takeIf { r.has("key") },
             )
-            val same = existing.firstOrNull { if (sourceKey != null) it.sourceKey == sourceKey else it.sourceKey == null && it.kind == entity.kind && it.title == entity.title && it.dueDay == entity.dueDay }
-            when {
-                same == null -> db.reminderDao().insert(entity)
-                same.status == "OPEN" && entity.status != "OPEN" -> db.reminderDao().setStatus(same.id, entity.status)
-            }
-        }
+        })
         restoreBudgets(db, root)
         // Files made before sender choices existed have none.
         root.optJSONObject("senders")?.let { senders ->
@@ -172,25 +164,18 @@ class MessageBackup @Inject constructor(
     private suspend fun restoreBudgets(db: SmsDatabase, root: JSONObject) {
         // Files made before budgets existed have neither list.
         val budgets = root.optJSONArray("budgets") ?: JSONArray()
-        val have = db.financeDao().budgets().first().mapTo(HashSet()) { it.currency to it.categoryId }
-        for (i in 0 until budgets.length()) {
+        RestoreMerge.budgets(db, (0 until budgets.length()).map { i ->
             val b = budgets.getJSONObject(i)
-            val category = if (b.has("category")) b.getLong("category") else null
-            val limit = b.getLong("limit")
-            val scope = b.getString("scope")
-            val valid = limit > 0 && (scope == "OVERALL" && category == null || scope == "CATEGORY" && category != null)
-            if (valid && have.add(b.getString("currency") to category)) {
-                db.financeDao().upsertBudget(BudgetEntity(scope = scope, categoryId = category, monthlyLimitMinor = limit, currency = b.getString("currency"), alert80SentMonth = null, alert100SentMonth = null))
-            }
-        }
+            BudgetEntity(
+                scope = b.getString("scope"), categoryId = if (b.has("category")) b.getLong("category") else null,
+                monthlyLimitMinor = b.getLong("limit"), currency = b.getString("currency"), alert80SentMonth = null, alert100SentMonth = null,
+            )
+        })
         val merchants = root.optJSONArray("merchants") ?: JSONArray()
-        val known = db.financeDao().merchants().first().mapTo(HashSet()) { it.nameNorm }
-        for (i in 0 until merchants.length()) {
+        RestoreMerge.merchants(db, (0 until merchants.length()).mapNotNull { i ->
             val m = merchants.getJSONObject(i)
-            if (m.has("category") && known.add(m.getString("name"))) {
-                db.financeDao().putMerchant(MerchantEntity(nameNorm = m.getString("name"), display = m.getString("display"), categoryId = m.getLong("category")))
-            }
-        }
+            if (m.has("category")) MerchantEntity(nameNorm = m.getString("name"), display = m.getString("display"), categoryId = m.getLong("category")) else null
+        })
     }
 
     private companion object {

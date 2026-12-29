@@ -390,7 +390,7 @@
     <string name="onb_tagline">SMS Anda rapi, OTP, tagihan, dan pengeluaran di satu tempat.</string>
     <string name="onb_card_noads">Aplikasi ini bebas iklan dan akan selalu begitu.</string>
     <string name="onb_card_phone">Tetap di ponsel</string>
-    <string name="onb_card_phone_body">Pesan, nama, nomor telepon, data keuangan, dan OTP Anda tidak pernah keluar dari ponsel.</string>
+    <string name="onb_card_phone_body">Pesan, OTP, nama, nomor, dan transaksi Anda tidak pernah keluar dari ponsel. Setelan, anggaran, dan pengingat hanya masuk ke cadangan Google terenkripsi milik Anda sendiri.</string>
     <string name="onb_card_help">Bantu kami jadi lebih baik</string>
     <string name="onb_card_help_body">Beri tahu kami lewat Bantuan &amp; dukungan kalau ada yang tidak berfungsi.</string>
     <string name="onb_off_note">Cadangan Google Drive dan berbagi rekening bersama tetap nonaktif sampai Anda sendiri yang mengaktifkannya.</string>

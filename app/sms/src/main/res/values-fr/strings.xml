@@ -392,7 +392,7 @@
     <string name="onb_tagline">Vos SMS triés, avec codes, factures et dépenses au même endroit.</string>
     <string name="onb_card_noads">Cette appli est sans pub et le restera.</string>
     <string name="onb_card_phone">Tout reste sur votre téléphone</string>
-    <string name="onb_card_phone_body">Vos messages, nom, numéro, données financières et codes ne quittent jamais votre téléphone.</string>
+    <string name="onb_card_phone_body">Vos messages, codes, nom, numéro et opérations ne quittent jamais votre téléphone. Paramètres, budgets et rappels vont uniquement dans votre propre sauvegarde Google chiffrée.</string>
     <string name="onb_card_help">Aidez-nous à progresser</string>
     <string name="onb_card_help_body">Dites-nous quand quelque chose ne marche pas, depuis Aide et assistance.</string>
     <string name="onb_off_note">La sauvegarde Google Drive et le partage du compte joint restent désactivés tant que vous ne les activez pas.</string>

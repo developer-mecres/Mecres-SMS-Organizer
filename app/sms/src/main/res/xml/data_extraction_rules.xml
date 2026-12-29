@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android's own cloud backup and device transfer would bypass our encryption choices: exclude everything (handoff S11). -->
+<!--
+  Android 12 and later. Only the record of the user's own choices (written by UserDataBackupAgent just before a backup,
+  deleted after) and the community contributor code. Never the database, its key, messages, transactions, telemetry or
+  other settings (docs/auto-backup.md). Cloud backup runs only when Android can encrypt it with the screen lock.
+-->
 <data-extraction-rules>
-    <cloud-backup>
-        <exclude domain="root" /><exclude domain="file" /><exclude domain="database" /><exclude domain="sharedpref" /><exclude domain="external" />
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="file" path="auto_backup/" />
+        <include domain="sharedpref" path="community_id.xml" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="root" /><exclude domain="file" /><exclude domain="database" /><exclude domain="sharedpref" /><exclude domain="external" />
+        <include domain="file" path="auto_backup/" />
+        <include domain="sharedpref" path="community_id.xml" />
     </device-transfer>
 </data-extraction-rules>

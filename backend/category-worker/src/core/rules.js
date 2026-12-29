@@ -1,5 +1,8 @@
 // Pure rules: what is accepted and what is published. No I/O, so they are unit tested with node.
-export const CATEGORIES = ["food_dining", "groceries", "shopping", "transport", "bills", "entertainment", "health", "travel", "other"];
+// Spending categories only (app ids 1-9 and 12-24). Income, transfers and ignored items are never sent.
+export const CATEGORIES = ["food_dining", "groceries", "shopping", "transport", "bills", "entertainment", "health", "travel", "other",
+  "housing", "loans_emi", "insurance", "education", "children", "gifts_donations", "taxes_fees", "cash_atm",
+  "personal_care", "fitness", "pets", "business", "investment"];
 export const RAILS = ["UPI", "IMPS", "NEFT", "CARD", "OTHER"];
 export const MAX_VOTES = 20;
 export const MAX_BYTES = 8192;

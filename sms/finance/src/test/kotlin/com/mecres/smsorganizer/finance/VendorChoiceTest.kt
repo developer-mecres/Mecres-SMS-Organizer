@@ -179,11 +179,44 @@ class VendorChoiceTest {
         assertThat(newer.categoryOf(txn("Swiggy Bangalore"))).isEqualTo(SpendCategory.FOOD)
     }
 
-    @Test fun moneyInAndTransfersFollowTheChoiceToo() {
+    @Test fun transferIsForThatOnePaymentAndOnlySuggestedForTheVendor() {
+        // Arif, 29 Dec 2026: one person can send both transfers and real money, so Transfer never covers a vendor.
         val store = Store()
-        store.choose(txn("MY SAVINGS POT"), SpendCategory.TRANSFER)
-        val spent = store.categorizer().spending(listOf(txn("My Savings Pot"), txn("MY SAVINGS POT"), txn("Corner Store")))
-        assertThat(spent.map { it.merchantRaw }).containsExactly("Corner Store")
+        val tagged = txn("MY SAVINGS POT")
+        val change = store.choose(tagged, SpendCategory.TRANSFER)
+        assertThat(change.vendorWide).isFalse()
+        val c = store.categorizer()
+        val later = txn("My Savings Pot")
+        val spent = c.spending(listOf(tagged, later, txn("Corner Store")))
+        assertThat(spent.map { it.merchantRaw }).containsExactly("My Savings Pot", "Corner Store")
+        assertThat(c.hintOf(later)).isEqualTo(SpendCategory.TRANSFER)
+        // A spending choice for the vendor afterwards ends the suggestion and leaves the tagged payment a transfer.
+        store.choose(later, SpendCategory.SHOPPING)
+        val d = store.categorizer()
+        assertThat(d.hintOf(txn("MY SAVINGS POT"))).isNull()
+        assertThat(d.categoryOf(tagged)).isEqualTo(SpendCategory.TRANSFER)
+        assertThat(d.categoryOf(txn("MY SAVINGS POT"))).isEqualTo(SpendCategory.SHOPPING)
+    }
+
+    @Test fun ignoreAndItsUndoTouchOnlyThatPayment() {
+        val store = Store()
+        val a = txn("GAME ON"); val b = txn("GAME ON")
+        store.choose(a, SpendCategory.ENTERTAINMENT)
+        val ignore = store.choose(b, SpendCategory.IGNORE)
+        var c = store.categorizer()
+        assertThat(c.categoryOf(b)).isEqualTo(SpendCategory.IGNORE)
+        assertThat(c.categoryOf(a)).isEqualTo(SpendCategory.ENTERTAINMENT)
+        assertThat(store.undo(ignore.undo)).isTrue()
+        c = store.categorizer()
+        assertThat(c.categoryOf(b)).isEqualTo(SpendCategory.ENTERTAINMENT)
+    }
+
+    @Test fun storedRowsForOtherThingsAreNeverReadAsVendors() {
+        // A "No" to a suggestion and per-payment rows must not turn into vendor names ("n:dismiss pair ...").
+        val t = txn("DISMISS PAIR PICK OUT")
+        val c = Categorizer(mapOf("dismiss:pair:pick:OUT|x|txn:1|2|INR" to 0L, "hint:OUT|n:other" to SpendCategory.TRANSFER.id))
+        assertThat(c.userChoice(t)).isNull()
+        assertThat(c.categoryOf(t)).isEqualTo(SpendCategory.OTHER)
     }
 
     @Test fun hostileOrHugeNamesAreHandledQuickly() {

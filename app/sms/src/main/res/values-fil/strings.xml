@@ -391,7 +391,7 @@
     <string name="onb_tagline">Maayos ang SMS mo, nasa iisang lugar ang OTP, bills at gastos.</string>
     <string name="onb_card_noads">Walang ads ang app na ito at hindi magkakaroon.</string>
     <string name="onb_card_phone">Nasa phone lang</string>
-    <string name="onb_card_phone_body">Hindi kailanman lumalabas sa phone mo ang mga mensahe, pangalan, numero, pinansyal na data at OTP mo.</string>
+    <string name="onb_card_phone_body">Hindi kailanman lumalabas sa phone mo ang mga mensahe, OTP, pangalan, numero at transaksyon mo. Ang settings, budget at paalala ay napupunta lang sa sarili mong naka-encrypt na Google backup.</string>
     <string name="onb_card_help">Tulungan kaming gumanda</string>
     <string name="onb_card_help_body">Sabihan kami sa Tulong at suporta kapag may hindi gumagana.</string>
     <string name="onb_off_note">Naka-off ang Google Drive backup at pag-share ng joint account hangga\'t hindi mo ito mismo ino-on.</string>

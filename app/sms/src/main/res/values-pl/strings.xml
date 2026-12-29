@@ -393,7 +393,7 @@
     <string name="onb_tagline">Twoje SMS-y posortowane, a kody, rachunki i wydatki w jednym miejscu.</string>
     <string name="onb_card_noads">Ta aplikacja nie ma reklam i nie będzie ich mieć.</string>
     <string name="onb_card_phone">Wszystko zostaje na telefonie</string>
-    <string name="onb_card_phone_body">Twoje wiadomości, imię, numer, dane finansowe i kody nigdy nie opuszczają telefonu.</string>
+    <string name="onb_card_phone_body">Twoje wiadomości, kody, imię, numer i transakcje nigdy nie opuszczają telefonu. Ustawienia, budżety i przypomnienia trafiają tylko do Twojej zaszyfrowanej kopii zapasowej Google.</string>
     <string name="onb_card_help">Pomóż nam się poprawić</string>
     <string name="onb_card_help_body">Daj znać, gdy coś nie działa, przez Pomoc i wsparcie.</string>
     <string name="onb_off_note">Kopia na Dysku Google i udostępnianie wspólnego konta są wyłączone, dopóki ich nie włączysz.</string>

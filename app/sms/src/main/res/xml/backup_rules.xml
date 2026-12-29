@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 10 and 11: the same two items as data_extraction_rules.xml, and only into an end-to-end encrypted backup. -->
+<full-backup-content>
+    <include domain="file" path="auto_backup/" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="community_id.xml" requireFlags="clientSideEncryption" />
+</full-backup-content>

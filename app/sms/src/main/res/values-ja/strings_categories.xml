@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">食料品</string>
+    <string name="fin_cat_shopping">ショッピング</string>
+    <string name="fin_cat_transport">交通・ガソリン</string>
+    <string name="fin_cat_bills">公共料金・請求</string>
+    <string name="fin_cat_entertainment">娯楽</string>
+    <string name="fin_cat_health">医療・健康</string>
+    <string name="fin_cat_travel">旅行・休暇</string>
+    <string name="fin_cat_other">その他</string>
+    <string name="fin_cat_transfer">振替（集計外）</string>
+    <string name="fin_cat_income">収入</string>
+    <string name="fin_cat_housing">住まい（家賃/管理費）</string>
+    <string name="fin_cat_loans_emi">ローン・分割払い</string>
+    <string name="fin_cat_insurance">保険</string>
+    <string name="fin_cat_education">教育</string>
+    <string name="fin_cat_children">子ども</string>
+    <string name="fin_cat_gifts_donations">贈り物・寄付</string>
+    <string name="fin_cat_taxes_fees">税金・銀行手数料</string>
+    <string name="fin_cat_cash_atm">現金・ATM</string>
+    <string name="fin_cat_personal_care">身だしなみ</string>
+    <string name="fin_cat_fitness">フィットネス</string>
+    <string name="fin_cat_pets">ペット</string>
+    <string name="fin_cat_business">仕事</string>
+    <string name="fin_cat_investment">投資</string>
+    <string name="fin_cat_ignore">除外</string>
+    <string name="fin_ignored_label">除外済み</string>
+    <string name="fin_ignore_sub">どこにも集計されません</string>
+    <string name="fb_top_new_category">カテゴリを提案</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">ਕਰਿਆਨਾ</string>
+    <string name="fin_cat_shopping">ਸ਼ੌਪਿੰਗ</string>
+    <string name="fin_cat_transport">ਆਉਣ-ਜਾਣ ਅਤੇ ਤੇਲ</string>
+    <string name="fin_cat_bills">ਬਿੱਲ ਅਤੇ ਯੂਟਿਲਿਟੀ</string>
+    <string name="fin_cat_entertainment">ਮਨੋਰੰਜਨ</string>
+    <string name="fin_cat_health">ਸਿਹਤ</string>
+    <string name="fin_cat_travel">ਛੁੱਟੀਆਂ ਅਤੇ ਘੁੰਮਣਾ</string>
+    <string name="fin_cat_other">ਹੋਰ</string>
+    <string name="fin_cat_transfer">ਟ੍ਰਾਂਸਫ਼ਰ (ਗਿਣਿਆ ਨਹੀਂ ਜਾਂਦਾ)</string>
+    <string name="fin_cat_income">ਆਮਦਨ</string>
+    <string name="fin_cat_housing">ਘਰ (ਕਿਰਾਇਆ/ਮੇਂਟੇਨੈਂਸ)</string>
+    <string name="fin_cat_loans_emi">ਕਰਜ਼ਾ ਅਤੇ EMI</string>
+    <string name="fin_cat_insurance">ਬੀਮਾ</string>
+    <string name="fin_cat_education">ਪੜ੍ਹਾਈ</string>
+    <string name="fin_cat_children">ਬੱਚੇ</string>
+    <string name="fin_cat_gifts_donations">ਤੋਹਫ਼ੇ ਅਤੇ ਦਾਨ</string>
+    <string name="fin_cat_taxes_fees">ਟੈਕਸ ਅਤੇ ਬੈਂਕ ਚਾਰਜ</string>
+    <string name="fin_cat_cash_atm">ਨਕਦ ਅਤੇ ATM</string>
+    <string name="fin_cat_personal_care">ਨਿੱਜੀ ਦੇਖਭਾਲ</string>
+    <string name="fin_cat_fitness">ਫ਼ਿਟਨੈਸ</string>
+    <string name="fin_cat_pets">ਪਾਲਤੂ ਜਾਨਵਰ</string>
+    <string name="fin_cat_business">ਕਾਰੋਬਾਰ</string>
+    <string name="fin_cat_investment">ਨਿਵੇਸ਼</string>
+    <string name="fin_cat_ignore">ਅਣਡਿੱਠਾ ਕਰੋ</string>
+    <string name="fin_ignored_label">ਅਣਡਿੱਠਾ ਕੀਤਾ</string>
+    <string name="fin_ignore_sub">ਕਿਤੇ ਨਹੀਂ ਗਿਣਿਆ ਜਾਂਦਾ</string>
+    <string name="fb_top_new_category">ਨਵੀਂ ਸ਼੍ਰੇਣੀ ਸੁਝਾਓ</string>
+</resources>

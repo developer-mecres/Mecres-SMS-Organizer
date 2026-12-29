@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">البقالة</string>
+    <string name="fin_cat_shopping">التسوق</string>
+    <string name="fin_cat_transport">المواصلات والوقود</string>
+    <string name="fin_cat_bills">الفواتير والخدمات</string>
+    <string name="fin_cat_entertainment">الترفيه</string>
+    <string name="fin_cat_health">الصحة</string>
+    <string name="fin_cat_travel">العطلات والسفر</string>
+    <string name="fin_cat_other">أخرى</string>
+    <string name="fin_cat_transfer">تحويل (غير محسوب)</string>
+    <string name="fin_cat_income">الدخل</string>
+    <string name="fin_cat_housing">السكن (إيجار/صيانة)</string>
+    <string name="fin_cat_loans_emi">القروض والأقساط</string>
+    <string name="fin_cat_insurance">التأمين</string>
+    <string name="fin_cat_education">التعليم</string>
+    <string name="fin_cat_children">الأطفال</string>
+    <string name="fin_cat_gifts_donations">الهدايا والتبرعات</string>
+    <string name="fin_cat_taxes_fees">الضرائب ورسوم البنك</string>
+    <string name="fin_cat_cash_atm">النقد والصراف الآلي</string>
+    <string name="fin_cat_personal_care">العناية الشخصية</string>
+    <string name="fin_cat_fitness">اللياقة</string>
+    <string name="fin_cat_pets">الحيوانات الأليفة</string>
+    <string name="fin_cat_business">العمل</string>
+    <string name="fin_cat_investment">الاستثمار</string>
+    <string name="fin_cat_ignore">تجاهل</string>
+    <string name="fin_ignored_label">متجاهَل</string>
+    <string name="fin_ignore_sub">لا يُحسب في أي مكان</string>
+    <string name="fb_top_new_category">اقتراح فئة جديدة</string>
+</resources>

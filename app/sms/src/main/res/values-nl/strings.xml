@@ -391,7 +391,7 @@
     <string name="onb_tagline">Je sms\'jes netjes gesorteerd, met codes, rekeningen en uitgaven op één plek.</string>
     <string name="onb_card_noads">Deze app heeft geen advertenties en dat blijft zo.</string>
     <string name="onb_card_phone">Blijft op je telefoon</string>
-    <string name="onb_card_phone_body">Je berichten, naam, telefoonnummer, financiële gegevens en codes verlaten je telefoon nooit.</string>
+    <string name="onb_card_phone_body">Je berichten, codes, naam, nummer en transacties verlaten je telefoon nooit. Instellingen, budgetten en herinneringen gaan alleen naar je eigen versleutelde Google-back-up.</string>
     <string name="onb_card_help">Help ons verbeteren</string>
     <string name="onb_card_help_body">Laat het ons weten via Hulp en support als iets niet werkt.</string>
     <string name="onb_off_note">Back-up naar Google Drive en het delen van een gezamenlijke rekening blijven uit tot je ze zelf aanzet.</string>

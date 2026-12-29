@@ -390,7 +390,7 @@
     <string name="onb_tagline">短信井井有条，验证码、账单和支出一目了然。</string>
     <string name="onb_card_noads">这款应用没有广告，以后也不会有。</string>
     <string name="onb_card_phone">留在手机上</string>
-    <string name="onb_card_phone_body">你的短信、姓名、电话号码、财务数据和验证码绝不会离开你的手机。</string>
+    <string name="onb_card_phone_body">你的短信、验证码、姓名、号码和交易记录绝不会离开你的手机。设置、预算和提醒只会存到你自己的加密 Google 备份中。</string>
     <string name="onb_card_help">帮我们做得更好</string>
     <string name="onb_card_help_body">遇到问题时，请通过“帮助与支持”告诉我们。</string>
     <string name="onb_off_note">Google 云端硬盘备份和共同账户共享会保持关闭，直到你自己开启。</string>

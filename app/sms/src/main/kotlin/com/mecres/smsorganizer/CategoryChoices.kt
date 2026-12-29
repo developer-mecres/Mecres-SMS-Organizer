@@ -13,14 +13,15 @@ import com.mecres.smsorganizer.finance.VendorChoice
 import kotlinx.coroutines.flow.first
 
 /**
- * The one place a category choice is written, from Finance and from the pop-up after a payment text. Each change and
+ * The one place a category choice is written, from Finance, from a suggestion and from the pop-up after a payment text. Each change and
  * each undo is read and written in one database transaction, so two taps, an undo and a text being parsed at the same
  * time cannot leave a half-made choice. Finance shows the change at once because it observes the merchant table.
  */
 internal object CategoryChoices {
-    suspend fun apply(db: SmsDatabase, txn: Txn, category: SpendCategory): ChoiceChange = db.inTransaction {
+    /** [shown] is what [txn] shows now (Finance passes the payment as shown); it decides which old one-payment rows go. */
+    suspend fun apply(db: SmsDatabase, txn: Txn, category: SpendCategory, shown: SpendCategory = SpendCategory.of(txn.categoryId) ?: SpendCategory.OTHER): ChoiceChange = db.inTransaction {
         val dao = db.financeDao()
-        val change = VendorChoice.plan(txn, category, dao.merchantsByKey(VendorChoice.keysTouched(txn)).map(::stored))
+        val change = VendorChoice.plan(txn, category, dao.merchantsByKey(VendorChoice.keysTouched(txn)).map(::stored), shown)
         change.delete.forEach { dao.deleteMerchant(it) }
         change.put.forEach { dao.putMerchant(MerchantEntity(nameNorm = it.key, display = it.display, categoryId = it.categoryId)) }
         change

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">מכולת</string>
+    <string name="fin_cat_shopping">קניות</string>
+    <string name="fin_cat_transport">תחבורה ודלק</string>
+    <string name="fin_cat_bills">חשבונות ושירותים</string>
+    <string name="fin_cat_entertainment">בילויים</string>
+    <string name="fin_cat_health">בריאות</string>
+    <string name="fin_cat_travel">חופשה</string>
+    <string name="fin_cat_other">אחר</string>
+    <string name="fin_cat_transfer">העברה (לא נספרת)</string>
+    <string name="fin_cat_income">הכנסה</string>
+    <string name="fin_cat_housing">דיור (שכירות/ועד בית)</string>
+    <string name="fin_cat_loans_emi">הלוואות ותשלומים</string>
+    <string name="fin_cat_insurance">ביטוח</string>
+    <string name="fin_cat_education">חינוך</string>
+    <string name="fin_cat_children">ילדים</string>
+    <string name="fin_cat_gifts_donations">מתנות ותרומות</string>
+    <string name="fin_cat_taxes_fees">מסים ועמלות בנק</string>
+    <string name="fin_cat_cash_atm">מזומן וכספומט</string>
+    <string name="fin_cat_personal_care">טיפוח</string>
+    <string name="fin_cat_fitness">כושר</string>
+    <string name="fin_cat_pets">חיות מחמד</string>
+    <string name="fin_cat_business">עסק</string>
+    <string name="fin_cat_investment">השקעות</string>
+    <string name="fin_cat_ignore">התעלמות</string>
+    <string name="fin_ignored_label">הוסתר מהחישוב</string>
+    <string name="fin_ignore_sub">לא נספר בשום מקום</string>
+    <string name="fb_top_new_category">הצעת קטגוריה חדשה</string>
+</resources>

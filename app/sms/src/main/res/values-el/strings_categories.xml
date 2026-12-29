@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Σούπερ μάρκετ</string>
+    <string name="fin_cat_shopping">Αγορές</string>
+    <string name="fin_cat_transport">Μετακινήσεις και καύσιμα</string>
+    <string name="fin_cat_bills">Λογαριασμοί και κοινή ωφέλεια</string>
+    <string name="fin_cat_entertainment">Ψυχαγωγία</string>
+    <string name="fin_cat_health">Υγεία</string>
+    <string name="fin_cat_travel">Διακοπές</string>
+    <string name="fin_cat_other">Άλλα</string>
+    <string name="fin_cat_transfer">Μεταφορά (δεν μετράει)</string>
+    <string name="fin_cat_income">Έσοδα</string>
+    <string name="fin_cat_housing">Κατοικία (ενοίκιο/κοινόχρηστα)</string>
+    <string name="fin_cat_loans_emi">Δάνεια και δόσεις</string>
+    <string name="fin_cat_insurance">Ασφάλειες</string>
+    <string name="fin_cat_education">Εκπαίδευση</string>
+    <string name="fin_cat_children">Παιδιά</string>
+    <string name="fin_cat_gifts_donations">Δώρα και δωρεές</string>
+    <string name="fin_cat_taxes_fees">Φόροι και χρεώσεις τράπεζας</string>
+    <string name="fin_cat_cash_atm">Μετρητά και ATM</string>
+    <string name="fin_cat_personal_care">Προσωπική φροντίδα</string>
+    <string name="fin_cat_fitness">Γυμναστική</string>
+    <string name="fin_cat_pets">Κατοικίδια</string>
+    <string name="fin_cat_business">Επαγγελματικά</string>
+    <string name="fin_cat_investment">Επενδύσεις</string>
+    <string name="fin_cat_ignore">Παράβλεψη</string>
+    <string name="fin_ignored_label">Παραβλέφθηκε</string>
+    <string name="fin_ignore_sub">Δεν μετράει πουθενά</string>
+    <string name="fb_top_new_category">Προτείνετε νέα κατηγορία</string>
+</resources>

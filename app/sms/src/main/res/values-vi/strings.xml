@@ -390,7 +390,7 @@
     <string name="onb_tagline">SMS gọn gàng, OTP, hóa đơn và chi tiêu ở cùng một chỗ.</string>
     <string name="onb_card_noads">Ứng dụng này không có quảng cáo và sẽ luôn như vậy.</string>
     <string name="onb_card_phone">Ở lại trên điện thoại</string>
-    <string name="onb_card_phone_body">Tin nhắn, tên, số điện thoại, dữ liệu tài chính và OTP của bạn không bao giờ rời khỏi điện thoại.</string>
+    <string name="onb_card_phone_body">Tin nhắn, OTP, tên, số điện thoại và giao dịch của bạn không bao giờ rời khỏi điện thoại. Cài đặt, ngân sách và lời nhắc chỉ được lưu vào bản sao lưu Google đã mã hóa của riêng bạn.</string>
     <string name="onb_card_help">Giúp chúng tôi làm tốt hơn</string>
     <string name="onb_card_help_body">Báo cho chúng tôi qua Trợ giúp &amp; hỗ trợ khi có gì không chạy.</string>
     <string name="onb_off_note">Sao lưu Google Drive và chia sẻ tài khoản chung vẫn tắt cho đến khi chính bạn bật lên.</string>

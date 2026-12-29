@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">किराना</string>
+    <string name="fin_cat_shopping">शॉपिंग</string>
+    <string name="fin_cat_transport">आना-जाना और पेट्रोल</string>
+    <string name="fin_cat_bills">बिल और यूटिलिटी</string>
+    <string name="fin_cat_entertainment">मनोरंजन</string>
+    <string name="fin_cat_health">सेहत</string>
+    <string name="fin_cat_travel">छुट्टियाँ और घूमना</string>
+    <string name="fin_cat_other">अन्य</string>
+    <string name="fin_cat_transfer">ट्रांसफ़र (गिना नहीं जाता)</string>
+    <string name="fin_cat_income">आमदनी</string>
+    <string name="fin_cat_housing">घर (किराया/मेंटेनेंस)</string>
+    <string name="fin_cat_loans_emi">लोन और EMI</string>
+    <string name="fin_cat_insurance">बीमा</string>
+    <string name="fin_cat_education">पढ़ाई</string>
+    <string name="fin_cat_children">बच्चे</string>
+    <string name="fin_cat_gifts_donations">तोहफ़े और दान</string>
+    <string name="fin_cat_taxes_fees">टैक्स और बैंक चार्ज</string>
+    <string name="fin_cat_cash_atm">कैश और ATM</string>
+    <string name="fin_cat_personal_care">पर्सनल केयर</string>
+    <string name="fin_cat_fitness">फ़िटनेस</string>
+    <string name="fin_cat_pets">पालतू जानवर</string>
+    <string name="fin_cat_business">बिज़नेस</string>
+    <string name="fin_cat_investment">निवेश</string>
+    <string name="fin_cat_ignore">अनदेखा करें</string>
+    <string name="fin_ignored_label">अनदेखा किया</string>
+    <string name="fin_ignore_sub">कहीं नहीं गिना जाता</string>
+    <string name="fb_top_new_category">नई कैटेगरी सुझाएँ</string>
+</resources>

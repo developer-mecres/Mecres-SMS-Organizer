@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Cumpărături alimentare</string>
+    <string name="fin_cat_shopping">Shopping</string>
+    <string name="fin_cat_transport">Transport și carburant</string>
+    <string name="fin_cat_bills">Facturi și utilități</string>
+    <string name="fin_cat_entertainment">Distracție</string>
+    <string name="fin_cat_health">Sănătate</string>
+    <string name="fin_cat_travel">Vacanță</string>
+    <string name="fin_cat_other">Altele</string>
+    <string name="fin_cat_transfer">Transfer (nu se pune)</string>
+    <string name="fin_cat_income">Venituri</string>
+    <string name="fin_cat_housing">Locuință (chirie/întreținere)</string>
+    <string name="fin_cat_loans_emi">Credite și rate</string>
+    <string name="fin_cat_insurance">Asigurări</string>
+    <string name="fin_cat_education">Educație</string>
+    <string name="fin_cat_children">Copii</string>
+    <string name="fin_cat_gifts_donations">Cadouri și donații</string>
+    <string name="fin_cat_taxes_fees">Taxe și comisioane bancare</string>
+    <string name="fin_cat_cash_atm">Numerar și bancomat</string>
+    <string name="fin_cat_personal_care">Îngrijire personală</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Animale de companie</string>
+    <string name="fin_cat_business">Afaceri</string>
+    <string name="fin_cat_investment">Investiții</string>
+    <string name="fin_cat_ignore">Ignoră</string>
+    <string name="fin_ignored_label">Ignorat</string>
+    <string name="fin_ignore_sub">Nu se numără nicăieri</string>
+    <string name="fb_top_new_category">Sugerează o categorie</string>
+</resources>
