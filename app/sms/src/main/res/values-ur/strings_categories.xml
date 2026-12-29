@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">سودا سلف</string>
+    <string name="fin_cat_shopping">شاپنگ</string>
+    <string name="fin_cat_transport">سفر اور پیٹرول</string>
+    <string name="fin_cat_bills">بل اور یوٹیلٹی</string>
+    <string name="fin_cat_entertainment">تفریح</string>
+    <string name="fin_cat_health">صحت</string>
+    <string name="fin_cat_travel">چھٹیاں اور سیر</string>
+    <string name="fin_cat_other">دیگر</string>
+    <string name="fin_cat_transfer">ٹرانسفر (شمار نہیں ہوتا)</string>
+    <string name="fin_cat_income">آمدنی</string>
+    <string name="fin_cat_housing">گھر (کرایہ/مینٹیننس)</string>
+    <string name="fin_cat_loans_emi">قرض اور قسطیں</string>
+    <string name="fin_cat_insurance">بیمہ</string>
+    <string name="fin_cat_education">تعلیم</string>
+    <string name="fin_cat_children">بچے</string>
+    <string name="fin_cat_gifts_donations">تحفے اور عطیات</string>
+    <string name="fin_cat_taxes_fees">ٹیکس اور بینک چارجز</string>
+    <string name="fin_cat_cash_atm">کیش اور ATM</string>
+    <string name="fin_cat_personal_care">ذاتی نگہداشت</string>
+    <string name="fin_cat_fitness">فٹنس</string>
+    <string name="fin_cat_pets">پالتو جانور</string>
+    <string name="fin_cat_business">کاروبار</string>
+    <string name="fin_cat_investment">سرمایہ کاری</string>
+    <string name="fin_cat_ignore">نظر انداز کریں</string>
+    <string name="fin_ignored_label">نظر انداز کیا گیا</string>
+    <string name="fin_ignore_sub">کہیں شمار نہیں ہوتا</string>
+    <string name="fb_top_new_category">نئی کیٹیگری تجویز کریں</string>
+</resources>

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.semantics
@@ -81,7 +82,8 @@ fun LazyListScope.spendBars(
 fun TxnRow(t: Txn, accountNames: Map<Long, String>, index: Int = 0, onCategorize: () -> Unit) {
     val spent = t.direction == Direction.OUT
     val tone = toneOf(t)
-    val category = SpendCategory.of(t.categoryId)?.takeIf { spent || tone == AmountTone.TRANSFER }
+    // Money out shows its category; money in only when the user filed it (Income, Transfer, Ignore).
+    val category = SpendCategory.of(t.categoryId)?.takeIf { spent || it in SpendCategory.creditChoices && it != SpendCategory.OTHER }
     ListItem(
         colors = rowColors(index),
         headlineContent = { Text(t.merchantRaw ?: t.upiId ?: accountNames[t.accountId].orEmpty()) },
@@ -109,7 +111,11 @@ fun TxnRow(t: Txn, accountNames: Map<Long, String>, index: Int = 0, onCategorize
                     Icon(Icons.Filled.SwapHoriz, contentDescription = str("fin_transfer_label"), tint = color,
                         modifier = Modifier.padding(end = 4.dp).size(18.dp).testTag("transfer_icon_${t.id}"))
                 }
-                val sign = when (tone) { AmountTone.CREDIT -> "+"; AmountTone.DEBIT -> "−"; AmountTone.TRANSFER -> "" }
+                if (tone == AmountTone.IGNORED) {
+                    Icon(Icons.Filled.VisibilityOff, contentDescription = str("fin_ignored_label"), tint = color,
+                        modifier = Modifier.padding(end = 4.dp).size(18.dp).testTag("ignored_icon_${t.id}"))
+                }
+                val sign = when (tone) { AmountTone.CREDIT -> "+"; AmountTone.DEBIT -> "−"; AmountTone.TRANSFER, AmountTone.IGNORED -> "" }
                 Text(
                     sign + moneyText(t.money.amountMinor, t.money.currency).orEmpty(), style = MaterialTheme.typography.titleMedium, color = color,
                     modifier = Modifier.testTag("amount_${t.id}").semantics { amountTone = tone.label },

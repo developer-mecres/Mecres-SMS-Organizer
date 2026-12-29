@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Spożywcze</string>
+    <string name="fin_cat_shopping">Zakupy</string>
+    <string name="fin_cat_transport">Transport i paliwo</string>
+    <string name="fin_cat_bills">Rachunki i media</string>
+    <string name="fin_cat_entertainment">Rozrywka</string>
+    <string name="fin_cat_health">Zdrowie</string>
+    <string name="fin_cat_travel">Wakacje</string>
+    <string name="fin_cat_other">Inne</string>
+    <string name="fin_cat_transfer">Przelew własny (nie liczony)</string>
+    <string name="fin_cat_income">Przychody</string>
+    <string name="fin_cat_housing">Mieszkanie (czynsz/opłaty)</string>
+    <string name="fin_cat_loans_emi">Kredyty i raty</string>
+    <string name="fin_cat_insurance">Ubezpieczenia</string>
+    <string name="fin_cat_education">Edukacja</string>
+    <string name="fin_cat_children">Dzieci</string>
+    <string name="fin_cat_gifts_donations">Prezenty i darowizny</string>
+    <string name="fin_cat_taxes_fees">Podatki i opłaty bankowe</string>
+    <string name="fin_cat_cash_atm">Gotówka i bankomat</string>
+    <string name="fin_cat_personal_care">Higiena i uroda</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Zwierzęta</string>
+    <string name="fin_cat_business">Firma</string>
+    <string name="fin_cat_investment">Inwestycje</string>
+    <string name="fin_cat_ignore">Pomiń</string>
+    <string name="fin_ignored_label">Pominięte</string>
+    <string name="fin_ignore_sub">Nigdzie nie jest liczone</string>
+    <string name="fb_top_new_category">Zaproponuj kategorię</string>
+</resources>

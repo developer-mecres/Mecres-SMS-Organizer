@@ -75,7 +75,7 @@ object Community {
 
     private fun parse(text: String?): Map<String, Long>? {
         val items = JSONObject(text ?: return null).getJSONArray("items")
-        val byKey = SpendCategory.entries.associateBy { it.key }
+        val byKey = SpendCategory.spendingCategories.associateBy { it.key }
         return buildMap {
             for (i in 0 until items.length()) {
                 val row = items.getJSONArray(i)
@@ -104,7 +104,7 @@ object Community {
 
     /** The request body, or null when there is nothing that may be shared. Transfers are between people, never sent. */
     fun vote(merchant: String?, sellerId: String?, rail: String, category: SpendCategory): String? {
-        if (category == SpendCategory.TRANSFER) return null
+        if (category !in SpendCategory.spendingCategories) return null // never income, transfers or ignored items
         val name = cleanName(merchant)
         val id = cleanName(sellerId)
         if (name == null && id == null) return null

@@ -39,7 +39,8 @@ class SpendPromptTest {
     fun onASmallScreenWithLargeTextNotNowStaysAndEveryTileIsReachable() {
         compose.setContent { SpendQuestion(txn, onPick = {}, onLater = {}, shares = true) }
         compose.onNodeWithTag("spend_later").assertIsDisplayed()
-        for (category in SpendCategory.entries) compose.onNodeWithTag("spend_${category.key}").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(76.dp)
+        // Every money-out choice (Income is for money in, so it is not asked here).
+        for (category in SpendCategory.debitChoices) compose.onNodeWithTag("spend_${category.key}").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(76.dp)
     }
 
     /** A made-up bank text. Money received or ordinary talk must not raise the question. */

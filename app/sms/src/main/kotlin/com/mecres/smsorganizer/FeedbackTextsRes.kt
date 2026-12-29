@@ -12,7 +12,9 @@ fun feedbackTexts() = FeedbackTexts(
     categoryLabel = stringResource(R.string.fb_top_label),
     categories = listOf(
         R.string.fb_top_broken, R.string.fb_top_speed, R.string.fb_top_feature,
-        R.string.fb_top_design, R.string.fb_top_general, R.string.fb_top_other,
+        R.string.fb_top_design, R.string.fb_top_general,
+        // People can ask for a spending category we don't have yet (Arif, 29 Dec 2026).
+        R.string.fb_top_new_category, R.string.fb_top_other,
     ).map { stringResource(it) },
     messageLabel = str("sup_your_feedback"),
     messageHint = str("fb_hint"),

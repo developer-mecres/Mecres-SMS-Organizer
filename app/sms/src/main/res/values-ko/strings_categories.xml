@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">장보기</string>
+    <string name="fin_cat_shopping">쇼핑</string>
+    <string name="fin_cat_transport">교통·주유</string>
+    <string name="fin_cat_bills">공과금·요금</string>
+    <string name="fin_cat_entertainment">여가</string>
+    <string name="fin_cat_health">건강</string>
+    <string name="fin_cat_travel">휴가·여행</string>
+    <string name="fin_cat_other">기타</string>
+    <string name="fin_cat_transfer">이체 (집계 제외)</string>
+    <string name="fin_cat_income">수입</string>
+    <string name="fin_cat_housing">주거 (월세/관리비)</string>
+    <string name="fin_cat_loans_emi">대출·할부</string>
+    <string name="fin_cat_insurance">보험</string>
+    <string name="fin_cat_education">교육</string>
+    <string name="fin_cat_children">자녀</string>
+    <string name="fin_cat_gifts_donations">선물·기부</string>
+    <string name="fin_cat_taxes_fees">세금·은행 수수료</string>
+    <string name="fin_cat_cash_atm">현금·ATM</string>
+    <string name="fin_cat_personal_care">미용·관리</string>
+    <string name="fin_cat_fitness">운동</string>
+    <string name="fin_cat_pets">반려동물</string>
+    <string name="fin_cat_business">사업</string>
+    <string name="fin_cat_investment">투자</string>
+    <string name="fin_cat_ignore">제외</string>
+    <string name="fin_ignored_label">제외됨</string>
+    <string name="fin_ignore_sub">어디에도 집계되지 않아요</string>
+    <string name="fb_top_new_category">새 카테고리 제안</string>
+</resources>

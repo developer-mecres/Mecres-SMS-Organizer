@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
+<resources>
+    <string name="fin_cat_groceries">Spesa</string>
+    <string name="fin_cat_shopping">Shopping</string>
+    <string name="fin_cat_transport">Trasporti e carburante</string>
+    <string name="fin_cat_bills">Bollette e utenze</string>
+    <string name="fin_cat_entertainment">Svago</string>
+    <string name="fin_cat_health">Salute</string>
+    <string name="fin_cat_travel">Vacanze</string>
+    <string name="fin_cat_other">Altro</string>
+    <string name="fin_cat_transfer">Giroconto (non conteggiato)</string>
+    <string name="fin_cat_income">Entrate</string>
+    <string name="fin_cat_housing">Casa (affitto/condominio)</string>
+    <string name="fin_cat_loans_emi">Prestiti e rate</string>
+    <string name="fin_cat_insurance">Assicurazioni</string>
+    <string name="fin_cat_education">Istruzione</string>
+    <string name="fin_cat_children">Figli</string>
+    <string name="fin_cat_gifts_donations">Regali e donazioni</string>
+    <string name="fin_cat_taxes_fees">Tasse e commissioni</string>
+    <string name="fin_cat_cash_atm">Contanti e bancomat</string>
+    <string name="fin_cat_personal_care">Cura della persona</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Animali</string>
+    <string name="fin_cat_business">Lavoro</string>
+    <string name="fin_cat_investment">Investimenti</string>
+    <string name="fin_cat_ignore">Ignora</string>
+    <string name="fin_ignored_label">Ignorato</string>
+    <string name="fin_ignore_sub">Non conteggiato da nessuna parte</string>
+    <string name="fb_top_new_category">Suggerisci una categoria</string>
+</resources>

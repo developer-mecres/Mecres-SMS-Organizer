@@ -28,6 +28,22 @@ import androidx.compose.material.icons.filled.MedicalServices
 import androidx.compose.material.icons.filled.Flight
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.BeachAccess
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.ChildCare
+import androidx.compose.material.icons.filled.CardGiftcard
+import androidx.compose.material.icons.filled.RequestQuote
+import androidx.compose.material.icons.filled.LocalAtm
+import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material.icons.filled.BusinessCenter
+import androidx.compose.material.icons.filled.ShowChart
+import androidx.compose.material.icons.filled.Payments
+import androidx.compose.material.icons.filled.VisibilityOff
 import android.app.KeyguardManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -70,6 +86,7 @@ import com.mecres.smsorganizer.data.AppDatabase
 import com.mecres.smsorganizer.data.DbState
 import com.mecres.smsorganizer.data.MerchantEntity
 import com.mecres.core.common.Money
+import com.mecres.smsorganizer.finance.Categorizer
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.finance.Txn
 import com.mecres.smsorganizer.telephony.SpendDetector
@@ -220,7 +237,8 @@ class SpendPromptActivity : AppCompatActivity() {
             reporting("SpendPrompt.1") {
                 // Read again: by now the text is normally stored, and its time is what Finance will use.
                 val spent = withContext(Dispatchers.IO) { detector.detect(address, body, sentAt, detector.storedAt(address, sentAt) ?: System.currentTimeMillis()) } ?: return@reporting
-                val key = detector.choiceKey(spent)
+                // Ignore is for this one payment; every other choice is remembered for its sender.
+                val key = if (category == SpendCategory.IGNORE) Categorizer.ignoreKey(spent) else detector.choiceKey(spent)
                 (database.open() as? DbState.Ready)?.db?.financeDao()?.putMerchant(MerchantEntity(nameNorm = key, display = spent.merchantRaw ?: key, categoryId = category.id))
                 // Sent after the window closes, so the user never waits for the network.
                 val app = applicationContext
@@ -244,7 +262,7 @@ internal fun SpendQuestion(txn: Txn, onPick: (SpendCategory) -> Unit, onLater: (
             Text(str("spend_ask"), Modifier.padding(top = 8.dp, bottom = 12.dp), style = MaterialTheme.typography.bodyLarge)
             // Only the tiles scroll, so "Not now" is always on screen.
             BoxWithConstraints(Modifier.weight(1f)) {
-                val rows = SpendCategory.entries.chunked(2)
+                val rows = SpendCategory.debitChoices.chunked(2)
                 // The tiles share the height left by the notice, within a size that stays comfortable to tap.
                 val height = ((maxHeight - (if (shares) NOTICE else 0.dp) - GAP * (rows.size - 1)) / rows.size).coerceIn(76.dp, 120.dp)
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(GAP)) {
@@ -286,7 +304,22 @@ private fun icon(category: SpendCategory): ImageVector = when (category) {
     SpendCategory.BILLS -> Icons.Filled.Receipt
     SpendCategory.ENTERTAINMENT -> Icons.Filled.Movie
     SpendCategory.HEALTH -> Icons.Filled.MedicalServices
-    SpendCategory.TRAVEL -> Icons.Filled.Flight
+    SpendCategory.TRAVEL -> Icons.Filled.BeachAccess
+    SpendCategory.HOUSING -> Icons.Filled.Home
+    SpendCategory.LOANS_EMI -> Icons.Filled.AccountBalance
+    SpendCategory.INSURANCE -> Icons.Filled.HealthAndSafety
+    SpendCategory.EDUCATION -> Icons.Filled.School
+    SpendCategory.CHILDREN -> Icons.Filled.ChildCare
+    SpendCategory.GIFTS_DONATIONS -> Icons.Filled.CardGiftcard
+    SpendCategory.TAXES_FEES -> Icons.Filled.RequestQuote
+    SpendCategory.CASH_ATM -> Icons.Filled.LocalAtm
+    SpendCategory.PERSONAL_CARE -> Icons.Filled.Spa
+    SpendCategory.FITNESS -> Icons.Filled.FitnessCenter
+    SpendCategory.PETS -> Icons.Filled.Pets
+    SpendCategory.BUSINESS -> Icons.Filled.BusinessCenter
+    SpendCategory.INVESTMENT -> Icons.Filled.ShowChart
+    SpendCategory.INCOME -> Icons.Filled.Payments
+    SpendCategory.IGNORE -> Icons.Filled.VisibilityOff
     SpendCategory.OTHER -> Icons.Filled.MoreHoriz
     SpendCategory.TRANSFER -> Icons.Filled.SwapHoriz
 }

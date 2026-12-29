@@ -25,3 +25,10 @@ Settings line reuses the translated `common_settings`.
 ## Amounts note and transfers (English only, strings_amounts.xml, 29 Dec 2026)
 
 `fin_sms_disclaimer`, `fin_transfer_label`, `fin_transfer_choice_title`, `fin_transfer_option`, `fin_transfer_option_sub`, `fin_money_in_option`.
+
+## Categories and Ignore (translated, strings_categories.xml, 29 Dec 2026)
+
+All 34 `values-*/strings_categories.xml` files carry natural regional wording (not literal) for every category name,
+old and new, plus `fin_ignored_label`, `fin_ignore_sub` and `fb_top_new_category`. This covers the nine `fin_cat_*`
+names listed as English-only above (`groceries` to `transfer`), which are now translated; their English stays in
+`strings_pending_translation.xml`. `fin_cat_travel` is now "Holiday/Vacation". Native-speaker review is still advised.

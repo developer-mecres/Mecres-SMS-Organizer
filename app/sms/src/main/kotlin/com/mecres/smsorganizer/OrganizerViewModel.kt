@@ -130,6 +130,14 @@ class OrganizerViewModel @Inject constructor(
      * merchant table, which the encrypted backup carries to another phone.
      */
     fun setCategory(txn: Txn, category: SpendCategory) = write { db ->
+        val ignoreKey = Categorizer.ignoreKey(txn)
+        if (category == SpendCategory.IGNORE) {
+            // Ignore is for this one transaction, not every payment to the same sender.
+            db.financeDao().putMerchant(MerchantEntity(nameNorm = ignoreKey, display = txn.merchantRaw ?: ignoreKey, categoryId = category.id))
+            return@write
+        }
+        // Any other choice undoes an Ignore (a row with no category means no choice).
+        if (txn.categoryId == SpendCategory.IGNORE.id) db.financeDao().putMerchant(MerchantEntity(nameNorm = ignoreKey, display = txn.merchantRaw ?: ignoreKey, categoryId = null))
         val key = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
         db.financeDao().putMerchant(MerchantEntity(nameNorm = key, display = txn.merchantRaw ?: key, categoryId = category.id))
         // Money in and transfers stay on the phone (and in the user's own backup); only spending is ever shared.

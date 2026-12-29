@@ -411,11 +411,11 @@ fun FinanceScreen(
         val txn = state.finance.txns.firstOrNull { it.id == id }
         // Money in: only "is this a transfer between my accounts?"; money out: its spending category (Transfer included).
         if (txn != null && txn.direction == Direction.IN) CreditKindDialog(
-            isTransfer = txn.categoryId == SpendCategory.TRANSFER.id,
+            current = SpendCategory.of(txn.categoryId),
             onPick = { onSetCategory(txn, it); categorizing = null }, onDismiss = { categorizing = null },
         ) else if (txn != null) ChoiceDialog(
-            str("budget_category"), SpendCategory.entries.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
-            onPick = { onSetCategory(txn, SpendCategory.entries[it]); categorizing = null }, onDismiss = { categorizing = null },
+            str("budget_category"), SpendCategory.debitChoices.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
+            onPick = { onSetCategory(txn, SpendCategory.debitChoices[it]); categorizing = null }, onDismiss = { categorizing = null },
             note = str("choice_stays_note"),
         )
     }
