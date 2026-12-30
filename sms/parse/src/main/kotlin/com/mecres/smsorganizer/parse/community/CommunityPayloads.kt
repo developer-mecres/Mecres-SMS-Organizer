@@ -94,7 +94,11 @@ object CommunityPayloads {
 
     private val vendorChars = Regex("^[\\p{L}\\p{M}\\p{N} &'().,_@*/+-]+$")
     private val digit = Regex("\\p{N}")
-    private val spaces = Regex("(?U)\\s+")
+    /**
+     * Exactly JavaScript's \s, as the Worker's cleanName uses. Spelled out: Android's regex engine refuses the Unicode-class
+     * flag "U" (found on the emulator, 30 Dec 2026), see AndroidRegexTest.
+     */
+    private val spaces = Regex("[\\t\\n\\u000B\\f\\r \\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]+")
 
     /**
      * A shop name or seller id cleaned exactly as the Worker's cleanName does (NFKC, lower case, one space), or null
