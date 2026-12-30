@@ -58,7 +58,12 @@ android {
         }
     }
     // -Pmecres.lintDependencies=true (CI, legacy lint only): lint every module's code against this variant's minSdk.
-    lint.checkDependencies = providers.gradleProperty("mecres.lintDependencies").orNull == "true"
+    // The text report goes to the CI log, so its NewApi and InlinedApi findings can be read without the HTML.
+    if (providers.gradleProperty("mecres.lintDependencies").orNull == "true") {
+        lint.checkDependencies = true
+        lint.textReport = true
+        lint.textOutput = file("stdout")
+    }
 }
 
 // The legacy test task runs only the legacy tests (src/testLegacy, package ...legacy), at the SDKs they name.

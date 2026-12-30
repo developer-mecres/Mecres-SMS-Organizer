@@ -105,7 +105,7 @@ class LegacyDefaultSmsTest {
 
 /** On Android 10+ the legacy build takes the modern path: the role decides, and the legacy setting alone does not. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [29, 33])
+@Config(sdk = [29, Config.NEWEST_SDK])
 class LegacyBuildOnAndroid10AndLaterTest {
     private val app = ApplicationProvider.getApplicationContext<Application>()
     private val roles get() = shadowOf(app.getSystemService(RoleManager::class.java))

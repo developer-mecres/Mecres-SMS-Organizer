@@ -21,7 +21,8 @@ if [ "$API" -ge 29 ]; then
 else
   adb shell settings put secure sms_default_application "$PKG"
 fi
-note "default SMS app: $(adb shell settings get secure sms_default_application | tr -d '\r')"
+if [ "$API" -ge 29 ]; then note "SMS role holder: $(adb shell cmd role get-role-holders android.app.role.SMS | tr -d '\r')"
+else note "default SMS app: $(adb shell settings get secure sms_default_application | tr -d '\r')"; fi
 
 adb logcat -c; adb logcat -b crash -c 2>/dev/null || true
 adb shell am start -W -n "$PKG/.MainActivity" | tee -a "$OUT/summary.txt"
@@ -33,7 +34,8 @@ sleep 10; shot 2-after-text
 alive && note "still running after an incoming text" || { note "FAIL not running after an incoming text"; fail=1; }
 stored=$(adb shell run-as "$PKG" content query --uri content://sms/inbox --projection body 2>/dev/null | grep -c 482913 || true)
 [ "${stored:-0}" -gt 0 ] && note "incoming text stored in the SMS provider" || note "could not confirm the text was stored (shell cannot read the provider here)"
-adb shell dumpsys notification --noredact 2>/dev/null | grep -q "pkg=$PKG" && note "notification posted" || note "no notification seen (onboarding not finished)"
+# The app announces a text only after it has stored it, so a notification also proves the text was stored.
+adb shell dumpsys notification --noredact 2>/dev/null | grep -q "pkg=$PKG" && note "incoming text stored and announced (notification posted)" || note "no notification seen"
 
 adb shell am start -W -a android.intent.action.SENDTO -d smsto:5551234 | tee -a "$OUT/summary.txt"
 sleep 5; shot 3-new-message
