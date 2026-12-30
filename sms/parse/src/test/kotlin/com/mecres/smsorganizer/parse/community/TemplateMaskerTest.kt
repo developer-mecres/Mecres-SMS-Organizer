@@ -135,7 +135,7 @@ class TemplateMaskerTest {
         assertThat(mask(text)).isEqualTo("<AMT> debited from a/c <ACCT> on <DATE> to vpa <UPI>. avl bal <AMT>. not you? call <NUM> - hdfc bank")
     }
 
-    /** The example on the onboarding screen (strings_community_pending.xml) too. */
+    /** The example on the onboarding screen (strings_community_more.xml) too. */
     @Test fun onboardingExampleIsTrue() {
         val text = "Rs.1,250.00 debited from A/c XX4821 on 12-12-26 to VPA asha.rao@okaxis. Avl Bal Rs.5,000.50 - HDFC Bank"
         assertThat(mask(text)).isEqualTo("<AMT> debited from a/c <ACCT> on <DATE> to vpa <UPI>. avl bal <AMT> - hdfc bank")

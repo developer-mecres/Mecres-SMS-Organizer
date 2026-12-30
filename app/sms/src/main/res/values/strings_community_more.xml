@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Change category, Contribute to community, What I've shared, community onboarding (29 Dec 2026).
-     English only until Mecres's translator sends these. Do not machine-translate. Example texts are made up. -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     Translated by Mecres in all 35 languages (30 Dec 2026); values-*/strings_community_more.xml. Example texts are made
+     up, and the two sample messages stay as they are, since bank texts arrive in this form. -->
+<resources>
     <!-- Change category -->
     <string name="cat_change">Change category</string>
     <string name="cat_change_title">Move to category</string>
@@ -28,7 +29,7 @@
     <string name="q_msg_open">Which category is this message?</string>
     <string name="q_msg_why">Your answer helps sort this kind of message for other people. It stays your choice on this phone.</string>
     <string name="q_dispute">People disagree about this one. Which is correct?</string>
-    <string name="q_votes">%1$s · %2$d</string>
+    <string name="q_votes" translatable="false">%1$s · %2$d</string>
     <string name="q_votes_a11y">%1$s, chosen by %2$d</string>
     <string name="q_other">Something else</string>
     <string name="q_not_now">Not now</string>
@@ -72,9 +73,9 @@
     <string name="comm_p2_title">Only the format, never your message</string>
     <string name="comm_p2_body">Your phone removes names, amounts, account digits, phone numbers, codes and links before anything is shared. For example:</string>
     <string name="comm_p2_before">Your message (made-up example)</string>
-    <string name="comm_p2_example_before">Rs.1,250.00 debited from A/c XX4821 on 12-12-26 to VPA asha.rao@okaxis. Avl Bal Rs.5,000.50 - HDFC Bank</string>
+    <string name="comm_p2_example_before" translatable="false">Rs.1,250.00 debited from A/c XX4821 on 12-12-26 to VPA asha.rao@okaxis. Avl Bal Rs.5,000.50 - HDFC Bank</string>
     <string name="comm_p2_after">What is shared</string>
-    <string name="comm_p2_example_after">HDFCBK: &lt;AMT&gt; debited from a/c &lt;ACCT&gt; on &lt;DATE&gt; to vpa &lt;UPI&gt;. avl bal &lt;AMT&gt; - hdfc bank</string>
+    <string name="comm_p2_example_after" translatable="false">HDFCBK: &lt;AMT&gt; debited from a/c &lt;ACCT&gt; on &lt;DATE&gt; to vpa &lt;UPI&gt;. avl bal &lt;AMT&gt; - hdfc bank</string>
     <string name="comm_p2_never">Messages from people and from your contacts are never shared, and nor are payments to people.</string>
     <string name="comm_p3_title">You can see everything</string>
     <string name="comm_p3_body">It\'s completely transparent: Settings, What I\'ve shared shows every item exactly as it leaves your phone. You can export it, delete it from our server, or stop at any time.</string>
