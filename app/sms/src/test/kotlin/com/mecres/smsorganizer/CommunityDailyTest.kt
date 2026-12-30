@@ -49,7 +49,8 @@ class CommunityDailyTest {
     @Before fun setUp() {
         WorkManagerTestInitHelper.initializeTestWorkManager(context, Configuration.Builder().build())
         Community.http = { method, path, _ -> calls += "$method $path"; """{"items":[]}""" }
-        Community.post = { path, _ -> calls += "POST $path"; Posted(202, null) }
+        // As the Worker answers: 202 for a batch, 200 for a delete.
+        Community.post = { path, _ -> calls += "POST $path"; Posted(if (path == "/v1/forget") 200 else 202, null) }
         Community.fetch = { path -> calls += "GET $path"; null }
         SettingsStore(context).save(on)
     }
@@ -208,5 +209,13 @@ class CommunityDailyTest {
         assertThat(Community.deleteSharedData(context)).isTrue()
         assertThat(Community.asks(context).wasAsked("f:HDFCBK:x")).isFalse()
         assertThat(TelemetryInit.analyticsIdResets).isEqualTo(resets + 1) // analytics starts over with a new random id
+    }
+
+    @Test fun deletingSharedDataStartsTheDaysRequestCountAfreshButKeepsTheInterval(): Unit = runBlocking {
+        context.getSharedPreferences("community_requests", 0).edit().putString("requests_day", "1").putString("requests_n", "8").commit()
+        context.getSharedPreferences("community_daily", 0).edit().putString("sync_hours", "24").commit()
+        assertThat(Community.deleteSharedData(context)).isTrue()
+        assertThat(context.getSharedPreferences("community_requests", 0).all).isEmpty()
+        assertThat(Community.syncHours(context)).isEqualTo(24)
     }
 }
