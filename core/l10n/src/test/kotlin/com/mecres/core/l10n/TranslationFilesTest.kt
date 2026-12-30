@@ -35,7 +35,7 @@ class TranslationFilesTest {
     private val table: Map<String, List<String>> = File(root, "scripts/i18n/languages.json").readLines()
         .mapNotNull { line ->
             val q = Regex("\"qualifier\": \"([^\"]+)\"").find(line)?.groupValues?.get(1) ?: return@mapNotNull null
-            val p = Regex("\"plurals\": \\[([^]]*)]").find(line)!!.groupValues[1]
+            val p = Regex("\"plurals\": \\[([^\\]]*)\\]").find(line)!!.groupValues[1]
             q to Regex("\"(\\w+)\"").findAll(p).map { it.groupValues[1] }.toList()
         }.toMap()
 

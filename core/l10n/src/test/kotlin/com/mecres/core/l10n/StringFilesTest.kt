@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * English lives in values/; the 119 other languages are in values-*/ (Weblate, see WEBLATE.md). When a language
+ * English lives in values/; the 119 other languages are in the values-xx folders (Weblate, see WEBLATE.md). When a language
  * folder exists it must contain every key of the English file; missing keys fail the build.
  */
 class StringFilesTest {
