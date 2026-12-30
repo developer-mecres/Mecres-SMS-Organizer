@@ -115,6 +115,8 @@ jobs:
           echo "API findings (NewApi is an error; the others are warnings):"
           grep -E "\[(NewApi|InlinedApi|UnusedAttribute|ObsoleteSdkInt)\]" app/sms/build/reports/lint-legacy.txt || echo "none"
           tail -1 app/sms/build/reports/lint-legacy.txt || true
+          echo "All findings by kind:"
+          grep -o "\[[A-Za-z]*\]$" app/sms/build/reports/lint-legacy.txt | sort | uniq -c | sort -rn || true
           exit $status
       - name: Upload lint reports
         if: always()
