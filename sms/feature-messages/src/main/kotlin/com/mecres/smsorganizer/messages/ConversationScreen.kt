@@ -116,6 +116,10 @@ fun ConversationScreen(
     onAnswerQuestion: (Category) -> Unit = {},
     onOtherAnswer: () -> Unit = {},
     onDismissQuestion: () -> Unit = {},
+    /** Scheduled texts for this conversation, shown under the newest message. */
+    scheduled: List<ScheduledUi> = emptyList(),
+    onScheduledTap: (ScheduledUi) -> Unit = {},
+    schedule: ScheduleControls? = null,
 ) {
     var confirmBlock by remember { mutableStateOf(false) }
     val colors = LocalMecresColors.current
@@ -157,6 +161,8 @@ fun ConversationScreen(
         }
         Box(Modifier.weight(1f)) {
             LazyColumn(Modifier.fillMaxSize(), state = list, reverseLayout = true, verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+                // Reverse layout: these come first, so they sit at the bottom, after the newest message.
+                items(scheduled.asReversed(), key = { "scheduled:" + it.key }) { item -> ScheduledBubble(item) { onScheduledTap(item) } }
                 items(state?.messages.orEmpty(), key = { it.id }) { m ->
                     Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp), contentAlignment = if (m.incoming) Alignment.CenterStart else Alignment.CenterEnd) {
                         var picking by rememberSaveable { mutableStateOf(false) }
@@ -234,7 +240,7 @@ fun ConversationScreen(
         }
         }
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
-        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null || voice?.state?.draft != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice, note = notice)
+        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null || voice?.state?.draft != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice, note = notice, schedule = schedule)
         else if (state != null) Text(str("msg_cant_reply"), Modifier.fillMaxWidth().padding(16.dp).testTag("cant_reply"))
     }
     if (confirmBlock && onBlock != null) {

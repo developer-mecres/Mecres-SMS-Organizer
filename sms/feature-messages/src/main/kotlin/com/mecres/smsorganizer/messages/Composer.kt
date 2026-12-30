@@ -10,6 +10,12 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Box
@@ -65,6 +71,8 @@ fun Composer(
     fullPreview: Boolean = true,
     sendOnRelease: Boolean = true,
     note: String? = null,
+    /** Scheduled send: the clock button, holding Send, and the chosen time above the box. Null hides it. */
+    schedule: ScheduleControls? = null,
 ) {
     val recording = voice?.state?.recordingSeconds
     val draft = voice?.state?.draft
@@ -72,13 +80,17 @@ fun Composer(
     var locked by rememberSaveable { mutableStateOf(false) }
     if (recording == null) locked = false
     if (choosing) AttachPanel(onCamera, onAttach) { choosing = false }
-    if (photo != null && fullPreview) PhotoPreviewDialog(photo, photoSize, text, onText, enabled, onSend, onRemovePhoto, note)
+    // With a time chosen, Send in the photo preview schedules too, so the preview says when it goes.
+    val previewNote = listOfNotNull(note, schedule?.picked?.let { str("sched_goes", it) }).joinToString("\n").ifEmpty { null }
+    if (photo != null && fullPreview) PhotoPreviewDialog(photo, photoSize, text, onText, enabled, onSend, onRemovePhoto, previewNote)
     val fits = voice?.state?.videoFits
     if (voice != null && recording != null && fits != null) VideoRecording(voice, fits)
     if (voice != null && draft != null && draft.video) VideoDraftPreview(draft, voice)
     if (photo != null && fullPreview) return
     val configuration = LocalConfiguration.current
     val tall = configuration.screenHeightDp >= 640 && LocalDensity.current.fontScale <= 1.3f
+    Column(Modifier.fillMaxWidth()) {
+    if (schedule != null && recording == null) ScheduledChip(schedule)
     Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.Bottom) {
         Box(Modifier.weight(1f)) {
             when {
@@ -126,10 +138,41 @@ fun Composer(
             }
             voice != null && draft == null && text.isBlank() && photo == null ->
                 Box(Modifier.padding(start = 8.dp)) { MicButton(voice, onLock = { locked = true }, onReleased = { if (sendOnRelease) onSend() }) }
-            else -> FilledIconButton(onClick = onSend, enabled = enabled, modifier = Modifier.padding(start = 8.dp).size(52.dp).testTag("send")) {
-                Icon(Icons.AutoMirrored.Filled.Send, contentDescription = str("msg_send"))
+            else -> Row(verticalAlignment = Alignment.Bottom) {
+                if (schedule != null) IconButton(onClick = schedule.onOpen, modifier = Modifier.size(48.dp).testTag("schedule")) {
+                    Icon(Icons.Filled.Schedule, contentDescription = str("sched_button"))
+                }
+                SendButton(enabled, scheduled = schedule?.picked != null, onSend = onSend, onLongPress = schedule?.onOpen)
             }
         }
+    }
+    }
+}
+
+/**
+ * Send, or with a time chosen, Schedule (a clock). Holding it opens the time sheet, as in Google Messages; a screen
+ * reader offers that as the long-press action. Without [onLongPress] it behaves exactly like the plain Send button.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SendButton(enabled: Boolean, scheduled: Boolean, onSend: () -> Unit, onLongPress: (() -> Unit)?) {
+    val scheme = MaterialTheme.colorScheme
+    val background = if (enabled) scheme.primary else scheme.onSurface.copy(alpha = 0.12f)
+    val tint = if (enabled) scheme.onPrimary else scheme.onSurface.copy(alpha = 0.38f)
+    Box(
+        Modifier.padding(start = 8.dp).size(52.dp).clip(CircleShape).background(background)
+            .combinedClickable(
+                enabled = enabled || onLongPress != null, role = Role.Button,
+                onLongClickLabel = onLongPress?.let { str("sched_button") }, onLongClick = onLongPress,
+                onClick = { if (enabled) onSend() },
+            )
+            .testTag("send"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            if (scheduled) Icons.Filled.Schedule else Icons.AutoMirrored.Filled.Send,
+            contentDescription = str(if (scheduled) "sched_send_scheduled" else "msg_send"), tint = tint,
+        )
     }
 }
 

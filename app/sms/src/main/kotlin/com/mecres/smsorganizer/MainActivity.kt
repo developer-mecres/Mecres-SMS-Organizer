@@ -59,6 +59,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import com.mecres.smsorganizer.schedule.needsUser
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -169,6 +170,15 @@ class MainActivity : AppCompatActivity() {
     private val openBackup = registerForActivityResult(ActivityResultContracts.OpenDocument()) { backup.restore(it) }
     private val pickBackupToDelete = registerForActivityResult(ActivityResultContracts.OpenDocument()) { backup.pickToDelete(it) }
     private val requestedTab = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    /** A screen asked for by a notification (Scheduled messages). */
+    private val requestedScreen = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    @Inject lateinit var scheduled: com.mecres.smsorganizer.schedule.ScheduledSends
+    @Inject lateinit var contactNames: com.mecres.smsorganizer.telephony.ContactNames
+    private val schedule by lazy {
+        com.mecres.smsorganizer.schedule.ScheduleController(this, scheduled, contactNames, lifecycleScope) {
+            com.mecres.smsorganizer.schedule.ScheduleAlarm.permissionIntent(this)?.let(::startActivity)
+        }
+    }
     private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { onboarding.onResume() }
 
     private val SMS_PERMISSIONS = arrayOf(Manifest.permission.READ_SMS, Manifest.permission.RECEIVE_SMS)
@@ -330,6 +340,7 @@ class MainActivity : AppCompatActivity() {
     /** A tapped notification opens its conversation. */
     private fun openThreadFrom(intent: Intent) {
         intent.getLongExtra(SmsNotifier.EXTRA_THREAD, 0L).takeIf { it != 0L }?.let(inbox::open)
+        if (intent.getBooleanExtra(com.mecres.smsorganizer.schedule.ScheduleNotices.EXTRA_OPEN_SCHEDULED, false)) { inbox.close(); requestedScreen.value = "scheduled" }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -432,6 +443,10 @@ class MainActivity : AppCompatActivity() {
         val listState = rememberLazyListState()
         val wanted by requestedTab.collectAsStateWithLifecycle()
         LaunchedEffect(wanted) { wanted?.let { tab = it; screen = "main"; requestedTab.value = null } }
+        val wantedScreen by requestedScreen.collectAsStateWithLifecycle()
+        LaunchedEffect(wantedScreen) { wantedScreen?.let { screen = it; requestedScreen.value = null } }
+        val schedItems by scheduled.items.collectAsStateWithLifecycle()
+        val schedPicks by com.mecres.smsorganizer.schedule.ScheduleController.picks.collectAsStateWithLifecycle()
         val openThread by inbox.openThreadId.collectAsStateWithLifecycle()
         if (openThread != null) {
             val conversation by inbox.conversation.collectAsStateWithLifecycle()
@@ -463,11 +478,29 @@ class MainActivity : AppCompatActivity() {
             val question by inbox.communityQuestion.collectAsStateWithLifecycle()
             // Asked when the conversation opens, and again when a new message arrives in it.
             LaunchedEffect(openThread, shown?.messages?.firstOrNull()?.id) { openThread?.let(inbox::checkQuestion) }
+            val schedKey = com.mecres.smsorganizer.schedule.ScheduleController.draftKey(openThread)
+            val home = remember { com.mecres.smsorganizer.telephony.homeCountry(this@MainActivity) }
+            val bubbles = remember(schedItems, shown?.threadId, shown?.address) {
+                shown?.let { c ->
+                    val people = recipientsOf(c.address).mapNotNull { com.mecres.smsorganizer.telephony.Recipients.sendable(it, home) }.toSet()
+                    com.mecres.smsorganizer.schedule.ScheduleMatch.forConversation(schedItems, c.threadId, people).map { schedule.ui(it, wholeBatch = false) }
+                }.orEmpty()
+            }
             Insets {
                 ConversationScreen(
                     shown, reply = reply, onReply = inbox::onReply,
                     canReply = shown != null && inbox.canReply(shown),
-                    onSend = { ifDefault { shown?.let(inbox::send) } }, onRetry = { id -> ifDefault { inbox.retry(id) } },
+                    onSend = {
+                        ifDefault {
+                            shown?.let { c ->
+                                if (schedPicks[schedKey] != null) schedule.schedule(schedKey, recipientsOf(c.address), reply, inbox.photo.file, c.threadId, inbox.sims) { inbox.onReply(""); inbox.removePhoto() }
+                                else inbox.send(c)
+                            }
+                        }
+                    },
+                    onRetry = { id -> ifDefault { inbox.retry(id) } },
+                    scheduled = bubbles, onScheduledTap = { schedule.actions = it to false },
+                    schedule = schedule.controls(schedKey, schedPicks),
                     photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = inbox::removePhoto,
                     voice = voice,
                     onCamera = ::photo, notice = tooLarge.takeIf { photoFailed } ?: mmsText,
@@ -497,6 +530,15 @@ class MainActivity : AppCompatActivity() {
             sims?.let { list ->
                 SimDialog(list.map { it.subId to "${str("set_sim_n", it.slot + 1)} · ${it.name}" }, onPick = inbox.sims::pick, onDismiss = inbox.sims::dismiss)
             }
+            com.mecres.smsorganizer.schedule.ScheduleOverlays(schedule)
+            return
+        }
+        if (screen == "scheduled") {
+            val back = { screen = "main" }
+            BackHandler(onBack = back)
+            val entries = remember(schedItems) { com.mecres.smsorganizer.schedule.ScheduleMatch.forList(schedItems).map { schedule.ui(it, wholeBatch = true) } }
+            Insets { com.mecres.smsorganizer.messages.ScheduledMessagesScreen(entries, back) { schedule.actions = it to true } }
+            com.mecres.smsorganizer.schedule.ScheduleOverlays(schedule)
             return
         }
         val settings by inbox.settings.settings.collectAsStateWithLifecycle()
@@ -629,6 +671,17 @@ class MainActivity : AppCompatActivity() {
                         onMakeDefault = { handle(SystemRequest.SmsRole) }, onAllowReading = ::allowReading, listState = listState,
                         onNew = { ifDefault { startActivity(Intent(this@MainActivity, ComposeActivity::class.java)) } },
                         onLongPress = { inbox.pickCategory(it.threadId) },
+                        scheduledCard = schedItems.takeIf { it.isNotEmpty() }?.let { items ->
+                            {
+                                val batches = com.mecres.smsorganizer.schedule.ScheduleMatch.forList(items)
+                                val needs = batches.count { b -> b.any { it.needsUser } }
+                                com.mecres.smsorganizer.messages.ScheduledCard(
+                                    str("sched_card_title", batches.size),
+                                    if (needs > 0) str("sched_card_needs") else str("sched_card_next", schedule.format.whenText(items.minOf { it.dueAt })),
+                                    needsYou = needs > 0, onOpen = { screen = "scheduled" },
+                                )
+                            }
+                        },
                     )
                 }
                 else -> if (tab == "finance" && settings.financeLock && !lock.financeOpen.collectAsStateWithLifecycle().value) {
@@ -696,6 +749,10 @@ class MainActivity : AppCompatActivity() {
             shareCategories = Community.isOn(this, settings),
             sharedMark = { com.mecres.smsorganizer.messages.CommunityMark(com.mecres.smsorganizer.model.CategoryOrigin.SHARED, size = 20.dp, decorative = true) },
             community = { CommunityRow({ Community.lastRefresh(this) }) { force -> Community.refresh(this, inbox.settings.settings.value, force) } },
+            scheduled = {
+                val items by scheduled.items.collectAsStateWithLifecycle()
+                com.mecres.smsorganizer.schedule.ScheduleSettingsRows(schedule, com.mecres.smsorganizer.schedule.ScheduleMatch.forList(items).size) { onOpenScreen("scheduled") }
+            },
             simSlots = sims.associate { it.subId to it.slot },
             hidden = buildSet {
                 add("household")

@@ -78,6 +78,8 @@ fun ComposeScreen(
     onPicked: (List<String>) -> Unit = {},
     onClosePicker: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    /** Scheduled send; null hides it. */
+    schedule: ScheduleControls? = null,
 ) {
     if (picker != null) {
         ContactPicker(picker, ToField.entries(state.to), onDone = onPicked, onCancel = onClosePicker)
@@ -127,7 +129,7 @@ fun ComposeScreen(
         Composer(
             state.body, onBody, enabled = state.isDefaultSmsApp && state.toIsValid && (state.body.isNotBlank() || photo != null || voice?.state?.draft != null), onSend = onSend,
             photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice, note = notice,
-            fullPreview = state.toIsValid, sendOnRelease = state.isDefaultSmsApp && state.toIsValid,
+            fullPreview = state.toIsValid, sendOnRelease = state.isDefaultSmsApp && state.toIsValid, schedule = schedule,
         )
     }
 }

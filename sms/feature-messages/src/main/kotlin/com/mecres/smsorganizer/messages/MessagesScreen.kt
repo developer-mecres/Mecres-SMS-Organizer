@@ -88,6 +88,8 @@ fun MessagesScreen(
     listState: LazyListState = rememberLazyListState(),
     onNew: () -> Unit = {},
     onLongPress: (MessageSummary) -> Unit = {},
+    /** "2 scheduled messages", shown above the list while texts are scheduled. */
+    scheduledCard: (@Composable () -> Unit)? = null,
 ) {
     val density = LocalMecresDensity.current
     Box(Modifier.fillMaxSize()) {
@@ -120,6 +122,7 @@ fun MessagesScreen(
                 }
             }
         }
+        scheduledCard?.invoke()
         val visible = remember(state.items, state.filter) { state.items.filter { state.filter.matches(it) } }
         if (visible.isEmpty()) {
             if (state.loading) {

@@ -56,6 +56,8 @@ fun SettingsScreen(
     community: @Composable () -> Unit = {},
     /** The "you shared" handshake, shown on the What I've shared row (the app supplies it). */
     sharedMark: (@Composable () -> Unit)? = null,
+    /** The Scheduled messages rows (the app supplies them), under Messages. */
+    scheduled: (@Composable () -> Unit)? = null,
 ) {
     // A plain scrolling Column (not lazy) so every row exists for tests and accessibility scanners.
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
@@ -75,6 +77,11 @@ fun SettingsScreen(
             if ("default_sim" !in hidden) rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
             if ("voice_speed" !in hidden) rowText("voice_speed", "set_voice_speed", settings.voiceSpeed.label) { onOpen(SettingsTarget.VOICE_SPEED) }
             if ("blocked" !in hidden) row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
+        }
+
+        if (scheduled != null) {
+            section("sched_list_title")
+            Group { scheduled() }
         }
 
         section("set_otp")
