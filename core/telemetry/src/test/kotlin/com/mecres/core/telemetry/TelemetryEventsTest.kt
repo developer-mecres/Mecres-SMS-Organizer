@@ -26,6 +26,9 @@ class TelemetryEventsTest {
     @Test fun messageSentKindMustBeSmsOrMms() {
         TelemetryEvents.build(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms"))
         TelemetryEvents.build(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms"))
+        // Group messages go to each person; the app reports them as these two kinds.
+        TelemetryEvents.build(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms_group"))
+        TelemetryEvents.build(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms_group"))
         assertThrows(IllegalArgumentException::class.java) { TelemetryEvents.build(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "rcs")) }
     }
 

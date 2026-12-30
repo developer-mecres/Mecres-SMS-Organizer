@@ -14,7 +14,7 @@ enum class TelemetryEvent(val wireName: String, val allowedProperties: Map<Strin
     DEFAULT_SMS_DECLINED("default_sms_declined"),
     FIRST_SCAN_DONE("first_scan_done", mapOf("message_count_bucket" to BUCKETS)),
     ONBOARDING_DONE("onboarding_done"),
-    MESSAGE_SENT("message_sent", mapOf("kind" to setOf("sms", "mms"))),
+    MESSAGE_SENT("message_sent", mapOf("kind" to setOf("sms", "mms", "sms_group", "mms_group"))),
     OTP_COPIED("otp_copied", mapOf("via" to setOf("overlay", "notification", "in_app"))),
     OTP_READ_ALOUD("otp_read_aloud"),
     FILTER_TAPPED("filter_tapped", mapOf("filter" to FILTERS)),
