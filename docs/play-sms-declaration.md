@@ -18,6 +18,26 @@ the current Play policy text on the day of submission.
 - [ ] Prominent disclosure (in-app, before collection): the community onboarding screens and the switch. Play wants
       disclosure before data that leaves the device; the masked format leaves the device, so keep those screens.
 
+## Exact alarms and restart (scheduled send, 30 Dec 2026)
+
+Scheduled send needs the alarm to fire at the minute the user picked, so the app declares
+`SCHEDULE_EXACT_ALARM` and `RECEIVE_BOOT_COMPLETED`.
+
+- [ ] `SCHEDULE_EXACT_ALARM`, not `USE_EXACT_ALARM`. Play allows `USE_EXACT_ALARM` only for apps whose core function is
+      an alarm clock, a timer or a calendar, and asks for a declaration; an SMS app is none of these. On Android 14+
+      `SCHEDULE_EXACT_ALARM` starts off for new installs: the app asks once, the first time the user schedules a text,
+      with a dialog that explains why and opens "Alarms and reminders" for the app (owner decision, 30 Dec 2026).
+      Refusing changes nothing else: texts still go, with an inexact alarm, and the app says they can be a few minutes
+      late. Check the Play exact-alarm policy text on the day of submission; it has changed before.
+- [ ] Not asked: battery-optimisation exemption (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`), which Play restricts. The
+      optional onboarding rows (unrestricted battery, Xiaomi Autostart) open the settings pages instead.
+- [ ] `RECEIVE_BOOT_COMPLETED`: Android clears alarms at restart; the app sets the next one again (also after a clock
+      or time-zone change, an app update, and when "Alarms and reminders" is turned on or off). Nothing else runs.
+- [ ] Demo video: add scheduling a text, the "Alarms and reminders" dialog and the Scheduled messages screen.
+- [ ] Data safety: no change. Scheduled texts stay on the phone (encrypted file, never backed up, never sent anywhere)
+      until they go as ordinary texts. The three new analytics events carry only how the time was picked, one or several
+      people, on time or late, and why a text did not go; never the time, text or numbers.
+
 ## Data safety form (draft answers)
 
 | Question | Answer | Why |

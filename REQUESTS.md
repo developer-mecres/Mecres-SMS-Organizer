@@ -4,6 +4,30 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Scheduled send (asked 30 Dec 2026 05:21 UTC; design picks approved 05:34 UTC)
+
+Mockup: "Scheduled send: clickable mockup" (claude.ai). Logic in `sms/schedule` (JVM, tested); Android side in
+`app/sms/.../schedule`. Not merged.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| S-01 | Start from the composer: clock button, hold Send, chosen time above the box | Done in code + Needs a phone | Clock next to Send in a conversation and in New message; holding Send opens the same sheet (TalkBack: long-press action). With a time chosen, a chip shows it (tap to change, cross to cancel) and Send becomes a clock. The photo preview says when it goes. |
+| S-02 | Quick picks and a custom date and time | Done | Later today 6 PM, Tonight 9 PM (each only when an hour or more away), Tomorrow 9 AM and 6 PM, Next Monday 9 AM; calendar from today to a year ahead, then the time. 2 minutes ahead at least. Daylight saving gaps move forward. Tested. |
+| S-03 | SIM choice on dual-SIM phones | Done in code + Needs a phone | The composer's SIM question, as for Send; the SIM is saved with the text. If it is not in the phone at the time: notice with "Send from SIM n" (when there is exactly one other), else Change SIM in the app. |
+| S-04 | Several people go one by one as individual texts (Arif) | Done in code + Needs a phone | One scheduled text per person, sent separately into the group's conversation, as Send does today; one can fail while the others go. |
+| S-05 | Picture messages stay, marked Beta (Arif) | Done in code + Needs a phone | A photo can be scheduled; the bubble and list say "Picture message (Beta)". Voice and video notes cannot be scheduled (only text and photo). |
+| S-06 | Scheduled text in the conversation, with Send now, Edit, Change time, Change SIM, Delete | Done in code + Needs a phone | Dashed bubble under the newest message with time, SIM and state; a text being sent cannot be changed (tested). |
+| S-07 | List of all scheduled messages | Done in code + Needs a phone | Card at the top of Messages, row in Settings, and every notice opens it. Those that need the user first. |
+| S-08 | Exact timing: ask for "Alarms and reminders", fall back if refused (pick 1) | Done in code + Needs a phone | Asked once, the first time someone schedules; refused means an inexact alarm, and the app says texts may go a few minutes late. Row in Settings. `docs/play-sms-declaration.md` updated. |
+| S-09 | Late after the phone was off: under 1 hour sends, else asks (pick 2) | Done | Setting with three choices (default, Always send, Always ask). Notice with Send now / Don't send. Tested. |
+| S-10 | No signal at the time | Done in code + Needs a phone | Waits for service, looks again every 5 minutes, for up to 2 hours; then Not sent with Retry. Service state needs the Phone permission; without it the send is tried and the phone's own retries apply. |
+| S-11 | Restart, Doze, clock change | Done in code + Needs a phone | One alarm sends everything due (Doze allows about one per 9 minutes); set again after restart, clock or time-zone change, app update, permission change. A text due before the first unlock goes right after it. A send cut off by the app stopping is checked against the Sent box: never sent twice (tested). |
+| S-12 | Repeating texts (pick 3) | Not in v1 | Arif's decision. |
+| S-13 | Groups filter (pick 4) | Kept | No change needed. |
+| S-14 | Strings in all 35 languages, natural wording | Done | 76 strings, placeholders checked against English. Native review advised. |
+| S-15 | Sentry and PostHog | Done in code | Every caught failure is reported. Three events: scheduled_message_created / _sent / _not_sent, with how the time was picked, one or several people, on time or late, and the reason; never the time, text or numbers (tested). |
+| S-16 | Real-phone checks | Needs a phone | Exact alarm on Android 12-16, inexact fallback, restart with a PIN, airplane mode at the time, SIM removed, Xiaomi Autostart off, 3 people with one bad number, photo on Jio/Airtel. |
+
 ## Merge PRs 10 and 11 into PR 12, review, deploy prep (asked 29 Dec 2026 21:45 UTC)
 
 | # | Item | Status | What is done / what is left |
