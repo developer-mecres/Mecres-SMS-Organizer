@@ -5,6 +5,10 @@ export const CATEGORIES = ["food_dining", "groceries", "shopping", "transport", 
   "personal_care", "fitness", "pets", "business", "investment"];
 export const RAILS = ["UPI", "IMPS", "NEFT", "CARD", "OTHER"];
 export const MAX_VOTES = 20;
+/** Contributions (one vote or one format report, as the app sends it) one phone can make per UTC day (Arif, 30 Dec 2026). */
+export const DEVICE_DAILY = 5;
+/** The same for old app versions that send no code: they can only be counted by network. */
+export const NETWORK_DAILY = 100;
 export const MAX_BYTES = 8192;
 /** Networks that must agree before an entry is given to anyone. */
 export const MIN_VOTERS = 3;
@@ -27,11 +31,12 @@ export function cleanName(value) {
 export function parseVotes(body) {
   if (!body || !Array.isArray(body.votes) || body.votes.length < 1 || body.votes.length > MAX_VOTES) return null;
   const votes = [];
-  for (const raw of body.votes) {
+  for (const [entry, raw] of body.votes.entries()) {
     if (!raw || !CATEGORIES.includes(raw.category) || !RAILS.includes(raw.rail)) return null;
-    // Unknown fields are dropped, so nothing else is ever stored.
+    // Unknown fields are dropped, so nothing else is ever stored. [entry] keeps a shop's name and UPI id together as
+    // one contribution for the daily limit.
     for (const name of [cleanName(raw.vendor), cleanName(raw.sellerId)]) {
-      if (name) votes.push({ name, rail: raw.rail, category: raw.category });
+      if (name) votes.push({ name, rail: raw.rail, category: raw.category, entry });
     }
   }
   return votes;

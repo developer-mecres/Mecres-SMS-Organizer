@@ -12,7 +12,8 @@ test("numbers that could identify someone are refused", () => {
 
 test("only the known fields are kept", () => {
   const votes = parseVotes({ votes: [{ vendor: "Cafe", sellerId: "cafe@bank", rail: "UPI", category: "food_dining", amount: 250, account: "1234" }] });
-  assert.deepEqual(votes, [{ name: "cafe", rail: "UPI", category: "food_dining" }, { name: "cafe@bank", rail: "UPI", category: "food_dining" }]);
+  // [entry] ties both names to the one vote the app sent (one contribution for the daily limit).
+  assert.deepEqual(votes, [{ name: "cafe", rail: "UPI", category: "food_dining", entry: 0 }, { name: "cafe@bank", rail: "UPI", category: "food_dining", entry: 0 }]);
 });
 
 test("bad requests are refused", () => {

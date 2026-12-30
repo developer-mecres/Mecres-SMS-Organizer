@@ -25,7 +25,7 @@
     <string name="backup_not_ours">That file is not a backup from this app, so nothing was deleted.</string>
 
     <!-- Once a day (Arif, 29 Dec 2026) -->
-    <string name="community_daily_note">Contributions are sent, and community updates downloaded, once every 24 hours.</string>
+    <string name="community_daily_note">Up to 5 contributions are sent each day, and community updates are downloaded once every 24 hours.</string>
 
     <!-- Community questions (Arif, 29 Dec 2026) -->
     <string name="q_msg_open">Which category is this message?</string>

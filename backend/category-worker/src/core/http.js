@@ -101,14 +101,13 @@ async function route(request, host) {
   if (url.pathname === "/v1/votes") {
     const votes = parseVotes(body);
     if (votes === null || (body.device !== undefined && deviceOf(body) === null)) return json(400, { error: "invalid" });
-    if (votes.length) await host.store.vote(network.wide, votes, deviceOf(body), consentOf(body), mobile);
-    return json(202, { ok: true });
+    if (!votes.length) return json(202, { ok: true, accepted: 0 });
+    return taken(await host.store.vote(network.wide, votes, deviceOf(body), consentOf(body), mobile));
   }
   if (url.pathname === "/v1/message-categories") {
     const parsed = parseReports(body);
     if (parsed === null) return json(400, { error: "invalid" });
-    await host.store.reportFormats(network.wide, parsed.device, parsed.consent, parsed.reports, mobile);
-    return json(202, { ok: true });
+    return taken(await host.store.reportFormats(network.wide, parsed.device, parsed.consent, parsed.reports, mobile));
   }
   // /v1/mine and /v1/forget: the phone proves it is the one that shared by sending the secret behind its hash.
   const device = deviceOfSecret(body);
@@ -116,6 +115,18 @@ async function route(request, host) {
   if (url.pathname === "/v1/mine") return json(200, await host.store.mine(device));
   await host.store.forget(device);
   return json(200, { ok: true });
+}
+
+/**
+ * The answer to a contribution: how many were taken, or 429 "daily_limit" when today's limit was already used, with
+ * the seconds until the next UTC day. An older store that returns nothing took everything.
+ */
+function taken(accepted) {
+  if (typeof accepted !== "number") return json(202, { ok: true });
+  if (accepted > 0) return json(202, { ok: true, accepted });
+  const now = Date.now();
+  const wait = Math.max(1, Math.ceil((Math.floor(now / 86_400_000) * 86_400_000 + 86_400_000 - now) / 1000));
+  return json(429, { error: "daily_limit" }, { "retry-after": String(wait) });
 }
 
 /** Compares digests, so the time taken says nothing about the secret. */

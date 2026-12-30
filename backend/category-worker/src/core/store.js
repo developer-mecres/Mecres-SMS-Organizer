@@ -1,11 +1,9 @@
 // Every query, against a tiny database interface so any host can supply one:
 //   db.run(sql, ...params), db.all(sql, ...params) -> rows, and db.transaction(fn) (all or nothing, write lock held).
 import { MIGRATIONS } from "./migrations.js";
-import { CODE_RAMP, FOLD_MIN_NETWORKS, MIN_FORMAT_VOTERS, MIN_VOTERS, NETWORK_CAP, RECENT, vendorKey, voteState } from "./rules.js";
+import { CODE_RAMP, DEVICE_DAILY, FOLD_MIN_NETWORKS, MIN_FORMAT_VOTERS, MIN_VOTERS, NETWORK_CAP, NETWORK_DAILY, RECENT, vendorKey, voteState } from "./rules.js";
 
 const DAY = 86_400_000;
-/** Contributions one phone (or, for old versions without a code, one network) can make in a day. */
-const PER_VOTER_PER_DAY = 100;
 const MAX_ITEMS = 20_000;
 /** When full, unconfirmed entries older than this make room, so junk cannot fill the database for good. */
 const STALE = 30 * DAY;
@@ -88,29 +86,47 @@ export class VoteStore {
     if (device) this.db.run("INSERT INTO codes (who, first_at) VALUES (?, ?) ON CONFLICT (who) DO NOTHING", who, now);
   }
 
+  /**
+   * Takes up to [wanted] of today's contributions for [who] and returns how many it may make. Call inside [atomically]:
+   * the read and the write are one step, so requests arriving together cannot both use the same room.
+   */
+  take(who, hasDevice, wanted, now) {
+    const day = Math.floor(now / DAY);
+    const row = this.db.all("SELECT day, n FROM quota WHERE who = ?", who)[0];
+    const used = row && Number(row.day) === day ? Number(row.n) : 0;
+    const allowed = Math.max(0, Math.min(wanted, (hasDevice ? DEVICE_DAILY : NETWORK_DAILY) - used));
+    if (allowed > 0) this.db.run("INSERT INTO quota (who, day, n) VALUES (?, ?, ?) ON CONFLICT (who) DO UPDATE SET day = excluded.day, n = excluded.n", who, day, used + allowed);
+    return allowed;
+  }
+
+  /** Stores spending votes; returns how many of the request's contributions were taken (the rest is over today's limit). */
   async vote(network, votes, device = null, consent = null, mobile = false) {
     const { who, net, mobile: m } = await this.sender(network, device, mobile);
     const now = this.now();
     this.expireDaily(now);
-    let used = this.count("WHERE voter = ? AND at > ?", who, now - DAY);
     let rows = this.count();
     if (rows >= this.maxRows) {
       this.db.run("DELETE FROM votes WHERE at < ? AND (name, rail) IN (SELECT name, rail FROM votes GROUP BY name, rail HAVING COUNT(*) < ?)", now - STALE, MIN_VOTERS);
       rows = this.count();
     }
+    // One contribution per vote the app sent, however many names it carries.
+    const entries = [...new Set(votes.map((v, i) => v.entry ?? i))];
+    let accepted = 0;
     this.atomically(() => {
-      for (const v of votes) {
-        if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
+      accepted = this.take(who, Boolean(device), entries.length, now);
+      const allowed = new Set(entries.slice(0, accepted));
+      for (const [i, v] of votes.entries()) {
+        if (!allowed.has(v.entry ?? i) || rows >= this.maxRows) continue;
         // One vote per phone: the same phone on another network moves its vote instead of adding one.
         this.db.run(
           "INSERT INTO votes (name, rail, voter, net, category, at, device, consent, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET net = excluded.net, category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent, mobile = excluded.mobile",
           v.name, v.rail, who, net, v.category, now, device, consent, m,
         );
-        used++;
         rows++;
       }
-      this.noteCode(who, device, now);
+      if (accepted > 0) this.noteCode(who, device, now);
     });
+    return accepted;
   }
 
   /** Runs [fn] all or nothing where the host can (the delete and insert of a moved vote belong together). */
@@ -218,32 +234,33 @@ export class VoteStore {
     return Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes")[0].n);
   }
 
-  /** Stores message format corrections; one phone's latest choice per format counts once. */
+  /** Stores message format corrections; one phone's latest choice per format counts once. Returns how many were taken. */
   async reportFormats(network, device, consent, reports, mobile = false) {
     const { who, net, mobile: m } = await this.sender(network, device, mobile);
     const now = this.now();
     this.expireDaily(now);
-    let used = Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes WHERE voter = ? AND at > ?", who, now - DAY)[0].n);
     let rows = this.countFormats();
     if (rows >= this.maxRows) {
       this.db.run("DELETE FROM format_votes WHERE at < ? AND (sender, hash) IN (SELECT sender, hash FROM format_votes GROUP BY sender, hash HAVING COUNT(*) < ?)", now - STALE, MIN_FORMAT_VOTERS);
       this.dropOrphanTemplates();
       rows = this.countFormats();
     }
+    let accepted = 0;
     this.atomically(() => {
-    for (const r of reports) {
-      if (used >= PER_VOTER_PER_DAY || rows >= this.maxRows) break;
-      // One vote per phone: the same phone on another network moves its vote instead of adding one.
-      this.db.run(
-        "INSERT INTO format_votes (sender, hash, voter, net, device, category, from_category, country, locale, app, consent, at, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET net = excluded.net, device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at, mobile = excluded.mobile",
-        r.sender, r.hash, who, net, device, r.to, r.from, r.country, r.locale, r.app, consent, now, m,
-      );
-      this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", r.hash, r.template, now);
-      used++;
-      rows++;
-    }
-    this.noteCode(who, device, now);
+      accepted = this.take(who, Boolean(device), reports.length, now);
+      for (const r of reports.slice(0, accepted)) {
+        if (rows >= this.maxRows) break;
+        // One vote per phone: the same phone on another network moves its vote instead of adding one.
+        this.db.run(
+          "INSERT INTO format_votes (sender, hash, voter, net, device, category, from_category, country, locale, app, consent, at, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET net = excluded.net, device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at, mobile = excluded.mobile",
+          r.sender, r.hash, who, net, device, r.to, r.from, r.country, r.locale, r.app, consent, now, m,
+        );
+        this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", r.hash, r.template, now);
+        rows++;
+      }
+      if (accepted > 0) this.noteCode(who, device, now);
     });
+    return accepted;
   }
 
   /**
@@ -299,6 +316,7 @@ export class VoteStore {
       this.db.run("DELETE FROM format_votes WHERE device = ?", device);
       this.db.run("DELETE FROM votes WHERE device = ?", device);
       this.db.run("DELETE FROM codes WHERE who = ?", device);
+      this.db.run("DELETE FROM quota WHERE who = ?", device);
       this.dropOrphanTemplates();
     });
     this.cached = null;
@@ -336,6 +354,8 @@ export class VoteStore {
       this.db.run("DELETE FROM format_votes WHERE at < ?", cutoff);
       this.db.run("DELETE FROM votes WHERE at < ?", cutoff);
       this.db.run("DELETE FROM codes WHERE who NOT IN (SELECT device FROM format_votes WHERE device IS NOT NULL) AND who NOT IN (SELECT device FROM votes WHERE device IS NOT NULL)");
+      // Only today's count is needed for the daily limit.
+      this.db.run("DELETE FROM quota WHERE day < ?", Math.floor(now / DAY));
       this.dropOrphanTemplates();
     });
     this.expiredAt = now;

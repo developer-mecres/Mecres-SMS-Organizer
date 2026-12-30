@@ -41,4 +41,9 @@ export const MIGRATIONS = [
     // When each code first voted, for the week's wait on mobile carriers. Deleted with the code's data.
     "CREATE TABLE IF NOT EXISTS codes (who TEXT PRIMARY KEY, first_at INTEGER NOT NULL)",
   ],
+  [
+    // The daily limit per phone (Arif, 30 Dec 2026): how many contributions `who` made on UTC day `day`. Only today's
+    // row is kept (the daily purge drops older ones) and "Delete my shared data" removes it. Older code ignores it.
+    "CREATE TABLE IF NOT EXISTS quota (who TEXT PRIMARY KEY, day INTEGER NOT NULL, n INTEGER NOT NULL)",
+  ],
 ];
