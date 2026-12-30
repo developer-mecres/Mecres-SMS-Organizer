@@ -52,4 +52,4 @@ None measured yet (no Android SDK on the machine that wrote this PR). Record eac
 
 ## Version numbers (2026-12-29)
 
-- versionCode is a plain build number that started at 10 (Arif), kept in `version.properties`; `./gradlew bumpVersion` adds one before each release build. versionName stays the build date. This replaces the date-based YYYYMMDDNN codes; no date-based build was released on Play.
+- versionCode is a plain build number that started at 10 (Arif), kept in `version.properties`; `./gradlew bumpVersion` adds two before each release build (one until 30 Dec 2026; Arif chose two so the legacy build for Android 8 and 9 can take the code just below, docs/legacy-android-8-9.md). versionName stays the build date. This replaces the date-based YYYYMMDDNN codes; no date-based build was released on Play.

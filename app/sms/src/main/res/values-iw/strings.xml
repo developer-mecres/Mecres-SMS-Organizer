@@ -75,6 +75,7 @@
     <plurals name="sup_stars">
         <item quantity="one">כוכב אחד</item>
         <item quantity="two">שני כוכבים</item>
+        <item quantity="many">%1$d כוכבים</item>
         <item quantity="other">%1$d כוכבים</item>
     </plurals>
     <string name="sup_attach_screenshot">צירוף צילום של המסך הזה</string>

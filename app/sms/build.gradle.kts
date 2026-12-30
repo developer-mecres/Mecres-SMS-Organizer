@@ -40,6 +40,36 @@ android {
     // Empty: community updates are ignored, because an unsigned list could re-file messages.
     defaultConfig.buildConfigField("String", "COMMUNITY_PUBLIC_KEY", "\"${providers.gradleProperty("mecresSmsCommunityPublicKey").getOrElse("")}\"")
     buildFeatures.buildConfig = true // we ship res/xml/locales_config.xml, checked by AppLanguagesTest
+
+    // Two builds from the same code (docs/legacy-android-8-9.md): "modern" is the app as it was, minSdk 29;
+    // "legacy" is for Android 8 and 9 (minSdk 26). Library modules keep minSdk 29; src/legacy/AndroidManifest.xml
+    // overrides it for our own modules only, and CI's legacy lint, LegacyApiScanTest and the emulator job make up for
+    // the check that this turns off.
+    flavorDimensions += "os"
+    productFlavors {
+        create("modern") {
+            dimension = "os"
+            isDefault = true
+        }
+        create("legacy") {
+            dimension = "os"
+            minSdk = 26 // Android 8.0; library modules stay at 29 (see above)
+            versionCode = project.extensions.extraProperties["mecresLegacyVersionCode"] as Int
+        }
+    }
+    // -Pmecres.lintDependencies=true (CI, legacy lint only): lint every module's code against this variant's minSdk.
+    // The text report goes to the CI log, so its NewApi and InlinedApi findings can be read without the HTML.
+    if (providers.gradleProperty("mecres.lintDependencies").orNull == "true") {
+        lint.checkDependencies = true
+        lint.textReport = true
+        lint.textOutput = layout.buildDirectory.file("reports/lint-legacy.txt").get().asFile
+    }
+}
+
+// The legacy test task runs only the legacy tests (src/testLegacy, package ...legacy), at the SDKs they name.
+// Everything in src/test runs, unchanged, in the modern test task.
+tasks.withType<Test>().configureEach {
+    if (name.contains("Legacy")) filter.includeTestsMatching("com.mecres.smsorganizer.legacy.*")
 }
 
 dependencies {
