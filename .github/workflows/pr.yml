@@ -117,6 +117,8 @@ jobs:
           tail -1 app/sms/build/reports/lint-legacy.txt || true
           echo "All findings by kind:"
           grep -o "\[[A-Za-z]*\]$" app/sms/build/reports/lint-legacy.txt | sort | uniq -c | sort -rn || true
+          echo "Translation findings:"
+          grep -E "\[(UnusedTranslation|MissingTranslation|UnusedQuantity|MissingQuantity|Typos|ImpliedQuantity)\]$" app/sms/build/reports/lint-legacy.txt | sed "s|^.*/res/||" || true
           exit $status
       - name: Upload lint reports
         if: always()
