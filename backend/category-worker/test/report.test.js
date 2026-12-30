@@ -31,13 +31,13 @@ test("an error is sent as a Sentry envelope with its type, scrubbed message, sta
   const f = fakeFetch();
   const r = reporter({ dsn: DSN, fetch: f, environment: "test", runtime: "node" });
   const e = new TypeError("bad row for 919876543210 at 1735480000");
-  await r.capture(e, { route: "/v1/votes" });
+  await r.capture(e, { route: "/v1/contributions" });
   assert.equal(f.calls.length, 1);
   const [head, item, event] = parse(f.calls[0].init.body);
   assert.equal(head.dsn, "https://abc123@o1.ingest.sentry.io/4507");
   assert.equal(item.type, "event");
   assert.equal(event.environment, "test");
-  assert.equal(event.tags.route, "/v1/votes");
+  assert.equal(event.tags.route, "/v1/contributions");
   assert.equal(event.tags.runtime, "node");
   assert.equal(event.exception.values[0].type, "TypeError");
   assert.equal(event.exception.values[0].value, "bad row for # at #");
@@ -57,16 +57,16 @@ test("no address, header or body of the caller is ever in a report", async () =>
   const failing = {
     clientIp: () => "203.0.113.77",
     limit: async () => true,
-    store: { vote: () => { throw new Error("db down"); }, list: () => [] },
+    store: { contribute: () => { throw new Error("db down"); }, list: () => [] },
     cache: { match: async () => undefined, put: () => {} },
     report: (e, c) => r.capture(e, c),
   };
-  const res = await handle(new Request("https://x/v1/votes", { method: "POST", headers: { "content-type": "application/json", cookie: "secret=1" }, body: JSON.stringify({ votes: [{ vendor: "Cafe Noir", rail: "UPI", category: "food_dining" }] }) }), failing);
+  const res = await handle(new Request("https://x/v1/contributions", { method: "POST", headers: { "content-type": "application/json", cookie: "secret=1" }, body: JSON.stringify({ v: 1, votes: [{ vendor: "Cafe Noir", rail: "UPI", category: "food_dining" }], device: "a".repeat(64) }) }), failing);
   assert.equal(res.status, 500);
   assert.equal(f.calls.length, 1);
   const body = f.calls[0].init.body;
   for (const leak of ["203.0.113", "Cafe Noir", "secret=1", "cafe noir"]) assert.ok(!body.includes(leak), leak);
-  assert.equal(parse(body)[2].tags.route, "/v1/votes");
+  assert.equal(parse(body)[2].tags.route, "/v1/contributions");
 });
 
 test("a made-up path is reported as other, never as sent", async () => {

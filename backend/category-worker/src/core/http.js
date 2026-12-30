@@ -1,11 +1,16 @@
 // The whole HTTP behaviour, on web-standard Request and Response. A host supplies:
-//   clientIp(request), limit(kind, key) -> Promise<boolean>, store { list(), vote(network, votes), exportPage(offset) },
+//   clientIp(request), limit("global", key) -> Promise<boolean>, store { list(), contribute(batch), exportPage(offset) },
 //   cache { match(url) -> Response | undefined, put(url, response) }, adminToken (optional),
 //   sign(text) -> Promise<base64> (optional; without it /v1/formats is not served).
-//   store also: reportFormats(network, device, consent, reports), formats(), mine(device), forget(device).
+//   store also: formats(), mine(device), forget(device).
+//   syncIntervalHours (optional): the owner's SYNC_INTERVAL_HOURS setting; how often phones sync, sent in the signed
+//   /v1/formats list, and what the per-phone daily limit follows (rules.intervalOf, rules.dailyRequests).
+// Contributions arrive only as one phone's batch at POST /v1/contributions (Arif, 30 Dec 2026), payload version
+// [PAYLOAD_VERSION] in its "v" field; the answer carries the same "v". A later app can send v: 2 and this service can
+// answer both while phones update.
 //   report(error, { route, where }) (optional): sends an internal error to Sentry, see report.js.
 import { PRIVACY_HTML } from "./privacy.js";
-import { MAX_BYTES, consentOf, deviceOf, deviceOfSecret, networksOf, parseReports, parseVotes } from "./rules.js";
+import { MAX_BATCH_BYTES, MAX_BYTES, PAYLOAD_VERSION, dailyRequests, deviceOfSecret, intervalOf, networksOf, parseContribution } from "./rules.js";
 
 const SAFE = {
   "x-content-type-options": "nosniff",
@@ -20,8 +25,8 @@ const json = (status, body, extra = {}) =>
 const slowDown = () => json(429, { error: "slow_down" }, { "retry-after": "60" });
 
 const ROUTES = {
-  "/privacy": "GET", "/v1/categories": "GET", "/v1/votes": "POST", "/v1/admin/export": "GET",
-  "/v1/formats": "GET", "/v1/message-categories": "POST", "/v1/mine": "POST", "/v1/forget": "POST",
+  "/privacy": "GET", "/v1/categories": "GET", "/v1/admin/export": "GET",
+  "/v1/formats": "GET", "/v1/contributions": "POST", "/v1/mine": "POST", "/v1/forget": "POST",
 };
 const SIGNATURE = "x-mecres-signature";
 
@@ -55,7 +60,8 @@ async function route(request, host) {
   const network = networksOf(ip);
   // A mobile carrier's shared IPv4 address (CGNAT): its phones are counted one by one, not capped per network.
   const mobile = typeof ip === "string" && !ip.includes(":") && (await host.isMobile?.(request, ip)) === true;
-  if (!(await host.limit(method === "POST" ? "write" : "read", network.narrow))) return slowDown();
+  // No per-address limit per minute (Arif, 30 Dec 2026): contributions are limited per phone and per network a day
+  // (store.contribute); reads are served from the cache; and there is still a ceiling for everyone together below.
 
   if (url.pathname === "/privacy") {
     return new Response(PRIVACY_HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", ...SAFE } });
@@ -69,7 +75,8 @@ async function route(request, host) {
     const key = `${url.origin}${url.pathname}`;
     const hit = await host.cache.match(key);
     if (hit) return hit;
-    const body = JSON.stringify(formats ? await host.store.formats() : { items: await host.store.list() });
+    // The sync interval goes inside the signed list, so nobody between the service and the phone can change it.
+    const body = JSON.stringify(formats ? { ...(await host.store.formats()), syncIntervalHours: intervalOf(host.syncIntervalHours) } : { items: await host.store.list() });
     const signature = host.sign ? await host.sign(body) : null;
     if (formats && !signature) return json(503, { error: "unsigned" });
     const fresh = new Response(body, {
@@ -87,10 +94,11 @@ async function route(request, host) {
   }
   // A browser cannot send this type to another site without a preflight, which gets no permission here.
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "type" });
-  if (Number(request.headers.get("content-length") || 0) > MAX_BYTES) return json(413, { error: "too_large" });
+  const maxBytes = url.pathname === "/v1/contributions" ? MAX_BATCH_BYTES : MAX_BYTES;
+  if (Number(request.headers.get("content-length") || 0) > maxBytes) return json(413, { error: "too_large" });
   // A ceiling on everyone together, so many addresses at once cannot fill the database quickly.
   if (!(await host.limit("global", "all"))) return slowDown();
-  const text = await readLimited(request, MAX_BYTES);
+  const text = await readLimited(request, maxBytes);
   if (text === null) return json(413, { error: "too_large" });
   let body = null;
   try {
@@ -98,16 +106,13 @@ async function route(request, host) {
   } catch (e) {
     if (!(e instanceof SyntaxError)) throw e;
   }
-  if (url.pathname === "/v1/votes") {
-    const votes = parseVotes(body);
-    if (votes === null || (body.device !== undefined && deviceOf(body) === null)) return json(400, { error: "invalid" });
-    if (!votes.length) return json(202, { ok: true, accepted: 0 });
-    return taken(await host.store.vote(network.wide, votes, deviceOf(body), consentOf(body), mobile));
-  }
-  if (url.pathname === "/v1/message-categories") {
-    const parsed = parseReports(body);
-    if (parsed === null) return json(400, { error: "invalid" });
-    return taken(await host.store.reportFormats(network.wide, parsed.device, parsed.consent, parsed.reports, mobile));
+  if (url.pathname === "/v1/contributions") {
+    if (body?.v !== PAYLOAD_VERSION) return json(400, { v: PAYLOAD_VERSION, error: "version" });
+    const batch = parseContribution(body);
+    if (batch === null) return json(400, { v: PAYLOAD_VERSION, error: "invalid" });
+    const r = await host.store.contribute({ network: network.wide, narrow: network.narrow, device: batch.device, consent: batch.consent, votes: batch.votes, reports: batch.reports, mobile, deviceDaily: dailyRequests(host.syncIntervalHours) });
+    if (!r.ok) return dailyLimit(r.reason);
+    return json(202, { v: PAYLOAD_VERSION, ok: true, accepted: { votes: r.votes, reports: r.reports }, rejected: batch.rejected });
   }
   // /v1/mine and /v1/forget: the phone proves it is the one that shared by sending the secret behind its hash.
   const device = deviceOfSecret(body);
@@ -117,16 +122,11 @@ async function route(request, host) {
   return json(200, { ok: true });
 }
 
-/**
- * The answer to a contribution: how many were taken, or 429 "daily_limit" when today's limit was already used, with
- * the seconds until the next UTC day. An older store that returns nothing took everything.
- */
-function taken(accepted) {
-  if (typeof accepted !== "number") return json(202, { ok: true });
-  if (accepted > 0) return json(202, { ok: true, accepted });
+/** Today's limit is used (the phone's or its network's): 429 with the seconds until the next UTC day. */
+function dailyLimit(reason) {
   const now = Date.now();
   const wait = Math.max(1, Math.ceil((Math.floor(now / 86_400_000) * 86_400_000 + 86_400_000 - now) / 1000));
-  return json(429, { error: "daily_limit" }, { "retry-after": String(wait) });
+  return json(429, { v: PAYLOAD_VERSION, error: reason === "network_daily" ? "network_daily_limit" : "daily_limit" }, { "retry-after": String(wait) });
 }
 
 /** Compares digests, so the time taken says nothing about the secret. */

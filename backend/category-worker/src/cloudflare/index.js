@@ -6,7 +6,8 @@ import { isMobileAsn } from "../core/rules.js";
 import { VoteStore } from "../core/store.js";
 import { reporter } from "../core/report.js";
 
-const LIMITERS = { read: "READ_LIMITER", write: "WRITE_LIMITER", global: "GLOBAL_LIMITER" };
+// Only the ceiling for everyone together; contributions are limited per phone and per network a day in the store.
+const LIMITERS = { global: "GLOBAL_LIMITER" };
 
 // SENTRY_DSN (a secret) turns error reports on; SENTRY_ENVIRONMENT keeps staging off the production views.
 let reports = null;
@@ -53,14 +54,15 @@ export default {
       isMobile: (r) => isMobileAsn(r.cf?.asn, env.MOBILE_ASNS),
       limit: async (kind, key) => (await env[LIMITERS[kind]].limit({ key })).success,
       adminToken: env.ADMIN_TOKEN,
+      // How often phones sync (hours); set in wrangler.toml [vars], changed with no app update.
+      syncIntervalHours: env.SYNC_INTERVAL_HOURS,
       sign: signing(env),
       // The response does not wait for Sentry.
       report: (e, c) => void ctx.waitUntil(reporting(env).capture(e, c)),
       store: {
         list: () => stub().list(),
-        vote: (network, votes, device, consent, mobile) => stub().vote(network, votes, device, consent, mobile),
+        contribute: (batch) => stub().contribute(batch),
         exportPage: (offset) => stub().exportPage(offset),
-        reportFormats: (network, device, consent, reports, mobile) => stub().reportFormats(network, device, consent, reports, mobile),
         formats: () => stub().formats(),
         mine: (device) => stub().mine(device),
         forget: (device) => stub().forget(device),
@@ -89,12 +91,8 @@ export class Store extends DurableObject {
     return this.store.list();
   }
 
-  vote(network, votes, device, consent, mobile) {
-    return this.store.vote(network, votes, device, consent, mobile);
-  }
-
-  reportFormats(network, device, consent, reports, mobile) {
-    return this.store.reportFormats(network, device, consent, reports, mobile);
+  contribute(batch) {
+    return this.store.contribute(batch);
   }
 
   formats() {

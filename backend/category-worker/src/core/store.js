@@ -13,9 +13,10 @@ export const RETENTION = 365 * DAY;
 const MAX_FORMAT_ITEMS = 50_000;
 
 export class VoteStore {
-  constructor(db, { now = Date.now, maxRows = 200_000 } = {}) {
+  constructor(db, { now = Date.now, maxRows = 200_000, limits = { device: DEVICE_DAILY, network: NETWORK_DAILY } } = {}) {
     this.db = db;
     this.now = now;
+    this.limits = limits;
     this.maxRows = maxRows;
     this.cached = null;
     this.cachedFormats = null;
@@ -87,46 +88,103 @@ export class VoteStore {
   }
 
   /**
-   * Takes up to [wanted] of today's contributions for [who] and returns how many it may make. Call inside [atomically]:
-   * the read and the write are one step, so requests arriving together cannot both use the same room.
+   * One phone's daily batch (Arif, 30 Dec 2026): admitted when the phone has sent fewer than [DEVICE_DAILY] requests
+   * today (UTC) and its network address fewer than [NETWORK_DAILY]; then every vote and report in it is stored. The
+   * check, the counts and the rows are one transaction, so requests arriving together cannot both pass. A refused
+   * request changes nothing. Returns { ok, votes, reports } or { ok: false, reason: "device_daily" | "network_daily" }.
+   * [network] counts agreement (wide); [narrow] is the address the flood cap counts.
    */
-  take(who, hasDevice, wanted, now) {
-    const day = Math.floor(now / DAY);
-    const row = this.db.all("SELECT day, n FROM quota WHERE who = ?", who)[0];
-    const used = row && Number(row.day) === day ? Number(row.n) : 0;
-    const allowed = Math.max(0, Math.min(wanted, (hasDevice ? DEVICE_DAILY : NETWORK_DAILY) - used));
-    if (allowed > 0) this.db.run("INSERT INTO quota (who, day, n) VALUES (?, ?, ?) ON CONFLICT (who) DO UPDATE SET day = excluded.day, n = excluded.n", who, day, used + allowed);
-    return allowed;
+  async contribute({ network, narrow = network, device, consent = null, votes = [], reports = [], mobile = false, deviceDaily }) {
+    // The service passes the limit for its current sync interval; anything else falls back to this store's own.
+    const deviceLimit = Number.isInteger(deviceDaily) && deviceDaily > 0 ? deviceDaily : this.limits.device;
+    const { who, net, mobile: m } = await this.sender(network, device, mobile);
+    const flood = `n:${await this.voterOf(`flood|${narrow}`)}`;
+    const now = this.now();
+    this.expireDaily(now);
+    this.makeRoom(now);
+    let result = null;
+    this.atomically(() => {
+      const day = Math.floor(now / DAY);
+      const used = (key) => {
+        const row = this.db.all("SELECT day, n FROM quota WHERE who = ?", key)[0];
+        return row && Number(row.day) === day ? Number(row.n) : 0;
+      };
+      const mine = device ? used(device) : 0;
+      const theirs = used(flood);
+      if (device && mine >= deviceLimit) { result = { ok: false, reason: "device_daily" }; return; }
+      if (theirs >= this.limits.network) { result = { ok: false, reason: "network_daily" }; return; }
+      const bump = (key, n) => this.db.run("INSERT INTO quota (who, day, n) VALUES (?, ?, ?) ON CONFLICT (who) DO UPDATE SET day = excluded.day, n = excluded.n", key, day, n + 1);
+      if (device) bump(device, mine);
+      bump(flood, theirs);
+      const storedVotes = this.insertVotes(who, net, m, device, consent, votes, now);
+      const storedReports = this.insertReports(who, net, m, device, consent, reports, now);
+      this.noteCode(who, device, now);
+      result = { ok: true, votes: storedVotes, reports: storedReports };
+    });
+    return result;
   }
 
-  /** Stores spending votes; returns how many of the request's contributions were taken (the rest is over today's limit). */
+  /** When the database is full, unconfirmed entries older than [STALE] make room, so junk cannot fill it for good. */
+  makeRoom(now) {
+    if (this.count() >= this.maxRows) {
+      this.db.run("DELETE FROM votes WHERE at < ? AND (name, rail) IN (SELECT name, rail FROM votes GROUP BY name, rail HAVING COUNT(*) < ?)", now - STALE, MIN_VOTERS);
+    }
+    if (this.countFormats() >= this.maxRows) {
+      this.db.run("DELETE FROM format_votes WHERE at < ? AND (sender, hash) IN (SELECT sender, hash FROM format_votes GROUP BY sender, hash HAVING COUNT(*) < ?)", now - STALE, MIN_FORMAT_VOTERS);
+      this.dropOrphanTemplates();
+    }
+  }
+
+  /** Stores votes (rows from parseContribution); returns how many votes the app sent were stored. Inside a transaction. */
+  insertVotes(who, net, m, device, consent, votes, now) {
+    let rows = this.count();
+    const stored = new Set();
+    for (const [i, v] of votes.entries()) {
+      if (rows >= this.maxRows) break;
+      // One vote per phone: the same phone on another network moves its vote instead of adding one.
+      this.db.run(
+        "INSERT INTO votes (name, rail, voter, net, category, at, device, consent, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET net = excluded.net, category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent, mobile = excluded.mobile",
+        v.name, v.rail, who, net, v.category, now, device, consent, m,
+      );
+      stored.add(v.entry ?? i);
+      rows++;
+    }
+    return stored.size;
+  }
+
+  /** Stores format reports; one phone's latest choice per format counts once. Inside a transaction. */
+  insertReports(who, net, m, device, consent, reports, now) {
+    let rows = this.countFormats();
+    let stored = 0;
+    for (const r of reports) {
+      if (rows >= this.maxRows) break;
+      // One vote per phone: the same phone on another network moves its vote instead of adding one.
+      this.db.run(
+        "INSERT INTO format_votes (sender, hash, voter, net, device, category, from_category, country, locale, app, consent, at, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET net = excluded.net, device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at, mobile = excluded.mobile",
+        r.sender, r.hash, who, net, device, r.to, r.from, r.country, r.locale, r.app, consent, now, m,
+      );
+      this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", r.hash, r.template, now);
+      stored++;
+      rows++;
+    }
+    return stored;
+  }
+
+  /**
+   * Stores votes with no daily limit: for tests, imports and tools on this side. Requests from phones go through
+   * [contribute]. Returns how many votes were stored.
+   */
   async vote(network, votes, device = null, consent = null, mobile = false) {
     const { who, net, mobile: m } = await this.sender(network, device, mobile);
     const now = this.now();
     this.expireDaily(now);
-    let rows = this.count();
-    if (rows >= this.maxRows) {
-      this.db.run("DELETE FROM votes WHERE at < ? AND (name, rail) IN (SELECT name, rail FROM votes GROUP BY name, rail HAVING COUNT(*) < ?)", now - STALE, MIN_VOTERS);
-      rows = this.count();
-    }
-    // One contribution per vote the app sent, however many names it carries.
-    const entries = [...new Set(votes.map((v, i) => v.entry ?? i))];
-    let accepted = 0;
+    this.makeRoom(now);
+    let stored = 0;
     this.atomically(() => {
-      accepted = this.take(who, Boolean(device), entries.length, now);
-      const allowed = new Set(entries.slice(0, accepted));
-      for (const [i, v] of votes.entries()) {
-        if (!allowed.has(v.entry ?? i) || rows >= this.maxRows) continue;
-        // One vote per phone: the same phone on another network moves its vote instead of adding one.
-        this.db.run(
-          "INSERT INTO votes (name, rail, voter, net, category, at, device, consent, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (name, rail, voter) DO UPDATE SET net = excluded.net, category = excluded.category, at = excluded.at, device = excluded.device, consent = excluded.consent, mobile = excluded.mobile",
-          v.name, v.rail, who, net, v.category, now, device, consent, m,
-        );
-        rows++;
-      }
-      if (accepted > 0) this.noteCode(who, device, now);
+      stored = this.insertVotes(who, net, m, device, consent, votes, now);
+      this.noteCode(who, device, now);
     });
-    return accepted;
+    return stored;
   }
 
   /** Runs [fn] all or nothing where the host can (the delete and insert of a moved vote belong together). */
@@ -234,33 +292,18 @@ export class VoteStore {
     return Number(this.db.all("SELECT COUNT(*) AS n FROM format_votes")[0].n);
   }
 
-  /** Stores message format corrections; one phone's latest choice per format counts once. Returns how many were taken. */
+  /** Stores format reports with no daily limit, like [vote]. Returns how many were stored. */
   async reportFormats(network, device, consent, reports, mobile = false) {
     const { who, net, mobile: m } = await this.sender(network, device, mobile);
     const now = this.now();
     this.expireDaily(now);
-    let rows = this.countFormats();
-    if (rows >= this.maxRows) {
-      this.db.run("DELETE FROM format_votes WHERE at < ? AND (sender, hash) IN (SELECT sender, hash FROM format_votes GROUP BY sender, hash HAVING COUNT(*) < ?)", now - STALE, MIN_FORMAT_VOTERS);
-      this.dropOrphanTemplates();
-      rows = this.countFormats();
-    }
-    let accepted = 0;
+    this.makeRoom(now);
+    let stored = 0;
     this.atomically(() => {
-      accepted = this.take(who, Boolean(device), reports.length, now);
-      for (const r of reports.slice(0, accepted)) {
-        if (rows >= this.maxRows) break;
-        // One vote per phone: the same phone on another network moves its vote instead of adding one.
-        this.db.run(
-          "INSERT INTO format_votes (sender, hash, voter, net, device, category, from_category, country, locale, app, consent, at, mobile) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (sender, hash, voter) DO UPDATE SET net = excluded.net, device = excluded.device, category = excluded.category, from_category = excluded.from_category, country = excluded.country, locale = excluded.locale, app = excluded.app, consent = excluded.consent, at = excluded.at, mobile = excluded.mobile",
-          r.sender, r.hash, who, net, device, r.to, r.from, r.country, r.locale, r.app, consent, now, m,
-        );
-        this.db.run("INSERT INTO templates (hash, template, at) VALUES (?, ?, ?) ON CONFLICT (hash) DO NOTHING", r.hash, r.template, now);
-        rows++;
-      }
-      if (accepted > 0) this.noteCode(who, device, now);
+      stored = this.insertReports(who, net, m, device, consent, reports, now);
+      this.noteCode(who, device, now);
     });
-    return accepted;
+    return stored;
   }
 
   /**

@@ -44,7 +44,7 @@ test("a list signed with another key fails the signature check", async () => {
   const s = await serve(k.jwk);
   try {
     const results = await liveCheck(s.base, { publicKey: other.spki });
-    assert.deepEqual(results.filter((r) => !r.ok).map((r) => r.name), ["formats list is signed by the app's key"]);
+    assert.deepEqual(results.filter((r) => !r.ok).map((r) => r.name), ["formats list is signed by the app's key and sets the sync interval"]);
   } finally {
     s.close();
   }

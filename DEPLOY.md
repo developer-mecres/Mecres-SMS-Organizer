@@ -21,10 +21,25 @@ No schema change since `d595251`, so a rollback to `138222e1` stays safe.
 **Done on 30 Dec:** steps 1-3, 5 and 6. Sentry project `sms-categories-worker` in org `mecres-sms-organizer`,
 `SENTRY_DSN` set, all 9 live checks passed.
 
+## The next deploy (after 30 Dec 2026 05:30 UTC): batches, limits per phone, 4-hour sync
+
+What changed since `2e9e3a8` (live version `12ece7af`):
+- One contribution endpoint, `POST /v1/contributions` (payload `v: 1`), with votes and format reports together, up to
+  50 items. `/v1/votes` and `/v1/message-categories` are gone (404). Backward compatibility was not needed yet (Arif,
+  30 Dec 05:04 UTC), so **deploy the Worker before installing an app built from this branch**: an older Worker answers
+  404 and the app keeps everything queued until it is updated.
+- A new table (`quota`, migration step 5) counts requests per phone and per network address per UTC day. It is added
+  on the first request; existing rows are untouched. A rollback to `12ece7af` still works but ignores the table, and
+  phones built from this branch would then get 404 until the next deploy.
+- `wrangler.toml` drops the `WRITE_LIMITER` and `READ_LIMITER` bindings (`GLOBAL_LIMITER` stays) and adds
+  `[vars] SYNC_INTERVAL_HOURS = "4"`. To move phones to once a day later: set it to `"24"` and deploy; no app update.
+- Live check: still 9 checks; the formats check now also needs `syncIntervalHours` in the signed list, and the
+  contribution checks use the batch endpoint.
+
 ## Steps
 
 1. Get the code: `git fetch origin && git checkout feat/message-category-community && git pull`.
-2. `cd backend/category-worker`, then `npm test`. Expect every test to pass on Windows too (84 at the time of writing).
+2. `cd backend/category-worker`, then `npm test`. Expect every test to pass on Windows too (103 at the time of writing).
 3. Optional, Arif's choice: Sentry for the Worker. Use the DSN of an existing Mecres Sentry project, or create a
    project (for example `sms-categories-worker`) only if Arif says so. Then `npx wrangler secret put SENTRY_DSN`.
    Without it the Worker works the same and only writes to the Cloudflare log.
@@ -54,4 +69,4 @@ No schema change since `d595251`, so a rollback to `138222e1` stays safe.
 ## Not changed on purpose
 
 - Cloudflare zone setting "Browser Cache TTL" serves the lists with `max-age=14400` instead of the Worker's 300.
-  The app fetches once a day with no HTTP cache, so nothing changes for it. Changing the zone setting is Arif's call.
+  The app fetches every few hours (4 for now) with no HTTP cache, so a list can be up to 4 hours old; nothing breaks. Changing the zone setting is Arif's call.

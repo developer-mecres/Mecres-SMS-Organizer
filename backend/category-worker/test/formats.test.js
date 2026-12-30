@@ -13,6 +13,8 @@ const hashOf = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 const SECRET = "A".repeat(43);
 const DEVICE = hashOf(SECRET);
 const report = (over = {}) => ({ sender: "HDFCBK", template: TEMPLATE, from: "promotions", to: "transactions", country: "IN", locale: "en", app: "2026.12.29", ...over });
+/** The same report sent the only way the app sends: one batch, payload version 1. */
+const v1 = (b) => ({ v: 1, ...b });
 const batch = (over = {}, extra = {}) => ({ reports: [report(over)], consent: "2026-12-29", device: DEVICE, ...extra });
 
 async function keys() {
@@ -69,10 +71,10 @@ test("a format is published only once enough phones agree, and one network count
   const { jwk, publicKey } = await keys();
   await service({ signingKey: jwk }, async ({ base, post }) => {
     // One network sending from many phones counts at most twice (Arif, 29 Dec 2026).
-    for (let i = 0; i < 8; i++) assert.equal((await post("/v1/message-categories", "10.0.1.1", batch({}, { device: hashOf(`d${i}`) }))).status, 202);
+    for (let i = 0; i < 8; i++) assert.equal((await post("/v1/contributions", "10.0.1.1", v1(batch({}, { device: hashOf(`d${i}`) })))).status, 202);
     let list = await (await fetch(`${base}/v1/formats`)).json();
     assert.deepEqual(list.items, []);
-    await post("/v1/message-categories", "10.0.2.1", batch());
+    await post("/v1/contributions", "10.0.2.1", v1(batch()));
 
     const res = await fetch(`${base}/v1/formats?bust=${Date.now()}`);
     const text = await res.text();
@@ -104,9 +106,8 @@ test("the published list follows the majority and never contains templates or de
 
 test("a phone can see and delete everything it shared, and only that", async () => {
   await service({}, async ({ post }) => {
-    await post("/v1/message-categories", "10.0.1.1", batch());
-    await post("/v1/votes", "10.0.1.1", { votes: [{ vendor: "Cafe Noir", rail: "CARD", category: "food_dining" }], device: DEVICE, consent: "2026-12-29" });
-    await post("/v1/message-categories", "10.0.2.1", batch({}, { device: hashOf("someone else") }));
+    await post("/v1/contributions", "10.0.1.1", v1({ ...batch(), votes: [{ vendor: "Cafe Noir", rail: "CARD", category: "food_dining" }] }));
+    await post("/v1/contributions", "10.0.2.1", v1(batch({}, { device: hashOf("someone else") })));
 
     const mine = await (await post("/v1/mine", "10.0.1.1", { secret: SECRET })).json();
     assert.equal(mine.reports.length, 1);

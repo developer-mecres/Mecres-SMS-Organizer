@@ -329,9 +329,9 @@ test("the Node host asks its own lookup which carrier an address belongs to; wit
   const server = createApp({ db, trustProxy: true, asnOf: (ip) => { seen.push(ip); return 55836; } });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const res = await fetch(`${base}/v1/message-categories`, {
+  const res = await fetch(`${base}/v1/contributions`, {
     method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": "100.64.1.9" },
-    body: JSON.stringify({ reports: [{ sender: "HDFCBK", template: TEMPLATE, from: "promotions", to: "transactions" }], device: dev(1) }),
+    body: JSON.stringify({ v: 1, reports: [{ sender: "HDFCBK", template: TEMPLATE, from: "promotions", to: "transactions" }], device: dev(1) }),
   });
   assert.equal(res.status, 202);
   assert.deepEqual(seen, ["100.64.1.9"]);
@@ -341,11 +341,11 @@ test("the Node host asks its own lookup which carrier an address belongs to; wit
   db.close();
 });
 
-test("Cloudflare reads the carrier from the request, and rate limits are generous enough for shared carrier addresses", () => {
+test("Cloudflare reads the carrier from the request, and has no per-address limit a minute any more (Arif, 30 Dec 2026)", () => {
   const index = readFileSync(new URL("../src/cloudflare/index.js", import.meta.url), "utf8");
   assert.match(index, /request\.cf\??\.asn|r\.cf\??\.asn/);
   const toml = readFileSync(new URL("../wrangler.toml", import.meta.url), "utf8");
-  const limit = (name) => Number(toml.match(new RegExp(`name = "${name}"[\\s\\S]*?limit = (\\d+)`))[1]);
-  assert.ok(limit("WRITE_LIMITER") >= 60, "writes per address per minute");
-  assert.ok(limit("READ_LIMITER") >= 120, "downloads per address per minute");
+  assert.doesNotMatch(toml, /WRITE_LIMITER|READ_LIMITER/);
+  assert.match(toml, /name = "GLOBAL_LIMITER"/, "the ceiling for everyone together stays");
+  assert.doesNotMatch(index, /WRITE_LIMITER|READ_LIMITER/);
 });

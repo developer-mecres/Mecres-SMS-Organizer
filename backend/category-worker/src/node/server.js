@@ -13,7 +13,7 @@ import { fixedWindow, ttlCache } from "./limits.js";
 
 // asnOf(ip) -> network number (ASN) or null: the host's own lookup (for example a MaxMind GeoLite2 ASN database on
 // Azure or Oracle). Without one every address counts as a fixed network, capped at 2 votes per item.
-export function createApp({ db, adminToken, signingKey, trustProxy = false, now = Date.now, purgeEveryMillis = 86_400_000, asnOf = null, mobileAsns = process.env.MOBILE_ASNS, report = reporter({ dsn: process.env.NODE_TEST_CONTEXT ? undefined : process.env.SENTRY_DSN, environment: process.env.SENTRY_ENVIRONMENT || "production", runtime: "node" }) }) {
+export function createApp({ db, adminToken, signingKey, syncIntervalHours = process.env.NODE_TEST_CONTEXT ? undefined : process.env.SYNC_INTERVAL_HOURS, trustProxy = false, now = Date.now, purgeEveryMillis = 86_400_000, asnOf = null, mobileAsns = process.env.MOBILE_ASNS, report = reporter({ dsn: process.env.NODE_TEST_CONTEXT ? undefined : process.env.SENTRY_DSN, environment: process.env.SENTRY_ENVIRONMENT || "production", runtime: "node" }) }) {
   const store = new VoteStore(db, { now });
   const capture = (e, c) => report.capture(e, c);
   // The daily purge of contributions older than a year: once at start, then on a timer that never keeps the process up.
@@ -28,8 +28,8 @@ export function createApp({ db, adminToken, signingKey, trustProxy = false, now 
   purge();
   const timer = setInterval(purge, purgeEveryMillis);
   timer.unref?.();
-  // Per address and minute, generous because one mobile carrier address can stand for thousands of phones.
-  const limiters = { read: fixedWindow(120), write: fixedWindow(60), global: fixedWindow(1000) };
+  // Only a ceiling for everyone together per minute; contributions are limited per phone and per network a day.
+  const limiters = { global: fixedWindow(1000) };
   const cache = ttlCache(300_000);
   const signer = signerFromJwk(signingKey, capture);
   const sign = signingKey ? async (text) => (await signer)?.(text) ?? null : undefined;
@@ -42,7 +42,7 @@ export function createApp({ db, adminToken, signingKey, trustProxy = false, now 
       const hasBody = req.method !== "GET" && req.method !== "HEAD";
       const request = new Request(new URL(req.url, "http://service"), { method: req.method, headers: req.headers, ...(hasBody ? { body: Readable.toWeb(req), duplex: "half" } : {}) });
       const isMobile = async () => isMobileAsn(asnOf ? await asnOf(ip) : null, mobileAsns);
-      const response = await handle(request, { clientIp: () => ip, isMobile, limit: async (kind, key) => limiters[kind](key), store, cache, adminToken, sign, report: capture });
+      const response = await handle(request, { clientIp: () => ip, isMobile, limit: async (kind, key) => limiters[kind](key), store, cache, adminToken, sign, syncIntervalHours, report: capture });
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (e) {

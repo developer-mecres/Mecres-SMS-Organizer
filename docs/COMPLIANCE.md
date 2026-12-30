@@ -49,8 +49,10 @@ treat them as personal data.
   and a code counts once it is 7 days old. **Still open to abuse:** one person with many phones, or many reinstalls
   spread over a week on mobile data. Light extra checks if it happens: a Play Integrity verdict when a code is first
   used (proves a real, unmodified phone), or a code's vote weight growing with its age and answers. Not built.
-- **Once a day** (Arif, 29 Dec 2026): uploads are queued and sent with the daily download, once every 24 hours at a
-  random time of day per phone; a choice can be undone until it goes. A subtle line on What I've shared and the
+- **Queued, sent every few hours** (Arif, 29 Dec 2026; every 4 hours from 30 Dec, set by the Worker within 1 to 24):
+  uploads are queued and sent in one request with the download, at a random time per phone in each window; a choice
+  can be undone until it goes. Per phone at most one request per window plus 2 retries a day (8 at 4 hours); per
+  network address 1,000 a day. A subtle line on What I've shared and the
   Community row in Settings says so.
 - **Only contributors get updates** (Arif's rule).
 
@@ -105,7 +107,7 @@ first write of a day).
   country. A keyed hash would not help, because every phone must be able to compute it. Lawyer question: whether a
   sole trader's own name as a shop name is personal data here (it is in plain text once confirmed in any case).
 - **Lists may be cached by browsers for 4 hours** (Cloudflare's zone Browser Cache TTL overrides the 5 minutes the
-  Worker sets). The app fetches once a day with no HTTP cache, so this changes nothing for it; a list is still
+  Worker sets). The app fetches every few hours (4 for now) with no HTTP cache, so this changes nothing for it; a list is still
   signed and an older one is ignored. Left as is; "Respect existing headers" in the zone's caching settings would
   restore 5 minutes if ever wanted.
 - **Worker errors now reach Sentry** with the error's type, masked message, stack and route only; never an

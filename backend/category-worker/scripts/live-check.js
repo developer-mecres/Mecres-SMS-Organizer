@@ -1,5 +1,5 @@
 // End-to-end check of a deployed service: every route the app uses, the signature on the formats list, the refusal
-// of categories that are never shared, and the delete. It writes one test vote and one test format report under a
+// of categories that are never shared, and the delete. It sends one batch (one vote and one format report) under a
 // fresh random code, with a made-up sender and shop that no real phone sends, then deletes them through /v1/forget and
 // checks they are gone, so nothing of it stays. Run after every deploy:
 //   node scripts/live-check.js https://sms-categories.mecres.com
@@ -57,7 +57,7 @@ export async function liveCheck(base, { publicKey = process.env.MECRES_PUBLIC_KE
     must(Array.isArray(items), "no items");
     return `${items.length} items, cache-control ${r.headers.get("cache-control")}`;
   });
-  await check("formats list is signed by the app's key", async () => {
+  await check("formats list is signed by the app's key and sets the sync interval", async () => {
     const r = await f(`${base}/v1/formats`);
     must(r.status === 200, `status ${r.status}`);
     const body = await r.text();
@@ -66,21 +66,26 @@ export async function liveCheck(base, { publicKey = process.env.MECRES_PUBLIC_KE
     must(publicKey, "no public key (MECRES_PUBLIC_KEY or ~/.gradle/gradle.properties)");
     must(await verify(publicKey, body, sig), "signature does not match the app's public key");
     const list = JSON.parse(body);
-    return `version ${list.version}, ${list.items?.length ?? 0} formats, ${list.questions?.length ?? 0} questions`;
+    must(Number.isInteger(list.syncIntervalHours) && list.syncIntervalHours >= 1 && list.syncIntervalHours <= 24, `sync interval ${list.syncIntervalHours}`);
+    return `version ${list.version}, ${list.items?.length ?? 0} formats, ${list.questions?.length ?? 0} questions, sync every ${list.syncIntervalHours} h`;
   });
-  await check("new spending categories are accepted", async () => {
-    const r = await post("/v1/votes", { votes: [{ vendor: shop, rail: "UPI", category: "housing" }], device, consent: "2026-12-29" });
+  // One batch, as the app sends it (Arif, 30 Dec 2026): uses 1 of this test code's 5 requests for today.
+  let answer = null;
+  await check("one batch is accepted (payload version 1)", async () => {
+    const r = await post("/v1/contributions", {
+      v: 1, device, consent: "2026-12-30",
+      votes: ["housing", "income", "transfer", "ignore"].map((category) => ({ vendor: shop, rail: "UPI", category })),
+      reports: [{ sender: SENDER, template: TEMPLATE, from: "promotions", to: "transactions", country: "IN", locale: "en", app: "2026.12.30" }],
+    });
     must(r.status === 202, `status ${r.status}`);
+    answer = await r.json();
+    must(answer.v === 1, "answer has no payload version");
+  });
+  await check("new spending categories and the format report are stored", async () => {
+    must(answer?.accepted?.votes === 1 && answer?.accepted?.reports === 1, `accepted ${JSON.stringify(answer?.accepted)}`);
   });
   await check("income, transfer and ignore are refused", async () => {
-    for (const category of ["income", "transfer", "ignore"]) {
-      const r = await post("/v1/votes", { votes: [{ vendor: shop, rail: "UPI", category }], device });
-      must(r.status === 400, `${category}: status ${r.status}`);
-    }
-  });
-  await check("message format report is accepted", async () => {
-    const r = await post("/v1/message-categories", { reports: [{ sender: SENDER, template: TEMPLATE, from: "promotions", to: "transactions", country: "IN", locale: "en", app: "2026.12.29" }], device, consent: "2026-12-29" });
-    must(r.status === 202, `status ${r.status}`);
+    must(JSON.stringify(answer?.rejected?.votes) === "[1,2,3]", `rejected ${JSON.stringify(answer?.rejected)}`);
   });
   await check("What I've shared shows both test items", async () => {
     const mine = await (await post("/v1/mine", { secret })).json();
@@ -95,7 +100,8 @@ export async function liveCheck(base, { publicKey = process.env.MECRES_PUBLIC_KE
   });
   await check("unknown pages and wrong methods are refused", async () => {
     must((await f(`${base}/v1/nothing`)).status === 404, "unknown page not 404");
-    must((await f(`${base}/v1/votes`)).status === 405, "GET /v1/votes not 405");
+    must((await f(`${base}/v1/contributions`)).status === 405, "GET /v1/contributions not 405");
+    must((await post("/v1/votes", { votes: [] })).status === 404, "the old /v1/votes still answers");
     must((await f(`${base}/v1/admin/export`)).status === 404, "export open without a token");
   });
   return results;

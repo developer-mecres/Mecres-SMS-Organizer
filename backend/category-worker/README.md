@@ -11,10 +11,9 @@
 
 ## API
 - `GET /v1/categories` returns `{"items": [[name, rail, category]]}`; only entries three networks agree on. Signed when a key is set.
-- `POST /v1/votes` takes `{"votes": [{"vendor", "sellerId", "rail", "category"}], "consent", "device"}`.
+- `POST /v1/contributions` takes one phone's daily batch: `{"v": 1, "votes": [{"vendor", "sellerId", "rail", "category"}], "reports": [{"sender", "template", "from", "to", "country", "locale", "app"}], "consent", "device"}`, at most 50 items and 64 KiB. Each item is checked on its own; the answer is `{"v": 1, "ok": true, "accepted": {"votes", "reports"}, "rejected": {"votes": [places], "reports": [places]}}`. Per UTC day at most one request per sync window plus 2 retries per phone (8 at the default 4 hours) and 1,000 per network address; over that, 429 `daily_limit` or `network_daily_limit` with `Retry-After`. Another payload version is refused with 400 `{"v": 1, "error": "version"}`, so a later app can move to `v: 2` while older phones keep working.
 - `GET /v1/formats` returns `{"version", "items": [[sender, templateHash, category]]}`, signed (`x-mecres-signature`,
-  ECDSA P-256 over the body). Only formats five networks agree on, by majority. Refused (503) without a signing key.
-- `POST /v1/message-categories` takes `{"reports": [{"sender", "template", "from", "to", "country", "locale", "app"}], "consent", "device"}`.
+  ECDSA P-256 over the body). It also carries `syncIntervalHours`, from the `SYNC_INTERVAL_HOURS` setting in wrangler.toml (default 4, kept within 1 to 24): how often phones send and download, and what the per-phone limit follows. Only formats five networks agree on, by majority. Refused (503) without a signing key.
   Templates are what the app's masker writes (no digits, no `@`, lower-case words and placeholders only).
 - `POST /v1/mine` and `POST /v1/forget` take `{"secret"}` (the phone's random code; only its SHA-256 is stored as `device`).
 - `GET /privacy` the privacy policy.

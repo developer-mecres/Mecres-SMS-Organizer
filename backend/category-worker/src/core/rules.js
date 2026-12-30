@@ -5,10 +5,34 @@ export const CATEGORIES = ["food_dining", "groceries", "shopping", "transport", 
   "personal_care", "fitness", "pets", "business", "investment"];
 export const RAILS = ["UPI", "IMPS", "NEFT", "CARD", "OTHER"];
 export const MAX_VOTES = 20;
-/** Contributions (one vote or one format report, as the app sends it) one phone can make per UTC day (Arif, 30 Dec 2026). */
-export const DEVICE_DAILY = 5;
-/** The same for old app versions that send no code: they can only be counted by network. */
-export const NETWORK_DAILY = 100;
+/**
+ * How often, in hours, the app sends what is queued and downloads the community's updates (Arif, 30 Dec 2026: every 4
+ * hours for now, back to 24 when adoption grows). The owner changes it with the SYNC_INTERVAL_HOURS setting, with no
+ * app update: the app reads it from the signed /v1/formats list. Kept within 1 to 24 hours.
+ */
+export const SYNC_INTERVAL_HOURS = 4;
+export const MIN_SYNC_HOURS = 1;
+export const MAX_SYNC_HOURS = 24;
+/** The interval from the owner's setting: whole hours within the bounds, or the default when unset or not a number. */
+export function intervalOf(raw) {
+  if (raw === undefined || raw === null || String(raw).trim() === "") return SYNC_INTERVAL_HOURS;
+  const n = Math.floor(Number(raw));
+  if (!Number.isFinite(n)) return SYNC_INTERVAL_HOURS;
+  return Math.min(MAX_SYNC_HOURS, Math.max(MIN_SYNC_HOURS, n));
+}
+/** Requests one phone may send in a UTC day at that interval: one per window (a part window counts) plus 2 retries. */
+export function dailyRequests(hours) {
+  return Math.ceil(24 / intervalOf(hours)) + 2;
+}
+/** Requests with contributions one phone can send per UTC day at the default interval (8 at 4 hours). */
+export const DEVICE_DAILY = dailyRequests(SYNC_INTERVAL_HOURS);
+/** Requests with contributions one network address can send per UTC day, whoever sends them (Arif: "1000 per Network"). */
+export const NETWORK_DAILY = 1000;
+/** Votes and format reports together in one batch (/v1/contributions), and its size in bytes. */
+export const MAX_BATCH_ITEMS = 50;
+export const MAX_BATCH_BYTES = 65_536;
+/** The version of the /v1/contributions payload ("v"), so a later app can change it while older phones keep working. */
+export const PAYLOAD_VERSION = 1;
 export const MAX_BYTES = 8192;
 /** Networks that must agree before an entry is given to anyone. */
 export const MIN_VOTERS = 3;
@@ -32,14 +56,24 @@ export function parseVotes(body) {
   if (!body || !Array.isArray(body.votes) || body.votes.length < 1 || body.votes.length > MAX_VOTES) return null;
   const votes = [];
   for (const [entry, raw] of body.votes.entries()) {
-    if (!raw || !CATEGORIES.includes(raw.category) || !RAILS.includes(raw.rail)) return null;
-    // Unknown fields are dropped, so nothing else is ever stored. [entry] keeps a shop's name and UPI id together as
-    // one contribution for the daily limit.
-    for (const name of [cleanName(raw.vendor), cleanName(raw.sellerId)]) {
-      if (name) votes.push({ name, rail: raw.rail, category: raw.category, entry });
-    }
+    const rows = voteRows(raw, entry);
+    if (rows === null) return null;
+    votes.push(...rows);
   }
   return votes;
+}
+
+/**
+ * The rows one vote gives (its shop name and its UPI id, each cleaned), or null when the vote is not one the app
+ * sends. Unknown fields are dropped, so nothing else is ever stored. [entry] keeps both rows of a vote together.
+ */
+function voteRows(raw, entry) {
+  if (!raw || typeof raw !== "object" || !CATEGORIES.includes(raw.category) || !RAILS.includes(raw.rail)) return null;
+  const rows = [];
+  for (const name of [cleanName(raw.vendor), cleanName(raw.sellerId)]) {
+    if (name) rows.push({ name, rail: raw.rail, category: raw.category, entry });
+  }
+  return rows;
 }
 
 /** Rows {name, rail, category, voters} to the published list: enough voters, and more than half of them agree. */
@@ -188,19 +222,57 @@ export function parseReports(body) {
   if (body.device !== undefined && deviceOf(body) === null) return null;
   const reports = [];
   for (const r of body.reports) {
-    // from may equal to: a yes to the community's category is a vote too (Arif, 29 Dec 2026).
-    if (!r || !MESSAGE_CATEGORIES.includes(r.from) || !MESSAGE_CATEGORIES.includes(r.to)) return null;
-    const sender = pick(r.sender, SENDER);
-    // A name with five or more digits could be a phone number written as a sender; short codes have at most six.
-    if (!sender || (/[A-Z]/.test(sender) && (sender.match(/\d/g) || []).length >= 5) || (!/[A-Z]/.test(sender) && sender.length > 6)) return null;
-    if (!validTemplate(r.template)) return null;
-    // Unknown fields are dropped, so nothing else is ever stored. The hash is the server's own, never the caller's.
-    reports.push({
-      sender, template: r.template, hash: sha256Hex(r.template), from: r.from, to: r.to,
-      country: pick(r.country, /^[A-Z]{2}$/), locale: pick(r.locale, /^[a-z]{2,3}$/), app: pick(r.app, /^\d{4}\.\d{2}\.\d{2}$/),
-    });
+    const report = reportOf(r);
+    if (report === null) return null;
+    reports.push(report);
   }
   return { device: deviceOf(body), consent: consentOf(body), reports };
+}
+
+/** One format report as stored, or null when it is not one the app sends. */
+function reportOf(r) {
+  // from may equal to: a yes to the community's category is a vote too (Arif, 29 Dec 2026).
+  if (!r || typeof r !== "object" || !MESSAGE_CATEGORIES.includes(r.from) || !MESSAGE_CATEGORIES.includes(r.to)) return null;
+  const sender = pick(r.sender, SENDER);
+  // A name with five or more digits could be a phone number written as a sender; short codes have at most six.
+  if (!sender || (/[A-Z]/.test(sender) && (sender.match(/\d/g) || []).length >= 5) || (!/[A-Z]/.test(sender) && sender.length > 6)) return null;
+  if (!validTemplate(r.template)) return null;
+  // Unknown fields are dropped, so nothing else is ever stored. The hash is the server's own, never the caller's.
+  return {
+    sender, template: r.template, hash: sha256Hex(r.template), from: r.from, to: r.to,
+    country: pick(r.country, /^[A-Z]{2}$/), locale: pick(r.locale, /^[a-z]{2,3}$/), app: pick(r.app, /^\d{4}\.\d{2}\.\d{2}$/),
+  };
+}
+
+/**
+ * One phone's daily batch (/v1/contributions): its votes and format reports together, at most [MAX_BATCH_ITEMS] in
+ * all, with the phone's code. Each item is checked on its own: the good ones are kept and the refused ones named by
+ * their place in [rejected], so one stale item cannot lose the rest. Null when the batch itself is not what the app
+ * sends.
+ */
+export function parseContribution(body) {
+  if (!body || typeof body !== "object") return null;
+  const device = deviceOf(body);
+  if (device === null) return null;
+  const rawVotes = body.votes ?? [];
+  const rawReports = body.reports ?? [];
+  if (!Array.isArray(rawVotes) || !Array.isArray(rawReports)) return null;
+  const items = rawVotes.length + rawReports.length;
+  if (items < 1 || items > MAX_BATCH_ITEMS) return null;
+  const votes = [];
+  const reports = [];
+  const rejected = { votes: [], reports: [] };
+  for (const [entry, raw] of rawVotes.entries()) {
+    const rows = voteRows(raw, entry);
+    if (rows === null || rows.length === 0) rejected.votes.push(entry);
+    else votes.push(...rows);
+  }
+  for (const [i, raw] of rawReports.entries()) {
+    const report = reportOf(raw);
+    if (report === null) rejected.reports.push(i);
+    else reports.push(report);
+  }
+  return { device, consent: consentOf(body), votes, reports, rejected };
 }
 
 /** The device hash for a secret, or null. The secret is sent only to see or delete a phone's data. */
