@@ -9,7 +9,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.core.content.FileProvider
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.SavedStateHandle
-import com.mecres.smsorganizer.telephony.MmsHealth
 import com.mecres.smsorganizer.telephony.MmsImages
 import com.mecres.smsorganizer.telephony.MmsTransport
 import com.mecres.smsorganizer.telephony.SmsSender
@@ -100,14 +99,16 @@ class PhotoDraft(private val context: Context, private val saved: SavedStateHand
 }
 
 /**
- * One person without an attachment gets a text; a photo, a voice message or several people make a picture message. Returns the stored row
- * id (negative for a picture message), null when nothing was stored.
+ * One person without an attachment gets a text; a photo, a voice message or a video makes a picture message (beta).
+ * Several people always get one message each, never a group message (see [sendRoute]). Returns the stored row id
+ * (negative for a picture message), null when nothing was stored.
  */
 class MessageSender(private val context: Context, private val sms: SmsSender, private val mms: MmsTransport) {
     suspend fun send(to: List<String>, text: String, photo: File?, subId: Int?, threadId: Long? = null, voice: File? = null): Long? {
-        if (photo == null && voice == null && to.size == 1) return sms.send(to.single(), text, subId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms")) }
-        // Picture messaging has not been getting through here: a group text goes to each person instead.
-        if (photo == null && voice == null && MmsHealth(context).notWorking(subId))
+        if (to.isEmpty()) return null
+        val route = sendRoute(to.distinct().size, attachment = photo != null || voice != null)
+        if (route == SendRoute.TEXT) return sms.send(to.first(), text, subId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms")) }
+        if (route == SendRoute.TEXT_TO_EACH)
             return sms.sendToEach(to, text, subId, threadId)?.also { Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "sms_group")) }
         val image = photo?.let {
             val limit = MmsImages.maxMessageBytes(context, subId) - text.toByteArray().size - 5 * 1024
@@ -118,6 +119,11 @@ class MessageSender(private val context: Context, private val sms: SmsSender, pr
             withContext(Dispatchers.IO) { reporting("SendSupport.2") { note.readBytes() }.getOrNull() } ?: return null
         }
         val film = voice?.extension == "mp4"
-        return mms.send(to, text, image, subId, threadId, audio.takeUnless { film }, audio.takeIf { film })?.let { -it }?.also { photo?.delete(); voice?.delete(); Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to "mms")) }
+        val stored = if (route == SendRoute.PICTURE_TO_EACH) mms.sendToEach(to, text, image, subId, threadId, audio.takeUnless { film }, audio.takeIf { film })
+            else mms.send(to, text, image, subId, threadId, audio.takeUnless { film }, audio.takeIf { film })
+        return stored?.let { -it }?.also {
+            photo?.delete(); voice?.delete()
+            Analytics.track(TelemetryEvent.MESSAGE_SENT, mapOf("kind" to if (route == SendRoute.PICTURE_TO_EACH) "mms_group" else "mms"))
+        }
     }
 }
