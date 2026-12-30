@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Ego mbata</string>
+    <string name="fin_cat_housing">Ụlọ (Ụgwọ ụlọ/nlekọta)</string>
+    <string name="fin_cat_loans_emi">Mbinye ego na EMI</string>
+    <string name="fin_cat_insurance">Inshọrans</string>
+    <string name="fin_cat_education">Agụmakwụkwọ</string>
+    <string name="fin_cat_children">Ụmụaka</string>
+    <string name="fin_cat_gifts_donations">Onyinye na enyemaka</string>
+    <string name="fin_cat_taxes_fees">Ụtụ isi na ụgwọ banki</string>
+    <string name="fin_cat_cash_atm">Ego aka na ATM</string>
+    <string name="fin_cat_personal_care">Nlekọta onwe</string>
+    <string name="fin_cat_fitness">Mmega ahụ</string>
+    <string name="fin_cat_pets">Anụ ụlọ</string>
+    <string name="fin_cat_business">Azụmahịa</string>
+    <string name="fin_cat_investment">Itinye ego n\'ahịa</string>
+    <string name="fin_cat_ignore">Leghara anya</string>
+    <string name="fin_ignored_label">A leghaara ya anya</string>
+    <string name="fin_ignore_sub">A naghị agụ ya ebe ọ bụla</string>
+    <string name="fb_top_new_category">Tụọ aro ụdị ọhụrụ</string>
+</resources>

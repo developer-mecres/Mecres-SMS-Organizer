@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Kayman hina ñiqichay</string>
+    <string name="sort_date_newest">P\'unchaw: musuqkuna ñawpaqta</string>
+    <string name="sort_date_oldest">P\'unchaw: mawk\'akuna ñawpaqta</string>
+    <string name="sort_amount_low_high">Qullqi: pisimanta achkaman</string>
+    <string name="sort_amount_high_low">Qullqi: achkamanta pisiman</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">ወጻኢታትኩም ብሓገዝ ማሕበረሰብ ብኣውቶማቲክ ስርዑ</string>
+    <string name="set_share_categories_sub">ካልኦት ተጠቀምቲ ንሓደ ዓይነት ድኳን ዝመረጽዎ መሰረት ብምግባር፣ ክፍሊታት ከም መግቢ ወይ ጉዕዞ ዝኣመሰለ ምድብ ብኣውቶማቲክ ይረኽቡ። ኣብ ክንድኡ፣ ንስኹም መለለዪ ክትህቡ ከለኹም፣ ዝካፈል ስም ድኳን ወይ ተቐባሊ ክፍሊት፣ ID ክፍሊቱ፣ ዓይነት ክፍሊት (ከም UPI)ን ምድብን ጥራይ እዩ። መጠን ገንዘብኩም፣ ሓበሬታ ባንክ ወይ ካርድኩም፣ ቁጽሪ ተሌፎንኩም ወይ መልእኽትታትኩም ፈጺሞም ኣይካፈሉን።</string>
+    <string name="community_refresh">ሕጂ ኣሐድስ</string>
+    <string name="community_failed">ክሕደስ ኣይከኣለን። ኢንተርነትኩም ኣረጋግጹ።</string>
+</resources>

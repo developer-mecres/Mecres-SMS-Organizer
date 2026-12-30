@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Zacznij od nowa i przywróć kopię</string>
+    <string name="db_restore_body">Dane Przypomnień i Finansów, których nie da się otworzyć, zostaną wyczyszczone i odtworzone z Twoich wiadomości. Potem wybierz plik kopii zapasowej, żeby odzyskać własne przypomnienia, oznaczenia „Zapłacone”, budżety i kategorie. Twoje SMS-y pozostają nietknięte.</string>
+    <string name="backup_keep_data">Odinstalowujesz? Jeśli Android zapyta, zaznacz „Zachowaj dane aplikacji”, a po ponownej instalacji wrócą Twoje przypomnienia, dane Finansów i ustawienia. Nie każdy telefon daje taki wybór, więc miej też plik kopii zapasowej.</string>
+    <string name="google_backup_title">Zapisuj moje wybory w Google</string>
+    <string name="google_backup_body">Wbudowana kopia zapasowa Androida trzyma Twoje ustawienia, wybrane kategorie, budżety, przypomnienia i gwiazdki na koncie Google, zaszyfrowane blokadą ekranu, więc nowy telefon je odzyska. Nie ma w niej wiadomości ani transakcji: są ponownie odczytywane z Twoich SMS-ów. Bez blokady ekranu nic się nie zapisuje.</string>
+</resources>

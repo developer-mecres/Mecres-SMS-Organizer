@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Ibda mill-ġdid u rrestorja backup</string>
+    <string name="db_restore_body">Id-data tat-Tfakkiriet u tal-Finanzi li ma tistax tinfetaħ titħassar u terġa\' tinbena mill-messaġġi tiegħek. Imbagħad agħżel il-fajl tal-backup tiegħek biex terġa\' ġġib it-tfakkiriet tiegħek, il-marki ta\' Imħallas, il-baġits u l-kategoriji. Il-messaġġi tiegħek ma jintmessux.</string>
+    <string name="backup_keep_data">Se tneħħi l-app? Jekk Android jistaqsik, immarka \"Keep app data\" u meta terġa\' tinstallaha jerġgħu jiġu t-tfakkiriet, id-data tal-Finanzi u s-settings tiegħek. Mhux kull telefon juri din l-għażla, allura żomm ukoll fajl tal-backup.</string>
+    <string name="google_backup_title">Agħmel backup tal-għażliet tiegħi ma\' Google</string>
+    <string name="google_backup_body">Il-backup ta\' Android stess iżomm is-settings, l-għażliet tal-kategoriji, il-baġits, it-tfakkiriet u l-istilel tiegħek fil-kont Google tiegħek, kriptati bil-lock screen tiegħek, biex telefon ġdid jerġa\' jġibhom. Il-messaġġi u t-tranżazzjonijiet tiegħek mhumiex fih: jerġgħu jinqraw mill-messaġġi. Mingħajr lock screen, ma jsir backup ta\' xejn.</string>
+</resources>

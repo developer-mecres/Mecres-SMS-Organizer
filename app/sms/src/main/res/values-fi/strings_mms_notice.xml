@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Kuvaviestit eivät toimi tämän operaattorin kanssa. Voit silti yrittää tai jakaa sen muulla tavalla.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Kuva-, ääni- ja videoviestit (MMS) ovat beta-vaiheessa eivätkä välttämättä toimi kaikilla operaattoreilla.</string>
+    <string name="group_sent_separately">Ryhmäviestit lähtevät jokaiselle erillisenä tekstiviestinä.</string>
+</resources>

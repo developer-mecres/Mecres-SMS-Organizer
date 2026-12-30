@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">კატეგორიის კითხვა ახალ ხარჯებზე</string>
+    <string name="set_ask_category_sub">ფანჯრის ჩვენება, როცა SMS ხარჯის შესახებ გატყობინებთ</string>
+    <string name="spend_title">დახარჯეთ %1$s</string>
+    <string name="spend_ask">რომელი კატეგორიაა ეს?</string>
+    <string name="spend_later">ახლა არა</string>
+</resources>

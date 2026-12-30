@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ھەممىسى</string>
+    <string name="account_credit">كىرىم</string>
+    <string name="account_debit">چىقىم</string>
+    <string name="card_spent">خەجلەنگىنى</string>
+    <string name="fin_show_balance">قالدۇقنى كۆرسىتىش</string>
+    <string name="fin_show_balance_sub">قالدۇق ئۇچۇرلىرىڭىزدىن ئېلىنىدۇ؛ ئەمەلىي سومما پەرقلىق بولۇشى مۇمكىن</string>
+    <string name="fin_updated">يېقىندا يېڭىلانغان</string>
+    <string name="fin_accounts">ھېساباتلار</string>
+    <string name="fin_avbl_on">%1$s دىكى قالدۇق</string>
+    <string name="fin_privacy_shared">ئۇچۇرلىرىڭىز مۇشۇ تېلېفوندا قالىدۇ. چىقىملارنى تۈرگە ئايرىشقا ياردەم بېرىش ئۈچۈن پەقەت دۇكان ياكى پۇل تاپشۇرۇۋالغۇچىنىڭ ئىسمى، چىقىم ID سى، چىقىم تۈرى ۋە تۈرلا ھەمبەھىرلىنىدۇ. بۇنى تەڭشەكتىن تاقىيالايسىز.</string>
+    <string name="fin_privacy_local">ئۇچۇرلىرىڭىز مۇشۇ تېلېفوندا قالىدۇ. ئۇلاردىن ھېچنېمە ھەمبەھىرلەنمەيدۇ.</string>
+</resources>

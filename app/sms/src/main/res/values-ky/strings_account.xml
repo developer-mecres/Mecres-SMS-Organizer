@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Баары</string>
+    <string name="account_credit">Кредиттик</string>
+    <string name="account_debit">Дебеттик</string>
+    <string name="card_spent">Короткону</string>
+    <string name="fin_show_balance">Балансты көрсөтүү</string>
+    <string name="fin_show_balance_sub">Баланс SMS билдирүүлөрдөн алынат, чыныгы сумма башкача болушу мүмкүн</string>
+    <string name="fin_updated">Жакында жаңыртылган</string>
+    <string name="fin_accounts">Эсептер</string>
+    <string name="fin_avbl_on">%1$s карата жеткиликтүү калдык</string>
+    <string name="fin_privacy_shared">Билдирүүлөрүңүз ушул телефондо калат. Чыгымдарды иреттөөгө жардам берүү үчүн дүкөндүн же алуучунун аты, төлөм ID, төлөм түрү жана категориясы гана бөлүшүлөт. Муну Жөндөөлөрдөн өчүрсөңүз болот.</string>
+    <string name="fin_privacy_local">Билдирүүлөрүңүз ушул телефондо калат. Алардан эч нерсе бөлүшүлбөйт.</string>
+</resources>

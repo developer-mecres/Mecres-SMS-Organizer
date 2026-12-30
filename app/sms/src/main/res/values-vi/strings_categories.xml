@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">Đi chợ</string>
-    <string name="fin_cat_shopping">Mua sắm</string>
-    <string name="fin_cat_transport">Đi lại và xăng xe</string>
-    <string name="fin_cat_bills">Hóa đơn và điện nước</string>
-    <string name="fin_cat_entertainment">Giải trí</string>
-    <string name="fin_cat_health">Sức khỏe</string>
-    <string name="fin_cat_travel">Du lịch nghỉ dưỡng</string>
-    <string name="fin_cat_other">Khác</string>
-    <string name="fin_cat_transfer">Chuyển khoản (không tính)</string>
     <string name="fin_cat_income">Thu nhập</string>
     <string name="fin_cat_housing">Nhà ở (thuê nhà/phí quản lý)</string>
     <string name="fin_cat_loans_emi">Vay và trả góp</string>

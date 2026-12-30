@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Isih mengikut</string>
+    <string name="sort_date_newest">Tarikh: terbaharu dahulu</string>
+    <string name="sort_date_oldest">Tarikh: terlama dahulu</string>
+    <string name="sort_amount_low_high">Jumlah: rendah ke tinggi</string>
+    <string name="sort_amount_high_low">Jumlah: tinggi ke rendah</string>
+</resources>

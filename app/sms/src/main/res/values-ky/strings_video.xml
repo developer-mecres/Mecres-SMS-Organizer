@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Видео билдирүү жазуу үчүн басып туруңуз</string>
+    <string name="video_fits">Бир билдирүүгө болжол менен %d секунд батат</string>
+    <string name="video_play">Видео билдирүүнү ойнотуу</string>
+    <string name="video_show">Видеону көрсөтүү</string>
+    <string name="video_camera_needed">Сүрөт жана видео билдирүү тартуу үчүн камерага уруксат бериңиз</string>
+    <string name="video_to_video">Видео билдирүүгө өтүү</string>
+    <string name="video_to_voice">Үн билдирүүсүнө өтүү</string>
+</resources>

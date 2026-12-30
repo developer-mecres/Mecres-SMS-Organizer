@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Шинэ зарлагын ангиллыг асуух</string>
+    <string name="set_ask_category_sub">Мессежид мөнгө зарцуулсан гэж бичигдвэл цонх гарч ирнэ</string>
+    <string name="spend_title">Та %1$s зарцууллаа</string>
+    <string name="spend_ask">Энэ аль ангилал вэ?</string>
+    <string name="spend_later">Одоо биш</string>
+</resources>

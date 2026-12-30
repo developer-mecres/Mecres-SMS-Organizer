@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Bazuar në SMS-të e tua. Shumat e vërteta mund të ndryshojnë.</string>
+    <string name="fin_transfer_label">Transfertë</string>
+    <string name="fin_transfer_choice_title">Çfarë parash janë këto?</string>
+    <string name="fin_transfer_option">Transfertë mes llogarive të mia</string>
+    <string name="fin_transfer_option_sub">Si kalimi i parave mes llogarive të tua ose pagesa e faturës së kartës. Nuk llogaritet si hyrje ose dalje parash.</string>
+    <string name="fin_money_in_option">Hyrje parash</string>
+</resources>

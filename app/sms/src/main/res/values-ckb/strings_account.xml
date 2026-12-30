@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">هەموو</string>
+    <string name="account_credit">کرێدیت</string>
+    <string name="account_debit">دێبیت</string>
+    <string name="card_spent">خەرجکراو</string>
+    <string name="fin_show_balance">باڵانس پیشان بدە</string>
+    <string name="fin_show_balance_sub">باڵانس لە SMSـەکانتەوە دێت؛ بڕی ڕاستەقینە لەوانەیە جیاواز بێت</string>
+    <string name="fin_updated">تازە نوێکراوە</string>
+    <string name="fin_accounts">هەژمارەکان</string>
+    <string name="fin_avbl_on">باڵانسی بەردەست لە %1$s</string>
+    <string name="fin_privacy_shared">نامەکانت لەسەر ئەم مۆبایلە دەمێننەوە. بۆ یارمەتیدان لە پۆلێنکردنی خەرجییەکان، تەنها ناوی دوکان یان وەرگر، IDی پارەدان، جۆری پارەدان و پۆل هاوبەش دەکرێن. دەتوانیت لە ڕێکخستنەکان ئەمە بکوژێنیتەوە.</string>
+    <string name="fin_privacy_local">نامەکانت لەسەر ئەم مۆبایلە دەمێننەوە. هیچ شتێکیان هاوبەش ناکرێت.</string>
+</resources>

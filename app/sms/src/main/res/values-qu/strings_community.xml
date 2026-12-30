@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Gastoykikunata kikinmanta t\'aqay, ayllup yanapayninwan</string>
+    <string name="set_share_categories_sub">Pagokunaqa kikinmanta huk t\'aqata chaskinku, Mikhuy utaq Puriy hina, huk usuariokuna kikin tiendapaq akllasqankuman hina. Chaypa rantinpi, qam huk etiquetata churaptiyki, tiendaq utaq pagasqa runaq sutin, pago ID-nin, pagoq rikchaynin (UPI hina), t\'aqanpas compartikun, chayllam. Manan hayk\'aqpas qullqiykikuna, banco utaq tarjeta datosniyki, celular númeroyki, mensajeykikunapas compartikunchu.</string>
+    <string name="community_refresh">Kunan musuqchay</string>
+    <string name="community_failed">Manan musuqchayta atikurqanchu. Conexiónniykita qhaway.</string>
+</resources>

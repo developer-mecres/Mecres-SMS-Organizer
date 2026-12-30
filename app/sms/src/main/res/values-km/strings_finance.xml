@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ឆ្នាំនេះ</string>
+    <string name="fin_all_time">គ្រប់ពេល</string>
+    <string name="fin_spending_by_category">ការចំណាយតាមប្រភេទ</string>
+    <string name="sort_automatic">ស្វ័យប្រវត្តិ</string>
+    <string name="choice_stays_note">ជម្រើសរបស់អ្នកនៅលើទូរសព្ទនេះ លុះត្រាតែអ្នកបម្រុងទុកវា។</string>
+</resources>

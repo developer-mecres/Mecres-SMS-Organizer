@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Fidiram-bola</string>
+    <string name="fin_cat_housing">Trano (Hofan-trano/fikojakojana)</string>
+    <string name="fin_cat_loans_emi">Trosa sy EMI</string>
+    <string name="fin_cat_insurance">Fiantohana</string>
+    <string name="fin_cat_education">Fianarana</string>
+    <string name="fin_cat_children">Ankizy</string>
+    <string name="fin_cat_gifts_donations">Fanomezana sy fanatitra</string>
+    <string name="fin_cat_taxes_fees">Hetra sy saran\'ny banky</string>
+    <string name="fin_cat_cash_atm">Vola an-tanana sy ATM</string>
+    <string name="fin_cat_personal_care">Fikarakarana tena</string>
+    <string name="fin_cat_fitness">Fanatanjahan-tena</string>
+    <string name="fin_cat_pets">Biby an-trano</string>
+    <string name="fin_cat_business">Raharaham-barotra</string>
+    <string name="fin_cat_investment">Fampiasam-bola</string>
+    <string name="fin_cat_ignore">Aza isaina</string>
+    <string name="fin_ignored_label">Tsy isaina</string>
+    <string name="fin_ignore_sub">Tsy isaina na aiza na aiza</string>
+    <string name="fb_top_new_category">Manolora sokajy vaovao</string>
+</resources>

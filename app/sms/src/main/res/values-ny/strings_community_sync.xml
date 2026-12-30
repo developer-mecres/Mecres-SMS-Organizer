@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Zomwe mumathandiza zimatumizidwa, ndipo zosintha za gulu la ogwiritsa ntchito zimatsitsidwa, pafupifupi kamodzi pa %1$s.</string>
+    <string name="community_sync_note_daily">Zomwe mumathandiza zimatumizidwa, ndipo zosintha za gulu la ogwiritsa ntchito zimatsitsidwa, pafupifupi kamodzi pa tsiku.</string>
+    <string name="community_sync_note_hourly">Zomwe mumathandiza zimatumizidwa, ndipo zosintha za gulu la ogwiritsa ntchito zimatsitsidwa, pafupifupi kamodzi pa ola.</string>
+</resources>

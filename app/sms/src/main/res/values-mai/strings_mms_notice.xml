@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">एहि कंपनीक नेटवर्क पर फोटो मैसेज काज नहि क\' रहल अछि। अहाँ तइयो कोशिश क\' सकैत छी, वा दोसर तरीका सँ शेयर करू।</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">फोटो, वॉयस आ वीडियो मैसेज (MMS) एखन बीटा मे अछि आ किछु नेटवर्क कंपनी पर काज नहि क\' सकैत अछि।</string>
+    <string name="group_sent_separately">ग्रुप मैसेज हर लोक केँ अलग-अलग मैसेज बनि क\' जाइत अछि।</string>
+</resources>

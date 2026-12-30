@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Xàjjale ci</string>
+    <string name="sort_date_newest">Bés: yu bees yi jëkk</string>
+    <string name="sort_date_oldest">Bés: yu yàgg yi jëkk</string>
+    <string name="sort_amount_low_high">Xaalis: tuuti ba bari</string>
+    <string name="sort_amount_high_low">Xaalis: bari ba tuuti</string>
+</resources>

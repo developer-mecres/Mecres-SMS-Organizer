@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Bvunza chikamu pamari itsva yashandiswa</string>
+    <string name="set_ask_category_sub">Kuratidza kana meseji ichiti mari yashandiswa</string>
+    <string name="spend_title">Mashandisa %1$s</string>
+    <string name="spend_ask">Ichi chikamu chipi?</string>
+    <string name="spend_later">Kwete izvozvi</string>
+</resources>

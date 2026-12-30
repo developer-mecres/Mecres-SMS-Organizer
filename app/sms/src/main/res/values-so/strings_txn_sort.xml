@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">U kala soo saar</string>
+    <string name="sort_date_newest">Taariikhda: kuwa ugu cusub marka hore</string>
+    <string name="sort_date_oldest">Taariikhda: kuwa ugu da\'da weyn marka hore</string>
+    <string name="sort_amount_low_high">Qadarka: yar ilaa weyn</string>
+    <string name="sort_amount_high_low">Qadarka: weyn ilaa yar</string>
+</resources>

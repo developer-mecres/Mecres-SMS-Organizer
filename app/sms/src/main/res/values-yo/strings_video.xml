@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Ẹ tẹ̀ ẹ́ mọ́lẹ̀ láti gba àtẹ̀jíṣẹ́ fídíò sílẹ̀</string>
+    <string name="video_fits">Nǹkan bí ìṣẹ́jú-àáyá %d ló lè wọ àtẹ̀jíṣẹ́ kan</string>
+    <string name="video_play">Ṣe àtẹ̀jíṣẹ́ fídíò</string>
+    <string name="video_show">Fi fídíò hàn</string>
+    <string name="video_camera_needed">Ẹ gba kámẹ́rà láàyè láti ya fọ́tò àti àtẹ̀jíṣẹ́ fídíò</string>
+    <string name="video_to_video">Yí padà sí àtẹ̀jíṣẹ́ fídíò</string>
+    <string name="video_to_voice">Yí padà sí àtẹ̀jíṣẹ́ ohùn</string>
+</resources>

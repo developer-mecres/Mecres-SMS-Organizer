@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">آپ کا حصہ بھیجا جاتا ہے اور کمیونٹی کی اپڈیٹس ڈاؤن لوڈ ہوتی ہیں، تقریباً ہر %1$s بعد۔</string>
+    <string name="community_sync_note_hours">آپ کا حصہ بھیجا جاتا ہے اور کمیونٹی کی اپڈیٹس ڈاؤن لوڈ ہوتی ہیں، تقریباً ہر %1$s بعد۔</string>
     <string name="community_sync_note_daily">آپ کا حصہ بھیجا جاتا ہے اور کمیونٹی کی اپڈیٹس ڈاؤن لوڈ ہوتی ہیں، تقریباً دن میں ایک بار۔</string>
     <string name="community_sync_note_hourly">آپ کا حصہ بھیجا جاتا ہے اور کمیونٹی کی اپڈیٹس ڈاؤن لوڈ ہوتی ہیں، تقریباً ہر گھنٹے۔</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">नव खर्चाक कैटेगरी पूछू</string>
+    <string name="set_ask_category_sub">जखन मैसेज मे पैसा खर्च हेबाक बात हो, तखन पॉप-अप देखाउ</string>
+    <string name="spend_title">अहाँ %1$s खर्च कएलहुँ</string>
+    <string name="spend_ask">ई कोन कैटेगरी अछि?</string>
+    <string name="spend_later">एखन नहि</string>
+</resources>

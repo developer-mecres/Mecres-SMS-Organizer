@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">ڪميونٽي جي مدد سان پنهنجا خرچ پاڻمرادو ترتيب ڏيو</string>
+    <string name="set_share_categories_sub">ادائيگين کي پاڻمرادو ڪيٽيگري ملي ٿي، جهڙوڪ کاڌو يا سفر، ان بنياد تي ته ٻين يوزرن ساڳئي دڪان لاءِ ڇا چونڊيو. بدلي ۾، جڏهن توهان ڪنهن کي ٽيگ ڪريو ٿا، صرف دڪان يا وصول ڪندڙ جو نالو، ان جي ادائيگي ID، ادائيگي جو قسم (جهڙوڪ UPI) ۽ ڪيٽيگري شيئر ٿئي ٿي. توهان جون رقمون، بينڪ يا ڪارڊ جي تفصيل، فون نمبر يا پيغام ڪڏهن به نه.</string>
+    <string name="community_refresh">هاڻي ريفريش ڪريو</string>
+    <string name="community_failed">اپڊيٽ نه ٿي سگهيو. پنهنجو ڪنيڪشن چيڪ ڪريو.</string>
+</resources>

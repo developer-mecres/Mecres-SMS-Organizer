@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">سڀ</string>
+    <string name="account_credit">ڪريڊٽ</string>
+    <string name="account_debit">ڊيبٽ</string>
+    <string name="card_spent">خرچ ٿيل</string>
+    <string name="fin_show_balance">بيلنس ڏيکاريو</string>
+    <string name="fin_show_balance_sub">بيلنس توهان جي SMS مان ورتو وڃي ٿو؛ اصل رقم مختلف ٿي سگهي ٿي</string>
+    <string name="fin_updated">تازو اپڊيٽ ٿيل</string>
+    <string name="fin_accounts">اڪائونٽ</string>
+    <string name="fin_avbl_on">%1$s ۾ موجود بيلنس</string>
+    <string name="fin_privacy_shared">توهان جا پيغام هن فون تي ئي رهن ٿا. خرچن کي ترتيب ڏيڻ ۾ مدد لاءِ، صرف دڪان يا وصول ڪندڙ جو نالو، ادائيگي ID، ادائيگي جو قسم ۽ ڪيٽيگري شيئر ٿئي ٿي. توهان هي سيٽنگن ۾ بند ڪري سگهو ٿا.</string>
+    <string name="fin_privacy_local">توهان جا پيغام هن فون تي ئي رهن ٿا. انهن مان ڪجهه به شيئر نٿو ٿئي.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Gəlir</string>
+    <string name="fin_cat_housing">Mənzil (kirayə/xidmət haqqı)</string>
+    <string name="fin_cat_loans_emi">Kreditlər və taksitlər</string>
+    <string name="fin_cat_insurance">Sığorta</string>
+    <string name="fin_cat_education">Təhsil</string>
+    <string name="fin_cat_children">Uşaqlar</string>
+    <string name="fin_cat_gifts_donations">Hədiyyələr və ianələr</string>
+    <string name="fin_cat_taxes_fees">Vergilər və bank haqları</string>
+    <string name="fin_cat_cash_atm">Nağd pul və bankomat</string>
+    <string name="fin_cat_personal_care">Şəxsi qulluq</string>
+    <string name="fin_cat_fitness">İdman</string>
+    <string name="fin_cat_pets">Ev heyvanları</string>
+    <string name="fin_cat_business">Biznes</string>
+    <string name="fin_cat_investment">İnvestisiya</string>
+    <string name="fin_cat_ignore">Nəzərə alma</string>
+    <string name="fin_ignored_label">Nəzərə alınmır</string>
+    <string name="fin_ignore_sub">Heç yerdə hesablanmır</string>
+    <string name="fb_top_new_category">Yeni kateqoriya təklif et</string>
+</resources>

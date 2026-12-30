@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">A képes üzenetek ennél a szolgáltatónál nem működnek. Azért megpróbálhatod, vagy oszd meg más módon.</string>
+    <string name="mms_beta">Béta</string>
+    <string name="mms_beta_note">A képes, hang- és videóüzenetek (MMS) béta állapotban vannak, és egyes szolgáltatóknál nem biztos, hogy működnek.</string>
+    <string name="group_sent_separately">A csoportos üzenetek mindenkihez külön SMS-ként mennek el.</string>
+</resources>

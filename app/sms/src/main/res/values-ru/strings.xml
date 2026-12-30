@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Назад</string>
     <string name="common_close">Закрыть</string>
     <string name="common_cancel">Отмена</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Начать</string>
     <string name="common_change_language">Сменить язык</string>
     <string name="common_step_of">Шаг %1$d из %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Оформление</string>
     <string name="set_theme">Тема</string>
     <string name="set_theme_follow">Как на телефоне</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Отправлять данные</string>
     <string name="set_share_data_sub">Какие функции используются, а также сбои и ошибки. Только чтобы улучшить приложение.</string>
     <string name="set_privacy_policy_sub">Простыми словами или юридический текст</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Написать в поддержку, отправить отзыв</string>
     <string name="sup_contact_sub">Задайте вопрос или сообщите о проблеме</string>
     <string name="sup_feedback_sub">Расскажите, что улучшить</string>
@@ -81,8 +75,6 @@
     <string name="sup_attach_screenshot">Прикрепить снимок этого экрана</string>
     <string name="sup_message_sent">Сообщение отправлено</string>
     <string name="sup_thanks_feedback">Спасибо за отзыв</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Политика конфиденциальности</string>
     <string name="pp_simple_tab">Простыми словами</string>
     <string name="pp_legal_tab">Юридический текст</string>
@@ -97,8 +89,6 @@
     <string name="pp_consent_body">Делитесь тем, какими функциями пользуетесь, и сбоями. Ничего личного.</string>
     <string name="pp_dont_share">Не отправлять</string>
     <string name="pp_change_later">Это можно изменить в любой момент в настройках.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Сообщения</string>
     <string name="nav_reminders">Напоминания</string>
@@ -107,13 +97,9 @@
     <string name="new_message">Новое сообщение</string>
     <string name="new_message_short">Новое</string>
     <string name="nav_messages_app">Приложение для сообщений</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Отметить все как прочитанные</string>
     <string name="menu_blocked_senders">Заблокированные отправители</string>
     <string name="menu_scam_filter">Фильтр мошенников</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Все</string>
     <string name="chip_personal">Личные</string>
     <string name="chip_transactions">Операции</string>
@@ -154,8 +140,6 @@
     <string name="blocked_as_scam">Заблокирован как мошенник</string>
     <string name="unblock">Разблокировать</string>
     <string name="blocked_empty">Заблокированных нет. Откройте мошенническое сообщение и нажмите «Заблокировать».</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Сообщения</string>
     <string name="set_default_filter">Фильтр по умолчанию</string>
     <string name="set_default_filter_sub">Показывается при открытии приложения</string>
@@ -198,8 +182,6 @@
     <string name="set_drive_backup">Копия на Google Диске</string>
     <string name="set_drive_backup_off">Выкл. · с телефона ничего не уходит</string>
     <string name="set_drive_backup_on">%1$s, зашифровано · последняя: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Справка</string>
     <string name="help_articles_sub">СМС по умолчанию, коды, резервные копии, фильтр мошенников</string>
     <string name="contact_topic_otp">Код не приходит</string>
@@ -216,8 +198,6 @@
     <string name="fb_cat_design">Дизайн</string>
     <string name="fb_hint">Что нам изменить?</string>
     <string name="fb_done_body">Отзыв уходит прямо команде, которая делает приложение.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Резервное копирование</string>
     <string name="backup_off_body">Выключено. Сообщения хранятся только на этом телефоне, пока вы не включите копирование.</string>
     <string name="backup_on_body">Включено. Последняя копия: %1$s.</string>
@@ -239,8 +219,6 @@
     <string name="backup_just_now">Сегодня, только что</string>
     <string name="backup_toast_on">Копирование включено. Каждый день, с шифрованием.</string>
     <string name="backup_toast_done">Копия создана</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Семья</string>
     <string name="hh_link_partner">Связать с партнёром</string>
     <string name="hh_scan">Отсканируйте на телефоне партнёра</string>
@@ -266,8 +244,6 @@
     <string name="hh_qr">QR-код для связи</string>
     <string name="hh_toast_shared">Общий счёт доступен партнёру</string>
     <string name="hh_toast_stopped">Доступ закрыт</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Что мы собираем, только чтобы улучшить приложение</string>
     <string name="pp_sms_features_sub">Чтобы понимать, что улучшать</string>
     <string name="pp_sms_crashes_sub">Чтобы чинить то, что ломается</string>
@@ -281,8 +257,6 @@
     <string name="pp_sms_no_ip">IP-адреса не хранятся</string>
     <string name="pp_sms_no_ip_sub">Отчёты о сбоях и использовании хранятся без вашего IP-адреса.</string>
     <string name="pp_policy_version">Вариант политики</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Просрочено</string>
     <string name="rem_today">Сегодня</string>
     <string name="rem_upcoming">Скоро</string>
@@ -303,8 +277,6 @@
     <string name="rem_your_reminder">ваше напоминание</string>
     <string name="rem_checkin_opens">Онлайн-регистрация с %1$s</string>
     <string name="rem_mark_bill_paid">Отметить счёт оплаченным</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Обзор</string>
     <string name="fin_recent">Последние операции</string>
     <string name="fin_recent_short">Операции</string>
@@ -358,8 +330,6 @@
     <string name="acc_savings">Сберегательный</string>
     <string name="acc_salary">Зарплатный</string>
     <string name="acc_salary_credit">Зачисление зарплаты</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Одноразовый код</string>
     <string name="otp_login_code">Код для входа · действует %1$d мин</string>
     <string name="otp_copy">Копировать код</string>
@@ -388,8 +358,6 @@
     <string name="toast_not_scam">Спасибо. Приложение учится на этом.</string>
     <string name="toast_describe_first">Сначала опишите проблему</string>
     <string name="lang_choose">Выберите язык</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">Ваши СМС по полочкам: коды, счета и траты в одном месте.</string>
     <string name="onb_card_noads">В этом приложении нет рекламы и не будет.</string>
     <string name="onb_card_phone">Всё остаётся на телефоне</string>
@@ -437,8 +405,6 @@
     <string name="lock_pin">Ввести PIN телефона</string>
     <string name="reopen_body">Приложение закрылось. Откройте его снова, чтобы настроить.</string>
     <string name="reopen_btn">Открыть приложение</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Работать в фоне без ограничений</string>
     <string name="perm_battery_why">Чтобы коды и напоминания приходили вовремя, даже когда приложение закрыто</string>
     <string name="perm_battery_hint">Нажмите «Батарея», затем «Без ограничений»</string>
@@ -465,7 +431,6 @@
     <string name="voice_discard">Удалить</string>
     <string name="react_sends">Им будет отправлено SMS</string>
     <string name="react_copy">Копировать</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">Запланировать</string>
     <string name="sched_send_scheduled">Запланировать сообщение</string>
     <string name="sched_clear">Не планировать</string>

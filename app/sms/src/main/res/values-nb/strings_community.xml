@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sorter kjøp automatisk, med hjelp fra fellesskapet</string>
+    <string name="set_share_categories_sub">Betalinger får automatisk en kategori som Mat eller Reise, basert på hva andre brukere har valgt for samme butikk. Til gjengjeld deles bare navnet på butikken eller mottakeren, betalings-ID-en, betalingstypen (som UPI) og kategorien når du kategoriserer en betaling. Aldri beløp, bank- eller kortopplysninger, telefonnummer eller meldinger.</string>
+    <string name="community_refresh">Oppdater nå</string>
+    <string name="community_failed">Kunne ikke oppdatere. Sjekk tilkoblingen.</string>
+</resources>

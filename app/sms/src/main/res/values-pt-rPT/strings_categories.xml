@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Rendimentos</string>
+    <string name="fin_cat_housing">Habitação (renda/condomínio)</string>
+    <string name="fin_cat_loans_emi">Empréstimos e prestações</string>
+    <string name="fin_cat_insurance">Seguros</string>
+    <string name="fin_cat_education">Educação</string>
+    <string name="fin_cat_children">Filhos</string>
+    <string name="fin_cat_gifts_donations">Presentes e donativos</string>
+    <string name="fin_cat_taxes_fees">Impostos e comissões bancárias</string>
+    <string name="fin_cat_cash_atm">Dinheiro e Multibanco</string>
+    <string name="fin_cat_personal_care">Cuidados pessoais</string>
+    <string name="fin_cat_fitness">Ginásio e desporto</string>
+    <string name="fin_cat_pets">Animais de estimação</string>
+    <string name="fin_cat_business">Negócios</string>
+    <string name="fin_cat_investment">Investimentos</string>
+    <string name="fin_cat_ignore">Ignorar</string>
+    <string name="fin_ignored_label">Ignorado</string>
+    <string name="fin_ignore_sub">Não conta em lado nenhum</string>
+    <string name="fb_top_new_category">Sugerir uma nova categoria</string>
+</resources>

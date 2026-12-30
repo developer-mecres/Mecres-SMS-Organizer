@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Swara o rekhote molaetša wa bidio</string>
+    <string name="video_fits">Metsotswana ye e ka bago %d e lekana molaetšeng o tee</string>
+    <string name="video_play">Bapala molaetša wa bidio</string>
+    <string name="video_show">Bontšha bidio</string>
+    <string name="video_camera_needed">Dumelela khamera go tšea diswantšho le melaetša ya bidio</string>
+    <string name="video_to_video">Fetogela go molaetša wa bidio</string>
+    <string name="video_to_voice">Fetogela go molaetša wa lentšu</string>
+</resources>

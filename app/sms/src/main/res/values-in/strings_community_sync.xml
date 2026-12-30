@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Kontribusi Anda dikirim dan pembaruan komunitas diunduh kira-kira setiap %1$s.</string>
+    <string name="community_sync_note_hours">Kontribusi Anda dikirim dan pembaruan komunitas diunduh kira-kira setiap %1$s.</string>
     <string name="community_sync_note_daily">Kontribusi Anda dikirim dan pembaruan komunitas diunduh kira-kira sekali sehari.</string>
     <string name="community_sync_note_hourly">Kontribusi Anda dikirim dan pembaruan komunitas diunduh kira-kira sejam sekali.</string>
 </resources>

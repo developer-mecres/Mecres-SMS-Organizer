@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Mimitian anyar jeung pulihkeun backup</string>
+    <string name="db_restore_body">Data Panginget jeung Kauangan nu teu tiasa dibuka bakal dihapus jeung dijieun deui tina pesen anjeun. Tuluy pilih file backup anjeun pikeun mulangkeun panginget, tanda Lunas, anggaran jeung kategori anjeun sorangan. SMS anjeun teu dirobah pisan.</string>
+    <string name="backup_keep_data">Badé ngauninstal? Upami Android naroskeun, centang \"Simpan data aplikasi\" sarta waktu dipasang deui, panginget, data Kauangan jeung setélan anjeun bakal balik deui. Teu sadaya HP némbongkeun pilihan ieu, ku kituna simpen ogé file backup.</string>
+    <string name="google_backup_title">Backup pilihan abdi ku Google</string>
+    <string name="google_backup_body">Backup bawaan Android nyimpen setélan, pilihan kategori, anggaran, panginget jeung béntang anjeun dina akun Google, dienkripsi ku konci layar anjeun, sangkan HP anyar tiasa meunangkeun deui. Pesen jeung transaksi anjeun teu kaasup: éta dibaca deui tina SMS anjeun. Upami teu aya konci layar, teu aya nu di-backup.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Simolola sešwa mme o busetse kopi ya polokelo</string>
+    <string name="db_restore_body">Data ya Dikgakololo le ya Ditšhelete e e sa buleng e a phimolwa mme e agiwa sešwa go tswa mo melaetseng ya gago. Morago tlhopha faele ya gago ya kopi ya polokelo go busetsa dikgakololo tsa gago, ditshwao tsa E duetswe, ditekanyetso le magoro. Melaetsa ya gago ya SMS ga e amiwe.</string>
+    <string name="backup_keep_data">O tlosa app? Fa Android e botsa, tshwaya \"Keep app data\" mme fa o tsenya app gape, dikgakololo tsa gago, data ya Ditšhelete le dithulaganyo di tla boa. Ga se difounu tsotlhe tse di bontshang kgetho e, ka jalo boloka le faele ya kopi ya polokelo.</string>
+    <string name="google_backup_title">Boloka kopi ya ditlhopho tsa me ka Google</string>
+    <string name="google_backup_body">Kopi ya polokelo ya Android ka boyone e boloka dithulaganyo tsa gago, ditlhopho tsa magoro, ditekanyetso, dikgakololo le dinaledi mo akhaontong ya gago ya Google, di sireleditswe ka loko ya sekirini sa gago, gore founu e ntšha e di bone gape. Melaetsa le ditirisano tsa gago ga di mo go yone: di balwa gape go tswa mo melaetseng ya gago ya SMS. Fa go se na loko ya sekirini, ga go sepe se se bolokwang.</string>
+</resources>

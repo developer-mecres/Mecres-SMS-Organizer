@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Даромад</string>
+    <string name="fin_cat_housing">Манзил (иҷора/хизматрасонӣ)</string>
+    <string name="fin_cat_loans_emi">Қарзҳо ва пардохтҳои моҳона</string>
+    <string name="fin_cat_insurance">Суғурта</string>
+    <string name="fin_cat_education">Таҳсил</string>
+    <string name="fin_cat_children">Кӯдакон</string>
+    <string name="fin_cat_gifts_donations">Тӯҳфаҳо ва хайрия</string>
+    <string name="fin_cat_taxes_fees">Андозҳо ва комиссияи бонк</string>
+    <string name="fin_cat_cash_atm">Нақд ва банкомат</string>
+    <string name="fin_cat_personal_care">Зебоӣ ва нигоҳубин</string>
+    <string name="fin_cat_fitness">Варзиш</string>
+    <string name="fin_cat_pets">Ҳайвоноти хонагӣ</string>
+    <string name="fin_cat_business">Тиҷорат</string>
+    <string name="fin_cat_investment">Сармоягузорӣ</string>
+    <string name="fin_cat_ignore">Ба ҳисоб нагирифтан</string>
+    <string name="fin_ignored_label">Ба ҳисоб гирифта намешавад</string>
+    <string name="fin_ignore_sub">Дар ҳеҷ ҷо ҳисоб намешавад</string>
+    <string name="fb_top_new_category">Пешниҳоди категорияи нав</string>
+</resources>

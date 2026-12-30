@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Vain luku. Aseta oletukseksi, niin voit lähettää viestejä.</string>
+    <string name="readonly_no_access">Salli käyttöoikeus, jotta viestisi voidaan näyttää.</string>
+    <string name="readonly_allow">Salli</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Ci sa SMS lañu ko jukkee. Xaalis bi dëgg mën na wuute.</string>
+    <string name="fin_transfer_label">Transfert</string>
+    <string name="fin_transfer_choice_title">Xaalis bii lan la?</string>
+    <string name="fin_transfer_option">Transfert ci sama compte yi</string>
+    <string name="fin_transfer_option_sub">Ni toxal xaalis ci say compte walla fey facture sa carte. Duñu ko waññ ni xaalis bu dugg walla bu génn.</string>
+    <string name="fin_money_in_option">Xaalis bu dugg</string>
+</resources>

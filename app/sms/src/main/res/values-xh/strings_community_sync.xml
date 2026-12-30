@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Amagalelo akho ayathunyelwa, kwaye uhlaziyo loluntu lukhutshelwe, malunga rhoqo emva kwe-%1$s.</string>
+    <string name="community_sync_note_daily">Amagalelo akho ayathunyelwa, kwaye uhlaziyo loluntu lukhutshelwe, malunga kanye ngosuku.</string>
+    <string name="community_sync_note_hourly">Amagalelo akho ayathunyelwa, kwaye uhlaziyo loluntu lukhutshelwe, malunga kanye ngeyure.</string>
+</resources>

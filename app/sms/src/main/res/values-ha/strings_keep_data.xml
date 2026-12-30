@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Fara sabo kuma maido da ajiya</string>
+    <string name="db_restore_body">Bayanan Tunatarwa da na Kuɗi da ba a iya buɗewa za a share su, a sake gina su daga saƙonninku. Sannan ku zaɓi fayil ɗin ajiyarku don maido da tunatarwarku, alamomin An biya, kasafin kuɗi da rukunoninku. Ba a taɓa saƙonninku na SMS ba.</string>
+    <string name="backup_keep_data">Kuna cire manhajar? Idan Android ya tambaya, ku zaɓi \"Keep app data\", kuma idan kuka sake sanyawa za ku dawo da tunatarwarku, bayanan Kuɗi da saitunanku. Ba kowace waya ke nuna wannan zaɓin ba, don haka ku ajiye fayil ɗin ajiya ma.</string>
+    <string name="google_backup_title">Yi ajiyar zaɓuɓɓukana da Google</string>
+    <string name="google_backup_body">Ajiyar Android na kanta tana ajiye saitunanku, zaɓin rukuni, kasafin kuɗi, tunatarwa da taurari a asusunku na Google, a ɓoye da kullen allonku, don sabuwar waya ta dawo da su. Saƙonninku da ma\'amaloli ba sa ciki: ana sake karanta su daga saƙonninku na SMS. Idan babu kullen allo, ba a yi ajiyar komai ba.</string>
+</resources>

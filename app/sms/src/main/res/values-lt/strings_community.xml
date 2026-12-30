@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Automatiškai rūšiuoti išlaidas su bendruomenės pagalba</string>
+    <string name="set_share_categories_sub">Mokėjimams automatiškai priskiriama kategorija, pvz., „Maistas“ ar „Kelionės“, pagal tai, ką tai pačiai parduotuvei pasirinko kiti naudotojai. Mainais, kai jūs pažymite mokėjimą, bendrinamas tik parduotuvės ar gavėjo pavadinimas, jo mokėjimo ID, mokėjimo tipas (pvz., UPI) ir kategorija. Niekada – jūsų sumos, banko ar kortelės duomenys, telefono numeris ar žinutės.</string>
+    <string name="community_refresh">Atnaujinti dabar</string>
+    <string name="community_failed">Nepavyko atnaujinti. Patikrinkite interneto ryšį.</string>
+</resources>

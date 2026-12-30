@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Żomm biex tirrekordja video message</string>
+    <string name="video_fits">Madwar %d sekonda jidħlu f\'messaġġ wieħed</string>
+    <string name="video_play">Ħaddem il-video message</string>
+    <string name="video_show">Uri l-vidjo</string>
+    <string name="video_camera_needed">Ippermetti l-kamera biex tieħu ritratti u video messages</string>
+    <string name="video_to_video">Aqleb għal video message</string>
+    <string name="video_to_voice">Aqleb għal voice message</string>
+</resources>

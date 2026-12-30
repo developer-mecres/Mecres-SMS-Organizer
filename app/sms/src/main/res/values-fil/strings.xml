@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Bumalik</string>
     <string name="common_close">Isara</string>
     <string name="common_cancel">Kanselahin</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Magsimula</string>
     <string name="common_change_language">Palitan ang wika</string>
     <string name="common_step_of">Hakbang %1$d sa %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Itsura</string>
     <string name="set_theme">Theme</string>
     <string name="set_theme_follow">Sundin ang phone</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">I-share ang usage data</string>
     <string name="set_share_data_sub">Kung aling features ang ginagamit, at mga crash o bug. Para lang mapaganda ang app.</string>
     <string name="set_privacy_policy_sub">Simpleng paliwanag o legal na wika</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Kontakin ang suporta, magpadala ng feedback</string>
     <string name="sup_contact_sub">Magtanong o mag-report ng problema</string>
     <string name="sup_feedback_sub">Sabihin sa amin kung ano ang puwedeng ayusin</string>
@@ -79,8 +73,6 @@
     <string name="sup_attach_screenshot">Isama ang screenshot ng screen na ito</string>
     <string name="sup_message_sent">Naipadala ang mensahe</string>
     <string name="sup_thanks_feedback">Salamat sa feedback mo</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Patakaran sa privacy</string>
     <string name="pp_simple_tab">Ipaliwanag nang simple</string>
     <string name="pp_legal_tab">Legal na wika</string>
@@ -95,8 +87,6 @@
     <string name="pp_consent_body">I-share kung aling features ang ginagamit mo at kung may crash. Walang personal.</string>
     <string name="pp_dont_share">Huwag i-share</string>
     <string name="pp_change_later">Puwede mo itong palitan kahit kailan sa Settings.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Mensahe</string>
     <string name="nav_reminders">Paalala</string>
@@ -105,13 +95,9 @@
     <string name="new_message">Bagong mensahe</string>
     <string name="new_message_short">Bago</string>
     <string name="nav_messages_app">Messaging app</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Markahang nabasa na lahat</string>
     <string name="menu_blocked_senders">Mga naka-block na sender</string>
     <string name="menu_scam_filter">Scam filter</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Lahat</string>
     <string name="chip_personal">Personal</string>
     <string name="chip_transactions">Transaksyon</string>
@@ -152,8 +138,6 @@
     <string name="blocked_as_scam">Na-block bilang scam</string>
     <string name="unblock">I-unblock</string>
     <string name="blocked_empty">Wala pang naka-block. Buksan ang scam na mensahe at i-tap ang \"I-block ang sender\".</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Mensahe</string>
     <string name="set_default_filter">Default na filter</string>
     <string name="set_default_filter_sub">Ito ang lalabas pagbukas ng app</string>
@@ -196,8 +180,6 @@
     <string name="set_drive_backup">Google Drive backup</string>
     <string name="set_drive_backup_off">Naka-off · walang lumalabas sa phone</string>
     <string name="set_drive_backup_on">%1$s, encrypted · huli: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Mga artikulo ng tulong</string>
     <string name="help_articles_sub">Default SMS app, OTP, backup, scam filter</string>
     <string name="contact_topic_otp">Hindi lumalabas ang OTP</string>
@@ -214,8 +196,6 @@
     <string name="fb_cat_design">Disenyo</string>
     <string name="fb_hint">Ano ang dapat naming baguhin?</string>
     <string name="fb_done_body">Diretso itong napupunta sa team na gumagawa ng app.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Backup</string>
     <string name="backup_off_body">Naka-off. Nasa phone na ito lang ang mga mensahe mo hangga\'t hindi mo ino-on ang backup.</string>
     <string name="backup_on_body">Naka-on. Huling backup %1$s.</string>
@@ -237,8 +217,6 @@
     <string name="backup_just_now">Ngayon lang</string>
     <string name="backup_toast_on">Naka-on ang backup. Araw-araw itong tumatakbo, encrypted.</string>
     <string name="backup_toast_done">Tapos na ang backup</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Pamilya</string>
     <string name="hh_link_partner">I-link sa asawa</string>
     <string name="hh_scan">I-scan gamit ang phone ng asawa mo</string>
@@ -264,8 +242,6 @@
     <string name="hh_qr">QR code para mag-link</string>
     <string name="hh_toast_shared">Na-share ang joint account sa asawa mo</string>
     <string name="hh_toast_stopped">Nahinto ang pag-share</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Ang kinokolekta namin, para lang mapaganda ang app</string>
     <string name="pp_sms_features_sub">Para malaman namin kung ano ang aayusin</string>
     <string name="pp_sms_crashes_sub">Para maayos namin ang nasisira</string>
@@ -279,8 +255,6 @@
     <string name="pp_sms_no_ip">Hindi sine-save ang IP address</string>
     <string name="pp_sms_no_ip_sub">Sine-save ang crash at usage report nang wala ang IP address mo.</string>
     <string name="pp_policy_version">Bersyon ng patakaran</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Lampas na sa due</string>
     <string name="rem_today">Ngayon</string>
     <string name="rem_upcoming">Paparating</string>
@@ -301,8 +275,6 @@
     <string name="rem_your_reminder">Mga paalala mo</string>
     <string name="rem_checkin_opens">Bubukas ang web check-in sa %1$s</string>
     <string name="rem_mark_bill_paid">Markahang bayad na ang bill</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Buod</string>
     <string name="fin_recent">Mga kamakailang transaksyon</string>
     <string name="fin_recent_short">Transaksyon</string>
@@ -356,8 +328,6 @@
     <string name="acc_savings">Ipon</string>
     <string name="acc_salary">Sahod</string>
     <string name="acc_salary_credit">Pumasok ang sahod</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">One-time code</string>
     <string name="otp_login_code">Login code · valid nang %1$d minuto</string>
     <string name="otp_copy">Kopyahin ang code</string>
@@ -386,8 +356,6 @@
     <string name="toast_not_scam">Salamat. Matututo ang app dito.</string>
     <string name="toast_describe_first">Ilarawan muna ang problema</string>
     <string name="lang_choose">Piliin ang wika mo</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">Maayos ang SMS mo, nasa iisang lugar ang OTP, bills at gastos.</string>
     <string name="onb_card_noads">Walang ads ang app na ito at hindi magkakaroon.</string>
     <string name="onb_card_phone">Nasa phone lang</string>
@@ -435,8 +403,6 @@
     <string name="lock_pin">Gamitin ang PIN ng phone</string>
     <string name="reopen_body">Nagsara ang app. Buksan ulit para i-set up.</string>
     <string name="reopen_btn">Buksan ang app</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Patakbuhin sa background nang walang limitasyon</string>
     <string name="perm_battery_why">Para dumating sa oras ang mga OTP at paalala kahit nakasara ang app</string>
     <string name="perm_battery_hint">I-tap ang Battery, tapos ang Unrestricted</string>
@@ -463,7 +429,6 @@
     <string name="voice_discard">Burahin</string>
     <string name="react_sends">Magpapadala ng text sa kanila</string>
     <string name="react_copy">Kopyahin</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">I-schedule</string>
     <string name="sched_send_scheduled">I-schedule ang message</string>
     <string name="sched_clear">Huwag i-schedule</string>

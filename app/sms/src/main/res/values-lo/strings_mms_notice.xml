@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">ຂໍ້ຄວາມຮູບພາບໃຊ້ບໍ່ໄດ້ກັບເຄືອຂ່າຍນີ້. ທ່ານຍັງລອງສົ່ງໄດ້ ຫຼື ແບ່ງປັນດ້ວຍວິທີອື່ນ.</string>
+    <string name="mms_beta">ເບຕ້າ</string>
+    <string name="mms_beta_note">ຂໍ້ຄວາມຮູບພາບ, ສຽງ ແລະ ວິດີໂອ (MMS) ຍັງເປັນເບຕ້າ ແລະ ອາດໃຊ້ບໍ່ໄດ້ກັບບາງເຄືອຂ່າຍ.</string>
+    <string name="group_sent_separately">ຂໍ້ຄວາມກຸ່ມຈະສົ່ງໄປຫາແຕ່ລະຄົນເປັນ SMS ແຍກກັນ.</string>
+</resources>

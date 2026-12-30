@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Jera bisa</string>
+    <string name="sort_date_newest">Rana: sabo da farko</string>
+    <string name="sort_date_oldest">Rana: tsoho da farko</string>
+    <string name="sort_amount_low_high">Adadi: ƙarami zuwa babba</string>
+    <string name="sort_amount_high_low">Adadi: babba zuwa ƙarami</string>
+</resources>

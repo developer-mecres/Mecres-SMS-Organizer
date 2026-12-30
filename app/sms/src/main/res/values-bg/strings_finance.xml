@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Тази година</string>
+    <string name="fin_all_time">За цялото време</string>
+    <string name="fin_spending_by_category">Разходи по категории</string>
+    <string name="sort_automatic">Автоматично</string>
+    <string name="choice_stays_note">Изборите ви остават на този телефон, освен ако не направите резервно копие.</string>
+</resources>

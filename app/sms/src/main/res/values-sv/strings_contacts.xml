@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Välj kontakter</string>
+    <string name="compose_remove">Ta bort %1$s</string>
+    <string name="compose_no_contacts">Inga kontakter med telefonnummer</string>
+    <string name="compose_contacts_denied">Ge åtkomst till kontakter för att kunna välja personer.</string>
+</resources>

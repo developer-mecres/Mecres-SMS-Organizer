@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Tout</string>
+    <string name="account_credit">Crédit</string>
+    <string name="account_debit">Débit</string>
+    <string name="card_spent">Dépensé</string>
+    <string name="fin_show_balance">Afficher le solde</string>
+    <string name="fin_show_balance_sub">Le solde vient de vos textos; le montant réel peut être différent</string>
+    <string name="fin_updated">Mis à jour récemment</string>
+    <string name="fin_accounts">Comptes</string>
+    <string name="fin_avbl_on">Solde dispo. au %1$s</string>
+    <string name="fin_privacy_shared">Vos messages restent sur ce téléphone. Pour aider à classer les dépenses, seuls le nom du commerce ou du bénéficiaire, l\'identifiant de paiement, le type de paiement et la catégorie sont partagés. Vous pouvez désactiver ça dans les Paramètres.</string>
+    <string name="fin_privacy_local">Vos messages restent sur ce téléphone. Rien de leur contenu n\'est partagé.</string>
+</resources>

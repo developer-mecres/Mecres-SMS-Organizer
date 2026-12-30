@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Tvoji doprinosi šalju se i ažuriranja zajednice preuzimaju otprilike jednom u %1$s.</string>
+    <string name="community_sync_note_daily">Tvoji doprinosi šalju se i ažuriranja zajednice preuzimaju otprilike jednom dnevno.</string>
+    <string name="community_sync_note_hourly">Tvoji doprinosi šalju se i ažuriranja zajednice preuzimaju otprilike jednom na sat.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Ngwaga o</string>
+    <string name="fin_all_time">Nako yotlhe</string>
+    <string name="fin_spending_by_category">Tiriso ya madi ka magoro</string>
+    <string name="sort_automatic">Ka boyone</string>
+    <string name="choice_stays_note">Ditlhopho tsa gago di nna mo founung e fa o sa di direle kopi ya polokelo.</string>
+</resources>

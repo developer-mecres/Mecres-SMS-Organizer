@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Vse</string>
+    <string name="account_credit">Kreditne</string>
+    <string name="account_debit">Debetne</string>
+    <string name="card_spent">Porabljeno</string>
+    <string name="fin_show_balance">Prikaži stanje</string>
+    <string name="fin_show_balance_sub">Stanje je povzeto iz vaših SMS-ov; dejanski znesek se lahko razlikuje</string>
+    <string name="fin_updated">Nedavno posodobljeno</string>
+    <string name="fin_accounts">Računi</string>
+    <string name="fin_avbl_on">Razpoložljivo stanje %1$s</string>
+    <string name="fin_privacy_shared">Vaša sporočila ostanejo v tem telefonu. Za lažje razvrščanje porabe se delijo samo ime trgovine ali prejemnika, ID plačila, vrsta plačila in kategorija. To lahko izklopite v nastavitvah.</string>
+    <string name="fin_privacy_local">Vaša sporočila ostanejo v tem telefonu. Nič iz njih se ne deli.</string>
+</resources>

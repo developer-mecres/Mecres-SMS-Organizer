@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">သင့်အကောင့်များကြား ငွေလွှဲလား?</string>
+    <string name="fin_sugg_card_title">ခရက်ဒစ်ကတ် ဘေလ် ပေးပြီးပြီလား?</string>
+    <string name="fin_sugg_sender_transfer_title">ဤပို့သူထံမှ ငွေလွှဲများလား?</string>
+    <string name="fin_sugg_sender_income_title">ဤပို့သူထံမှ ဝင်ငွေလား?</string>
+    <string name="fin_sugg_pair_body">%1$s သည် %2$s မှ ထွက်ပြီး %3$s သို့ ဝင်ခဲ့သည်။</string>
+    <string name="fin_sugg_out_body">%2$s မှ %1$s သည် ကတ်ဘေလ် ပေးချေမှုနှင့် တူပါသည်။</string>
+    <string name="fin_sugg_in_body">%1$s သည် %2$s သို့ ဝင်ခဲ့သည်။</string>
+    <string name="fin_sugg_sender_one">%1$s ထံမှ ပေးချေမှု ၁ ခု။ ယခင်က ၎င်းအတွက် ဤအရာကို သင် ရွေးခဲ့သည်။</string>
+    <string name="fin_sugg_sender_many">%2$s ထံမှ ပေးချေမှု %1$d ခု။ ယခင်က ၎င်းအတွက် ဤအရာကို သင် ရွေးခဲ့သည်။</string>
+    <string name="fin_sugg_yes_transfer">ငွေလွှဲဟု မှတ်ရန်</string>
+    <string name="fin_sugg_yes_income">ဝင်ငွေဟု မှတ်ရန်</string>
+    <string name="fin_sugg_no">မဟုတ်ပါ</string>
+    <string name="fin_suggest_category">သင့်အမျိုးအစား မတွေ့ဘူးလား? အကြံပြုပါ</string>
+</resources>

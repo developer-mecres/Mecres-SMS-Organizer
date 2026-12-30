@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Ñit\'ispa hap\'iy video mensajeta grabanapaq</string>
+    <string name="video_fits">Huk mensajeman yaqa %d segundo haykun</string>
+    <string name="video_play">Video mensajeta qhaway</string>
+    <string name="video_show">Videota rikuchiy</string>
+    <string name="video_camera_needed">Fotokunata, video mensajekunatapas hurqunapaq cámarata saqiy</string>
+    <string name="video_to_video">Video mensajeman tikray</string>
+    <string name="video_to_voice">Kunka mensajeman tikray</string>
+</resources>

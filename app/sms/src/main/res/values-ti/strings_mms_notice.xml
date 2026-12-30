@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">ናይ ስእሊ መልእኽትታት ምስዚ ኦፐረተር ኣይሰርሑን። ገና ክትፍትኑ ወይ ብኻልእ መንገዲ ከተካፍልዎ ትኽእሉ ኢኹም።</string>
+    <string name="mms_beta">ቤታ</string>
+    <string name="mms_beta_note">ናይ ስእሊ፣ ድምጽን ቪድዮን መልእኽትታት (MMS) ኣብ ቤታ ደረጃ እዮም፣ ምስ ገሊኦም ኦፐረተራት ድማ ዘይሰርሑ ክኾኑ ይኽእሉ።</string>
+    <string name="group_sent_separately">ናይ ጉጅለ መልእኽትታት ንነፍሲ ወከፍ ሰብ ከም በይኑ ኤስኤምኤስ ይለኣኹ።</string>
+</resources>

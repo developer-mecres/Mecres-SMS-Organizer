@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ვიდეო შეტყობინების ჩასაწერად დააჭირეთ და გეჭიროთ</string>
+    <string name="video_fits">ერთ შეტყობინებაში დაახლოებით %d წამი ეტევა</string>
+    <string name="video_play">ვიდეო შეტყობინების დაკვრა</string>
+    <string name="video_show">ვიდეოს ჩვენება</string>
+    <string name="video_camera_needed">ფოტოებისა და ვიდეო შეტყობინებების გადასაღებად დაუშვით კამერა</string>
+    <string name="video_to_video">ვიდეო შეტყობინებაზე გადართვა</string>
+    <string name="video_to_voice">ხმოვან შეტყობინებაზე გადართვა</string>
+</resources>

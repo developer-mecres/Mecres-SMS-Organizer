@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Derc\'hit da enrollañ ur gemennadenn video</string>
+    <string name="video_fits">War-dro %d eilenn a zo lec\'h evito en ur gemennadenn</string>
+    <string name="video_play">Lenn ar gemennadenn video</string>
+    <string name="video_show">Diskouez ar video</string>
+    <string name="video_camera_needed">Aotreit ar c\'hamera evit tennañ luc\'hskeudennoù ha kemennadennoù video</string>
+    <string name="video_to_video">Tremen d\'ur gemennadenn video</string>
+    <string name="video_to_voice">Tremen d\'ur gemennadenn mouezh</string>
+</resources>

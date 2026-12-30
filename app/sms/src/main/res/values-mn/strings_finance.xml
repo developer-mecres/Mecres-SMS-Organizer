@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Энэ жил</string>
+    <string name="fin_all_time">Бүх хугацаа</string>
+    <string name="fin_spending_by_category">Ангиллаар зарлага</string>
+    <string name="sort_automatic">Автомат</string>
+    <string name="choice_stays_note">Нөөцлөхгүй бол таны сонголтууд энэ утсан дээр л үлдэнэ.</string>
+</resources>

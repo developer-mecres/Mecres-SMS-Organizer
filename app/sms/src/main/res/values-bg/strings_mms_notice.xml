@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Съобщенията със снимки не работят при този оператор. Пак можете да опитате или да го споделите по друг начин.</string>
+    <string name="mms_beta">Бета</string>
+    <string name="mms_beta_note">Съобщенията със снимка, глас и видео (MMS) са в бета версия и може да не работят при някои оператори.</string>
+    <string name="group_sent_separately">Груповите съобщения отиват до всеки човек като отделно SMS.</string>
+</resources>

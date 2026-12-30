@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Pesen gambar teu jalan ku operator ieu. Anjeun tetep tiasa nyobian, atawa bagikeun ku cara séjén.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Pesen poto, sora jeung vidéo (MMS) masih beta sarta bisa jadi teu jalan di sababaraha operator.</string>
+    <string name="group_sent_separately">Pesen grup dikirim ka unggal jalma salaku SMS misah-misah.</string>
+</resources>

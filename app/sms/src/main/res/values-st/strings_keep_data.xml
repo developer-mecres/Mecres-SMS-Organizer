@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Qala botjha mme o kgutlise backup</string>
+    <string name="db_restore_body">Dikgopotso le dintlha tsa Ditjhelete tse sa buleheng di a hlakolwa mme di ahwa botjha ho tswa melaetseng ya hao. Ebe o kgetha faele ya hao ya backup ho kgutlisa dikgopotso tsa hao, matshwao a E lefilwe, dibajete le makala. Melaetsa ya hao ya SMS ha e amehe.</string>
+    <string name="backup_keep_data">O tlosa app? Haeba Android e botsa, tshwaya \"Keep app data\" mme ho e kenya hape ho tla kgutlisa dikgopotso tsa hao, dintlha tsa Ditjhelete le disetting. Hase difono tsohle tse bontshang kgetho ena, ka hona boloka le faele ya backup.</string>
+    <string name="google_backup_title">Etsa backup ya dikgetho tsa ka ka Google</string>
+    <string name="google_backup_body">Backup ya Android ka boyona e boloka disetting tsa hao, dikgetho tsa makala, dibajete, dikgopotso le dinaledi ho akhaonte ya hao ya Google, di notletswe ka khoutu ka loko ya skrini sa hao, hore fono e ntjha e di kgutlise. Melaetsa le ditransekshene tsa hao ha di ho yona: di balwa hape ho tswa ho di-SMS tsa hao. Ha ho se loko ya skrini, ha ho letho le etsetswang backup.</string>
+</resources>

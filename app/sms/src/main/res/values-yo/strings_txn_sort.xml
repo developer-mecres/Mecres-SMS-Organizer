@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">To ní ìbámu pẹ̀lú</string>
+    <string name="sort_date_newest">Ọjọ́: tuntun lákọ̀ọ́kọ́</string>
+    <string name="sort_date_oldest">Ọjọ́: àtijọ́ lákọ̀ọ́kọ́</string>
+    <string name="sort_amount_low_high">Iye owó: kékeré sí ńlá</string>
+    <string name="sort_amount_high_low">Iye owó: ńlá sí kékeré</string>
+</resources>

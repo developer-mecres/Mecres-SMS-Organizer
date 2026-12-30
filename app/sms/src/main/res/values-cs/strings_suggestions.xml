@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Převod mezi tvými účty?</string>
+    <string name="fin_sugg_card_title">Splátka kreditní karty?</string>
+    <string name="fin_sugg_sender_transfer_title">Převody od tohoto odesílatele?</string>
+    <string name="fin_sugg_sender_income_title">Příjem od tohoto odesílatele?</string>
+    <string name="fin_sugg_pair_body">Částka %1$s odešla z účtu %2$s a přišla na účet %3$s.</string>
+    <string name="fin_sugg_out_body">Platba %1$s z účtu %2$s vypadá jako splátka kreditní karty.</string>
+    <string name="fin_sugg_in_body">Na účet %2$s přišlo %1$s.</string>
+    <string name="fin_sugg_sender_one">1 platba od %1$s. Už ji máš takhle označenou.</string>
+    <string name="fin_sugg_sender_many">Platby od %2$s: %1$d. Už je máš takhle označené.</string>
+    <string name="fin_sugg_yes_transfer">Označit jako Převod</string>
+    <string name="fin_sugg_yes_income">Označit jako Příjem</string>
+    <string name="fin_sugg_no">Ne</string>
+    <string name="fin_suggest_category">Nevidíš svou kategorii? Navrhni ji</string>
+</resources>

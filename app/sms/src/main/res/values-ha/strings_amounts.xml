@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Bisa SMS ɗinku. Ainihin adadi na iya bambanta.</string>
+    <string name="fin_transfer_label">Canja wuri</string>
+    <string name="fin_transfer_choice_title">Wane irin kuɗi ne wannan?</string>
+    <string name="fin_transfer_option">Canja wuri tsakanin asusuna</string>
+    <string name="fin_transfer_option_sub">Kamar tura kuɗi tsakanin asusunku ko biyan kuɗin katinku. Ba a ƙidaya shi a matsayin kuɗin shiga ko na fita ba.</string>
+    <string name="fin_money_in_option">Kuɗin shiga</string>
+</resources>

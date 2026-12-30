@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Mula semula dan pulihkan sandaran</string>
+    <string name="db_restore_body">Data Peringatan dan Kewangan yang tidak dapat dibuka akan dikosongkan dan dibina semula daripada mesej anda. Kemudian pilih fail sandaran anda untuk mendapatkan semula peringatan anda sendiri, tanda Dibayar, bajet dan kategori. SMS anda tidak disentuh.</string>
+    <string name="backup_keep_data">Nak nyahpasang? Jika Android bertanya, tandakan \"Simpan data apl\" supaya apabila dipasang semula, peringatan, data Kewangan dan tetapan anda kembali. Bukan semua telefon menunjukkan pilihan ini, jadi simpan juga fail sandaran.</string>
+    <string name="google_backup_title">Sandarkan pilihan saya dengan Google</string>
+    <string name="google_backup_body">Sandaran Android sendiri menyimpan tetapan, pilihan kategori, bajet, peringatan dan bintang anda dalam Akaun Google anda, disulitkan dengan kunci skrin anda, supaya telefon baharu boleh mendapatkannya semula. Mesej dan transaksi anda tidak termasuk: semuanya dibaca semula daripada SMS anda. Tanpa kunci skrin, tiada apa-apa yang disandarkan.</string>
+</resources>

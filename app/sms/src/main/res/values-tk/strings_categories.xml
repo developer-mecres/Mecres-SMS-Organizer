@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Girdeji</string>
+    <string name="fin_cat_housing">Ýaşaýyş jaýy (kärende/hyzmat)</string>
+    <string name="fin_cat_loans_emi">Karzlar we aýlyk tölegler</string>
+    <string name="fin_cat_insurance">Ätiýaçlandyryş</string>
+    <string name="fin_cat_education">Bilim</string>
+    <string name="fin_cat_children">Çagalar</string>
+    <string name="fin_cat_gifts_donations">Sowgatlar we haýyr-sahawat</string>
+    <string name="fin_cat_taxes_fees">Salgytlar we bank tölegleri</string>
+    <string name="fin_cat_cash_atm">Nagt pul we bankomat</string>
+    <string name="fin_cat_personal_care">Şahsy ideg</string>
+    <string name="fin_cat_fitness">Sport</string>
+    <string name="fin_cat_pets">Öý haýwanlary</string>
+    <string name="fin_cat_business">Biznes</string>
+    <string name="fin_cat_investment">Maýa goýum</string>
+    <string name="fin_cat_ignore">Hasaba alma</string>
+    <string name="fin_ignored_label">Hasaba alynmaýar</string>
+    <string name="fin_ignore_sub">Hiç ýerde hasaplanmaýar</string>
+    <string name="fb_top_new_category">Täze kategoriýa teklip et</string>
+</resources>

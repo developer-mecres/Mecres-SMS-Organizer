@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Zopeza</string>
+    <string name="fin_cat_housing">Nyumba (Lendi/kukonza)</string>
+    <string name="fin_cat_loans_emi">Ngongole ndi EMI</string>
+    <string name="fin_cat_insurance">Inshuwalansi</string>
+    <string name="fin_cat_education">Maphunziro</string>
+    <string name="fin_cat_children">Ana</string>
+    <string name="fin_cat_gifts_donations">Mphatso ndi zopereka</string>
+    <string name="fin_cat_taxes_fees">Misonkho ndi zolipiritsa za banki</string>
+    <string name="fin_cat_cash_atm">Ndalama za m\'manja ndi ATM</string>
+    <string name="fin_cat_personal_care">Kudzisamalira</string>
+    <string name="fin_cat_fitness">Kulimbitsa thupi</string>
+    <string name="fin_cat_pets">Ziweto</string>
+    <string name="fin_cat_business">Bizinesi</string>
+    <string name="fin_cat_investment">Kuika ndalama</string>
+    <string name="fin_cat_ignore">Osawerengera</string>
+    <string name="fin_ignored_label">Sizikuwerengedwa</string>
+    <string name="fin_ignore_sub">Siziwerengedwa paliponse</string>
+    <string name="fb_top_new_category">Funsani mtundu watsopano</string>
+</resources>

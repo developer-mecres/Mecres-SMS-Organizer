@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">ផ្ទេររវាងគណនីរបស់អ្នក?</string>
+    <string name="fin_sugg_card_title">បានបង់វិក្កយបត្រកាតឥណទាន?</string>
+    <string name="fin_sugg_sender_transfer_title">ការផ្ទេរពីអ្នកផ្ញើនេះ?</string>
+    <string name="fin_sugg_sender_income_title">ចំណូលពីអ្នកផ្ញើនេះ?</string>
+    <string name="fin_sugg_pair_body">%1$s បានចេញពី %2$s ហើយចូល %3$s។</string>
+    <string name="fin_sugg_out_body">%1$s ពី %2$s មើលទៅដូចជាការបង់វិក្កយបត្រកាត។</string>
+    <string name="fin_sugg_in_body">%1$s បានចូល %2$s។</string>
+    <string name="fin_sugg_sender_one">ការបង់ 1 ពី %1$s។ អ្នកធ្លាប់ជ្រើសរើសបែបនេះសម្រាប់វាពីមុន។</string>
+    <string name="fin_sugg_sender_many">ការបង់ %1$d ពី %2$s។ អ្នកធ្លាប់ជ្រើសរើសបែបនេះសម្រាប់វាពីមុន។</string>
+    <string name="fin_sugg_yes_transfer">សម្គាល់ថាជាការផ្ទេរ</string>
+    <string name="fin_sugg_yes_income">សម្គាល់ថាជាចំណូល</string>
+    <string name="fin_sugg_no">ទេ</string>
+    <string name="fin_suggest_category">រកមិនឃើញប្រភេទរបស់អ្នក? ស្នើប្រភេទថ្មី</string>
+</resources>

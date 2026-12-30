@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Nei ufänken an e Backup restauréieren</string>
+    <string name="db_restore_body">Donnéeë vun Erënnerungen a Finanzen, déi sech net opmaache loossen, ginn eidel gemaach an aus denge Messagen nei opgebaut. Wiel dann däi Backup-Fichier, fir deng eegen Erënnerungen, Bezuelt-Markéierungen, Budgeten a Kategorien zréckzekréien. Deng SMSe ginn net ugepaakt.</string>
+    <string name="backup_keep_data">Wëlls du d\'App desinstalléieren? Wann Android freet, kräiz \"App-Donnéeë behalen\" un, da kréis du no enger Neiinstallatioun deng Erënnerungen, Finanzdonnéeën an Astellungen zréck. Net all Handy weist dës Optioun, also maach och e Backup-Fichier.</string>
+    <string name="google_backup_title">Meng Wiel mat Google sécheren</string>
+    <string name="google_backup_body">Androids eegene Backup späichert deng Astellungen, Kategorie-Wiel, Budgeten, Erënnerungen a Stären an dengem Google-Kont, verschlësselt mat denger Displayspär, sou datt en neien Handy se zréckkritt. Deng Messagen an Transaktioune sinn net dobäi: si ginn nei aus denge SMSe gelies. Ouni Displayspär gëtt näischt gesechert.</string>
+</resources>

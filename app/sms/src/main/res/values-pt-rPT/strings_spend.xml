@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Perguntar a categoria dos novos gastos</string>
+    <string name="set_ask_category_sub">Aparece uma janela quando um SMS indica que gastou dinheiro</string>
+    <string name="spend_title">Gastou %1$s</string>
+    <string name="spend_ask">Qual é a categoria?</string>
+    <string name="spend_later">Agora não</string>
+</resources>

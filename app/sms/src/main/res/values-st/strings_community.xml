@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Hlopha tshebediso ya hao ka bowona, ka thuso ya setjhaba</string>
+    <string name="set_share_categories_sub">Ditefo di fumana lekala jwalo ka Dijo kapa Maeto ka bowona, ho ya ka seo basebedisi ba bang ba se kgethileng bakeng sa lebenkele le tshwanang. Bakeng sa sena, ha o tshwaya e nngwe, ho arolelanwa feela lebitso la lebenkele kapa la ya lefuwang, ID ya tefo ya lona, mofuta wa tefo (jwalo ka UPI) le lekala. Le ka mohla e seng ditjhelete tsa hao, dintlha tsa banka kapa tsa karete, nomoro ya fono kapa melaetsa.</string>
+    <string name="community_refresh">Ntjhafatsa hona jwale</string>
+    <string name="community_failed">Ha ho a kgoneha ho ntjhafatsa. Hlahloba kgokahano ya hao.</string>
+</resources>

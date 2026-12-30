@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">तुमच्या खात्यां मदीं ट्रान्स्फर?</string>
+    <string name="fin_sugg_card_title">क्रेडिट कार्ड बिल भरलें?</string>
+    <string name="fin_sugg_sender_transfer_title">ह्या धाडप्याकडल्यान ट्रान्स्फर?</string>
+    <string name="fin_sugg_sender_income_title">ह्या धाडप्याकडल्यान उत्पन्न?</string>
+    <string name="fin_sugg_pair_body">%1$s %2$s तल्यान गेले आनी %3$s त आयले.</string>
+    <string name="fin_sugg_out_body">%2$s तल्यान गेल्ले %1$s कार्ड बिल भरिल्ले भशेन दिसतात.</string>
+    <string name="fin_sugg_in_body">%1$s %2$s त आयले.</string>
+    <string name="fin_sugg_sender_one">%1$s कडल्यान 1 पेमेंट. तुमी आदीं ताचेखातीर हें निवडिल्लें.</string>
+    <string name="fin_sugg_sender_many">%2$s कडल्यान %1$d पेमेंटां. तुमी आदीं तांचेखातीर हें निवडिल्लें.</string>
+    <string name="fin_sugg_yes_transfer">ट्रान्स्फर म्हूण मार्क करात</string>
+    <string name="fin_sugg_yes_income">उत्पन्न म्हूण मार्क करात</string>
+    <string name="fin_sugg_no">ना</string>
+    <string name="fin_suggest_category">तुमचो वर्ग दिसना? एक सुचयात</string>
+</resources>

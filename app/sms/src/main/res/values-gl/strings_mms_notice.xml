@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">As mensaxes con imaxes non funcionan con este operador. Podes probar igualmente ou compartila doutra forma.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">As mensaxes con fotos, audio e vídeo (MMS) están en beta e poden non funcionar con algúns operadores.</string>
+    <string name="group_sent_separately">As mensaxes de grupo envíanse a cada persoa como un SMS separado.</string>
+</resources>

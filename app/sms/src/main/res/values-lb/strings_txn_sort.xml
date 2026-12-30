@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sortéieren no</string>
+    <string name="sort_date_newest">Datum: nei fir d\'éischt</string>
+    <string name="sort_date_oldest">Datum: al fir d\'éischt</string>
+    <string name="sort_amount_low_high">Betrag: vu kleng op grouss</string>
+    <string name="sort_amount_high_low">Betrag: vu grouss op kleng</string>
+</resources>

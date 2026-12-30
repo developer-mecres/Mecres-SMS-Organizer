@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Batirira kuti murekodhe meseji yevhidhiyo</string>
+    <string name="video_fits">Masekondi anenge %d anokwana mumeseji imwe</string>
+    <string name="video_play">Ridza meseji yevhidhiyo</string>
+    <string name="video_show">Ratidza vhidhiyo</string>
+    <string name="video_camera_needed">Bvumirai kamera kuti mutore mifananidzo nemeseji dzevhidhiyo</string>
+    <string name="video_to_video">Chinja kuita meseji yevhidhiyo</string>
+    <string name="video_to_voice">Chinja kuita meseji yezwi</string>
+</resources>

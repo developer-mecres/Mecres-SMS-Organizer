@@ -6,9 +6,8 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Guards the "Claude Code does not translate" rule (handoff S5): English lives in values/,
- * other languages come only from the supplied translation files. When a language folder
- * exists it must contain every key of the English file; missing keys fail the build.
+ * English lives in values/; the 119 other languages are in values-*/ (Weblate, see WEBLATE.md). When a language
+ * folder exists it must contain every key of the English file; missing keys fail the build.
  */
 class StringFilesTest {
     private val root = generateSequence(File("").absoluteFile) { it.parentFile }

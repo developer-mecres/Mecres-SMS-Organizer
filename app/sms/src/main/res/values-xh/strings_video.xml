@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Bamba ukuze urekhode umyalezo wevidiyo</string>
+    <string name="video_fits">Malunga nemizuzwana e-%d ingena kumyalezo omnye</string>
+    <string name="video_play">Dlala umyalezo wevidiyo</string>
+    <string name="video_show">Bonisa ividiyo</string>
+    <string name="video_camera_needed">Vumela ikhamera ukuze uthathe iifoto nemiyalezo yevidiyo</string>
+    <string name="video_to_video">Tshintshela kumyalezo wevidiyo</string>
+    <string name="video_to_voice">Tshintshela kumyalezo welizwi</string>
+</resources>

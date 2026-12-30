@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Video xabar yozish uchun bosib turing</string>
+    <string name="video_fits">Bitta xabarga taxminan %d soniya sigʻadi</string>
+    <string name="video_play">Video xabarni ijro etish</string>
+    <string name="video_show">Videoni koʻrsatish</string>
+    <string name="video_camera_needed">Rasm va video xabarlar olish uchun kameraga ruxsat bering</string>
+    <string name="video_to_video">Video xabarga oʻtish</string>
+    <string name="video_to_voice">Ovozli xabarga oʻtish</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS kee irratti hundaa\'a. Hangi dhugaa adda ta\'uu danda\'a.</string>
+    <string name="fin_transfer_label">Dabarsa</string>
+    <string name="fin_transfer_choice_title">Maallaqni kun maali?</string>
+    <string name="fin_transfer_option">Herregoota koo gidduutti dabarsa</string>
+    <string name="fin_transfer_option_sub">Akka maallaqa herregoota kee gidduutti dabarsuu ykn biilii kaardii kee kaffaluu. Akka maallaqa seeneetti ykn baheetti hin lakkaa\'amu.</string>
+    <string name="fin_money_in_option">Kan seene</string>
+</resources>

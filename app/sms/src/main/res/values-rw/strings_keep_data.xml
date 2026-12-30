@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Tangira bushya kandi ugarure backup</string>
+    <string name="db_restore_body">Amakuru y\'Inzibutso n\'Imari adashobora gufungurwa arasibwa akongera kubakwa hifashishijwe ubutumwa bwanyu. Hanyuma muhitemo dosiye ya backup kugira ngo mugarure inzibutso zanyu, ibimenyetso bya Byishyuwe, ingengo y\'imari n\'ibyiciro. Ubutumwa bwanyu bwa SMS ntibukorwaho.</string>
+    <string name="backup_keep_data">Murashaka gukuramo porogaramu? Niba Android ibabajije, muhitemo \"Keep app data\" maze nimwongera kuyishyiramo izagarura inzibutso zanyu, amakuru y\'Imari n\'igenamiterere. Si telefoni zose zigaragaza aya mahitamo, rero mugire na dosiye ya backup.</string>
+    <string name="google_backup_title">Kora backup y\'ibyo nahisemo kuri Google</string>
+    <string name="google_backup_body">Backup ya Android ubwayo ibika igenamiterere ryanyu, ibyiciro mwahisemo, ingengo y\'imari, inzibutso n\'inyenyeri kuri konti yanyu ya Google, birinzwe mu ibanga hakoreshejwe ifunga rya ecran yanyu, ku buryo telefoni nshya ibigarura. Ubutumwa bwanyu n\'ihererekanya ntibirimo: byongera gusomwa mu butumwa bwanyu. Niba nta funga rya ecran rihari, nta kintu gikorerwa backup.</string>
+</resources>

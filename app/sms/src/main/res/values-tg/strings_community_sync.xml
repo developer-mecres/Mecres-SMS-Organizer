@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Саҳми шумо тақрибан ҳар %1$s фиристода мешавад ва навсозиҳои ҷомеа боргирӣ мешаванд.</string>
+    <string name="community_sync_note_daily">Саҳми шумо тақрибан рӯзе як бор фиристода мешавад ва навсозиҳои ҷомеа боргирӣ мешаванд.</string>
+    <string name="community_sync_note_hourly">Саҳми шумо тақрибан соате як бор фиристода мешавад ва навсозиҳои ҷомеа боргирӣ мешаванд.</string>
+</resources>

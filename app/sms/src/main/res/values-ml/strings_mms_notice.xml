@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">ഈ കാരിയറിൽ ഫോട്ടോ മെസേജുകൾ പ്രവർത്തിക്കുന്നില്ല. എന്നാലും ശ്രമിക്കാം, അല്ലെങ്കിൽ മറ്റൊരു വഴിയിലൂടെ ഷെയർ ചെയ്യാം.</string>
+    <string name="mms_beta">ബീറ്റ</string>
+    <string name="mms_beta_note">ഫോട്ടോ, വോയ്സ്, വീഡിയോ മെസേജുകൾ (MMS) ബീറ്റയിലാണ്, ചില കാരിയറുകളിൽ പ്രവർത്തിച്ചേക്കില്ല.</string>
+    <string name="group_sent_separately">ഗ്രൂപ്പ് മെസേജുകൾ ഓരോരുത്തർക്കും വെവ്വേറെ മെസേജായാണ് പോകുന്നത്.</string>
+</resources>

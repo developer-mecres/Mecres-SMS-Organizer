@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">All</string>
+    <string name="account_credit">Kreditt</string>
+    <string name="account_debit">Debit</string>
+    <string name="card_spent">Ausginn</string>
+    <string name="fin_show_balance">Kontostand weisen</string>
+    <string name="fin_show_balance_sub">De Kontostand kënnt aus denge SMSen; de richtege Betrag ka verschidde sinn</string>
+    <string name="fin_updated">Viru Kuerzem aktualiséiert</string>
+    <string name="fin_accounts">Konten</string>
+    <string name="fin_avbl_on">Verfügbar den %1$s</string>
+    <string name="fin_privacy_shared">Deng Messagen bleiwen op dësem Handy. Fir d\'Ausgaben ze sortéieren, ginn nëmmen den Numm vum Geschäft oder Empfänger, d\'Bezuelungs-ID, d\'Aart vun der Bezuelung an d\'Kategorie gedeelt. Du kanns dat an den Astellungen ausschalten.</string>
+    <string name="fin_privacy_local">Deng Messagen bleiwen op dësem Handy. Näischt dovun gëtt gedeelt.</string>
+</resources>

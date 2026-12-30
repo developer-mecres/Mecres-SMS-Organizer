@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Katoa</string>
+    <string name="account_credit">Moni uru</string>
+    <string name="account_debit">Moni puta</string>
+    <string name="card_spent">Kua whakapaua</string>
+    <string name="fin_show_balance">Whakaatu toenga</string>
+    <string name="fin_show_balance_sub">Nō ō SMS te toenga; tērā pea he rerekē te tino moni</string>
+    <string name="fin_updated">I whakahouhia ināia tata nei</string>
+    <string name="fin_accounts">Pūkete</string>
+    <string name="fin_avbl_on">Toenga wātea i te %1$s</string>
+    <string name="fin_privacy_shared">Ka noho ō karere ki tēnei waea. Hei āwhina i te whakaraupapa i ō whakapaunga, ko te ingoa anake o te toa, o te kaiutu rānei, te ID utu, te momo utu me te kāwai ka tiria. Ka taea tēnei te whakaweto i Tautuhinga.</string>
+    <string name="fin_privacy_local">Ka noho ō karere ki tēnei waea. Kāore tētahi mea o roto e tiria.</string>
+</resources>

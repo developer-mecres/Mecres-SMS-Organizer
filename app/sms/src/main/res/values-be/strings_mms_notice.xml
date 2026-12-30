@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">У гэтага аператара паведамленні з фота не працуюць. Можна ўсё роўна паспрабаваць або адправіць іншым спосабам.</string>
+    <string name="mms_beta">Бэта</string>
+    <string name="mms_beta_note">Паведамленні з фота, голасам і відэа (MMS) у бэта-версіі і могуць не працаваць у некаторых аператараў.</string>
+    <string name="group_sent_separately">Групавыя паведамленні адпраўляюцца кожнаму асобным SMS.</string>
+</resources>

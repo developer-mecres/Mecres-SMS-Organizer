@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Torna a començar i restaura una còpia</string>
+    <string name="db_restore_body">Les dades de Recordatoris i Finances que no es poden obrir s\'esborren i es tornen a crear a partir dels teus missatges. Després tria el fitxer de còpia per recuperar els teus recordatoris, les marques de Pagat, els pressupostos i les categories. Els teus SMS no es toquen.</string>
+    <string name="backup_keep_data">Vols desinstal·lar l\'app? Si Android t\'ho pregunta, marca «Conserva les dades de l\'aplicació» i, quan la tornis a instal·lar, recuperaràs els recordatoris, les dades de Finances i la configuració. No tots els telèfons mostren aquesta opció, així que guarda també un fitxer de còpia.</string>
+    <string name="google_backup_title">Fes una còpia de les meves eleccions amb Google</string>
+    <string name="google_backup_body">La còpia de seguretat d\'Android guarda la configuració, les categories que has triat, els pressupostos, els recordatoris i els destacats al teu compte de Google, xifrats amb el bloqueig de pantalla, perquè un telèfon nou els recuperi. Els missatges i les transaccions no hi són: es tornen a llegir dels teus SMS. Sense bloqueig de pantalla, no es fa cap còpia.</string>
+</resources>

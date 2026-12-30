@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Perustuu tekstiviesteihisi. Todelliset summat voivat poiketa.</string>
+    <string name="fin_transfer_label">Siirto</string>
+    <string name="fin_transfer_choice_title">Mitä rahaa tämä on?</string>
+    <string name="fin_transfer_option">Siirto omien tilieni välillä</string>
+    <string name="fin_transfer_option_sub">Esimerkiksi rahan siirto omien tiliesi välillä tai luottokorttilaskun maksu. Ei lasketa tuloksi eikä menoksi.</string>
+    <string name="fin_money_in_option">Tulo</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Dabere n\'ozi SMS gị. Ego n\'ezie nwere ike ịdị iche.</string>
+    <string name="fin_transfer_label">Mbufe</string>
+    <string name="fin_transfer_choice_title">Kedu ego nke a bụ?</string>
+    <string name="fin_transfer_option">Mbufe n\'etiti akaụntụ m</string>
+    <string name="fin_transfer_option_sub">Dị ka ibufe ego n\'etiti akaụntụ gị ma ọ bụ ịkwụ ụgwọ kaadị gị. A naghị agụ ya dị ka ego batara ma ọ bụ ego pụrụ.</string>
+    <string name="fin_money_in_option">Ego batara</string>
+</resources>

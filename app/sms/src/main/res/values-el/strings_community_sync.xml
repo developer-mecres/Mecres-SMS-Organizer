@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Οι συνεισφορές σου στέλνονται και οι ενημερώσεις της κοινότητας κατεβαίνουν περίπου κάθε %1$s.</string>
+    <string name="community_sync_note_hours">Οι συνεισφορές σου στέλνονται και οι ενημερώσεις της κοινότητας κατεβαίνουν περίπου κάθε %1$s.</string>
     <string name="community_sync_note_daily">Οι συνεισφορές σου στέλνονται και οι ενημερώσεις της κοινότητας κατεβαίνουν περίπου μία φορά τη μέρα.</string>
     <string name="community_sync_note_hourly">Οι συνεισφορές σου στέλνονται και οι ενημερώσεις της κοινότητας κατεβαίνουν περίπου μία φορά την ώρα.</string>
 </resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">සියල්ල</string>
+    <string name="account_credit">බැර</string>
+    <string name="account_debit">හර</string>
+    <string name="card_spent">වියදම</string>
+    <string name="fin_show_balance">ශේෂය පෙන්වන්න</string>
+    <string name="fin_show_balance_sub">ශේෂය ලැබෙන්නේ ඔබේ SMS වලින්; සැබෑ මුදල වෙනස් විය හැක</string>
+    <string name="fin_updated">මෑතකදී යාවත්කාලීන කළ</string>
+    <string name="fin_accounts">ගිණුම්</string>
+    <string name="fin_avbl_on">%1$s දින ශේෂය</string>
+    <string name="fin_privacy_shared">ඔබේ පණිවිඩ මේ ෆෝන් එකේම තිබේ. වියදම් වර්ග කිරීමට උදව් වෙන්න, කඩයේ හෝ ගෙවුම්ලාභියාගේ නම, ගෙවීම් ID එක, ගෙවීම් වර්ගය සහ කාණ්ඩය පමණක් බෙදාගනී. ඔබට මෙය සැකසීම්වලින් අක්‍රිය කළ හැක.</string>
+    <string name="fin_privacy_local">ඔබේ පණිවිඩ මේ ෆෝන් එකේම තිබේ. ඒවායින් කිසිවක් බෙදා නොගනී.</string>
+</resources>

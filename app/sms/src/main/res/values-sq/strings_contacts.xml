@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Zgjidh kontaktet</string>
+    <string name="compose_remove">Hiq %1$s</string>
+    <string name="compose_no_contacts">Nuk ka kontakte me numër telefoni</string>
+    <string name="compose_contacts_denied">Lejo qasjen te kontaktet për të zgjedhur njerëz.</string>
+</resources>

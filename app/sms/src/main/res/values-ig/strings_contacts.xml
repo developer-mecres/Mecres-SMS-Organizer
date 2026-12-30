@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Họrọ kọntaktị</string>
+    <string name="compose_remove">Wepụ %1$s</string>
+    <string name="compose_no_contacts">Enweghị kọntaktị nwere nọmba ekwentị</string>
+    <string name="compose_contacts_denied">Kwe ka app hụ kọntaktị gị ka ị họrọ ndị mmadụ.</string>
+</resources>

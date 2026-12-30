@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Afọ a</string>
+    <string name="fin_all_time">Oge niile</string>
+    <string name="fin_spending_by_category">Mmefu ego n\'ụdị n\'ụdị</string>
+    <string name="sort_automatic">N\'onwe ya</string>
+    <string name="choice_stays_note">Nhọrọ gị na-anọ n\'ekwentị a belụsọ ma i mee backup ya.</string>
+</resources>

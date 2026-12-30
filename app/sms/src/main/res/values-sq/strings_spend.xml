@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Pyet për kategorinë e shpenzimeve të reja</string>
+    <string name="set_ask_category_sub">Shfaqet kur një mesazh thotë se u shpenzuan para</string>
+    <string name="spend_title">Shpenzove %1$s</string>
+    <string name="spend_ask">Në cilën kategori është?</string>
+    <string name="spend_later">Jo tani</string>
+</resources>

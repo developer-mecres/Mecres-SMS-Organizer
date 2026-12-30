@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Qassam l-infiq tiegħek awtomatikament, bl-għajnuna tal-komunità</string>
+    <string name="set_share_categories_sub">Il-ħlasijiet jieħdu kategorija bħal Ikel jew Ivvjaġġar awtomatikament, skont x\'għażlu utenti oħra għall-istess ħanut. Bi skambju, meta tagħti tag lil wieħed, jinqasmu biss l-isem tal-ħanut jew ta\' min tħallas, l-ID tal-ħlas tiegħu, it-tip ta\' ħlas (bħal UPI) u l-kategorija. Qatt l-ammonti tiegħek, id-dettalji tal-bank jew tal-card, in-numru tat-telefon jew il-messaġġi.</string>
+    <string name="community_refresh">Aġġorna issa</string>
+    <string name="community_failed">Ma setax jiġi aġġornat. Iċċekkja l-konnessjoni.</string>
+</resources>

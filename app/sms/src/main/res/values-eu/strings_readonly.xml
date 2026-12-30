@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Irakurtzeko soilik. Mezuak bidaltzeko, ezarri lehenetsi gisa.</string>
+    <string name="readonly_no_access">Zure mezuak erakusteko, eman sarbidea.</string>
+    <string name="readonly_allow">Baimendu</string>
+</resources>

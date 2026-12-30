@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Újrakezdés és mentés visszaállítása</string>
+    <string name="db_restore_body">A meg nem nyitható emlékeztetők és pénzügyi adatok törlődnek, és újra felépülnek az üzeneteidből. Ezután válaszd ki a mentésfájlodat, hogy visszakapd a saját emlékeztetőidet, a Fizetve jelöléseket, a költségkereteket és a kategóriákat. Az SMS-eidhez nem nyúlunk.</string>
+    <string name="backup_keep_data">Eltávolítod az alkalmazást? Ha az Android rákérdez, jelöld be az „Alkalmazásadatok megtartása” lehetőséget, és újratelepítés után visszakapod az emlékeztetőidet, a pénzügyi adataidat és a beállításaidat. Nem minden telefon kínálja fel ezt, ezért legyen mentésfájlod is.</string>
+    <string name="google_backup_title">Döntéseim mentése a Google-lal</string>
+    <string name="google_backup_body">Az Android saját mentése a Google-fiókodban tárolja a beállításaidat, a kategóriaválasztásaidat, a költségkereteidet, az emlékeztetőidet és a csillagokat, a képernyőzárad segítségével titkosítva, így egy új telefonon visszakapod őket. Az üzeneteid és a tranzakcióid nincsenek benne: ezeket újra beolvassuk az SMS-eidből. Képernyőzár nélkül semmi nem kerül mentésre.</string>
+</resources>

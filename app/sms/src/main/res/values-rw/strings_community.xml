@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Tondeka ibyo mukoresha byikora, ku bufasha bw\'umuryango w\'abakoresha</string>
+    <string name="set_share_categories_sub">Ubwishyu buhabwa icyiciro nka Ibiryo cyangwa Ingendo ubwabwo, hashingiwe ku byo abandi bakoresha bahisemo ku iduka rimwe. Na none, iyo muhaye ubwishyu icyiciro, hasangizwa gusa izina ry\'iduka cyangwa uwishyuwe, ID y\'ubwishyu bwaryo, ubwoko bw\'ubwishyu (nka UPI) n\'icyiciro. Ntihasangizwa na rimwe amafaranga yanyu, amakuru ya banki cyangwa ay\'ikarita, nimero ya telefoni cyangwa ubutumwa bwanyu.</string>
+    <string name="community_refresh">Vugurura ubu</string>
+    <string name="community_failed">Ntibyakunze kuvugurura. Reba interineti yanyu.</string>
+</resources>

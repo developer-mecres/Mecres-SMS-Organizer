@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tahan pikeun ngarékam pesen vidéo</string>
+    <string name="video_fits">Kira-kira %d detik muat dina hiji pesen</string>
+    <string name="video_play">Puter pesen vidéo</string>
+    <string name="video_show">Témbongkeun vidéo</string>
+    <string name="video_camera_needed">Idinan kaméra pikeun nyandak poto jeung pesen vidéo</string>
+    <string name="video_to_video">Ganti ka pesen vidéo</string>
+    <string name="video_to_voice">Ganti ka pesen sora</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Ọdún yìí</string>
+    <string name="fin_all_time">Gbogbo ìgbà</string>
+    <string name="fin_spending_by_category">Ìnáwó ní ẹ̀ka-ẹ̀ka</string>
+    <string name="sort_automatic">Fúnra rẹ̀</string>
+    <string name="choice_stays_note">Àwọn yíyàn yín máa wà lórí fóònù yìí àyàfi tí ẹ bá ṣe ẹ̀dà ìpamọ́ rẹ̀.</string>
+</resources>

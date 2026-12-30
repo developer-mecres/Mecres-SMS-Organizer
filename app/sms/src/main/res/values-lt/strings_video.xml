@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Laikykite, kad įrašytumėte vaizdo žinutę</string>
+    <string name="video_fits">Į vieną žinutę telpa apie %d s</string>
+    <string name="video_play">Leisti vaizdo žinutę</string>
+    <string name="video_show">Rodyti vaizdo įrašą</string>
+    <string name="video_camera_needed">Leiskite naudoti fotoaparatą, kad galėtumėte fotografuoti ir siųsti vaizdo žinutes</string>
+    <string name="video_to_video">Perjungti į vaizdo žinutę</string>
+    <string name="video_to_voice">Perjungti į balso žinutę</string>
+</resources>

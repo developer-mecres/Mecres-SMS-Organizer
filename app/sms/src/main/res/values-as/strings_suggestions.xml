@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">আপোনাৰ একাউণ্টৰ মাজত ট্ৰেন্সফাৰ নেকি?</string>
+    <string name="fin_sugg_card_title">ক্ৰেডিট কাৰ্ডৰ বিল দিলে নেকি?</string>
+    <string name="fin_sugg_sender_transfer_title">এই প্ৰেৰকৰ পৰা ট্ৰেন্সফাৰ নেকি?</string>
+    <string name="fin_sugg_sender_income_title">এই প্ৰেৰকৰ পৰা আয় নেকি?</string>
+    <string name="fin_sugg_pair_body">%1$s %2$sৰ পৰা গ\'ল আৰু %3$sলৈ আহিল।</string>
+    <string name="fin_sugg_out_body">%2$sৰ পৰা যোৱা %1$s কাৰ্ডৰ বিল পেমেণ্ট যেন লাগিছে।</string>
+    <string name="fin_sugg_in_body">%1$s %2$sলৈ আহিল।</string>
+    <string name="fin_sugg_sender_one">%1$sৰ পৰা ১টা পেমেণ্ট। আগতে আপুনি ইয়াৰ বাবে এইটোৱেই বাছিছিল।</string>
+    <string name="fin_sugg_sender_many">%2$sৰ পৰা %1$dটা পেমেণ্ট। আগতে আপুনি ইয়াৰ বাবে এইটোৱেই বাছিছিল।</string>
+    <string name="fin_sugg_yes_transfer">ট্ৰেন্সফাৰ বুলি চিহ্নিত কৰক</string>
+    <string name="fin_sugg_yes_income">আয় বুলি চিহ্নিত কৰক</string>
+    <string name="fin_sugg_no">নহয়</string>
+    <string name="fin_suggest_category">আপোনাৰ কেটেগৰী পোৱা নাই নেকি? এটাৰ পৰামৰ্শ দিয়ক</string>
+</resources>

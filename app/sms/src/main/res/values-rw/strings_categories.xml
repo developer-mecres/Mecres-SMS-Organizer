@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Ibyinjira</string>
+    <string name="fin_cat_housing">Inzu (Ubukode/gusana)</string>
+    <string name="fin_cat_loans_emi">Inguzanyo na EMI</string>
+    <string name="fin_cat_insurance">Ubwishingizi</string>
+    <string name="fin_cat_education">Uburezi</string>
+    <string name="fin_cat_children">Abana</string>
+    <string name="fin_cat_gifts_donations">Impano n\'imfashanyo</string>
+    <string name="fin_cat_taxes_fees">Imisoro n\'amafaranga ya banki</string>
+    <string name="fin_cat_cash_atm">Amafaranga mu ntoki na ATM</string>
+    <string name="fin_cat_personal_care">Kwiyitaho</string>
+    <string name="fin_cat_fitness">Siporo</string>
+    <string name="fin_cat_pets">Amatungo</string>
+    <string name="fin_cat_business">Ubucuruzi</string>
+    <string name="fin_cat_investment">Ishoramari</string>
+    <string name="fin_cat_ignore">Birengagize</string>
+    <string name="fin_ignored_label">Byirengagijwe</string>
+    <string name="fin_ignore_sub">Ntibibarwa ahantu na hamwe</string>
+    <string name="fb_top_new_category">Saba icyiciro gishya</string>
+</resources>

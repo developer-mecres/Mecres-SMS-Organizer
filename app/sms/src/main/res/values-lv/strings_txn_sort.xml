@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Kārtot pēc</string>
+    <string name="sort_date_newest">Datums: jaunākās vispirms</string>
+    <string name="sort_date_oldest">Datums: vecākās vispirms</string>
+    <string name="sort_amount_low_high">Summa: no mazākās</string>
+    <string name="sort_amount_high_low">Summa: no lielākās</string>
+</resources>

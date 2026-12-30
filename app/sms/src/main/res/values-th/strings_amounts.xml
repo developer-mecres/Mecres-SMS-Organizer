@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">อิงจาก SMS ของคุณ ยอดจริงอาจต่างออกไป</string>
+    <string name="fin_transfer_label">โอนเงิน</string>
+    <string name="fin_transfer_choice_title">เงินก้อนนี้คืออะไร</string>
+    <string name="fin_transfer_option">โอนระหว่างบัญชีของฉันเอง</string>
+    <string name="fin_transfer_option_sub">เช่น ย้ายเงินระหว่างบัญชีของคุณเอง หรือจ่ายบิลบัตรเครดิต ไม่นับเป็นเงินเข้าหรือเงินออก</string>
+    <string name="fin_money_in_option">เงินเข้า</string>
+</resources>

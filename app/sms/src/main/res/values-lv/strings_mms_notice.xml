@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Attēlu ziņas ar šo operatoru nedarbojas. Vari tomēr mēģināt vai kopīgot to citādi.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Foto, balss un video ziņas (MMS) ir beta versijā un var nedarboties ar dažiem operatoriem.</string>
+    <string name="group_sent_separately">Grupas ziņas katram cilvēkam tiek sūtītas kā atsevišķa īsziņa.</string>
+</resources>

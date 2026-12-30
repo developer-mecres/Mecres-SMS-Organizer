@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Költések automatikus rendezése a közösség segítségével</string>
+    <string name="set_share_categories_sub">A fizetések automatikusan kapnak egy kategóriát, például Étel vagy Utazás, aszerint, hogy más felhasználók mit választottak ugyanannál a boltnál. Cserébe, amikor te megcímkézel egyet, csak a bolt vagy a kedvezményezett neve, a fizetési azonosítója, a fizetés típusa (például UPI) és a kategória kerül megosztásra. Soha nem osztjuk meg az összegeidet, a bank- vagy kártyaadataidat, a telefonszámodat vagy az üzeneteidet.</string>
+    <string name="community_refresh">Frissítés most</string>
+    <string name="community_failed">Nem sikerült frissíteni. Ellenőrizd az internetkapcsolatot.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Ordena per</string>
+    <string name="sort_date_newest">Data: més recents primer</string>
+    <string name="sort_date_oldest">Data: més antics primer</string>
+    <string name="sort_amount_low_high">Import: de menor a major</string>
+    <string name="sort_amount_high_low">Import: de major a menor</string>
+</resources>

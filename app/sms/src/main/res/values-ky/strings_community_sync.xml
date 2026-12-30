@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Салымыңыз жөнөтүлүп, коомчулуктун жаңыртуулары болжол менен ар %1$s сайын жүктөлөт.</string>
+    <string name="community_sync_note_daily">Салымыңыз жөнөтүлүп, коомчулуктун жаңыртуулары болжол менен күнүнө бир жолу жүктөлөт.</string>
+    <string name="community_sync_note_hourly">Салымыңыз жөнөтүлүп, коомчулуктун жаңыртуулары болжол менен саатына бир жолу жүктөлөт.</string>
+</resources>

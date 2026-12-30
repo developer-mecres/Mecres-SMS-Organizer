@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Ka bilow cusub oo soo celi kayd</string>
+    <string name="db_restore_body">Xogta Xusuusinnada iyo Maaliyadda ee aan la furi karin waa la nadiifinayaa, dibna waa looga dhisayaa fariimahaaga. Kadib dooro faylkaaga kaydka si aad u soo celiso xusuusinnadaada, calaamadaha La bixiyay, miisaaniyadaha iyo qaybaha. Fariimahaaga qoraalka ah waxba laguma samaynayo.</string>
+    <string name="backup_keep_data">Ma tirtiraysaa app-ka? Haddii Android ku weydiiyo, calaamadee \"Keep app data\", dib u rakibiddana waxay soo celinaysaa xusuusinnadaada, xogta Maaliyadda iyo dejinta. Taleefan kasta ma muujiyo doorashadan, markaa sidoo kale hay fayl kayd ah.</string>
+    <string name="google_backup_title">Ku kaydi doorashooyinkayga Google</string>
+    <string name="google_backup_body">Kaydka Android-ka laftiisu wuxuu ku hayaa dejintaada, doorashooyinka qaybaha, miisaaniyadaha, xusuusinnada iyo xiddigaha akoonkaaga Google, oo lagu sir xiray qufulka shaashaddaada, si taleefan cusub uu dib ugu helo. Fariimahaaga iyo dhaqdhaqaaqa lacagtu kuma jiraan: mar kale ayaa laga akhriyaa fariimahaaga qoraalka ah. Haddii aysan jirin qufulka shaashadda, waxba lama kaydiyo.</string>
+</resources>

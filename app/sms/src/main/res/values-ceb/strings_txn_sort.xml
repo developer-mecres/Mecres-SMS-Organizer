@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">I-sort pinaagi sa</string>
+    <string name="sort_date_newest">Petsa: pinakabag-o una</string>
+    <string name="sort_date_oldest">Petsa: pinakadaan una</string>
+    <string name="sort_amount_low_high">Kantidad: gamay ngadto sa dako</string>
+    <string name="sort_amount_high_low">Kantidad: dako ngadto sa gamay</string>
+</resources>

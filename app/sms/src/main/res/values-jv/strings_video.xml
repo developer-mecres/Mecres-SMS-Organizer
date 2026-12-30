@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tahan kanggo ngrekam pesen video</string>
+    <string name="video_fits">Kira-kira %d detik cukup ing siji pesen</string>
+    <string name="video_play">Puter pesen video</string>
+    <string name="video_show">Tampilake video</string>
+    <string name="video_camera_needed">Idini kamera kanggo njupuk foto lan pesen video</string>
+    <string name="video_to_video">Ganti dadi pesen video</string>
+    <string name="video_to_voice">Ganti dadi pesen swara</string>
+</resources>

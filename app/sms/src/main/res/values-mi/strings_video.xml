@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Pēhi tonu kia hopu i tētahi karere ataata</string>
+    <string name="video_fits">Tata ki te %d hēkona ka uru ki te karere kotahi</string>
+    <string name="video_play">Pūrei karere ataata</string>
+    <string name="video_show">Whakaatu ataata</string>
+    <string name="video_camera_needed">Whakaaetia te kāmera kia tango whakaahua me ngā karere ataata</string>
+    <string name="video_to_video">Huri ki te karere ataata</string>
+    <string name="video_to_voice">Huri ki te karere reo</string>
+</resources>

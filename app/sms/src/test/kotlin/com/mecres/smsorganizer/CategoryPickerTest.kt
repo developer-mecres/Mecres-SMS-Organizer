@@ -104,7 +104,7 @@ class CategoryPickerTest {
         val res = File("src/main/res")
         val keys = SpendCategory.entries.map { "fin_cat_${it.key}" }
         val dirs = res.listFiles { f -> f.isDirectory && f.name.startsWith("values-") && File(f, "strings.xml").exists() }!!
-        assertThat(dirs.size).isEqualTo(34)
+        assertThat(dirs.size).isEqualTo(119) // 120 app languages minus English (Dec 30 2026)
         fun names(dir: File): Map<String, String> = dir.listFiles { f -> f.name.endsWith(".xml") }!!.flatMap { f ->
             val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f)
             val list = doc.getElementsByTagName("string")

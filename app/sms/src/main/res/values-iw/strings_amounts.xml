@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">לפי הודעות ה-SMS שלך. הסכומים בפועל עשויים להיות שונים.</string>
+    <string name="fin_transfer_label">העברה</string>
+    <string name="fin_transfer_choice_title">מה הכסף הזה?</string>
+    <string name="fin_transfer_option">העברה בין החשבונות שלי</string>
+    <string name="fin_transfer_option_sub">למשל העברת כסף בין החשבונות שלך או תשלום חיוב כרטיס האשראי. לא נספר כהכנסה וגם לא כהוצאה.</string>
+    <string name="fin_money_in_option">הכנסה</string>
+</resources>

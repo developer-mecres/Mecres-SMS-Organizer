@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">እቶት</string>
+    <string name="fin_cat_housing">ገዛ (ክራይ/ጽገና)</string>
+    <string name="fin_cat_loans_emi">ልቓሕን ወርሓዊ ክፍሊትን</string>
+    <string name="fin_cat_insurance">ኢንሹራንስ</string>
+    <string name="fin_cat_education">ትምህርቲ</string>
+    <string name="fin_cat_children">ቆልዑ</string>
+    <string name="fin_cat_gifts_donations">ህያባትን ወፈያን</string>
+    <string name="fin_cat_taxes_fees">ግብርን ክፍሊት ባንክን</string>
+    <string name="fin_cat_cash_atm">ጥረ ገንዘብን ኤቲኤምን</string>
+    <string name="fin_cat_personal_care">ውልቃዊ ክንክን</string>
+    <string name="fin_cat_fitness">ስፖርትን ጂምን</string>
+    <string name="fin_cat_pets">እንስሳ ገዛ</string>
+    <string name="fin_cat_business">ንግዲ</string>
+    <string name="fin_cat_investment">ኢንቨስትመንት</string>
+    <string name="fin_cat_ignore">ሸለል ይበሃል</string>
+    <string name="fin_ignored_label">ሸለል ዝተባህለ</string>
+    <string name="fin_ignore_sub">ኣብ ዝኾነ ኣይቑጸርን</string>
+    <string name="fb_top_new_category">ሓድሽ ምድብ ኣማኽሩ</string>
+</resources>

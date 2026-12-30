@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Утрымлівайце, каб запісаць відэапаведамленне</string>
+    <string name="video_fits">У адно паведамленне змяшчаецца каля %d с</string>
+    <string name="video_play">Прайграць відэапаведамленне</string>
+    <string name="video_show">Паказаць відэа</string>
+    <string name="video_camera_needed">Дазвольце доступ да камеры, каб здымаць фота і відэапаведамленні</string>
+    <string name="video_to_video">Перайсці на відэа</string>
+    <string name="video_to_voice">Перайсці на голас</string>
+</resources>

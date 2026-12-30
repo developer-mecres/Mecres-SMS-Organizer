@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Դասավորել ըստ</string>
+    <string name="sort_date_newest">Ամսաթիվ՝ նորերը վերևում</string>
+    <string name="sort_date_oldest">Ամսաթիվ՝ հները վերևում</string>
+    <string name="sort_amount_low_high">Գումար՝ փոքրից մեծ</string>
+    <string name="sort_amount_high_low">Գումար՝ մեծից փոքր</string>
+</resources>

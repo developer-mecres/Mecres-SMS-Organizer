@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Kontaktlarni tanlash</string>
+    <string name="compose_remove">%1$s ni olib tashlash</string>
+    <string name="compose_no_contacts">Telefon raqamli kontaktlar yoʻq</string>
+    <string name="compose_contacts_denied">Odamlarni tanlash uchun kontaktlarga ruxsat bering.</string>
+</resources>

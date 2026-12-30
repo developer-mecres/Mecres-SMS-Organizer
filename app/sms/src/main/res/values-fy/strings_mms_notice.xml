@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Fotoberjochten wurkje net mei dizze provider. Jo kinne it dochs besykje, of it op in oare manier diele.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Foto-, spraak- en fideoberjochten (mms) binne yn beta en wurkje mooglik net mei alle providers.</string>
+    <string name="group_sent_separately">Groepsberjochten geane nei elke persoan as in losse sms.</string>
+</resources>

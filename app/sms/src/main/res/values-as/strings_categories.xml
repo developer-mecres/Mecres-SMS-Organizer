@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">আয়</string>
+    <string name="fin_cat_housing">ঘৰ (ভাড়া/মেইণ্টেনেন্স)</string>
+    <string name="fin_cat_loans_emi">ঋণ আৰু EMI</string>
+    <string name="fin_cat_insurance">বীমা</string>
+    <string name="fin_cat_education">শিক্ষা</string>
+    <string name="fin_cat_children">ল\'ৰা-ছোৱালী</string>
+    <string name="fin_cat_gifts_donations">উপহাৰ আৰু দান</string>
+    <string name="fin_cat_taxes_fees">কৰ আৰু বেংক মাচুল</string>
+    <string name="fin_cat_cash_atm">নগদ আৰু ATM</string>
+    <string name="fin_cat_personal_care">ব্যক্তিগত যত্ন</string>
+    <string name="fin_cat_fitness">ফিটনেছ</string>
+    <string name="fin_cat_pets">পোহনীয়া জীৱ</string>
+    <string name="fin_cat_business">ব্যৱসায়</string>
+    <string name="fin_cat_investment">বিনিয়োগ</string>
+    <string name="fin_cat_ignore">বাদ দিয়ক</string>
+    <string name="fin_ignored_label">বাদ দিয়া</string>
+    <string name="fin_ignore_sub">ক\'তো হিচাপ কৰা নহয়</string>
+    <string name="fb_top_new_category">নতুন কেটেগৰীৰ পৰামৰ্শ দিয়ক</string>
+</resources>

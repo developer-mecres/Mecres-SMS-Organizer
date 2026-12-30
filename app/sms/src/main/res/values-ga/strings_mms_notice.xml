@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Níl teachtaireachtaí pictiúir ag obair leis an oibreoir seo. Is féidir leat triail a bhaint as fós, nó é a chomhroinnt ar bhealach eile.</string>
+    <string name="mms_beta">Béite</string>
+    <string name="mms_beta_note">Tá teachtaireachtaí grianghraf, gutha agus físe (MMS) i mbéite agus d\'fhéadfadh sé nach n-oibreoidh siad le roinnt oibreoirí.</string>
+    <string name="group_sent_separately">Téann teachtaireachtaí grúpa chuig gach duine mar théacs ar leith.</string>
+</resources>

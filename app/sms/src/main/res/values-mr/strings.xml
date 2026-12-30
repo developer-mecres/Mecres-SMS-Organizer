@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">मागे जा</string>
     <string name="common_close">बंद करा</string>
     <string name="common_cancel">रद्द करा</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">सुरू करा</string>
     <string name="common_change_language">भाषा बदला</string>
     <string name="common_step_of">पायरी %1$d / %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">दिसणं</string>
     <string name="set_theme">थीम</string>
     <string name="set_theme_follow">फोनप्रमाणे</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">वापराचा डेटा शेअर करा</string>
     <string name="set_share_data_sub">कोणती फीचर्स वापरली जातात, आणि क्रॅश किंवा अडचणी. फक्त अ‍ॅप सुधारण्यासाठी.</string>
     <string name="set_privacy_policy_sub">सोपी भाषा किंवा कायदेशीर भाषा</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">सपोर्टशी संपर्क, अभिप्राय पाठवा</string>
     <string name="sup_contact_sub">प्रश्न विचारा किंवा अडचण कळवा</string>
     <string name="sup_feedback_sub">काय सुधारता येईल ते सांगा</string>
@@ -79,8 +73,6 @@
     <string name="sup_attach_screenshot">या स्क्रीनचा स्क्रीनशॉट जोडा</string>
     <string name="sup_message_sent">मेसेज पाठवला</string>
     <string name="sup_thanks_feedback">अभिप्रायाबद्दल धन्यवाद</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">प्रायव्हसी पॉलिसी</string>
     <string name="pp_simple_tab">सोप्या भाषेत सांगा</string>
     <string name="pp_legal_tab">कायदेशीर भाषा</string>
@@ -95,8 +87,6 @@
     <string name="pp_consent_body">तुम्ही कोणती फीचर्स वापरता आणि काही क्रॅश झालं तर ते शेअर करा. वैयक्तिक काहीही नाही.</string>
     <string name="pp_dont_share">शेअर करू नका</string>
     <string name="pp_change_later">सेटिंग्जमध्ये हे कधीही बदलू शकता.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">मेसेज</string>
     <string name="nav_reminders">रिमाइंडर</string>
@@ -105,13 +95,9 @@
     <string name="new_message">नवीन मेसेज</string>
     <string name="new_message_short">नवीन</string>
     <string name="nav_messages_app">मेसेजिंग अ‍ॅप</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">सगळे वाचले म्हणून खूण करा</string>
     <string name="menu_blocked_senders">ब्लॉक केलेले पाठवणारे</string>
     <string name="menu_scam_filter">फसवणूक फिल्टर</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">सगळे</string>
     <string name="chip_personal">वैयक्तिक</string>
     <string name="chip_transactions">व्यवहार</string>
@@ -152,8 +138,6 @@
     <string name="blocked_as_scam">फसवणूक म्हणून ब्लॉक</string>
     <string name="unblock">अनब्लॉक करा</string>
     <string name="blocked_empty">कोणालाही ब्लॉक केलेलं नाही. फसवणुकीचा मेसेज उघडा आणि \"पाठवणाऱ्याला ब्लॉक करा\" दाबा.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">मेसेज</string>
     <string name="set_default_filter">डिफॉल्ट फिल्टर</string>
     <string name="set_default_filter_sub">अ‍ॅप उघडल्यावर दिसतो</string>
@@ -196,8 +180,6 @@
     <string name="set_drive_backup">Google Drive बॅकअप</string>
     <string name="set_drive_backup_off">बंद · फोनमधून काहीच बाहेर जात नाही</string>
     <string name="set_drive_backup_on">%1$s, एन्क्रिप्टेड · शेवटचा: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">मदतीचे लेख</string>
     <string name="help_articles_sub">डिफॉल्ट SMS अ‍ॅप, OTP, बॅकअप, फसवणूक फिल्टर</string>
     <string name="contact_topic_otp">OTP दिसत नाहीत</string>
@@ -214,8 +196,6 @@
     <string name="fb_cat_design">डिझाइन</string>
     <string name="fb_hint">आम्ही काय बदलायला हवं?</string>
     <string name="fb_done_body">हे थेट अ‍ॅप बनवणाऱ्या टीमकडे जातं.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">बॅकअप</string>
     <string name="backup_off_body">बंद. बॅकअप चालू करेपर्यंत तुमचे मेसेज फक्त या फोनवरच राहतात.</string>
     <string name="backup_on_body">चालू. शेवटचा बॅकअप %1$s.</string>
@@ -237,8 +217,6 @@
     <string name="backup_just_now">आज, आत्ताच</string>
     <string name="backup_toast_on">बॅकअप चालू. रोज चालतो, एन्क्रिप्टेड.</string>
     <string name="backup_toast_done">बॅकअप पूर्ण</string>
-
-    <!-- sms_household -->
     <string name="hh_title">घर</string>
     <string name="hh_link_partner">जोडीदाराशी जोडा</string>
     <string name="hh_scan">जोडीदाराच्या फोनने स्कॅन करा</string>
@@ -264,8 +242,6 @@
     <string name="hh_qr">जोडण्यासाठी QR कोड</string>
     <string name="hh_toast_shared">जॉइंट अकाउंट जोडीदारासोबत शेअर झालं</string>
     <string name="hh_toast_stopped">शेअर करणं थांबवलं</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">आम्ही काय घेतो, फक्त अ‍ॅप सुधारण्यासाठी</string>
     <string name="pp_sms_features_sub">काय सुधारायचं ते कळावं म्हणून</string>
     <string name="pp_sms_crashes_sub">जे बिघडतं ते दुरुस्त करता यावं म्हणून</string>
@@ -279,8 +255,6 @@
     <string name="pp_sms_no_ip">IP पत्ता ठेवला जात नाही</string>
     <string name="pp_sms_no_ip_sub">क्रॅश आणि वापराचे रिपोर्ट तुमच्या IP पत्त्याशिवाय ठेवले जातात.</string>
     <string name="pp_policy_version">पॉलिसीचं व्हर्जन</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">थकलेले</string>
     <string name="rem_today">आज</string>
     <string name="rem_upcoming">येणारे</string>
@@ -301,8 +275,6 @@
     <string name="rem_your_reminder">तुमचे रिमाइंडर</string>
     <string name="rem_checkin_opens">वेब चेक-इन %1$s ला उघडेल</string>
     <string name="rem_mark_bill_paid">बिल भरलं म्हणून खूण करा</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">आढावा</string>
     <string name="fin_recent">अलीकडचे व्यवहार</string>
     <string name="fin_recent_short">व्यवहार</string>
@@ -356,8 +328,6 @@
     <string name="acc_savings">बचत</string>
     <string name="acc_salary">पगार</string>
     <string name="acc_salary_credit">पगार जमा झाला</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">वन-टाइम कोड</string>
     <string name="otp_login_code">लॉगिन कोड · %1$d मिनिटं चालेल</string>
     <string name="otp_copy">कोड कॉपी करा</string>
@@ -386,8 +356,6 @@
     <string name="toast_not_scam">धन्यवाद. अ‍ॅप यातून शिकतं.</string>
     <string name="toast_describe_first">आधी अडचण सांगा</string>
     <string name="lang_choose">तुमची भाषा निवडा</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">तुमचे SMS व्यवस्थित, OTP, बिलं आणि खर्च एका ठिकाणी.</string>
     <string name="onb_card_noads">या अ‍ॅपमध्ये जाहिराती नाहीत आणि नसतीलही.</string>
     <string name="onb_card_phone">फोनवरच राहतं</string>
@@ -435,8 +403,6 @@
     <string name="lock_pin">फोनचा PIN वापरा</string>
     <string name="reopen_body">अ‍ॅप बंद झालं. सेट अप करायला पुन्हा उघडा.</string>
     <string name="reopen_btn">अ‍ॅप उघडा</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">बॅकग्राउंडमध्ये कोणत्याही बंधनाशिवाय चालू द्या</string>
     <string name="perm_battery_why">अ‍ॅप बंद असतानाही OTP आणि रिमाइंडर वेळेवर यावेत म्हणून</string>
     <string name="perm_battery_hint">बॅटरीवर टॅप करा, मग Unrestricted वर</string>
@@ -463,7 +429,6 @@
     <string name="voice_discard">हटवा</string>
     <string name="react_sends">त्यांना एक टेक्स्ट पाठवला जाईल</string>
     <string name="react_copy">कॉपी करा</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">शेड्यूल करा</string>
     <string name="sched_send_scheduled">मेसेज शेड्यूल करा</string>
     <string name="sched_clear">शेड्यूल करू नका</string>

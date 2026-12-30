@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Tosaigh as an nua agus athchóirigh cúltaca</string>
+    <string name="db_restore_body">Glantar sonraí Meabhrúchán agus Airgeadais nach féidir a oscailt, agus atógtar iad ó do theachtaireachtaí. Ansin roghnaigh do chomhad cúltaca chun do mheabhrúcháin féin, marcanna Íoctha, buiséid agus catagóirí a thabhairt ar ais. Ní bhaintear le do theachtaireachtaí téacs.</string>
+    <string name="backup_keep_data">Ag díshuiteáil? Má iarrann Android ort, cuir tic le \"Keep app data\" agus tabharfaidh athshuiteáil do mheabhrúcháin, sonraí Airgeadais agus socruithe ar ais. Ní thaispeánann gach fón an rogha seo, mar sin coinnigh comhad cúltaca freisin.</string>
+    <string name="google_backup_title">Déan cúltaca de mo roghanna le Google</string>
+    <string name="google_backup_body">Coinníonn cúltaca Android féin do shocruithe, roghanna catagóire, buiséid, meabhrúcháin agus réaltaí i do chuntas Google, criptithe le glas do scáileáin, ionas go bhfaighidh fón nua ar ais iad. Níl do theachtaireachtaí ná d\'idirbhearta ann: léitear arís iad ó do théacsanna. Gan glas scáileáin, ní dhéantar cúltaca d\'aon rud.</string>
+</resources>

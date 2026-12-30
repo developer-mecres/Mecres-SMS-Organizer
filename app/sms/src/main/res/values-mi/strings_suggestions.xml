@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">He whakawhiti i waenga i ō pūkete?</string>
+    <string name="fin_sugg_card_title">Kua utua te pire kāri nama?</string>
+    <string name="fin_sugg_sender_transfer_title">He whakawhiti mai i tēnei kaituku?</string>
+    <string name="fin_sugg_sender_income_title">He moni whiwhi mai i tēnei kaituku?</string>
+    <string name="fin_sugg_pair_body">I puta te %1$s i %2$s, ka uru ki %3$s.</string>
+    <string name="fin_sugg_out_body">Ko te %1$s mai i %2$s he rite ki te utu pire kāri.</string>
+    <string name="fin_sugg_in_body">I uru mai te %1$s ki %2$s.</string>
+    <string name="fin_sugg_sender_one">1 utu mai i %1$s. I kōwhiria e koe tēnei mōna i mua.</string>
+    <string name="fin_sugg_sender_many">%1$d utu mai i %2$s. I kōwhiria e koe tēnei mō ēnei i mua.</string>
+    <string name="fin_sugg_yes_transfer">Tohu hei Whakawhiti</string>
+    <string name="fin_sugg_yes_income">Tohu hei Moni whiwhi</string>
+    <string name="fin_sugg_no">Kāo</string>
+    <string name="fin_suggest_category">Kāore e kite i tō kāwai? Marohitia tētahi</string>
+</resources>

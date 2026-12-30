@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Je bijdragen worden ongeveer elke %1$s verstuurd, en dan worden ook de community-updates gedownload.</string>
+    <string name="community_sync_note_hours">Je bijdragen worden ongeveer elke %1$s verstuurd, en dan worden ook de community-updates gedownload.</string>
     <string name="community_sync_note_daily">Je bijdragen worden ongeveer één keer per dag verstuurd, en dan worden ook de community-updates gedownload.</string>
     <string name="community_sync_note_hourly">Je bijdragen worden ongeveer één keer per uur verstuurd, en dan worden ook de community-updates gedownload.</string>
 </resources>

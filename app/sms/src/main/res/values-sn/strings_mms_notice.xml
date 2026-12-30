@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Meseji dzemifananidzo hadzisi kushanda nenetiweki iyi. Munogona kuedza zvakadaro, kana kuigovera neimwe nzira.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Meseji dzemifananidzo, dzezwi nedzevhidhiyo (MMS) dziri mubeta uye dzinogona kusashanda nemamwe manetiweki.</string>
+    <string name="group_sent_separately">Meseji dzeboka dzinoenda kumunhu mumwe nemumwe semeseji yakasiyana.</string>
+</resources>

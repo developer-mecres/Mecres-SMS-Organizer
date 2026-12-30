@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tobetsa o tshware ho rekota molaetsa wa video</string>
+    <string name="video_fits">Metsotswana e ka bang %d e lekana molaetsa o le mong</string>
+    <string name="video_play">Bapala molaetsa wa video</string>
+    <string name="video_show">Bontsha video</string>
+    <string name="video_camera_needed">Dumella khamera ho nka difoto le melaetsa ya video</string>
+    <string name="video_to_video">Fetohela molaetseng wa video</string>
+    <string name="video_to_voice">Fetohela molaetseng wa lentswe</string>
+</resources>

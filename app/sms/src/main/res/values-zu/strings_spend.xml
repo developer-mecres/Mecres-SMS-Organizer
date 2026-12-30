@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Buza isigaba sokusebenzisa imali okusha</string>
+    <string name="set_ask_category_sub">Vela uma umlayezo uthi kusetshenziswe imali</string>
+    <string name="spend_title">Usebenzise %1$s</string>
+    <string name="spend_ask">Lesi yisiphi isigaba?</string>
+    <string name="spend_later">Hhayi manje</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">ဤအော်ပရေတာတွင် ပုံပါ မက်ဆေ့ချ်များ အလုပ်မလုပ်ပါ။ ထပ်စမ်းကြည့်နိုင်သည် သို့မဟုတ် အခြားနည်းဖြင့် မျှဝေနိုင်ပါသည်။</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">ဓာတ်ပုံ၊ အသံနှင့် ဗီဒီယို မက်ဆေ့ချ်များ (MMS) သည် beta အဆင့်တွင်သာ ရှိသေးပြီး အော်ပရေတာ အချို့တွင် အလုပ်မလုပ်နိုင်ပါ။</string>
+    <string name="group_sent_separately">အဖွဲ့ မက်ဆေ့ချ်များကို လူတစ်ဦးချင်းစီထံ သီးခြား မက်ဆေ့ချ်အဖြစ် ပို့ပါသည်။</string>
+</resources>

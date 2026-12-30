@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Fariimaha sawirka ah kuma shaqaynayaan shirkadda isgaarsiinta. Weli waad isku dayi kartaa, ama si kale u wadaag.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Fariimaha sawirka, codka iyo muuqaalka (MMS) waa beta, waxaana laga yaabaa inaysan ku shaqayn shirkadaha isgaarsiinta qaarkood.</string>
+    <string name="group_sent_separately">Fariimaha kooxda waxay qof walba u gaaraan fariin qoraal ah oo gaar ah.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">အဆက်အသွယ်များ ရွေးရန်</string>
+    <string name="compose_remove">%1$s ကို ဖယ်ရန်</string>
+    <string name="compose_no_contacts">ဖုန်းနံပါတ်ပါသော အဆက်အသွယ် မရှိပါ</string>
+    <string name="compose_contacts_denied">လူများကို ရွေးရန် အဆက်အသွယ်များကို ဝင်ကြည့်ခွင့် ပေးပါ။</string>
+</resources>

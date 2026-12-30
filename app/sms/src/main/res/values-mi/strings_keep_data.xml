@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Tīmata hou, ka whakahoki i tētahi tārua</string>
+    <string name="db_restore_body">Ka ūkuia ngā raraunga Whakamaumahara me Pūtea kāore e taea te huaki, ka hangaia anō mai i ō karere. Kātahi ka kōwhiri i tō kōnae tārua kia whakahokia mai ō ake whakamaumahara, ō tohu Kua utua, ō tahua me ō kāwai. Kāore ō karere pātuhi e pāngia.</string>
+    <string name="backup_keep_data">E tango ana i te taupānga? Mēnā ka pātai a Android, tīkina te \"Keep app data\" (Pupuri raraunga taupānga), ā, ka whakahokia mai e te tāuta anō ō whakamaumahara, ō raraunga Pūtea me ō tautuhinga. Kāore ngā waea katoa e whakaatu i tēnei kōwhiringa, nō reira me pupuri hoki he kōnae tārua.</string>
+    <string name="google_backup_title">Tārua aku kōwhiringa ki Google</string>
+    <string name="google_backup_body">Ka puritia e te tārua ake a Android ō tautuhinga, ō kōwhiringa kāwai, ō tahua, ō whakamaumahara me ō whetū ki tō pūkete Google, kua whakamunatia ki tō raka mata, kia whiwhi anō ai tētahi waea hou. Kāore ō karere me ō tauwhitinga i roto: ka pānuitia anō mai i ō karere pātuhi. Ki te kore he raka mata, kāore tētahi mea e tāruatia.</string>
+</resources>

@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">Mahitaji ya nyumbani</string>
-    <string name="fin_cat_shopping">Manunuzi</string>
-    <string name="fin_cat_transport">Usafiri na mafuta</string>
-    <string name="fin_cat_bills">Bili na huduma</string>
-    <string name="fin_cat_entertainment">Burudani</string>
-    <string name="fin_cat_health">Afya</string>
-    <string name="fin_cat_travel">Likizo</string>
-    <string name="fin_cat_other">Nyingine</string>
-    <string name="fin_cat_transfer">Uhamisho (hauhesabiwi)</string>
     <string name="fin_cat_income">Mapato</string>
     <string name="fin_cat_housing">Makazi (kodi/matengenezo)</string>
     <string name="fin_cat_loans_emi">Mikopo na marejesho</string>

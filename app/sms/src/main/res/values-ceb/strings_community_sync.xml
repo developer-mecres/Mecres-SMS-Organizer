@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Ang imong mga contribution ipadala, ug ang mga update sa community i-download, mga matag %1$s.</string>
+    <string name="community_sync_note_daily">Ang imong mga contribution ipadala, ug ang mga update sa community i-download, mga kausa sa usa ka adlaw.</string>
+    <string name="community_sync_note_hourly">Ang imong mga contribution ipadala, ug ang mga update sa community i-download, mga kausa sa usa ka oras.</string>
+</resources>

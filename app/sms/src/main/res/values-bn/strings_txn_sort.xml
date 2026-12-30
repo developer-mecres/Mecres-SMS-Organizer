@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">সাজান</string>
+    <string name="sort_date_newest">তারিখ: নতুন আগে</string>
+    <string name="sort_date_oldest">তারিখ: পুরোনো আগে</string>
+    <string name="sort_amount_low_high">পরিমাণ: কম থেকে বেশি</string>
+    <string name="sort_amount_high_low">পরিমাণ: বেশি থেকে কম</string>
+</resources>

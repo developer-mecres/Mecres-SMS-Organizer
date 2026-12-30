@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ናይ ቪድዮ መልእኽቲ ንምቕዳሕ ጸቒጥኩም ሓዙ</string>
+    <string name="video_fits">ኣብ ሓደ መልእኽቲ ብግምት %d ካልኢት ይኣቱ</string>
+    <string name="video_play">ናይ ቪድዮ መልእኽቲ ተጻወት</string>
+    <string name="video_show">ቪድዮ ኣርኢ</string>
+    <string name="video_camera_needed">ስእልታትን ናይ ቪድዮ መልእኽትታትን ንምልዓል ንካሜራ ፍቐዱ</string>
+    <string name="video_to_video">ናብ ናይ ቪድዮ መልእኽቲ ቀይር</string>
+    <string name="video_to_voice">ናብ ናይ ድምጺ መልእኽቲ ቀይር</string>
+</resources>

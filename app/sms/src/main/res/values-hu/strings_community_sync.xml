@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">A hozzájárulásaidat elküldjük, a közösségi frissítéseket pedig letöltjük, nagyjából ilyen gyakran: %1$s.</string>
+    <string name="community_sync_note_daily">A hozzájárulásaidat elküldjük, a közösségi frissítéseket pedig letöltjük, nagyjából naponta egyszer.</string>
+    <string name="community_sync_note_hourly">A hozzájárulásaidat elküldjük, a közösségi frissítéseket pedig letöltjük, nagyjából óránként egyszer.</string>
+</resources>

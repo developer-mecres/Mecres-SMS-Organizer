@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Նկարով հաղորդագրությունները չեն աշխատում այս օպերատորի հետ։ Կարող եք այնուամենայնիվ փորձել կամ ուղարկել այլ եղանակով։</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Լուսանկարով, ձայնային և տեսահաղորդագրությունները (MMS) փորձնական փուլում են և կարող են չաշխատել որոշ օպերատորների հետ։</string>
+    <string name="group_sent_separately">Խմբային հաղորդագրությունները յուրաքանչյուր մարդու գնում են առանձին SMS-ով։</string>
+</resources>

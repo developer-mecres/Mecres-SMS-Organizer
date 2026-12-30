@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Zvamunobatsira nazvo zvinotumirwa, uye zvitsva zvenharaunda zvinodhawunirodhwa, kanenge pese panopfuura %1$s.</string>
+    <string name="community_sync_note_daily">Zvamunobatsira nazvo zvinotumirwa, uye zvitsva zvenharaunda zvinodhawunirodhwa, kanenge kamwe chete pazuva.</string>
+    <string name="community_sync_note_hourly">Zvamunobatsira nazvo zvinotumirwa, uye zvitsva zvenharaunda zvinodhawunirodhwa, kanenge kamwe chete paawa.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Argazki-mezuek ez dute funtzionatzen operadore honekin. Hala ere saia zaitezke, edo beste modu batean partekatu.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Argazki-, ahots- eta bideo-mezuak (MMS) beta fasean daude, eta baliteke operadore batzuekin ez funtzionatzea.</string>
+    <string name="group_sent_separately">Taldeko mezuak pertsona bakoitzari testu-mezu bereizi gisa iristen zaizkio.</string>
+</resources>

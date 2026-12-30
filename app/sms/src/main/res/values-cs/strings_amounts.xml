@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Podle tvých SMS. Skutečné částky se můžou lišit.</string>
+    <string name="fin_transfer_label">Převod</string>
+    <string name="fin_transfer_choice_title">O jakou platbu jde?</string>
+    <string name="fin_transfer_option">Převod mezi mými účty</string>
+    <string name="fin_transfer_option_sub">Třeba přesun peněz mezi tvými účty nebo splacení kreditní karty. Nepočítá se do příjmů ani výdajů.</string>
+    <string name="fin_money_in_option">Příjem</string>
+</resources>

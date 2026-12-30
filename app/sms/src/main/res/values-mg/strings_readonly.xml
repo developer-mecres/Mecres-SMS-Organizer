@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Vakiana ihany. Ataovy mahazatra raha handefa hafatra.</string>
+    <string name="readonly_no_access">Avelao ny fidirana mba hampisehoana ny hafatrao.</string>
+    <string name="readonly_allow">Avelao</string>
+</resources>

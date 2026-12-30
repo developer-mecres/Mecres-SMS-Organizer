@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Ταξινόμηση</string>
+    <string name="sort_date_newest">Ημερομηνία: νεότερα πρώτα</string>
+    <string name="sort_date_oldest">Ημερομηνία: παλαιότερα πρώτα</string>
+    <string name="sort_amount_low_high">Ποσό: από μικρό σε μεγάλο</string>
+    <string name="sort_amount_high_low">Ποσό: από μεγάλο σε μικρό</string>
+</resources>

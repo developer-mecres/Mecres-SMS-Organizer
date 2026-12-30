@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sokajio ho azy ny fandanianao, miaraka amin\'ny fanampian\'ny fiarahamonina</string>
+    <string name="set_share_categories_sub">Mahazo sokajy toy ny Sakafo na Dia ho azy ny fandoavana, araka izay nofidin\'ny mpampiasa hafa ho an\'io fivarotana io ihany. Ho setrin\'izany, rehefa manisy marika ianao, ny anaran\'ny fivarotana na ny mpandray vola, ny ID-n\'ny fandoavana, ny karazana fandoavana (toy ny UPI) ary ny sokajy ihany no zaraina. Tsy zaraina mihitsy ny habetsaky ny volanao, ny mombamomba ny banky na carte-nao, ny nomeraon\'ny findainao na ny hafatrao.</string>
+    <string name="community_refresh">Havaozy izao</string>
+    <string name="community_failed">Tsy afaka nohavaozina. Jereo ny connexion-nao.</string>
+</resources>

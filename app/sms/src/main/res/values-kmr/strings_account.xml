@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Hemû</string>
+    <string name="account_credit">Kredî</string>
+    <string name="account_debit">Debît</string>
+    <string name="card_spent">Xerckirî</string>
+    <string name="fin_show_balance">Bakiyeyê nîşan bide</string>
+    <string name="fin_show_balance_sub">Bakiye ji SMSên te tê; mîqdara rastîn dibe ku cuda be</string>
+    <string name="fin_updated">Nû hatiye nûkirin</string>
+    <string name="fin_accounts">Hesab</string>
+    <string name="fin_avbl_on">Bakiyeya heyî di %1$s de</string>
+    <string name="fin_privacy_shared">Peyamên te li ser vê telefonê dimînin. Ji bo alîkariya rêzkirina xerciyan, tenê navê dikan an wergir, IDya dayînê, cureyê dayînê û kategorî tên parvekirin. Tu dikarî vê di Mîhengan de bigirî.</string>
+    <string name="fin_privacy_local">Peyamên te li ser vê telefonê dimînin. Tiştek ji wan nayê parvekirin.</string>
+</resources>

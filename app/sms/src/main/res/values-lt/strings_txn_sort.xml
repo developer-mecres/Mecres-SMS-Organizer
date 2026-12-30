@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Rūšiuoti pagal</string>
+    <string name="sort_date_newest">Data: naujausios pirmiau</string>
+    <string name="sort_date_oldest">Data: seniausios pirmiau</string>
+    <string name="sort_amount_low_high">Suma: nuo mažiausios</string>
+    <string name="sort_amount_high_low">Suma: nuo didžiausios</string>
+</resources>

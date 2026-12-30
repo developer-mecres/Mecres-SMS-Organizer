@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Dakhli</string>
+    <string name="fin_cat_housing">Guri (Kiro/dayactir)</string>
+    <string name="fin_cat_loans_emi">Deymaha iyo EMI</string>
+    <string name="fin_cat_insurance">Caymis</string>
+    <string name="fin_cat_education">Waxbarasho</string>
+    <string name="fin_cat_children">Carruur</string>
+    <string name="fin_cat_gifts_donations">Hadiyado iyo deeq</string>
+    <string name="fin_cat_taxes_fees">Canshuur iyo khidmadaha bangiga</string>
+    <string name="fin_cat_cash_atm">Lacag caddaan iyo ATM</string>
+    <string name="fin_cat_personal_care">Daryeelka shakhsiga</string>
+    <string name="fin_cat_fitness">Jimicsi</string>
+    <string name="fin_cat_pets">Xayawaanka guriga</string>
+    <string name="fin_cat_business">Ganacsi</string>
+    <string name="fin_cat_investment">Maalgashi</string>
+    <string name="fin_cat_ignore">Iska indho tir</string>
+    <string name="fin_ignored_label">Laga indho tiray</string>
+    <string name="fin_ignore_sub">Meelna laguma tiriyo</string>
+    <string name="fb_top_new_category">Soo jeedi qayb cusub</string>
+</resources>

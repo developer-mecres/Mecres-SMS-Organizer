@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Ar bloaz-mañ</string>
+    <string name="fin_all_time">A-viskoazh</string>
+    <string name="fin_spending_by_category">Dispignoù dre rummad</string>
+    <string name="sort_automatic">Emgefreek</string>
+    <string name="choice_stays_note">Ho tibaboù a chom war ar pellgomzer-mañ nemet ma rafec\'h ur gwarez.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">මේ ජාලය සමඟ පින්තූර පණිවිඩ වැඩ කරන්නේ නැහැ. ඔබට තවමත් උත්සාහ කළ හැක, නැත්නම් වෙනත් ක්‍රමයකින් බෙදාගන්න.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">ඡායාරූප, හඬ සහ වීඩියෝ පණිවිඩ (MMS) Beta මට්ටමේ ඇති අතර සමහර ජාල සමඟ වැඩ නොකරන්න පුළුවන්.</string>
+    <string name="group_sent_separately">සමූහ පණිවිඩ එක් එක් පුද්ගලයාට වෙනම කෙටි පණිවිඩයක් ලෙස යයි.</string>
+</resources>

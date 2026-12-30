@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">Σούπερ μάρκετ</string>
-    <string name="fin_cat_shopping">Αγορές</string>
-    <string name="fin_cat_transport">Μετακινήσεις και καύσιμα</string>
-    <string name="fin_cat_bills">Λογαριασμοί και κοινή ωφέλεια</string>
-    <string name="fin_cat_entertainment">Ψυχαγωγία</string>
-    <string name="fin_cat_health">Υγεία</string>
-    <string name="fin_cat_travel">Διακοπές</string>
-    <string name="fin_cat_other">Άλλα</string>
-    <string name="fin_cat_transfer">Μεταφορά (δεν μετράει)</string>
     <string name="fin_cat_income">Έσοδα</string>
     <string name="fin_cat_housing">Κατοικία (ενοίκιο/κοινόχρηστα)</string>
     <string name="fin_cat_loans_emi">Δάνεια και δόσεις</string>

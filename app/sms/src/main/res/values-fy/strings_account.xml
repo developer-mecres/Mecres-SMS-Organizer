@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Alles</string>
+    <string name="account_credit">Kredyt</string>
+    <string name="account_debit">Debet</string>
+    <string name="card_spent">Utjûn</string>
+    <string name="fin_show_balance">Saldo toane</string>
+    <string name="fin_show_balance_sub">It saldo komt út jo sms\'en; it echte bedrach kin oars wêze</string>
+    <string name="fin_updated">Koartlyn bywurke</string>
+    <string name="fin_accounts">Rekkens</string>
+    <string name="fin_avbl_on">Beskikber saldo op %1$s</string>
+    <string name="fin_privacy_shared">Jo berjochten bliuwe op dizze telefoan. Om útjeften te sortearjen wurde allinnich de namme fan de winkel of ûntfanger, de betellings-ID, it type betelling en de kategory dield. Jo kinne dit útskeakelje yn Ynstellingen.</string>
+    <string name="fin_privacy_local">Jo berjochten bliuwe op dizze telefoan. Der wurdt neat fan dield.</string>
+</resources>

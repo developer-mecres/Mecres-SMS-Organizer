@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Само за читање. Постави ја како стандардна за да испраќаш пораки.</string>
+    <string name="readonly_no_access">Дозволи пристап за да се прикажат пораките.</string>
+    <string name="readonly_allow">Дозволи</string>
+</resources>

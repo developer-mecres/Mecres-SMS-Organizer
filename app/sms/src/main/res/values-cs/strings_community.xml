@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Automatické třídění výdajů s pomocí komunity</string>
+    <string name="set_share_categories_sub">Platby automaticky dostanou kategorii, třeba Jídlo nebo Cestování, podle toho, co u stejného obchodu vybrali ostatní uživatelé. Na oplátku se, když nějakou platbu označíš, sdílí jen název obchodu nebo příjemce, jeho ID platby, typ platby (třeba UPI) a kategorie. Nikdy ne tvoje částky, údaje o bance nebo kartě, telefonní číslo ani zprávy.</string>
+    <string name="community_refresh">Aktualizovat teď</string>
+    <string name="community_failed">Aktualizace se nepovedla. Zkontroluj připojení.</string>
+</resources>

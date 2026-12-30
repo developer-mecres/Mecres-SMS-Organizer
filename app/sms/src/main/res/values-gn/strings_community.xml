@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Emohenda ijehegui nde gasto, comunidad pytyvõ reheve</string>
+    <string name="set_share_categories_sub">Pago oguereko ijehegui peteĩ categoría ha\'eháicha Tembi\'u térã Viaje, ambue usuario oiporavo vaekue upe tendápe g̃uarã. Upéva rekovia, remoĩ jave peteĩ etiqueta, ojekomparti añoite tenda térã ohupytýva réra, ipago ID, pago tipo (ha\'eháicha UPI) ha categoría. Araka\'eve nde monto, banco térã tarjeta dato, número de teléfono térã mensaje.</string>
+    <string name="community_refresh">Embopyahu ko\'ág̃a</string>
+    <string name="community_failed">Ndaikatúi oñembopyahu. Ehecha nde conexión.</string>
+</resources>

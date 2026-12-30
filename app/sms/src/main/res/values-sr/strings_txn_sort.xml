@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Сортирај по</string>
+    <string name="sort_date_newest">Датум: најновије прво</string>
+    <string name="sort_date_oldest">Датум: најстарије прво</string>
+    <string name="sort_amount_low_high">Износ: од најмањег</string>
+    <string name="sort_amount_high_low">Износ: од највећег</string>
+</resources>

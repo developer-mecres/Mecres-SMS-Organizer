@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Melaetša ya diswantšho ga e šome le neteweke ye. O sa kgona go leka, goba wa e abelana ka tsela ye nngwe.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Melaetša ya diswantšho, ya lentšu le ya bidio (MMS) e sa le ka Beta gomme e ka no se šome le dineteweke tše dingwe.</string>
+    <string name="group_sent_separately">Melaetša ya sehlopha e ya go motho yo mongwe le yo mongwe bjalo ka molaetša wa go ikemela.</string>
+</resources>

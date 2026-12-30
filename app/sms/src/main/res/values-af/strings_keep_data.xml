@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Begin van voor af en herstel \'n rugsteun</string>
+    <string name="db_restore_body">Herinneringe en Finansies-data wat nie oopgemaak kan word nie, word uitgevee en uit jou boodskappe herbou. Kies dan jou rugsteunlêer om jou eie herinneringe, Betaal-merke, begrotings en kategorieë terug te kry. Jou SMS\'e word nie aangeraak nie.</string>
+    <string name="backup_keep_data">Gaan jy die app verwyder? As Android vra, merk \"Hou appdata\", dan bring \'n herinstallering jou herinneringe, Finansies-data en instellings terug. Nie elke foon wys hierdie keuse nie, so hou ook \'n rugsteunlêer.</string>
+    <string name="google_backup_title">Rugsteun my keuses met Google</string>
+    <string name="google_backup_body">Android se eie rugsteun hou jou instellings, kategoriekeuses, begrotings, herinneringe en sterre in jou Google-rekening, geënkripteer met jou skermslot, sodat \'n nuwe foon dit terugkry. Jou boodskappe en transaksies is nie daarin nie: hulle word weer uit jou SMS\'e gelees. Sonder \'n skermslot word niks gerugsteun nie.</string>
+</resources>

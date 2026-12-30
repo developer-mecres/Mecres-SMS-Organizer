@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">भिडियो म्यासेज रेकर्ड गर्न थिचिराख्नुहोस्</string>
+    <string name="video_fits">एउटा म्यासेजमा लगभग %d सेकेन्ड अटाउँछ</string>
+    <string name="video_play">भिडियो म्यासेज प्ले गर्नुहोस्</string>
+    <string name="video_show">भिडियो देखाउनुहोस्</string>
+    <string name="video_camera_needed">फोटो र भिडियो म्यासेज खिच्न क्यामेरालाई अनुमति दिनुहोस्</string>
+    <string name="video_to_video">भिडियो म्यासेजमा जानुहोस्</string>
+    <string name="video_to_voice">भ्वाइस म्यासेजमा जानुहोस्</string>
+</resources>

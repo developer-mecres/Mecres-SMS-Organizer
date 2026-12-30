@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Bu operatorda rasmli xabarlar ishlamayapti. Baribir urinib koʻrishingiz yoki boshqa yoʻl bilan ulashishingiz mumkin.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Rasm, ovoz va video xabarlar (MMS) beta rejimida va baʼzi operatorlarda ishlamasligi mumkin.</string>
+    <string name="group_sent_separately">Guruh xabarlari har bir kishiga alohida SMS boʻlib boradi.</string>
+</resources>

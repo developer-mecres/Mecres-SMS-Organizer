@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Zure SMSetan oinarrituta. Benetako zenbatekoak desberdinak izan daitezke.</string>
+    <string name="fin_transfer_label">Transferentzia</string>
+    <string name="fin_transfer_choice_title">Zer diru da hau?</string>
+    <string name="fin_transfer_option">Nire kontuen arteko transferentzia</string>
+    <string name="fin_transfer_option_sub">Adibidez, dirua zure kontuen artean mugitzea edo txartelaren faktura ordaintzea. Ez da sarrera edo irteera gisa zenbatzen.</string>
+    <string name="fin_money_in_option">Sarrera</string>
+</resources>

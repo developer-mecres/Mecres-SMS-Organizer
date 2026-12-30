@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">За даними з ваших SMS. Фактичні суми можуть відрізнятися.</string>
+    <string name="fin_transfer_label">Переказ</string>
+    <string name="fin_transfer_choice_title">Що це за гроші?</string>
+    <string name="fin_transfer_option">Переказ між своїми рахунками</string>
+    <string name="fin_transfer_option_sub">Наприклад, переказ грошей між вашими рахунками або оплата кредитної картки. Не рахується ні як дохід, ні як витрата.</string>
+    <string name="fin_money_in_option">Надійшло</string>
+</resources>

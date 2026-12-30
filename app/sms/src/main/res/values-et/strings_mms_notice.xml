@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Pildisõnumid selle operaatoriga ei tööta. Võid siiski proovida või jagada seda muul viisil.</string>
+    <string name="mms_beta">Beeta</string>
+    <string name="mms_beta_note">Foto-, hääl- ja videosõnumid (MMS) on beetaversioonis ega pruugi mõne operaatoriga töötada.</string>
+    <string name="group_sent_separately">Grupisõnumid lähevad igale inimesele eraldi SMS-ina.</string>
+</resources>

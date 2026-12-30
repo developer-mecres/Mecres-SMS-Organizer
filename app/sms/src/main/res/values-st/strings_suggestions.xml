@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Phetisetso dipakeng tsa diakhaonte tsa hao?</string>
+    <string name="fin_sugg_card_title">Bili ya karete ya kredite e lefilwe?</string>
+    <string name="fin_sugg_sender_transfer_title">Diphetisetso tse tswang ho moromedi enwa?</string>
+    <string name="fin_sugg_sender_income_title">Lekeno le tswang ho moromedi enwa?</string>
+    <string name="fin_sugg_pair_body">%1$s e tswile ho %2$s mme ya kena ho %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s e tswang ho %2$s e shebahala e le tefo ya bili ya karete.</string>
+    <string name="fin_sugg_in_body">%1$s e kene ho %2$s.</string>
+    <string name="fin_sugg_sender_one">Tefo e 1 e tswang ho %1$s. O kile wa e kgethela sena pele.</string>
+    <string name="fin_sugg_sender_many">Ditefo tse %1$d tse tswang ho %2$s. O kile wa di kgethela sena pele.</string>
+    <string name="fin_sugg_yes_transfer">Tshwaya e le Phetisetso</string>
+    <string name="fin_sugg_yes_income">Tshwaya e le Lekeno</string>
+    <string name="fin_sugg_no">Tjhe</string>
+    <string name="fin_suggest_category">Ha o bone lekala la hao? Sisinya le leng</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Tàmbaliwaat te delloo benn sauvegarde</string>
+    <string name="db_restore_body">Fàttali yi ak done Finance yi mënuñu ubbiku dinañu leen far te defaraat leen jóge ci sa message yi. Ba noppi tànnal sa fichier sauvegarde ngir delloo say fàttali, màndarga Feyees na yi, say budget ak say xeet. Sa SMS yi kenn du leen laal.</string>
+    <string name="backup_keep_data">Ngay désinstallé? Su Android laajee, tànnal \"Conserver les données\" te bu nga réinstallé dina delloo say fàttali, done Finance ak paramètres yi. Du telefon yépp ñooy wone tànn bii, kon denccal itam benn fichier sauvegarde.</string>
+    <string name="google_backup_title">Sauvegarde sama tànn yi ak Google</string>
+    <string name="google_backup_body">Sauvegarde bu Android moom ci boppam day denc say paramètres, say tànn xeet, say budget, say fàttali ak say biddiiw ci sa compte Google, chiffré ak sa verrouillage écran, ngir telefon bu bees delloo leen. Sa message yi ak transactions yi nekkuñu ci: dañuy jàngaat leen ci say SMS. Su amul verrouillage écran, dara duñu ko sauvegarde.</string>
+</resources>

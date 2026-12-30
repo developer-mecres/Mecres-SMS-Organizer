@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">ඔබේ ගිණුම් අතර මාරු කිරීමක්ද?</string>
+    <string name="fin_sugg_card_title">ක්‍රෙඩිට් කාඩ් බිල ගෙව්වාද?</string>
+    <string name="fin_sugg_sender_transfer_title">මේ යවන්නාගෙන් මාරු කිරීම්ද?</string>
+    <string name="fin_sugg_sender_income_title">මේ යවන්නාගෙන් ආදායමක්ද?</string>
+    <string name="fin_sugg_pair_body">%1$s ක් %2$s න් පිටවී %3$s ට ආවා.</string>
+    <string name="fin_sugg_out_body">%2$s න් ගිය %1$s කාඩ් බිල් ගෙවීමක් වගෙයි.</string>
+    <string name="fin_sugg_in_body">%1$s ක් %2$s ට ආවා.</string>
+    <string name="fin_sugg_sender_one">%1$s ගෙන් ගෙවීම් 1ක්. ඔබ කලින් එයට මෙය තෝරා ගත්තා.</string>
+    <string name="fin_sugg_sender_many">%2$s ගෙන් ගෙවීම් %1$d ක්. ඔබ කලින් එයට මෙය තෝරා ගත්තා.</string>
+    <string name="fin_sugg_yes_transfer">මාරු කිරීමක් ලෙස සලකුණු කරන්න</string>
+    <string name="fin_sugg_yes_income">ආදායමක් ලෙස සලකුණු කරන්න</string>
+    <string name="fin_sugg_no">නැහැ</string>
+    <string name="fin_suggest_category">ඔබේ කාණ්ඩය පෙනෙන්නේ නැද්ද? එකක් යෝජනා කරන්න</string>
+</resources>

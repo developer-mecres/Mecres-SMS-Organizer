@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Yn seiliedig ar eich SMS. Gall y symiau go iawn amrywio.</string>
+    <string name="fin_transfer_label">Trosglwyddiad</string>
+    <string name="fin_transfer_choice_title">Beth yw\'r arian yma?</string>
+    <string name="fin_transfer_option">Trosglwyddo rhwng fy nghyfrifon</string>
+    <string name="fin_transfer_option_sub">Fel symud arian rhwng eich cyfrifon neu dalu bil eich cerdyn. Dydy e ddim yn cael ei gyfrif fel arian i mewn nac allan.</string>
+    <string name="fin_money_in_option">Arian i mewn</string>
+</resources>

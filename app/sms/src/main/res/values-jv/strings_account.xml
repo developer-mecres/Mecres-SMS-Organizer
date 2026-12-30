@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Kabeh</string>
+    <string name="account_credit">Kredit</string>
+    <string name="account_debit">Debit</string>
+    <string name="card_spent">Kepakai</string>
+    <string name="fin_show_balance">Tampilake saldo</string>
+    <string name="fin_show_balance_sub">Saldo dijupuk saka SMS panjenengan; jumlah sing sejatine bisa beda</string>
+    <string name="fin_updated">Lagi wae dianyari</string>
+    <string name="fin_accounts">Rekening</string>
+    <string name="fin_avbl_on">Saldo kasedhiya tanggal %1$s</string>
+    <string name="fin_privacy_shared">Pesen panjenengan tetep ing HP iki. Kanggo mbantu milah pengeluaran, mung jeneng toko utawa panampa, ID pambayaran, jinis pambayaran lan kategori sing dibagekake. Panjenengan bisa mateni iki ing Setelan.</string>
+    <string name="fin_privacy_local">Pesen panjenengan tetep ing HP iki. Ora ana isine sing dibagekake.</string>
+</resources>

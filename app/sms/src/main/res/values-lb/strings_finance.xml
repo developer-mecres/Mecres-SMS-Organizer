@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Dëst Joer</string>
+    <string name="fin_all_time">Ganz Zäit</string>
+    <string name="fin_spending_by_category">Ausgabe pro Kategorie</string>
+    <string name="sort_automatic">Automatesch</string>
+    <string name="choice_stays_note">Deng Wiel bleift op dësem Handy, ausser du méchs e Backup.</string>
+</resources>

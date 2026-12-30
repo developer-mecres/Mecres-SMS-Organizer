@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Интихоби контактҳо</string>
+    <string name="compose_remove">Хориҷ кардани %1$s</string>
+    <string name="compose_no_contacts">Контакт бо рақами телефон нест</string>
+    <string name="compose_contacts_denied">Барои интихоби одамон ба контактҳо иҷозат диҳед.</string>
+</resources>

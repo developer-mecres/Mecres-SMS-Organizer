@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Twoje dane dla społeczności są wysyłane, a jej aktualizacje pobierane mniej więcej co %1$s.</string>
+    <string name="community_sync_note_hours">Twoje dane dla społeczności są wysyłane, a jej aktualizacje pobierane mniej więcej co %1$s.</string>
     <string name="community_sync_note_daily">Twoje dane dla społeczności są wysyłane, a jej aktualizacje pobierane mniej więcej raz dziennie.</string>
     <string name="community_sync_note_hourly">Twoje dane dla społeczności są wysyłane, a jej aktualizacje pobierane mniej więcej co godzinę.</string>
 </resources>

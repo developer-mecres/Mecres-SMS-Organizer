@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Il-kontribuzzjonijiet tiegħek jintbagħtu, u l-aġġornamenti tal-komunità jitniżżlu, bejn wieħed u ieħor kull %1$s.</string>
+    <string name="community_sync_note_daily">Il-kontribuzzjonijiet tiegħek jintbagħtu, u l-aġġornamenti tal-komunità jitniżżlu, madwar darba kuljum.</string>
+    <string name="community_sync_note_hourly">Il-kontribuzzjonijiet tiegħek jintbagħtu, u l-aġġornamenti tal-komunità jitniżżlu, madwar darba fis-siegħa.</string>
+</resources>

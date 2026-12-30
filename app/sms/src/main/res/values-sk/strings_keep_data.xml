@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Začať odznova a obnoviť zálohu</string>
+    <string name="db_restore_body">Pripomienky a údaje Financií, ktoré sa nedajú otvoriť, sa vymažú a znova zostavia z tvojich správ. Potom vyber záložný súbor a vrátiš si vlastné pripomienky, označenia Zaplatené, rozpočty a kategórie. Tvojich textových správ sa to nedotkne.</string>
+    <string name="backup_keep_data">Odinštalúvaš? Ak sa Android opýta, začiarkni „Ponechať údaje aplikácie“ a po preinštalovaní sa ti vrátia pripomienky, údaje Financií aj nastavenia. Nie každý telefón túto možnosť ponúka, preto si nechaj aj záložný súbor.</string>
+    <string name="google_backup_title">Zálohovať moje voľby cez Google</string>
+    <string name="google_backup_body">Vlastná záloha Androidu uchová tvoje nastavenia, voľby kategórií, rozpočty, pripomienky a hviezdičky v tvojom účte Google, zašifrované zámkou obrazovky, takže sa ti v novom telefóne vrátia. Tvoje správy a transakcie v nej nie sú: znova sa načítajú z tvojich SMS. Bez zámky obrazovky sa nič nezálohuje.</string>
+</resources>

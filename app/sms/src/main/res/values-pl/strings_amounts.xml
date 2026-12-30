@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Na podstawie Twoich SMS-ów. Rzeczywiste kwoty mogą się różnić.</string>
+    <string name="fin_transfer_label">Przelew własny</string>
+    <string name="fin_transfer_choice_title">Co to za pieniądze?</string>
+    <string name="fin_transfer_option">Przelew między moimi kontami</string>
+    <string name="fin_transfer_option_sub">Na przykład przelew między Twoimi kontami albo spłata karty kredytowej. Nie liczy się ani jako wpływ, ani jako wydatek.</string>
+    <string name="fin_money_in_option">Wpływ</string>
+</resources>

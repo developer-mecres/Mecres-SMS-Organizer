@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Bildmeddelanden fungerar inte med den här operatören. Du kan ändå försöka, eller dela på ett annat sätt.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Foto-, röst- och videomeddelanden (mms) är i beta och kanske inte fungerar hos alla operatörer.</string>
+    <string name="group_sent_separately">Gruppmeddelanden skickas till varje person som ett separat sms.</string>
+</resources>

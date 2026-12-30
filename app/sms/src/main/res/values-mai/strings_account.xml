@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">सभ</string>
+    <string name="account_credit">क्रेडिट</string>
+    <string name="account_debit">डेबिट</string>
+    <string name="card_spent">खर्च</string>
+    <string name="fin_show_balance">बैलेंस देखाउ</string>
+    <string name="fin_show_balance_sub">बैलेंस अहाँक SMS सँ लेल जाइत अछि; असल रकम अलग भ\' सकैत अछि</string>
+    <string name="fin_updated">हाले मे अपडेट भेल</string>
+    <string name="fin_accounts">अकाउंट</string>
+    <string name="fin_avbl_on">%1$s केँ उपलब्ध बैलेंस</string>
+    <string name="fin_privacy_shared">अहाँक मैसेज एही फोन पर रहैत अछि। खर्चा छाँटय मे मदति लेल मात्र दोकान वा पैसा पाबय बलाक नाम, पेमेंट ID, पेमेंटक प्रकार आ कैटेगरी शेयर होइत अछि। अहाँ एकरा सेटिंग्स मे बंद क\' सकैत छी।</string>
+    <string name="fin_privacy_local">अहाँक मैसेज एही फोन पर रहैत अछि। ओहि मे सँ किछु शेयर नहि होइत अछि।</string>
+</resources>

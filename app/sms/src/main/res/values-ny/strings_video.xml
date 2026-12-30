@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Gwirani kuti mujambule uthenga wa kanema</string>
+    <string name="video_fits">Masekondi pafupifupi %d amalowa mu uthenga umodzi</string>
+    <string name="video_play">Onerani uthenga wa kanema</string>
+    <string name="video_show">Onetsani kanema</string>
+    <string name="video_camera_needed">Lolezani kamera kuti mujambule zithunzi ndi mauthenga a kanema</string>
+    <string name="video_to_video">Sinthani kukhala uthenga wa kanema</string>
+    <string name="video_to_voice">Sinthani kukhala uthenga wa mawu</string>
+</resources>

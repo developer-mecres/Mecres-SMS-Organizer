@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sortera efter</string>
+    <string name="sort_date_newest">Datum: nyast först</string>
+    <string name="sort_date_oldest">Datum: äldst först</string>
+    <string name="sort_amount_low_high">Belopp: lägst först</string>
+    <string name="sort_amount_high_low">Belopp: högst först</string>
+</resources>

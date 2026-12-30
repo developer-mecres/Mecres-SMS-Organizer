@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ປີນີ້</string>
+    <string name="fin_all_time">ທັງໝົດ</string>
+    <string name="fin_spending_by_category">ລາຍຈ່າຍຕາມໝວດໝູ່</string>
+    <string name="sort_automatic">ອັດຕະໂນມັດ</string>
+    <string name="choice_stays_note">ສິ່ງທີ່ທ່ານເລືອກຈະຢູ່ໃນໂທລະສັບເຄື່ອງນີ້ ເວັ້ນເສຍແຕ່ທ່ານຈະສຳຮອງຂໍ້ມູນ.</string>
+</resources>

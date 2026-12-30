@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Klase depans ou otomatikman, avèk èd kominote a</string>
+    <string name="set_share_categories_sub">Peman yo jwenn yon kategori tankou Manje oswa Vwayaj otomatikman, dapre sa lòt itilizatè chwazi pou menm boutik la. An retou, lè ou bay youn yon etikèt, se sèlman non boutik la oswa moun ki resevwa peman an, ID peman an, kalite peman an (tankou UPI) ak kategori a ki pataje. Pa janm montan ou, detay bank oswa kat ou, nimewo telefòn ou oswa mesaj ou yo.</string>
+    <string name="community_refresh">Mete ajou kounye a</string>
+    <string name="community_failed">Nou pa t ka mete ajou. Verifye koneksyon ou.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Sankhani anthu</string>
+    <string name="compose_remove">Chotsani %1$s</string>
+    <string name="compose_no_contacts">Palibe ma contact okhala ndi nambala ya foni</string>
+    <string name="compose_contacts_denied">Lolezani kulowa mu ma contact kuti musankhe anthu.</string>
+</resources>

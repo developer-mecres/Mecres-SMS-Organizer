@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Mensaje ta\'ãnga reheve ndoikói ko compañía ndive. Ikatu eñeha\'ã jepe, térã ekomparti ambue hendáicha.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Mensaje foto, voz ha video reheve (MMS) oĩ beta-pe, ha oĩ compañía ndive ikatu ndoikói.</string>
+    <string name="group_sent_separately">Mensaje grupo-pe oho peteĩteĩ tapicha-pe mensaje ha\'eño ramo.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Tavs ieguldījums tiek nosūtīts un kopienas atjauninājumi lejupielādēti regulāri (intervāls aptuveni %1$s).</string>
+    <string name="community_sync_note_daily">Tavs ieguldījums tiek nosūtīts un kopienas atjauninājumi lejupielādēti aptuveni reizi dienā.</string>
+    <string name="community_sync_note_hourly">Tavs ieguldījums tiek nosūtīts un kopienas atjauninājumi lejupielādēti aptuveni reizi stundā.</string>
+</resources>

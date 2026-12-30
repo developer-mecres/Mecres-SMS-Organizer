@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Tlhaola tiriso ya gago ya madi ka boyone, ka thuso ya setšhaba</string>
+    <string name="set_share_categories_sub">Dituelo di newa legoro jaaka Dijo kgotsa Mosepele ka boyone, go ya ka se badirisi ba bangwe ba se tlhophileng mo lebenkeleng le le tshwanang. Mo boemong jwa seo, fa o tshwaya tuelo, go abelanwa fela leina la lebenkele kgotsa la yo o mo duelang, ID ya yone ya tuelo, mofuta wa tuelo (jaaka UPI) le legoro. Ga go ke go abelanwa dipalo tsa madi a gago, dintlha tsa banka kgotsa tsa karata, nomoro ya founu kgotsa melaetsa.</string>
+    <string name="community_refresh">Ntšhafatsa jaanong</string>
+    <string name="community_failed">Ga go a kgonega go ntšhafatsa. Tlhola kgolagano ya gago.</string>
+</resources>

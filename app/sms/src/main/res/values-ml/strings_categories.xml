@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">വരുമാനം</string>
+    <string name="fin_cat_housing">വീട് (വാടക/മെയിന്റനൻസ്)</string>
+    <string name="fin_cat_loans_emi">ലോണും EMI-യും</string>
+    <string name="fin_cat_insurance">ഇൻഷുറൻസ്</string>
+    <string name="fin_cat_education">വിദ്യാഭ്യാസം</string>
+    <string name="fin_cat_children">കുട്ടികൾ</string>
+    <string name="fin_cat_gifts_donations">സമ്മാനങ്ങളും സംഭാവനകളും</string>
+    <string name="fin_cat_taxes_fees">ടാക്സും ബാങ്ക് ചാർജുകളും</string>
+    <string name="fin_cat_cash_atm">ക്യാഷും ATM-ഉം</string>
+    <string name="fin_cat_personal_care">പേഴ്സണൽ കെയർ</string>
+    <string name="fin_cat_fitness">ഫിറ്റ്നസ്</string>
+    <string name="fin_cat_pets">വളർത്തുമൃഗങ്ങൾ</string>
+    <string name="fin_cat_business">ബിസിനസ്</string>
+    <string name="fin_cat_investment">നിക്ഷേപം</string>
+    <string name="fin_cat_ignore">അവഗണിക്കുക</string>
+    <string name="fin_ignored_label">അവഗണിച്ചു</string>
+    <string name="fin_ignore_sub">എവിടെയും കണക്കാക്കില്ല</string>
+    <string name="fb_top_new_category">പുതിയ കാറ്റഗറി നിർദ്ദേശിക്കുക</string>
+</resources>

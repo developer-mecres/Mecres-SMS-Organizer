@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sırala</string>
+    <string name="sort_date_newest">Tarih: önce en yeni</string>
+    <string name="sort_date_oldest">Tarih: önce en eski</string>
+    <string name="sort_amount_low_high">Tutar: düşükten yükseğe</string>
+    <string name="sort_amount_high_low">Tutar: yüksekten düşüğe</string>
+</resources>

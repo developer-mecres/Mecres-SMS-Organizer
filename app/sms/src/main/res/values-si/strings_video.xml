@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">වීඩියෝ පණිවිඩයක් පටිගත කිරීමට ඔබාගෙන සිටින්න</string>
+    <string name="video_fits">එක් පණිවිඩයකට තත්පර %d ක් පමණ ගැළපේ</string>
+    <string name="video_play">වීඩියෝ පණිවිඩය වාදනය කරන්න</string>
+    <string name="video_show">වීඩියෝව පෙන්වන්න</string>
+    <string name="video_camera_needed">ඡායාරූප සහ වීඩියෝ පණිවිඩ ගැනීමට කැමරාවට ඉඩ දෙන්න</string>
+    <string name="video_to_video">වීඩියෝ පණිවිඩයකට මාරු වන්න</string>
+    <string name="video_to_voice">හඬ පණිවිඩයකට මාරු වන්න</string>
+</resources>

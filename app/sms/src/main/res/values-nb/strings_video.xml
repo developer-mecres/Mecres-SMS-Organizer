@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Hold inne for å spille inn en videomelding</string>
+    <string name="video_fits">Omtrent %d sekunder får plass i én melding</string>
+    <string name="video_play">Spill av videomelding</string>
+    <string name="video_show">Vis video</string>
+    <string name="video_camera_needed">Gi tilgang til kameraet for å ta bilder og videomeldinger</string>
+    <string name="video_to_video">Bytt til videomelding</string>
+    <string name="video_to_voice">Bytt til talemelding</string>
+</resources>

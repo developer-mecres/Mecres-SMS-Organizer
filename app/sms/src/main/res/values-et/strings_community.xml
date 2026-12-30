@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sorteeri kulud automaatselt kogukonna abiga</string>
+    <string name="set_share_categories_sub">Maksed saavad automaatselt kategooria, näiteks Toit või Reisimine, selle põhjal, mida teised kasutajad samale poele valisid. Vastutasuks jagatakse makse sildistamisel ainult poe või makse saaja nime, selle makse ID-d, makse tüüpi (näiteks UPI) ja kategooriat. Mitte kunagi sinu summasid, panga- ega kaardiandmeid, telefoninumbrit ega sõnumeid.</string>
+    <string name="community_refresh">Värskenda kohe</string>
+    <string name="community_failed">Uuendamine ei õnnestunud. Kontrolli ühendust.</string>
+</resources>

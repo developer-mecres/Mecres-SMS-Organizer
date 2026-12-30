@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Bësal te téye ngir enregistré benn message vidéo</string>
+    <string name="video_fits">Lu jege %d seconde mën nañu dugg ci benn message</string>
+    <string name="video_play">Xool message vidéo bi</string>
+    <string name="video_show">Wone vidéo</string>
+    <string name="video_camera_needed">May caméra bi mu mën a jël nataal ak message vidéo</string>
+    <string name="video_to_video">Wëlbatiku ci message vidéo</string>
+    <string name="video_to_voice">Wëlbatiku ci message vocal</string>
+</resources>

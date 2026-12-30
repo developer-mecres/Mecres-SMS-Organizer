@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Паёмҳои суратдор бо ин оператор кор намекунанд. Шумо метавонед ба ҳар ҳол кӯшиш кунед ё бо роҳи дигар мубодила кунед.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Паёмҳои суратӣ, овозӣ ва видеоӣ (MMS) дар ҳолати бета ҳастанд ва метавонанд бо баъзе операторҳо кор накунанд.</string>
+    <string name="group_sent_separately">Паёмҳои гурӯҳӣ ба ҳар нафар ҳамчун SMS-и алоҳида мераванд.</string>
+</resources>

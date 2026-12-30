@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Tanga patsva udzorere bhakapu</string>
+    <string name="db_restore_body">Ruzivo rweZviyeuchidzo neMari rusingavhurike runodzimwa rwozogadzirwa patsva kubva mumeseji dzenyu. Mozosarudza faira yenyu yebhakapu kuti mudzorere zviyeuchidzo zvenyu, zviratidzo zveZvabhadharwa, mabhajeti nezvikamu. Meseji dzenyu dzeSMS hadzibatwi.</string>
+    <string name="backup_keep_data">Muri kubvisa app? Kana Android ikakubvunzai, tikai \"Keep app data\" uye kana mukaiisazve inodzorera zviyeuchidzo zvenyu, ruzivo rweMari nemasetingi. Haasi mafoni ose anoratidza sarudzo iyi, saka chengetaiwo faira yebhakapu.</string>
+    <string name="google_backup_title">Ita bhakapu yesarudzo dzangu neGoogle</string>
+    <string name="google_backup_body">Bhakapu yeAndroid pachayo inochengeta masetingi enyu, zvikamu zvamakasarudza, mabhajeti, zviyeuchidzo nenyeredzi muakaundi yenyu yeGoogle, zvakavharidzirwa nekiyi yescreen yenyu, kuitira kuti foni itsva izviwane zvakare. Meseji dzenyu nezvemari hazvimo: zvinoverengwa zvakare kubva mumeseji dzenyu. Kana pasina kiyi yescreen, hapana chinoitirwa bhakapu.</string>
+</resources>

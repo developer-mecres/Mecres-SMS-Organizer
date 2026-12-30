@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Pajamos</string>
+    <string name="fin_cat_housing">Būstas (nuoma, priežiūra)</string>
+    <string name="fin_cat_loans_emi">Paskolos ir įmokos</string>
+    <string name="fin_cat_insurance">Draudimas</string>
+    <string name="fin_cat_education">Švietimas</string>
+    <string name="fin_cat_children">Vaikai</string>
+    <string name="fin_cat_gifts_donations">Dovanos ir parama</string>
+    <string name="fin_cat_taxes_fees">Mokesčiai ir banko įkainiai</string>
+    <string name="fin_cat_cash_atm">Grynieji ir bankomatai</string>
+    <string name="fin_cat_personal_care">Asmens priežiūra</string>
+    <string name="fin_cat_fitness">Sportas</string>
+    <string name="fin_cat_pets">Augintiniai</string>
+    <string name="fin_cat_business">Verslas</string>
+    <string name="fin_cat_investment">Investicijos</string>
+    <string name="fin_cat_ignore">Ignoruoti</string>
+    <string name="fin_ignored_label">Ignoruojama</string>
+    <string name="fin_ignore_sub">Niekur neskaičiuojama</string>
+    <string name="fb_top_new_category">Pasiūlyti naują kategoriją</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">എല്ലാം</string>
+    <string name="account_credit">ക്രെഡിറ്റ്</string>
+    <string name="account_debit">ഡെബിറ്റ്</string>
+    <string name="card_spent">ചെലവാക്കിയത്</string>
+    <string name="fin_show_balance">ബാലൻസ് കാണിക്കുക</string>
+    <string name="fin_show_balance_sub">ബാലൻസ് നിങ്ങളുടെ SMS-ൽ നിന്നാണ്; യഥാർത്ഥ തുക വ്യത്യാസപ്പെട്ടേക്കാം</string>
+    <string name="fin_updated">അടുത്തിടെ അപ്ഡേറ്റ് ചെയ്തത്</string>
+    <string name="fin_accounts">അക്കൗണ്ടുകൾ</string>
+    <string name="fin_avbl_on">%1$s-ലെ ലഭ്യമായ ബാലൻസ്</string>
+    <string name="fin_privacy_shared">നിങ്ങളുടെ മെസേജുകൾ ഈ ഫോണിൽ തന്നെ ഇരിക്കും. ചെലവുകൾ തരംതിരിക്കാൻ സഹായിക്കുന്നതിന് കടയുടെയോ പണം ലഭിക്കുന്നയാളുടെയോ പേര്, പേയ്മെന്റ് ID, പേയ്മെന്റ് രീതി, കാറ്റഗറി എന്നിവ മാത്രമേ ഷെയർ ചെയ്യൂ. സെറ്റിംഗ്സിൽ ഇത് ഓഫാക്കാം.</string>
+    <string name="fin_privacy_local">നിങ്ങളുടെ മെസേജുകൾ ഈ ഫോണിൽ തന്നെ ഇരിക്കും. അവയിൽ നിന്ന് ഒന്നും ഷെയർ ചെയ്യില്ല.</string>
+</resources>

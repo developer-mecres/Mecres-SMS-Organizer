@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Ho perzhioù a vez kaset, hag hizivadurioù ar gumuniezh pellgarget, war-dro bep %1$s.</string>
+    <string name="community_sync_note_daily">Ho perzhioù a vez kaset, hag hizivadurioù ar gumuniezh pellgarget, war-dro ur wech bemdez.</string>
+    <string name="community_sync_note_hourly">Ho perzhioù a vez kaset, hag hizivadurioù ar gumuniezh pellgarget, war-dro ur wech bep eurvezh.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Darllen yn unig. Gosodwch fel rhagosodiad i anfon negeseuon.</string>
+    <string name="readonly_no_access">Caniatewch fynediad i ddangos eich negeseuon.</string>
+    <string name="readonly_allow">Caniatáu</string>
+</resources>

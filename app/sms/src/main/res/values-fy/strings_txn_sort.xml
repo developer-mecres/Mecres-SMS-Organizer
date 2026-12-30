@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sortearje op</string>
+    <string name="sort_date_newest">Datum: nijste earst</string>
+    <string name="sort_date_oldest">Datum: âldste earst</string>
+    <string name="sort_amount_low_high">Bedrach: leech nei heech</string>
+    <string name="sort_amount_high_low">Bedrach: heech nei leech</string>
+</resources>

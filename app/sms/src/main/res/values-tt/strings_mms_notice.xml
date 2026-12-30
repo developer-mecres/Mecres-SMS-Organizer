@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Бу операторда рәсемле хәбәрләр эшләми. Барыбер тырышып карый яки башка юл белән бүлешә аласыз.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Фото, тавыш һәм видео хәбәрләр (MMS) бета-версиядә, кайбер операторларда эшләмәскә мөмкин.</string>
+    <string name="group_sent_separately">Төркем хәбәрләре һәр кешегә аерым SMS булып китә.</string>
+</resources>

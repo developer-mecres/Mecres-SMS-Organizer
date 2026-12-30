@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Galii</string>
+    <string name="fin_cat_housing">Mana (Kiraa/suphaa)</string>
+    <string name="fin_cat_loans_emi">Liqii fi EMI</string>
+    <string name="fin_cat_insurance">Inshuraansii</string>
+    <string name="fin_cat_education">Barnoota</string>
+    <string name="fin_cat_children">Ijoollee</string>
+    <string name="fin_cat_gifts_donations">Kennaa fi arjooma</string>
+    <string name="fin_cat_taxes_fees">Gibira fi kaffaltii baankii</string>
+    <string name="fin_cat_cash_atm">Maallaqa callaa fi ATM</string>
+    <string name="fin_cat_personal_care">Kunuunsa dhuunfaa</string>
+    <string name="fin_cat_fitness">Jabina qaamaa</string>
+    <string name="fin_cat_pets">Bineensota manaa</string>
+    <string name="fin_cat_business">Daldala</string>
+    <string name="fin_cat_investment">Invastimantii</string>
+    <string name="fin_cat_ignore">Dhiisi</string>
+    <string name="fin_ignored_label">Kan dhiifame</string>
+    <string name="fin_ignore_sub">Bakka kamittuu hin lakkaa\'amu</string>
+    <string name="fb_top_new_category">Ramaddii haaraa yaadi</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Осы жыл</string>
+    <string name="fin_all_time">Барлық уақыт</string>
+    <string name="fin_spending_by_category">Санаттар бойынша шығын</string>
+    <string name="sort_automatic">Автоматты</string>
+    <string name="choice_stays_note">Сақтық көшірме жасамасаңыз, таңдауларыңыз тек осы телефонда қалады.</string>
+</resources>

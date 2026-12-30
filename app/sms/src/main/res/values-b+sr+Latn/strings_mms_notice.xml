@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Poruke sa slikom ne rade kod ovog operatera. Možeš ipak da pokušaš ili da je pošalješ na drugi način.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Poruke sa slikom, glasom i videom (MMS) su u beta fazi i možda neće raditi kod nekih operatera.</string>
+    <string name="group_sent_separately">Grupne poruke idu svakoj osobi kao zasebna poruka.</string>
+</resources>

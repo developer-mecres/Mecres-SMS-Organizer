@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">To ìnáwó yín fúnra rẹ̀, pẹ̀lú ìrànlọ́wọ́ àwùjọ</string>
+    <string name="set_share_categories_sub">Ìsanwó máa ń gba ẹ̀ka bí Oúnjẹ tàbí Ìrìnàjò fúnra rẹ̀, gẹ́gẹ́ bí ohun tí àwọn olùlò míì yàn fún ṣọ́ọ̀bù kan náà. Ní ìpadà, tí ẹ bá fi àmì sí ọ̀kan, orúkọ ṣọ́ọ̀bù tàbí ẹni tí a sanwó fún, ID ìsanwó rẹ̀, irú ìsanwó (bí UPI) àti ẹ̀ka nìkan la máa pín. A kì í pín iye owó yín, àlàyé báǹkì tàbí káàdì yín, nọ́ńbà fóònù yín tàbí àtẹ̀jíṣẹ́ yín láé.</string>
+    <string name="community_refresh">Sọ ọ́ dọ̀tun báyìí</string>
+    <string name="community_failed">A kò lè ṣe àtúnṣe. Ẹ ṣàyẹ̀wò ìsopọ̀ íntánẹ́ẹ̀tì yín.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Pradėti iš naujo ir atkurti atsarginę kopiją</string>
+    <string name="db_restore_body">Priminimų ir finansų duomenys, kurių nepavyksta atidaryti, išvalomi ir sukuriami iš naujo pagal jūsų žinutes. Tada pasirinkite atsarginės kopijos failą, kad susigrąžintumėte savo priminimus, „Sumokėta“ žymas, biudžetus ir kategorijas. Jūsų SMS žinutės neliečiamos.</string>
+    <string name="backup_keep_data">Šalinate programėlę? Jei Android paklaus, pažymėkite „Palikti programos duomenis“ – iš naujo įdiegus grįš jūsų priminimai, finansų duomenys ir nustatymai. Ne visi telefonai rodo šią parinktį, todėl turėkite ir atsarginės kopijos failą.</string>
+    <string name="google_backup_title">Kurti mano pasirinkimų atsarginę kopiją Google</string>
+    <string name="google_backup_body">Paties Android atsarginė kopija saugo jūsų nustatymus, kategorijų pasirinkimus, biudžetus, priminimus ir žvaigždutes jūsų Google paskyroje, užšifruotus jūsų ekrano užraktu, todėl naujame telefone viskas grįš. Jūsų žinučių ir operacijų joje nėra: jos vėl nuskaitomos iš jūsų SMS. Jei ekrano užrakto nėra, niekas nekopijuojama.</string>
+</resources>

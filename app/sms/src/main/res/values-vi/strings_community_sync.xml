@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Phần đóng góp của bạn được gửi đi và bản cập nhật của cộng đồng được tải về khoảng %1$s một lần.</string>
+    <string name="community_sync_note_hours">Phần đóng góp của bạn được gửi đi và bản cập nhật của cộng đồng được tải về khoảng %1$s một lần.</string>
     <string name="community_sync_note_daily">Phần đóng góp của bạn được gửi đi và bản cập nhật của cộng đồng được tải về khoảng mỗi ngày một lần.</string>
     <string name="community_sync_note_hourly">Phần đóng góp của bạn được gửi đi và bản cập nhật của cộng đồng được tải về khoảng mỗi giờ một lần.</string>
 </resources>

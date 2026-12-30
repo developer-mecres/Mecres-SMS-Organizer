@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tartsd lenyomva a videoüzenet felvételéhez</string>
+    <string name="video_fits">Nagyjából %d másodperc fér el egy üzenetben</string>
+    <string name="video_play">Videoüzenet lejátszása</string>
+    <string name="video_show">Videó megjelenítése</string>
+    <string name="video_camera_needed">Engedélyezd a kamerát fotók és videoüzenetek készítéséhez</string>
+    <string name="video_to_video">Váltás videoüzenetre</string>
+    <string name="video_to_voice">Váltás hangüzenetre</string>
+</resources>

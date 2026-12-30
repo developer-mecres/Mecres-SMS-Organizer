@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">آپ کے SMS کی بنیاد پر۔ اصل رقم مختلف ہو سکتی ہے۔</string>
+    <string name="fin_transfer_label">ٹرانسفر</string>
+    <string name="fin_transfer_choice_title">یہ پیسے کس چیز کے ہیں؟</string>
+    <string name="fin_transfer_option">میرے اپنے کھاتوں کے درمیان ٹرانسفر</string>
+    <string name="fin_transfer_option_sub">جیسے اپنے ہی کھاتوں کے درمیان پیسے بھیجنا یا کارڈ کا بل ادا کرنا۔ اسے آمد یا خرچ میں شمار نہیں کیا جاتا۔</string>
+    <string name="fin_money_in_option">آمد</string>
+</resources>

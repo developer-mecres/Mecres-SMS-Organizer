@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Dechrau o\'r newydd ac adfer copi wrth gefn</string>
+    <string name="db_restore_body">Mae data Atgoffa ac Arian sy\'n methu agor yn cael ei glirio a\'i ailadeiladu o\'ch negeseuon. Yna dewiswch eich ffeil copi wrth gefn i gael eich nodiadau atgoffa, marciau Wedi talu, cyllidebau a chategorïau eich hun yn ôl. Dydy eich negeseuon testun ddim yn cael eu cyffwrdd.</string>
+    <string name="backup_keep_data">Yn dadosod? Os bydd Android yn gofyn, ticiwch \"Cadw data\'r ap\" a bydd ailosod yn dod â\'ch nodiadau atgoffa, data Arian a gosodiadau yn ôl. Dydy pob ffôn ddim yn dangos y dewis hwn, felly cadwch ffeil copi wrth gefn hefyd.</string>
+    <string name="google_backup_title">Gwneud copi wrth gefn o fy newisiadau gyda Google</string>
+    <string name="google_backup_body">Mae copi wrth gefn Android ei hun yn cadw eich gosodiadau, dewisiadau categori, cyllidebau, nodiadau atgoffa a sêr yn eich cyfrif Google, wedi\'u hamgryptio gyda chlo eich sgrin, er mwyn i ffôn newydd eu cael yn ôl. Dydy eich negeseuon a\'ch trafodion ddim ynddo: maen nhw\'n cael eu darllen eto o\'ch negeseuon testun. Heb glo sgrin, does dim byd yn cael ei gadw wrth gefn.</string>
+</resources>

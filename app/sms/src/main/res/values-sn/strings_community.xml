@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Ronga mari yamunoshandisa yoga, nerubatsiro rwenharaunda</string>
+    <string name="set_share_categories_sub">Kubhadhara kunowana chikamu chakaita saChikafu kana Kufamba pachako, zvichienderana nezvakasarudzwa nevamwe vashandisi pachitoro chimwe chete. Mukudzorera, kana mukaisa chikamu, zita rechitoro kana remunhu abhadharwa, ID yaro yekubhadhara, mhando yekubhadhara (yakadai seUPI) nechikamu chete ndizvo zvinogoverwa. Hatimbogoveri mari yenyu, ruzivo rwebhanga kana rwekadhi, nhamba yefoni kana meseji dzenyu.</string>
+    <string name="community_refresh">Vandudza izvozvi</string>
+    <string name="community_failed">Hazvina kukwanisa kuvandudzwa. Tarisai network yenyu.</string>
+</resources>

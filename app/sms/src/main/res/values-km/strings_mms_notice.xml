@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">សាររូបភាពមិនដំណើរការជាមួយប្រតិបត្តិករនេះទេ។ អ្នកនៅតែអាចសាកល្បង ឬចែករំលែកវាតាមវិធីផ្សេង។</string>
+    <string name="mms_beta">បេតា</string>
+    <string name="mms_beta_note">សាររូបភាព សំឡេង និងវីដេអូ (MMS) នៅជាកំណែបេតា ហើយអាចមិនដំណើរការជាមួយប្រតិបត្តិករខ្លះ។</string>
+    <string name="group_sent_separately">សារក្រុមត្រូវបានផ្ញើទៅមនុស្សម្នាក់ៗ ជាសារ SMS ដាច់ៗពីគ្នា។</string>
+</resources>

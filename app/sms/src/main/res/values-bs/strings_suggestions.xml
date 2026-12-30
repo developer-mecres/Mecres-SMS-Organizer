@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Prenos između tvojih računa?</string>
+    <string name="fin_sugg_card_title">Otplata kreditne kartice?</string>
+    <string name="fin_sugg_sender_transfer_title">Prenosi od ovog pošiljaoca?</string>
+    <string name="fin_sugg_sender_income_title">Prihod od ovog pošiljaoca?</string>
+    <string name="fin_sugg_pair_body">Iznos %1$s je otišao sa %2$s i stigao na %3$s.</string>
+    <string name="fin_sugg_out_body">Iznos %1$s sa %2$s izgleda kao otplata kreditne kartice.</string>
+    <string name="fin_sugg_in_body">Iznos %1$s je stigao na %2$s.</string>
+    <string name="fin_sugg_sender_one">1 plaćanje od %1$s. Ovo je tvoj raniji izbor za tog pošiljaoca.</string>
+    <string name="fin_sugg_sender_many">Plaćanja od %2$s: %1$d. Ovo je tvoj raniji izbor za tog pošiljaoca.</string>
+    <string name="fin_sugg_yes_transfer">Označi kao Prenos</string>
+    <string name="fin_sugg_yes_income">Označi kao Prihod</string>
+    <string name="fin_sugg_no">Ne</string>
+    <string name="fin_suggest_category">Ne vidiš svoju kategoriju? Predloži novu</string>
+</resources>

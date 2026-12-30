@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">خپل لګښتونه د ټولنې په مرسته پخپله ډلبندي کړئ</string>
+    <string name="set_share_categories_sub">تادیې پخپله یوه کټګوري ترلاسه کوي، لکه خواړه یا سفر، د هغه څه پر بنسټ چې نورو کاروونکو د همدې دوکان لپاره ټاکلي. په بدل کې، کله چې تاسو یوه ټګ کړئ، یوازې د دوکان یا ترلاسه کوونکي نوم، د هغې د تادیې ID، د تادیې ډول (لکه UPI) او کټګوري شریکېږي. هېڅکله ستاسو اندازې، د بانک یا کارت معلومات، د تلیفون شمېره یا پیغامونه نه.</string>
+    <string name="community_refresh">اوس تازه کړئ</string>
+    <string name="community_failed">تازه نشو. خپل انټرنېټ وګورئ.</string>
+</resources>

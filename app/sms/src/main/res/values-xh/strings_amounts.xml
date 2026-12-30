@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Kusekelwe kwi-SMS yakho. Izixa zokwenyani zinokwahluka.</string>
+    <string name="fin_transfer_label">Ukudlulisela</string>
+    <string name="fin_transfer_choice_title">Le mali yeyantoni?</string>
+    <string name="fin_transfer_option">Ukudlulisela phakathi kwee-akhawunti zam</string>
+    <string name="fin_transfer_option_sub">Njengokuhambisa imali phakathi kwee-akhawunti zakho okanye ukuhlawula ibhili yekhadi lakho. Ayibalwa njengemali engenayo okanye ephumayo.</string>
+    <string name="fin_money_in_option">Imali engenayo</string>
+</resources>

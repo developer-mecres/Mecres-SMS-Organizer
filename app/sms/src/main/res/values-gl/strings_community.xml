@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Clasificar os gastos automaticamente coa axuda da comunidade</string>
+    <string name="set_share_categories_sub">Os pagamentos reciben automaticamente unha categoría, como Comida ou Viaxes, segundo o que escolleron outras persoas usuarias para a mesma tenda. A cambio, cando etiquetas un, só se comparten o nome da tenda ou do beneficiario, o seu ID de pagamento, o tipo de pagamento (como UPI) e a categoría. Nunca os importes, os datos do banco ou da tarxeta, o número de teléfono nin as mensaxes.</string>
+    <string name="community_refresh">Actualizar agora</string>
+    <string name="community_failed">Non se puido actualizar. Comproba a conexión.</string>
+</resources>

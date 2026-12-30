@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">لەسەر بنەمای SMSـەکانت. بڕە ڕاستەقینەکان لەوانەیە جیاواز بن.</string>
+    <string name="fin_transfer_label">گواستنەوە</string>
+    <string name="fin_transfer_choice_title">ئەم پارەیە چییە؟</string>
+    <string name="fin_transfer_option">گواستنەوە لە نێوان هەژمارەکانم</string>
+    <string name="fin_transfer_option_sub">وەک گواستنەوەی پارە لە نێوان هەژمارەکانت یان دانی پسوولەی کارتەکەت. وەک پارەی هاتوو یان ڕۆیشتوو حیساب ناکرێت.</string>
+    <string name="fin_money_in_option">پارەی هاتوو</string>
+</resources>

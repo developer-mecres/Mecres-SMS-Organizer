@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">정렬 기준</string>
+    <string name="sort_date_newest">날짜: 최신순</string>
+    <string name="sort_date_oldest">날짜: 오래된순</string>
+    <string name="sort_amount_low_high">금액: 낮은순</string>
+    <string name="sort_amount_high_low">금액: 높은순</string>
+</resources>

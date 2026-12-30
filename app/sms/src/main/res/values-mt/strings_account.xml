@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Kollha</string>
+    <string name="account_credit">Kreditu</string>
+    <string name="account_debit">Debitu</string>
+    <string name="card_spent">Minfuq</string>
+    <string name="fin_show_balance">Uri l-bilanċ</string>
+    <string name="fin_show_balance_sub">Il-bilanċ jiġi mill-SMS tiegħek; l-ammont attwali jista\' jkun differenti</string>
+    <string name="fin_updated">Aġġornati reċentement</string>
+    <string name="fin_accounts">Kontijiet</string>
+    <string name="fin_avbl_on">Bilanċ disponibbli, %1$s</string>
+    <string name="fin_privacy_shared">Il-messaġġi tiegħek jibqgħu fuq dan it-telefon. Biex ngħinu nqassmu l-infiq, jinqasmu biss l-isem tal-ħanut jew ta\' min tħallas, l-ID tal-ħlas, it-tip ta\' ħlas u l-kategorija. Tista\' titfi dan mis-Settings.</string>
+    <string name="fin_privacy_local">Il-messaġġi tiegħek jibqgħu fuq dan it-telefon. Xejn minnhom ma jinqasam.</string>
+</resources>

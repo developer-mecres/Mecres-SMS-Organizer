@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tshwara o gatise molaetsa wa bidio</string>
+    <string name="video_fits">Metsotswana e ka nna %d e lekana mo molaetseng o le mongwe</string>
+    <string name="video_play">Tshameka molaetsa wa bidio</string>
+    <string name="video_show">Bontsha bidio</string>
+    <string name="video_camera_needed">Letla khamera go tsaya ditshwantsho le melaetsa ya bidio</string>
+    <string name="video_to_video">Fetolela go molaetsa wa bidio</string>
+    <string name="video_to_voice">Fetolela go molaetsa wa lentswe</string>
+</resources>

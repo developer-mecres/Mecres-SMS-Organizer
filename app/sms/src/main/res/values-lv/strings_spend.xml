@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Jautāt jaunu tēriņu kategoriju</string>
+    <string name="set_ask_category_sub">Uznirstošs logs, kad īsziņā teikts, ka nauda iztērēta</string>
+    <string name="spend_title">Tu iztērēji %1$s</string>
+    <string name="spend_ask">Kāda tā ir kategorija?</string>
+    <string name="spend_later">Ne tagad</string>
+</resources>

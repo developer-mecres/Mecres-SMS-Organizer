@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Només lectura. Defineix-la com a predeterminada per enviar missatges.</string>
+    <string name="readonly_no_access">Permet l\'accés per veure els teus missatges.</string>
+    <string name="readonly_allow">Permet</string>
+</resources>

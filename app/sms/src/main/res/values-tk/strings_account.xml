@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Hemmesi</string>
+    <string name="account_credit">Kredit</string>
+    <string name="account_debit">Debet</string>
+    <string name="card_spent">Harçlanan</string>
+    <string name="fin_show_balance">Balansy görkez</string>
+    <string name="fin_show_balance_sub">Balans SMS-leriňizden alynýar; hakyky mukdar tapawutly bolup biler</string>
+    <string name="fin_updated">Ýaňy täzelenen</string>
+    <string name="fin_accounts">Hasaplar</string>
+    <string name="fin_avbl_on">Elýeterli balans, %1$s</string>
+    <string name="fin_privacy_shared">Habarlaryňyz şu telefonda galýar. Çykdajylary tertiplemäge kömek etmek üçin diňe dükanyň ýa-da alyjynyň ady, töleg ID-si, töleg görnüşi we kategoriýa paýlaşylýar. Muny Sazlamalarda öçürip bilersiňiz.</string>
+    <string name="fin_privacy_local">Habarlaryňyz şu telefonda galýar. Olardan hiç zat paýlaşylmaýar.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ڕیزکردن بە پێی</string>
+    <string name="sort_date_newest">ڕێکەوت: نوێترین سەرەتا</string>
+    <string name="sort_date_oldest">ڕێکەوت: کۆنترین سەرەتا</string>
+    <string name="sort_amount_low_high">بڕ: کەم بۆ زۆر</string>
+    <string name="sort_amount_high_low">بڕ: زۆر بۆ کەم</string>
+</resources>

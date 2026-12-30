@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">根據你的簡訊計算，實際金額可能不同。</string>
+    <string name="fin_transfer_label">轉帳</string>
+    <string name="fin_transfer_choice_title">這筆錢是什麼？</string>
+    <string name="fin_transfer_option">我自己帳戶之間的轉帳</string>
+    <string name="fin_transfer_option_sub">例如在你自己的帳戶之間轉錢，或繳信用卡帳單。不算入收入或支出。</string>
+    <string name="fin_money_in_option">收入</string>
+</resources>

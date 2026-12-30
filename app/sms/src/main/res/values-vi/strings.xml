@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Quay lại</string>
     <string name="common_close">Đóng</string>
     <string name="common_cancel">Hủy</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Bắt đầu</string>
     <string name="common_change_language">Đổi ngôn ngữ</string>
     <string name="common_step_of">Bước %1$d/%2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Giao diện</string>
     <string name="set_theme">Chủ đề</string>
     <string name="set_theme_follow">Theo điện thoại</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Chia sẻ dữ liệu sử dụng</string>
     <string name="set_share_data_sub">Tính năng nào được dùng, và lỗi hoặc sự cố. Chỉ để cải thiện ứng dụng.</string>
     <string name="set_privacy_policy_sub">Ngôn ngữ dễ hiểu hoặc ngôn ngữ pháp lý</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Liên hệ hỗ trợ, gửi góp ý</string>
     <string name="sup_contact_sub">Đặt câu hỏi hoặc báo lỗi</string>
     <string name="sup_feedback_sub">Cho chúng tôi biết điều gì có thể tốt hơn</string>
@@ -78,8 +72,6 @@
     <string name="sup_attach_screenshot">Đính kèm ảnh chụp màn hình này</string>
     <string name="sup_message_sent">Đã gửi tin nhắn</string>
     <string name="sup_thanks_feedback">Cảm ơn bạn đã góp ý</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Chính sách quyền riêng tư</string>
     <string name="pp_simple_tab">Giải thích dễ hiểu</string>
     <string name="pp_legal_tab">Ngôn ngữ pháp lý</string>
@@ -94,8 +86,6 @@
     <string name="pp_consent_body">Chia sẻ những tính năng bạn dùng và các lỗi xảy ra. Không có gì cá nhân.</string>
     <string name="pp_dont_share">Không chia sẻ</string>
     <string name="pp_change_later">Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Tin nhắn</string>
     <string name="nav_reminders">Lời nhắc</string>
@@ -104,13 +94,9 @@
     <string name="new_message">Tin nhắn mới</string>
     <string name="new_message_short">Mới</string>
     <string name="nav_messages_app">Ứng dụng nhắn tin</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Đánh dấu tất cả là đã đọc</string>
     <string name="menu_blocked_senders">Người gửi đã chặn</string>
     <string name="menu_scam_filter">Bộ lọc lừa đảo</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Tất cả</string>
     <string name="chip_personal">Cá nhân</string>
     <string name="chip_transactions">Giao dịch</string>
@@ -151,8 +137,6 @@
     <string name="blocked_as_scam">Đã chặn vì lừa đảo</string>
     <string name="unblock">Bỏ chặn</string>
     <string name="blocked_empty">Chưa chặn ai. Mở tin nhắn lừa đảo và nhấn \"Chặn người gửi\".</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Tin nhắn</string>
     <string name="set_default_filter">Bộ lọc mặc định</string>
     <string name="set_default_filter_sub">Hiện khi mở ứng dụng</string>
@@ -195,8 +179,6 @@
     <string name="set_drive_backup">Sao lưu Google Drive</string>
     <string name="set_drive_backup_off">Tắt · không có gì rời khỏi điện thoại</string>
     <string name="set_drive_backup_on">%1$s, đã mã hóa · lần cuối: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Bài viết trợ giúp</string>
     <string name="help_articles_sub">Ứng dụng SMS mặc định, OTP, sao lưu, bộ lọc lừa đảo</string>
     <string name="contact_topic_otp">Không thấy OTP</string>
@@ -213,8 +195,6 @@
     <string name="fb_cat_design">Thiết kế</string>
     <string name="fb_hint">Chúng tôi nên thay đổi gì?</string>
     <string name="fb_done_body">Góp ý được gửi thẳng đến đội ngũ làm ứng dụng.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Sao lưu</string>
     <string name="backup_off_body">Tắt. Tin nhắn chỉ nằm trên điện thoại này cho đến khi bạn bật sao lưu.</string>
     <string name="backup_on_body">Bật. Lần sao lưu gần nhất %1$s.</string>
@@ -236,8 +216,6 @@
     <string name="backup_just_now">Hôm nay, vừa xong</string>
     <string name="backup_toast_on">Đã bật sao lưu. Chạy hằng ngày, có mã hóa.</string>
     <string name="backup_toast_done">Sao lưu xong</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Gia đình</string>
     <string name="hh_link_partner">Liên kết với vợ/chồng</string>
     <string name="hh_scan">Quét bằng điện thoại của vợ/chồng</string>
@@ -263,8 +241,6 @@
     <string name="hh_qr">Mã QR để liên kết</string>
     <string name="hh_toast_shared">Đã chia sẻ tài khoản chung với vợ/chồng</string>
     <string name="hh_toast_stopped">Đã ngừng chia sẻ</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Những gì chúng tôi thu thập, chỉ để cải thiện ứng dụng</string>
     <string name="pp_sms_features_sub">Để biết cần cải thiện gì</string>
     <string name="pp_sms_crashes_sub">Để sửa những gì bị hỏng</string>
@@ -278,8 +254,6 @@
     <string name="pp_sms_no_ip">Không lưu địa chỉ IP</string>
     <string name="pp_sms_no_ip_sub">Báo cáo lỗi và sử dụng được lưu mà không có địa chỉ IP của bạn.</string>
     <string name="pp_policy_version">Phiên bản chính sách</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Quá hạn</string>
     <string name="rem_today">Hôm nay</string>
     <string name="rem_upcoming">Sắp tới</string>
@@ -300,8 +274,6 @@
     <string name="rem_your_reminder">Lời nhắc của bạn</string>
     <string name="rem_checkin_opens">Check-in online mở lúc %1$s</string>
     <string name="rem_mark_bill_paid">Đánh dấu hóa đơn đã trả</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Tổng quan</string>
     <string name="fin_recent">Giao dịch gần đây</string>
     <string name="fin_recent_short">Giao dịch</string>
@@ -355,8 +327,6 @@
     <string name="acc_savings">Tiết kiệm</string>
     <string name="acc_salary">Lương</string>
     <string name="acc_salary_credit">Lương đã về</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Mã dùng một lần</string>
     <string name="otp_login_code">Mã đăng nhập · hiệu lực %1$d phút</string>
     <string name="otp_copy">Sao chép mã</string>
@@ -385,8 +355,6 @@
     <string name="toast_not_scam">Cảm ơn. Ứng dụng sẽ học từ điều này.</string>
     <string name="toast_describe_first">Hãy mô tả vấn đề trước</string>
     <string name="lang_choose">Chọn ngôn ngữ</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">SMS gọn gàng, OTP, hóa đơn và chi tiêu ở cùng một chỗ.</string>
     <string name="onb_card_noads">Ứng dụng này không có quảng cáo và sẽ luôn như vậy.</string>
     <string name="onb_card_phone">Ở lại trên điện thoại</string>
@@ -434,8 +402,6 @@
     <string name="lock_pin">Dùng mã PIN điện thoại</string>
     <string name="reopen_body">Ứng dụng đã đóng. Mở lại để thiết lập.</string>
     <string name="reopen_btn">Mở ứng dụng</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Chạy nền không giới hạn</string>
     <string name="perm_battery_why">Để mã OTP và lời nhắc đến đúng giờ kể cả khi ứng dụng đã đóng</string>
     <string name="perm_battery_hint">Nhấn Pin, rồi chọn Không hạn chế</string>
@@ -462,7 +428,6 @@
     <string name="voice_discard">Xóa</string>
     <string name="react_sends">Gửi tin nhắn cho họ</string>
     <string name="react_copy">Sao chép</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">Hẹn giờ</string>
     <string name="sched_send_scheduled">Hẹn giờ gửi tin</string>
     <string name="sched_clear">Không hẹn giờ</string>

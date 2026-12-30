@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Hay si aad u duubto fariin muuqaal ah</string>
+    <string name="video_fits">Qiyaastii %d ilbiriqsi ayaa ku filan hal fariin</string>
+    <string name="video_play">Daar fariinta muuqaalka</string>
+    <string name="video_show">Tus muuqaalka</string>
+    <string name="video_camera_needed">U oggolow kamaradda inay qaaddo sawirro iyo fariimo muuqaal ah</string>
+    <string name="video_to_video">U beddel fariin muuqaal ah</string>
+    <string name="video_to_voice">U beddel fariin cod ah</string>
+</resources>

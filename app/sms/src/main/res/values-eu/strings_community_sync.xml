@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Zure ekarpenak bidali eta komunitatearen eguneraketak deskargatzen dira, gutxi gorabehera tarte honekin: %1$s.</string>
+    <string name="community_sync_note_daily">Zure ekarpenak bidali eta komunitatearen eguneraketak deskargatzen dira, gutxi gorabehera egunean behin.</string>
+    <string name="community_sync_note_hourly">Zure ekarpenak bidali eta komunitatearen eguneraketak deskargatzen dira, gutxi gorabehera orduan behin.</string>
+</resources>

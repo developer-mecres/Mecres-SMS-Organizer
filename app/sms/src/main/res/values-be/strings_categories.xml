@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Даходы</string>
+    <string name="fin_cat_housing">Жыллё (арэнда, камуналка)</string>
+    <string name="fin_cat_loans_emi">Крэдыты і ўзносы</string>
+    <string name="fin_cat_insurance">Страхоўка</string>
+    <string name="fin_cat_education">Адукацыя</string>
+    <string name="fin_cat_children">Дзеці</string>
+    <string name="fin_cat_gifts_donations">Падарункі і ахвяраванні</string>
+    <string name="fin_cat_taxes_fees">Падаткі і банкаўскія камісіі</string>
+    <string name="fin_cat_cash_atm">Наяўныя і банкаматы</string>
+    <string name="fin_cat_personal_care">Догляд за сабой</string>
+    <string name="fin_cat_fitness">Фітнес</string>
+    <string name="fin_cat_pets">Хатнія жывёлы</string>
+    <string name="fin_cat_business">Бізнес</string>
+    <string name="fin_cat_investment">Інвестыцыі</string>
+    <string name="fin_cat_ignore">Ігнараваць</string>
+    <string name="fin_ignored_label">Ігнаруецца</string>
+    <string name="fin_ignore_sub">Нідзе не ўлічваецца</string>
+    <string name="fb_top_new_category">Прапанаваць новую катэгорыю</string>
+</resources>

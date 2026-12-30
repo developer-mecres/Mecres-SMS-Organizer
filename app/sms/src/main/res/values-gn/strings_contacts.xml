@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Eiporavo contacto</string>
+    <string name="compose_remove">Eipe\'a %1$s</string>
+    <string name="compose_no_contacts">Ndaipóri contacto número de teléfono reheve</string>
+    <string name="compose_contacts_denied">Emoneĩ contacto jeike eiporavo hag̃ua tapicha.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Qala ngokutsha uze ubuyisele i-backup</string>
+    <string name="db_restore_body">Izikhumbuzo nedatha ye-Imali engakwazi ukuvulwa ziyacinywa kwaye zakhiwe kwakhona ukusuka kwimiyalezo yakho. Emva koko khetha ifayile yakho ye-backup ukuze ubuyise izikhumbuzo zakho, amanqaku athi Ihlawulwe, iibhajethi neendidi. Imiyalezo yakho ayichukunyiswa.</string>
+    <string name="backup_keep_data">Uyayicima i-app? Ukuba i-Android iyabuza, khetha u-\"Gcina idatha ye-app\" kwaye ukuyifaka kwakhona kuya kubuyisa izikhumbuzo zakho, idatha ye-Imali neesetingi. Ayingazo zonke iifowuni ezibonisa olu khetho, ngoko gcina nefayile ye-backup.</string>
+    <string name="google_backup_title">Yenza i-backup yokhetho lwam nge-Google</string>
+    <string name="google_backup_body">I-backup ye-Android ngokwayo igcina iisetingi zakho, ukhetho lweendidi, iibhajethi, izikhumbuzo neenkwenkwezi kwi-akhawunti yakho ye-Google, zibethelwe ngesitshixo sesikrini sakho, ukuze ifowuni entsha izibuyise. Imiyalezo yakho neentengiselwano azikho kuyo: ziphinda zifundwe kwimiyalezo yakho. Ukuba akukho sitshixo sesikrini, akukho nto yenzelwa i-backup.</string>
+</resources>

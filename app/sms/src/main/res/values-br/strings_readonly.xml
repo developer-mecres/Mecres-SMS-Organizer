@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Lenn hepken. Lakait dre ziouer evit kas kemennadennoù.</string>
+    <string name="readonly_no_access">Aotreit an haeziñ evit diskouez ho kemennadennoù.</string>
+    <string name="readonly_allow">Aotren</string>
+</resources>

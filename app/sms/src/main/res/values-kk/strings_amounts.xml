@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS-теріңізге негізделген. Нақты сомалар басқаша болуы мүмкін.</string>
+    <string name="fin_transfer_label">Аударым</string>
+    <string name="fin_transfer_choice_title">Бұл қандай ақша?</string>
+    <string name="fin_transfer_option">Өз шоттарым арасында аударым</string>
+    <string name="fin_transfer_option_sub">Мысалы, ақшаны өз шоттарыңыз арасында аудару немесе карта қарызын өтеу. Кіріс те, шығыс та болып саналмайды.</string>
+    <string name="fin_money_in_option">Кіріс</string>
+</resources>

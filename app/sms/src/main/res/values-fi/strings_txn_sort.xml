@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Lajittele</string>
+    <string name="sort_date_newest">Päivä: uusin ensin</string>
+    <string name="sort_date_oldest">Päivä: vanhin ensin</string>
+    <string name="sort_amount_low_high">Summa: pienin ensin</string>
+    <string name="sort_amount_high_low">Summa: suurin ensin</string>
+</resources>

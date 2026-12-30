@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Saƙonnin hoto ba sa aiki da wannan kamfanin sadarwa. Kuna iya gwadawa duk da haka, ko ku raba shi ta wata hanya.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Saƙonnin hoto, murya da bidiyo (MMS) suna cikin beta kuma ƙila ba za su yi aiki da wasu kamfanonin sadarwa ba.</string>
+    <string name="group_sent_separately">Saƙonnin ƙungiya suna zuwa ga kowane mutum a matsayin saƙo na daban.</string>
+</resources>

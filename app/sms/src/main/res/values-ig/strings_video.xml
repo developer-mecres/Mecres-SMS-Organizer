@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Jide ka i dekọọ ozi vidiyo</string>
+    <string name="video_fits">Ihe dị ka sekọnd %d na-adaba n\'otu ozi</string>
+    <string name="video_play">Kpọọ ozi vidiyo</string>
+    <string name="video_show">Gosi vidiyo</string>
+    <string name="video_camera_needed">Kwe ka app jiri kamera see foto na ozi vidiyo</string>
+    <string name="video_to_video">Gbanwee gaa n\'ozi vidiyo</string>
+    <string name="video_to_voice">Gbanwee gaa n\'ozi olu</string>
+</resources>

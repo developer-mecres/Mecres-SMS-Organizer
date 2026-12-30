@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Бүгд</string>
+    <string name="account_credit">Кредит</string>
+    <string name="account_debit">Дебит</string>
+    <string name="card_spent">Зарцуулсан</string>
+    <string name="fin_show_balance">Үлдэгдэл харуулах</string>
+    <string name="fin_show_balance_sub">Үлдэгдлийг SMS-ээс авдаг; бодит дүн өөр байж болно</string>
+    <string name="fin_updated">Саяхан шинэчлэгдсэн</string>
+    <string name="fin_accounts">Данс</string>
+    <string name="fin_avbl_on">Боломжит үлдэгдэл (%1$s)</string>
+    <string name="fin_privacy_shared">Таны мессеж энэ утсан дээр үлдэнэ. Зарлагыг ангилахад туслахын тулд зөвхөн дэлгүүр эсвэл хүлээн авагчийн нэр, төлбөрийн ID, төлбөрийн төрөл, ангилал хуваалцагдана. Үүнийг Тохиргооноос унтрааж болно.</string>
+    <string name="fin_privacy_local">Таны мессеж энэ утсан дээр үлдэнэ. Тэдгээрээс юу ч хуваалцагдахгүй.</string>
+</resources>

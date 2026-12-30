@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Príjem</string>
+    <string name="fin_cat_housing">Bývanie (nájom/služby)</string>
+    <string name="fin_cat_loans_emi">Pôžičky a splátky</string>
+    <string name="fin_cat_insurance">Poistenie</string>
+    <string name="fin_cat_education">Vzdelávanie</string>
+    <string name="fin_cat_children">Deti</string>
+    <string name="fin_cat_gifts_donations">Darčeky a dary</string>
+    <string name="fin_cat_taxes_fees">Dane a bankové poplatky</string>
+    <string name="fin_cat_cash_atm">Hotovosť a bankomat</string>
+    <string name="fin_cat_personal_care">Osobná starostlivosť</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Domáce zvieratá</string>
+    <string name="fin_cat_business">Podnikanie</string>
+    <string name="fin_cat_investment">Investície</string>
+    <string name="fin_cat_ignore">Ignorovať</string>
+    <string name="fin_ignored_label">Ignorované</string>
+    <string name="fin_ignore_sub">Nikam sa nezapočítava</string>
+    <string name="fb_top_new_category">Navrhnúť novú kategóriu</string>
+</resources>

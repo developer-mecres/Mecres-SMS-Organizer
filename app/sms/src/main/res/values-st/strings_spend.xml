@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Botsa lekala bakeng sa tshebediso e ntjha</string>
+    <string name="set_ask_category_sub">Bontsha ha SMS e re tjhelete e sebedisitswe</string>
+    <string name="spend_title">O sebedisitse %1$s</string>
+    <string name="spend_ask">Ena ke ya lekala lefe?</string>
+    <string name="spend_later">Eseng hona jwale</string>
+</resources>

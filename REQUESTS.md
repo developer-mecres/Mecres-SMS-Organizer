@@ -4,6 +4,21 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## 120 languages and Weblate (asked 30 Dec 2026 10:51 UTC; merge into PR 12 asked 10:52 UTC)
+
+Same as Mecres Resource Monitor. Branch feat/translations-120-weblate off PR 12's branch. How it works: `WEBLATE.md`,
+`docs/TRANSLATING.md`, `docs/translations-todo.md`.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| T-01 | 120 languages, same list as Resource Monitor (Arif) | Done | Its 120, same order: the 35 kept, 85 added. `AppLanguages`, `locales_config.xml`, `localeFilters` and `scripts/i18n/languages.json` agree (tested). RTL: Arabic, Hebrew, Persian, Urdu, Pashto, Sindhi, Central Kurdish, Uyghur. |
+| T-02 | Every string translated, natural everyday wording, not literal (Arif) | Done + needs native review | 752 strings in all 119 languages, plus the 96 that were still English in the 34 older languages. Placeholders, line breaks and plural forms checked for each. Legal tab stays English (lawyer first). Older translations unchanged. Machine-made: native review list in `docs/translations-todo.md`. |
+| T-03 | Ready for Weblate community contributions with review (Arif) | Done in repo; Weblate steps are Arif's | Each language mirrors the English files; `WEBLATE.md` gives the component, discovery add-on, review mode and bulk "Needs editing" step. No Weblate account was made. |
+| T-04 | Layouts stay right in the new languages, RTL included | CI pending | `RenderingMatrixTest` now renders the 6 main screens in all 120 languages on a small phone (360x640). |
+| T-05 | All tests | CI pending | New `TranslationFilesTest`; `PlaceholderConsistencyTest` now checks every file; counts updated (`AppLanguagesTest`, `ScreenshotMatrixTest`, `CategoryPickerTest`). |
+| T-06 | Merge into PR 12 once done (Arif) | Not done | After CI is green. |
+| T-07 | Real-phone checks | Needs a phone | Android 13+ language picker shows 120; es-MX phone gets Latin American Spanish; Serbian Cyrillic/Latin; fonts for Ethiopic, Myanmar, Khmer, Lao, Sinhala, Odia on Android 8 and 9. |
+
 ## Legacy build for Android 8 and 9 (asked 30 Dec 2026 05:41 and 05:47 UTC)
 
 Plan and every difference: `docs/legacy-android-8-9.md`. Branch feat/legacy-android-8-9, draft PR 13. Not merged.

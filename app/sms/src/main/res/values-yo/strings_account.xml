@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Gbogbo rẹ̀</string>
+    <string name="account_credit">Owó wọlé</string>
+    <string name="account_debit">Owó jáde</string>
+    <string name="card_spent">Ìnáwó</string>
+    <string name="fin_show_balance">Fi iye owó hàn</string>
+    <string name="fin_show_balance_sub">Iye owó wá láti inú SMS yín; iye gidi lè yàtọ̀</string>
+    <string name="fin_updated">Àtúnṣe àìpẹ́</string>
+    <string name="fin_accounts">Àkáǹtì</string>
+    <string name="fin_avbl_on">Owó tó wà ní %1$s</string>
+    <string name="fin_privacy_shared">Àtẹ̀jíṣẹ́ yín máa wà lórí fóònù yìí. Láti ràn wá lọ́wọ́ láti to ìnáwó, orúkọ ṣọ́ọ̀bù tàbí ẹni tí a sanwó fún, ID ìsanwó, irú ìsanwó àti ẹ̀ka nìkan la máa pín. Ẹ lè pa èyí nínú Ètò.</string>
+    <string name="fin_privacy_local">Àtẹ̀jíṣẹ́ yín máa wà lórí fóònù yìí. A kò pín nǹkan kan láti inú wọn.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Kuɗin shiga</string>
+    <string name="fin_cat_housing">Gidaje (Haya/gyara)</string>
+    <string name="fin_cat_loans_emi">Bashi da EMI</string>
+    <string name="fin_cat_insurance">Inshora</string>
+    <string name="fin_cat_education">Ilimi</string>
+    <string name="fin_cat_children">Yara</string>
+    <string name="fin_cat_gifts_donations">Kyauta da sadaka</string>
+    <string name="fin_cat_taxes_fees">Haraji da cajin banki</string>
+    <string name="fin_cat_cash_atm">Tsabar kuɗi da ATM</string>
+    <string name="fin_cat_personal_care">Kula da jiki</string>
+    <string name="fin_cat_fitness">Motsa jiki</string>
+    <string name="fin_cat_pets">Dabbobin gida</string>
+    <string name="fin_cat_business">Kasuwanci</string>
+    <string name="fin_cat_investment">Zuba jari</string>
+    <string name="fin_cat_ignore">Yi watsi</string>
+    <string name="fin_ignored_label">An yi watsi</string>
+    <string name="fin_ignore_sub">Ba a ƙidaya shi ko\'ina</string>
+    <string name="fb_top_new_category">Ba da shawarar sabon rukuni</string>
+</resources>

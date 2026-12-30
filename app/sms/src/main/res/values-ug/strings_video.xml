@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">سىنلىق ئۇچۇر خاتىرىلەش ئۈچۈن بېسىپ تۇرۇڭ</string>
+    <string name="video_fits">بىر ئۇچۇرغا تەخمىنەن %d سېكۇنت سىغىدۇ</string>
+    <string name="video_play">سىنلىق ئۇچۇرنى قويۇش</string>
+    <string name="video_show">سىننى كۆرسىتىش</string>
+    <string name="video_camera_needed">رەسىم ۋە سىنلىق ئۇچۇر ئېلىش ئۈچۈن كامېراغا رۇخسەت قىلىڭ</string>
+    <string name="video_to_video">سىنلىق ئۇچۇرغا ئالماشتۇرۇش</string>
+    <string name="video_to_voice">ئاۋازلىق ئۇچۇرغا ئالماشتۇرۇش</string>
+</resources>

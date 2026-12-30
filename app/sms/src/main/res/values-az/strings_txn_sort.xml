@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Çeşidlə</string>
+    <string name="sort_date_newest">Tarix: əvvəlcə yenilər</string>
+    <string name="sort_date_oldest">Tarix: əvvəlcə köhnələr</string>
+    <string name="sort_amount_low_high">Məbləğ: azdan çoxa</string>
+    <string name="sort_amount_high_low">Məbləğ: çoxdan aza</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sorting lists of transactions (29 Dec 2026). English only until the translator sends these. Do not machine-translate. -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+<!-- Sorting lists of transactions (29 Dec 2026). -->
+<resources>
     <string name="sort_by">Sort by</string>
     <string name="sort_date_newest">Date: newest first</string>
     <string name="sort_date_oldest">Date: oldest first</string>

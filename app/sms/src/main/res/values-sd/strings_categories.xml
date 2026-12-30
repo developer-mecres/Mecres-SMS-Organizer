@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">آمدني</string>
+    <string name="fin_cat_housing">گهر (ڪرايو/مرمت)</string>
+    <string name="fin_cat_loans_emi">قرض ۽ قسطون</string>
+    <string name="fin_cat_insurance">انشورنس</string>
+    <string name="fin_cat_education">تعليم</string>
+    <string name="fin_cat_children">ٻار</string>
+    <string name="fin_cat_gifts_donations">تحفا ۽ خيرات</string>
+    <string name="fin_cat_taxes_fees">ٽيڪس ۽ بينڪ فيس</string>
+    <string name="fin_cat_cash_atm">نقد ۽ ATM</string>
+    <string name="fin_cat_personal_care">ذاتي سنڀال</string>
+    <string name="fin_cat_fitness">فٽنس</string>
+    <string name="fin_cat_pets">پالتو جانور</string>
+    <string name="fin_cat_business">ڪاروبار</string>
+    <string name="fin_cat_investment">سيڙپ</string>
+    <string name="fin_cat_ignore">نظرانداز ڪريو</string>
+    <string name="fin_ignored_label">نظرانداز ٿيل</string>
+    <string name="fin_ignore_sub">ڪٿي به نه ڳڻيو ويندو</string>
+    <string name="fb_top_new_category">نئين ڪيٽيگري جي تجويز ڏيو</string>
+</resources>

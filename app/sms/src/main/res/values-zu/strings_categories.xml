@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Imali engenayo</string>
+    <string name="fin_cat_housing">Indawo yokuhlala (irenti/ukulungisa)</string>
+    <string name="fin_cat_loans_emi">Imalimboleko ne-EMI</string>
+    <string name="fin_cat_insurance">Umshwalense</string>
+    <string name="fin_cat_education">Imfundo</string>
+    <string name="fin_cat_children">Izingane</string>
+    <string name="fin_cat_gifts_donations">Izipho neminikelo</string>
+    <string name="fin_cat_taxes_fees">Intela nezindleko zebhange</string>
+    <string name="fin_cat_cash_atm">Ukheshi ne-ATM</string>
+    <string name="fin_cat_personal_care">Ukuzinakekela</string>
+    <string name="fin_cat_fitness">Ukuzivocavoca</string>
+    <string name="fin_cat_pets">Izilwane ezifuywayo</string>
+    <string name="fin_cat_business">Ibhizinisi</string>
+    <string name="fin_cat_investment">Utshalomali</string>
+    <string name="fin_cat_ignore">Ziba</string>
+    <string name="fin_ignored_label">Kuzitshiwe</string>
+    <string name="fin_ignore_sub">Akubalwa ndawo</string>
+    <string name="fb_top_new_category">Phakamisa isigaba esisha</string>
+</resources>

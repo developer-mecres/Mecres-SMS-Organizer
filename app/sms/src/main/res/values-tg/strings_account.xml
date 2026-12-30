@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Ҳама</string>
+    <string name="account_credit">Кредит</string>
+    <string name="account_debit">Дебет</string>
+    <string name="card_spent">Харҷшуда</string>
+    <string name="fin_show_balance">Нишон додани бақия</string>
+    <string name="fin_show_balance_sub">Бақия аз SMS-ҳоятон гирифта мешавад; маблағи воқеӣ метавонад фарқ кунад</string>
+    <string name="fin_updated">Ба наздикӣ навсозӣ шуд</string>
+    <string name="fin_accounts">Ҳисобҳо</string>
+    <string name="fin_avbl_on">Бақияи дастрас, %1$s</string>
+    <string name="fin_privacy_shared">Паёмҳоятон дар ҳамин телефон мемонанд. Барои кумак ба ҷудо кардани хароҷот танҳо номи мағоза ё гиранда, ID-и пардохт, навъи пардохт ва категория мубодила мешаванд. Инро дар Танзимот хомӯш карда метавонед.</string>
+    <string name="fin_privacy_local">Паёмҳоятон дар ҳамин телефон мемонанд. Ҳеҷ чиз аз онҳо мубодила намешавад.</string>
+</resources>

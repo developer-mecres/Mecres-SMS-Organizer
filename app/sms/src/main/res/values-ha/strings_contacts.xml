@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Zaɓi lambobin sadarwa</string>
+    <string name="compose_remove">Cire %1$s</string>
+    <string name="compose_no_contacts">Babu lambobin sadarwa masu lambar waya</string>
+    <string name="compose_contacts_denied">Ku ba da izinin shiga lambobin sadarwa don zaɓar mutane.</string>
+</resources>

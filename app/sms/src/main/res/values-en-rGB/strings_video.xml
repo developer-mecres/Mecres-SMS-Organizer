@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Hold to record a video message</string>
+    <string name="video_fits">About %d seconds fit in one message</string>
+    <string name="video_play">Play video message</string>
+    <string name="video_show">Show video</string>
+    <string name="video_camera_needed">Allow the camera to take photos and video messages</string>
+    <string name="video_to_video">Switch to video message</string>
+    <string name="video_to_voice">Switch to voice message</string>
+</resources>

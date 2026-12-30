@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Bido ọhụrụ ma weghachi backup</string>
+    <string name="db_restore_body">A ga-ehichapụ data Ncheta na Ego a na-enweghị ike imepe, wee wughachi ha site n\'ozi gị. Mgbe ahụ họrọ faịlụ backup gị iji weghachi ncheta nke gị, akara Akwụọla, atụmatụ ego na ụdị. A gaghị emetụ ozi SMS gị aka.</string>
+    <string name="backup_keep_data">Ị na-ewepụ app a? Ọ bụrụ na Android jụrụ, kaa \"Keep app data\", ka ọ bụrụ na i tinyeghachi app, ọ ga-eweghachi ncheta gị, data Ego na ntọala gị. Ọ bụghị ekwentị niile na-egosi nhọrọ a, ya mere debekwa faịlụ backup.</string>
+    <string name="google_backup_title">Mee backup nhọrọ m na Google</string>
+    <string name="google_backup_body">Backup nke Android n\'onwe ya na-edebe ntọala gị, nhọrọ ụdị gị, atụmatụ ego gị, ncheta gị na kpakpando gị n\'akaụntụ Google gị, ezoro ezo site na mkpọchi ihuenyo gị, ka ekwentị ọhụrụ nwetaghachi ha. Ozi gị na mmegharị ego gị anọghị n\'ime ya: a na-agụghachi ha site n\'ozi SMS gị. Ọ bụrụ na ị nweghị mkpọchi ihuenyo, a gaghị eme backup ihe ọ bụla.</string>
+</resources>

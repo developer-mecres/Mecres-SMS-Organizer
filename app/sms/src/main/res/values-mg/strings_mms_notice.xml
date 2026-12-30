@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Tsy mandeha amin\'ity opérateur ity ny hafatra misy sary. Afaka manandrana ihany ianao, na mizara azy amin\'ny fomba hafa.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Mbola beta ny hafatra misy sary, feo ary horonantsary (MMS) ary mety tsy mandeha amin\'ny opérateur sasany.</string>
+    <string name="group_sent_separately">Mankany amin\'ny olona tsirairay ho SMS misaraka ny hafatra ho an\'ny vondrona.</string>
+</resources>

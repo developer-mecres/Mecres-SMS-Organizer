@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Yangi xarajatlar uchun kategoriya soʻrash</string>
+    <string name="set_ask_category_sub">SMSda pul sarflangani yozilganda oyna chiqadi</string>
+    <string name="spend_title">Siz %1$s sarfladingiz</string>
+    <string name="spend_ask">Bu qaysi kategoriya?</string>
+    <string name="spend_later">Hozir emas</string>
+</resources>

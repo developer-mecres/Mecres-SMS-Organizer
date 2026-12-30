@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Dina bidrag skickas och communityns uppdateringar laddas ned med ungefär %1$s mellanrum.</string>
+    <string name="community_sync_note_daily">Dina bidrag skickas och communityns uppdateringar laddas ned ungefär en gång om dagen.</string>
+    <string name="community_sync_note_hourly">Dina bidrag skickas och communityns uppdateringar laddas ned ungefär en gång i timmen.</string>
+</resources>

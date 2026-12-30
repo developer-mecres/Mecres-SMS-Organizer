@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Mesaj foto pa mache ak operatè sa a. Ou ka toujou eseye, oswa pataje l yon lòt jan.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Mesaj foto, vokal ak videyo (MMS) yo an beta e yo ka pa mache ak kèk operatè.</string>
+    <string name="group_sent_separately">Mesaj gwoup yo ale bay chak moun kòm yon tèks apa.</string>
+</resources>

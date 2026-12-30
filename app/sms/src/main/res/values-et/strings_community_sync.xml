@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Sinu panused saadetakse ja kogukonna uuendused laaditakse alla regulaarselt (intervall umbes %1$s).</string>
+    <string name="community_sync_note_daily">Sinu panused saadetakse ja kogukonna uuendused laaditakse alla umbes kord päevas.</string>
+    <string name="community_sync_note_hourly">Sinu panused saadetakse ja kogukonna uuendused laaditakse alla umbes kord tunnis.</string>
+</resources>

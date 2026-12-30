@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">تەنها خوێندنەوە. بۆ ناردنی نامە بیکە بە بنەڕەت.</string>
+    <string name="readonly_no_access">بۆ پیشاندانی نامەکانت ڕێگەی دەستگەیشتن بدە.</string>
+    <string name="readonly_allow">ڕێگەدان</string>
+</resources>

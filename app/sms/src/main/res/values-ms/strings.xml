@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Kembali</string>
     <string name="common_close">Tutup</string>
     <string name="common_cancel">Batal</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Mula</string>
     <string name="common_change_language">Tukar bahasa</string>
     <string name="common_step_of">Langkah %1$d daripada %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Paparan</string>
     <string name="set_theme">Tema</string>
     <string name="set_theme_follow">Ikut telefon</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Kongsi data penggunaan</string>
     <string name="set_share_data_sub">Ciri yang digunakan, serta ranap atau pepijat. Hanya untuk menambah baik aplikasi.</string>
     <string name="set_privacy_policy_sub">Bahasa mudah atau bahasa undang-undang</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Hubungi sokongan, hantar maklum balas</string>
     <string name="sup_contact_sub">Tanya soalan atau laporkan masalah</string>
     <string name="sup_feedback_sub">Beritahu kami apa yang boleh diperbaiki</string>
@@ -78,8 +72,6 @@
     <string name="sup_attach_screenshot">Lampirkan tangkapan skrin ini</string>
     <string name="sup_message_sent">Mesej dihantar</string>
     <string name="sup_thanks_feedback">Terima kasih atas maklum balas anda</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Dasar privasi</string>
     <string name="pp_simple_tab">Terangkan dengan mudah</string>
     <string name="pp_legal_tab">Bahasa undang-undang</string>
@@ -94,8 +86,6 @@
     <string name="pp_consent_body">Kongsi ciri yang anda gunakan dan sebarang ranap. Tiada maklumat peribadi.</string>
     <string name="pp_dont_share">Jangan kongsi</string>
     <string name="pp_change_later">Anda boleh menukarnya bila-bila masa dalam Tetapan.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Mesej</string>
     <string name="nav_reminders">Peringatan</string>
@@ -104,13 +94,9 @@
     <string name="new_message">Mesej baharu</string>
     <string name="new_message_short">Baharu</string>
     <string name="nav_messages_app">Aplikasi mesej</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Tanda semua sudah dibaca</string>
     <string name="menu_blocked_senders">Penghantar disekat</string>
     <string name="menu_scam_filter">Penapis penipuan</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Semua</string>
     <string name="chip_personal">Peribadi</string>
     <string name="chip_transactions">Transaksi</string>
@@ -151,8 +137,6 @@
     <string name="blocked_as_scam">Disekat sebagai penipuan</string>
     <string name="unblock">Nyahsekat</string>
     <string name="blocked_empty">Belum ada yang disekat. Buka mesej penipuan dan ketik \"Sekat penghantar\".</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Mesej</string>
     <string name="set_default_filter">Penapis lalai</string>
     <string name="set_default_filter_sub">Dipaparkan apabila aplikasi dibuka</string>
@@ -195,8 +179,6 @@
     <string name="set_drive_backup">Sandaran Google Drive</string>
     <string name="set_drive_backup_off">Mati · tiada apa-apa keluar dari telefon</string>
     <string name="set_drive_backup_on">%1$s, disulitkan · terakhir: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Artikel bantuan</string>
     <string name="help_articles_sub">Aplikasi SMS lalai, OTP, sandaran, penapis penipuan</string>
     <string name="contact_topic_otp">OTP tidak muncul</string>
@@ -213,8 +195,6 @@
     <string name="fb_cat_design">Reka bentuk</string>
     <string name="fb_hint">Apa yang patut kami ubah?</string>
     <string name="fb_done_body">Ini terus dihantar kepada pasukan yang membina aplikasi ini.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Sandaran</string>
     <string name="backup_off_body">Mati. Mesej anda hanya disimpan dalam telefon ini sehingga anda menghidupkan sandaran.</string>
     <string name="backup_on_body">Hidup. Sandaran terakhir %1$s.</string>
@@ -236,8 +216,6 @@
     <string name="backup_just_now">Hari ini, tadi</string>
     <string name="backup_toast_on">Sandaran hidup. Berjalan setiap hari, disulitkan.</string>
     <string name="backup_toast_done">Sandaran selesai</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Isi rumah</string>
     <string name="hh_link_partner">Sambung dengan pasangan</string>
     <string name="hh_scan">Imbas dengan telefon pasangan</string>
@@ -263,8 +241,6 @@
     <string name="hh_qr">Kod QR untuk bersambung</string>
     <string name="hh_toast_shared">Akaun bersama dikongsi dengan pasangan</string>
     <string name="hh_toast_stopped">Perkongsian dihentikan</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Apa yang kami kumpul, hanya untuk menambah baik aplikasi</string>
     <string name="pp_sms_features_sub">Supaya kami tahu apa yang perlu diperbaiki</string>
     <string name="pp_sms_crashes_sub">Supaya kami boleh membaiki yang rosak</string>
@@ -278,8 +254,6 @@
     <string name="pp_sms_no_ip">Alamat IP tidak disimpan</string>
     <string name="pp_sms_no_ip_sub">Laporan ranap dan penggunaan disimpan tanpa alamat IP anda.</string>
     <string name="pp_policy_version">Versi dasar</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Tertunggak</string>
     <string name="rem_today">Hari ini</string>
     <string name="rem_upcoming">Akan datang</string>
@@ -300,8 +274,6 @@
     <string name="rem_your_reminder">Peringatan anda</string>
     <string name="rem_checkin_opens">Daftar masuk web dibuka %1$s</string>
     <string name="rem_mark_bill_paid">Tanda bil sudah dibayar</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Ringkasan</string>
     <string name="fin_recent">Transaksi terkini</string>
     <string name="fin_recent_short">Transaksi</string>
@@ -355,8 +327,6 @@
     <string name="acc_savings">Simpanan</string>
     <string name="acc_salary">Gaji</string>
     <string name="acc_salary_credit">Gaji masuk</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Kod sekali guna</string>
     <string name="otp_login_code">Kod log masuk · sah %1$d minit</string>
     <string name="otp_copy">Salin kod</string>
@@ -385,8 +355,6 @@
     <string name="toast_not_scam">Terima kasih. Aplikasi belajar daripada ini.</string>
     <string name="toast_describe_first">Terangkan masalahnya dahulu</string>
     <string name="lang_choose">Pilih bahasa anda</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">SMS anda tersusun, OTP, bil dan perbelanjaan di satu tempat.</string>
     <string name="onb_card_noads">Aplikasi ini bebas iklan dan akan sentiasa begitu.</string>
     <string name="onb_card_phone">Kekal dalam telefon</string>
@@ -434,8 +402,6 @@
     <string name="lock_pin">Guna PIN telefon</string>
     <string name="reopen_body">Aplikasi ditutup. Buka semula untuk menyediakan.</string>
     <string name="reopen_btn">Buka aplikasi</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Berjalan di latar belakang tanpa had</string>
     <string name="perm_battery_why">Supaya OTP dan peringatan tiba tepat pada masanya walaupun aplikasi ditutup</string>
     <string name="perm_battery_hint">Ketik Bateri, kemudian Tanpa had</string>
@@ -462,7 +428,6 @@
     <string name="voice_discard">Padam</string>
     <string name="react_sends">Menghantar teks kepada mereka</string>
     <string name="react_copy">Salin</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">Jadualkan</string>
     <string name="sched_send_scheduled">Jadualkan mesej</string>
     <string name="sched_clear">Jangan jadualkan</string>

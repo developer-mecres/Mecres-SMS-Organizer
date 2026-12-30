@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Trefnu eich gwario\'n awtomatig, gyda help y gymuned</string>
+    <string name="set_share_categories_sub">Mae taliadau\'n cael categori fel Bwyd neu Deithio yn awtomatig, yn ôl beth ddewisodd defnyddwyr eraill ar gyfer yr un siop. Yn gyfnewid, pan fyddwch chi\'n tagio un, dim ond enw\'r siop neu\'r talai, ID y taliad, y math o daliad (fel UPI) a\'r categori sy\'n cael eu rhannu. Byth eich symiau, manylion eich banc neu\'ch cerdyn, eich rhif ffôn na\'ch negeseuon.</string>
+    <string name="community_refresh">Adnewyddu nawr</string>
+    <string name="community_failed">Methu diweddaru. Gwiriwch eich cysylltiad.</string>
+</resources>

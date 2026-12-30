@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">কন্টেক্ট বাছক</string>
+    <string name="compose_remove">%1$s আঁতৰাওক</string>
+    <string name="compose_no_contacts">ফ\'ন নম্বৰ থকা কোনো কন্টেক্ট নাই</string>
+    <string name="compose_contacts_denied">মানুহ বাছিবলৈ কন্টেক্টলৈ অনুমতি দিয়ক।</string>
+</resources>

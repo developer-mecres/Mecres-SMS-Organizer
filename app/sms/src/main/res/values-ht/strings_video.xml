@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Kenbe pou anrejistre yon mesaj videyo</string>
+    <string name="video_fits">Apeprè %d segonn ka antre nan yon mesaj</string>
+    <string name="video_play">Jwe mesaj videyo a</string>
+    <string name="video_show">Montre videyo</string>
+    <string name="video_camera_needed">Pèmèt kamera a pou pran foto ak mesaj videyo</string>
+    <string name="video_to_video">Chanje pou mesaj videyo</string>
+    <string name="video_to_voice">Chanje pou mesaj vokal</string>
+</resources>

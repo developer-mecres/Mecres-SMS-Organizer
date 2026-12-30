@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Picture messages aren\'t working with this network. You can still try, or share it another way.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Photo, voice and video messages (MMS) are in beta and may not work with some mobile networks.</string>
+    <string name="group_sent_separately">Group messages go to each person as a separate text.</string>
+</resources>

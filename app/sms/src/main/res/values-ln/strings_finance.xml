@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Mobu oyo</string>
+    <string name="fin_all_time">Ntango nyonso</string>
+    <string name="fin_spending_by_category">Ba dépense na catégorie</string>
+    <string name="sort_automatic">Yango moko</string>
+    <string name="choice_stays_note">Maponi na yo etikalaka na téléphone oyo soki osali sauvegarde te.</string>
+</resources>

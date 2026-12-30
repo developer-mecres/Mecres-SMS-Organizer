@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Berdasarkan SMS anda. Jumlah sebenar mungkin berbeza.</string>
+    <string name="fin_transfer_label">Pindahan</string>
+    <string name="fin_transfer_choice_title">Wang ini untuk apa?</string>
+    <string name="fin_transfer_option">Pindahan antara akaun saya</string>
+    <string name="fin_transfer_option_sub">Contohnya memindahkan wang antara akaun anda atau membayar bil kad kredit. Tidak dikira sebagai wang masuk atau keluar.</string>
+    <string name="fin_money_in_option">Wang masuk</string>
+</resources>

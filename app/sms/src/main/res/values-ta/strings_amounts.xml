@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">உங்கள் SMS-ஐ வைத்துக் கணக்கிட்டது. உண்மையான தொகை வேறுபடலாம்.</string>
+    <string name="fin_transfer_label">பரிமாற்றம்</string>
+    <string name="fin_transfer_choice_title">இந்தப் பணம் எதற்கு?</string>
+    <string name="fin_transfer_option">என் சொந்தக் கணக்குகளுக்கு இடையே பரிமாற்றம்</string>
+    <string name="fin_transfer_option_sub">உங்கள் கணக்குகளுக்கு இடையே பணம் மாற்றுவது அல்லது கார்டு பில் கட்டுவது போன்றவை. வரவாகவோ செலவாகவோ கணக்கிடப்படாது.</string>
+    <string name="fin_money_in_option">வரவு</string>
+</resources>

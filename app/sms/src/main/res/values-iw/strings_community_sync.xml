@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">התרומות שלך נשלחות ועדכוני הקהילה יורדים בערך כל %1$s.</string>
+    <string name="community_sync_note_hours">התרומות שלך נשלחות ועדכוני הקהילה יורדים בערך כל %1$s.</string>
     <string name="community_sync_note_daily">התרומות שלך נשלחות ועדכוני הקהילה יורדים בערך פעם ביום.</string>
     <string name="community_sync_note_hourly">התרומות שלך נשלחות ועדכוני הקהילה יורדים בערך פעם בשעה.</string>
 </resources>

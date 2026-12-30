@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Mbaj shtypur për të regjistruar një mesazh video</string>
+    <string name="video_fits">Rreth %d sekonda futen në një mesazh</string>
+    <string name="video_play">Luaj mesazhin video</string>
+    <string name="video_show">Shfaq videon</string>
+    <string name="video_camera_needed">Lejo kamerën për të bërë foto dhe mesazhe video</string>
+    <string name="video_to_video">Kalo te mesazhi video</string>
+    <string name="video_to_voice">Kalo te mesazhi zanor</string>
+</resources>

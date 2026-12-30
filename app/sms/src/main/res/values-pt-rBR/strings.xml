@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Voltar</string>
     <string name="common_close">Fechar</string>
     <string name="common_cancel">Cancelar</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Começar</string>
     <string name="common_change_language">Mudar idioma</string>
     <string name="common_step_of">Etapa %1$d de %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Aparência</string>
     <string name="set_theme">Tema</string>
     <string name="set_theme_follow">Igual ao celular</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Compartilhar dados de uso</string>
     <string name="set_share_data_sub">Quais recursos são usados, e falhas ou bugs. Só para melhorar o app.</string>
     <string name="set_privacy_policy_sub">Versão simples ou linguagem jurídica</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Falar com o suporte, enviar feedback</string>
     <string name="sup_contact_sub">Tire uma dúvida ou relate um problema</string>
     <string name="sup_feedback_sub">Diga o que podemos melhorar</string>
@@ -80,8 +74,6 @@
     <string name="sup_attach_screenshot">Anexar uma captura desta tela</string>
     <string name="sup_message_sent">Mensagem enviada</string>
     <string name="sup_thanks_feedback">Obrigado pelo feedback</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Política de privacidade</string>
     <string name="pp_simple_tab">Me explica fácil</string>
     <string name="pp_legal_tab">Linguagem jurídica</string>
@@ -96,8 +88,6 @@
     <string name="pp_consent_body">Compartilhe quais recursos você usa e as falhas que acontecerem. Nada pessoal.</string>
     <string name="pp_dont_share">Não compartilhar</string>
     <string name="pp_change_later">Você pode mudar isso quando quiser em Configurações.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Mensagens</string>
     <string name="nav_reminders">Lembretes</string>
@@ -106,13 +96,9 @@
     <string name="new_message">Nova mensagem</string>
     <string name="new_message_short">Nova</string>
     <string name="nav_messages_app">App de mensagens</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Marcar tudo como lido</string>
     <string name="menu_blocked_senders">Remetentes bloqueados</string>
     <string name="menu_scam_filter">Filtro de golpes</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Todas</string>
     <string name="chip_personal">Pessoais</string>
     <string name="chip_transactions">Transações</string>
@@ -153,8 +139,6 @@
     <string name="blocked_as_scam">Bloqueado como golpe</string>
     <string name="unblock">Desbloquear</string>
     <string name="blocked_empty">Nenhum remetente bloqueado. Abra uma mensagem de golpe e toque em Bloquear remetente.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Mensagens</string>
     <string name="set_default_filter">Filtro padrão</string>
     <string name="set_default_filter_sub">Aparece quando você abre o app</string>
@@ -197,8 +181,6 @@
     <string name="set_drive_backup">Backup no Google Drive</string>
     <string name="set_drive_backup_off">Desativado · nada sai do seu celular</string>
     <string name="set_drive_backup_on">%1$s, criptografado · último: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Artigos de ajuda</string>
     <string name="help_articles_sub">App de SMS padrão, códigos, backup, filtro de golpes</string>
     <string name="contact_topic_otp">O código não aparece</string>
@@ -215,8 +197,6 @@
     <string name="fb_cat_design">Design</string>
     <string name="fb_hint">O que devemos mudar?</string>
     <string name="fb_done_body">Vai direto para a equipe que faz o app.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Backup</string>
     <string name="backup_off_body">Desativado. Suas mensagens ficam só neste celular até você ativar o backup.</string>
     <string name="backup_on_body">Ativado. Último backup: %1$s.</string>
@@ -238,8 +218,6 @@
     <string name="backup_just_now">Hoje, agora mesmo</string>
     <string name="backup_toast_on">Backup ativado. Ele roda todo dia, criptografado.</string>
     <string name="backup_toast_done">Backup concluído</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Família</string>
     <string name="hh_link_partner">Vincular com seu parceiro ou parceira</string>
     <string name="hh_scan">Escaneie no celular da outra pessoa</string>
@@ -265,8 +243,6 @@
     <string name="hh_qr">QR code para vincular</string>
     <string name="hh_toast_shared">Conta conjunta compartilhada</string>
     <string name="hh_toast_stopped">Compartilhamento encerrado</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">O que coletamos, só para melhorar o app</string>
     <string name="pp_sms_features_sub">Para saber o que melhorar</string>
     <string name="pp_sms_crashes_sub">Para corrigir o que quebra</string>
@@ -280,8 +256,6 @@
     <string name="pp_sms_no_ip">Nenhum endereço IP guardado</string>
     <string name="pp_sms_no_ip_sub">Os relatórios de falhas e de uso são guardados sem o seu endereço IP.</string>
     <string name="pp_policy_version">Versão da política</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Atrasados</string>
     <string name="rem_today">Hoje</string>
     <string name="rem_upcoming">Próximos</string>
@@ -302,8 +276,6 @@
     <string name="rem_your_reminder">seu lembrete</string>
     <string name="rem_checkin_opens">Check-in on-line abre em %1$s</string>
     <string name="rem_mark_bill_paid">Marcar conta como paga</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Resumo</string>
     <string name="fin_recent">Transações recentes</string>
     <string name="fin_recent_short">Transações</string>
@@ -357,8 +329,6 @@
     <string name="acc_savings">Poupança</string>
     <string name="acc_salary">Salário</string>
     <string name="acc_salary_credit">Salário recebido</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Código de uso único</string>
     <string name="otp_login_code">Código de acesso · vale %1$d min</string>
     <string name="otp_copy">Copiar código</string>
@@ -387,8 +357,6 @@
     <string name="toast_not_scam">Valeu. O app aprende com isso.</string>
     <string name="toast_describe_first">Descreva o problema primeiro</string>
     <string name="lang_choose">Escolha seu idioma</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">Seus SMS organizados, com códigos, contas e gastos num lugar só.</string>
     <string name="onb_card_noads">Este app não tem anúncios e nunca vai ter.</string>
     <string name="onb_card_phone">Fica no seu celular</string>
@@ -436,8 +404,6 @@
     <string name="lock_pin">Usar PIN do celular</string>
     <string name="reopen_body">O app fechou. Abra de novo para configurar.</string>
     <string name="reopen_btn">Abrir o app</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Funcionar em segundo plano sem limites</string>
     <string name="perm_battery_why">Mantém os códigos e lembretes na hora certa mesmo com o app fechado</string>
     <string name="perm_battery_hint">Toque em Bateria e depois em Sem restrições</string>
@@ -464,7 +430,6 @@
     <string name="voice_discard">Excluir</string>
     <string name="react_sends">Envia um SMS para a pessoa</string>
     <string name="react_copy">Copiar</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">Agendar</string>
     <string name="sched_send_scheduled">Agendar mensagem</string>
     <string name="sched_clear">Não agendar</string>

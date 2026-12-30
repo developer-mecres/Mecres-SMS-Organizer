@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Inkomst</string>
+    <string name="fin_cat_housing">Boende (hyra/avgift)</string>
+    <string name="fin_cat_loans_emi">Lån och avbetalningar</string>
+    <string name="fin_cat_insurance">Försäkring</string>
+    <string name="fin_cat_education">Utbildning</string>
+    <string name="fin_cat_children">Barn</string>
+    <string name="fin_cat_gifts_donations">Gåvor och donationer</string>
+    <string name="fin_cat_taxes_fees">Skatt och bankavgifter</string>
+    <string name="fin_cat_cash_atm">Kontanter och uttag</string>
+    <string name="fin_cat_personal_care">Personlig vård</string>
+    <string name="fin_cat_fitness">Träning</string>
+    <string name="fin_cat_pets">Husdjur</string>
+    <string name="fin_cat_business">Företag</string>
+    <string name="fin_cat_investment">Investeringar</string>
+    <string name="fin_cat_ignore">Ignorera</string>
+    <string name="fin_ignored_label">Ignorerad</string>
+    <string name="fin_ignore_sub">Räknas inte med någonstans</string>
+    <string name="fb_top_new_category">Föreslå en ny kategori</string>
+</resources>

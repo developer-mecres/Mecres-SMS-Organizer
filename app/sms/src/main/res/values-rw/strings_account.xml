@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Byose</string>
+    <string name="account_credit">Ayinjiye</string>
+    <string name="account_debit">Ayasohotse</string>
+    <string name="card_spent">Ayakoreshejwe</string>
+    <string name="fin_show_balance">Erekana amafaranga ari kuri konti</string>
+    <string name="fin_show_balance_sub">Amafaranga ari kuri konti avuye muri SMS zanyu; umubare nyawo ushobora gutandukana</string>
+    <string name="fin_updated">Byavuguruwe vuba</string>
+    <string name="fin_accounts">Konti</string>
+    <string name="fin_avbl_on">Asigaye kuri %1$s</string>
+    <string name="fin_privacy_shared">Ubutumwa bwanyu buguma kuri iyi telefoni. Kugira ngo dufashe gutondeka ibyo mwakoresheje, hasangizwa gusa izina ry\'iduka cyangwa uwishyuwe, ID y\'ubwishyu, ubwoko bw\'ubwishyu n\'icyiciro. Mushobora kubifunga mu Igenamiterere.</string>
+    <string name="fin_privacy_local">Ubutumwa bwanyu buguma kuri iyi telefoni. Nta kintu na kimwe kibuvamo gisangizwa.</string>
+</resources>

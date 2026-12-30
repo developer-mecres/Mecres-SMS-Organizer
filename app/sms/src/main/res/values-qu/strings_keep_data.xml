@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Musuqmanta qallariy, backuptapas kutichiy</string>
+    <string name="db_restore_body">Mana kichay atikuq Yuyarichiykuna, Qullqi datoskunapas pichasqa kanqa, mensajeykikunamantataq yapamanta ruwasqa. Chaymanta backup archivoykita akllay kikiyki yuyarichiykunata, Pagasqa marcakunata, presupuestokunata, t\'aqakunatapas kutichimunaykipaq. Mensajeykikunaqa manan llamiykusqachu kanqa.</string>
+    <string name="backup_keep_data">¿Appta qichunkichu? Android tapusuptiykiqa, \"Conservar datos de la app\" nisqata marcay, hinaspa yapamanta churaptiyki yuyarichiykikunata, Qullqi datosniykita, configuraciónniykitapas kutichimunqa. Manan llapan celularkunachu kay opcionta rikuchinku, chayrayku huk backup archivotapas waqaychay.</string>
+    <string name="google_backup_title">Akllasqaykunata Googlewan backup ruway</string>
+    <string name="google_backup_body">Androidpa kikin backupninqa configuraciónniykita, t\'aqa akllasqaykikunata, presupuestoykikunata, yuyarichiykikunata, ch\'askaykikunatapas Google cuentaykipi waqaychan, pantalla bloqueoykiwan cifrasqa, musuq celularpi kutichimunaykipaq. Mensajeykikuna, transaccionniykikunapas manan chaypichu: mensajeykikunamantam yapamanta ñawinchakun. Mana pantalla bloqueoyuq kaptinqa, manan imapas backupchakunchu.</string>
+</resources>

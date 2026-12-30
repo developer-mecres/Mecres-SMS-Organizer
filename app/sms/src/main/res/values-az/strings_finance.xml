@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Bu il</string>
+    <string name="fin_all_time">Bütün dövr</string>
+    <string name="fin_spending_by_category">Kateqoriyalar üzrə xərclər</string>
+    <string name="sort_automatic">Avtomatik</string>
+    <string name="choice_stays_note">Ehtiyat nüsxə çıxarmasanız, seçimləriniz bu telefonda qalır.</string>
+</resources>

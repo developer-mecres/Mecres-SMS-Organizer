@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Automatsko razvrstavanje potrošnje uz pomoć zajednice</string>
+    <string name="set_share_categories_sub">Plaćanja automatski dobivaju kategoriju poput Hrana ili Putovanja, prema onome što su drugi korisnici odabrali za istu trgovinu. Zauzvrat, kad ti označiš plaćanje, dijele se samo naziv trgovine ili primatelja, njegov ID plaćanja, vrsta plaćanja (npr. UPI) i kategorija. Nikad tvoji iznosi, podaci o banci ili kartici, broj telefona ni poruke.</string>
+    <string name="community_refresh">Osvježi sada</string>
+    <string name="community_failed">Ažuriranje nije uspjelo. Provjeri internetsku vezu.</string>
+</resources>

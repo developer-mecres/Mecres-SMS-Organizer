@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Hlopha ka</string>
+    <string name="sort_date_newest">Letsatsi: tse ntjha pele</string>
+    <string name="sort_date_oldest">Letsatsi: tsa kgale pele</string>
+    <string name="sort_amount_low_high">Tjhelete: e nyane ho ya ho e kgolo</string>
+    <string name="sort_amount_high_low">Tjhelete: e kgolo ho ya ho e nyane</string>
+</resources>

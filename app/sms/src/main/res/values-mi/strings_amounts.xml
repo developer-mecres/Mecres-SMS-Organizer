@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">I ahu mai i ō SMS. Tērā pea he rerekē te tino moni.</string>
+    <string name="fin_transfer_label">Whakawhiti</string>
+    <string name="fin_transfer_choice_title">He aha tēnei moni?</string>
+    <string name="fin_transfer_option">Whakawhiti i waenga i aku pūkete</string>
+    <string name="fin_transfer_option_sub">Pērā i te neke moni i waenga i ō pūkete, i te utu rānei i te pire o tō kāri. Kāore e kīia he moni uru, he moni puta rānei.</string>
+    <string name="fin_money_in_option">Moni ka uru</string>
+</resources>

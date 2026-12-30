@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">ପ୍ରାୟ ପ୍ରତି %1$s ରେ ଆପଣଙ୍କ ଯୋଗଦାନ ପଠାଯାଏ ଓ କମ୍ୟୁନିଟି ଅପଡେଟ୍ ଡାଉନଲୋଡ୍ ହୁଏ।</string>
+    <string name="community_sync_note_daily">ପ୍ରାୟ ଦିନକୁ ଥରେ ଆପଣଙ୍କ ଯୋଗଦାନ ପଠାଯାଏ ଓ କମ୍ୟୁନିଟି ଅପଡେଟ୍ ଡାଉନଲୋଡ୍ ହୁଏ।</string>
+    <string name="community_sync_note_hourly">ପ୍ରାୟ ଘଣ୍ଟାକୁ ଥରେ ଆପଣଙ୍କ ଯୋଗଦାନ ପଠାଯାଏ ଓ କମ୍ୟୁନିଟି ଅପଡେଟ୍ ଡାଉନଲୋଡ୍ ହୁଏ।</string>
+</resources>

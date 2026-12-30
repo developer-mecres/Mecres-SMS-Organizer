@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Kõik</string>
+    <string name="account_credit">Krediit</string>
+    <string name="account_debit">Deebet</string>
+    <string name="card_spent">Kulutatud</string>
+    <string name="fin_show_balance">Näita saldot</string>
+    <string name="fin_show_balance_sub">Saldo põhineb sinu SMS-idel; tegelik summa võib erineda</string>
+    <string name="fin_updated">Hiljuti uuendatud</string>
+    <string name="fin_accounts">Kontod</string>
+    <string name="fin_avbl_on">Saldo seisuga %1$s</string>
+    <string name="fin_privacy_shared">Sinu sõnumid jäävad sellesse telefoni. Kulude sorteerimiseks jagatakse ainult poe või makse saaja nime, makse ID-d, makse tüüpi ja kategooriat. Saad selle seadetes välja lülitada.</string>
+    <string name="fin_privacy_local">Sinu sõnumid jäävad sellesse telefoni. Neist ei jagata midagi.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Бейнехабар жазу үшін басып тұрыңыз</string>
+    <string name="video_fits">Бір хабарға шамамен %d секунд сыяды</string>
+    <string name="video_play">Бейнехабарды ойнату</string>
+    <string name="video_show">Бейнені көрсету</string>
+    <string name="video_camera_needed">Фото және бейнехабар түсіру үшін камераға рұқсат беріңіз</string>
+    <string name="video_to_video">Бейнехабарға ауысу</string>
+    <string name="video_to_voice">Дауыстық хабарға ауысу</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Видео мессеж бичихийн тулд дараад барина уу</string>
+    <string name="video_fits">Нэг мессежид ойролцоогоор %d секунд багтана</string>
+    <string name="video_play">Видео мессеж тоглуулах</string>
+    <string name="video_show">Видео харуулах</string>
+    <string name="video_camera_needed">Зураг, видео мессеж авахын тулд камерт зөвшөөрөл өгнө үү</string>
+    <string name="video_to_video">Видео мессеж рүү шилжих</string>
+    <string name="video_to_voice">Дуут мессеж рүү шилжих</string>
+</resources>

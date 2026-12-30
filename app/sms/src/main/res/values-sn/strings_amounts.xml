@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Zvinobva paSMS dzenyu. Mari chaiyo inogona kusiyana.</string>
+    <string name="fin_transfer_label">Kutamisa</string>
+    <string name="fin_transfer_choice_title">Mari iyi ndeyei?</string>
+    <string name="fin_transfer_option">Kutamisa pakati pemaakaundi angu</string>
+    <string name="fin_transfer_option_sub">Sekutamisa mari pakati pemaakaundi enyu kana kubhadhara bhiri rekadhi renyu. Hazviverengwi semari yapinda kana yabuda.</string>
+    <string name="fin_money_in_option">Mari yapinda</string>
+</resources>

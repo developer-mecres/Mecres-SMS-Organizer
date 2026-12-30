@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Razvrsti po</string>
+    <string name="sort_date_newest">Datum: najprej najnovejše</string>
+    <string name="sort_date_oldest">Datum: najprej najstarejše</string>
+    <string name="sort_amount_low_high">Znesek: od najnižjega</string>
+    <string name="sort_amount_high_low">Znesek: od najvišjega</string>
+</resources>

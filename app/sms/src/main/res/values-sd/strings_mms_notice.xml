@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">هن ڪمپني (نيٽ ورڪ) سان تصوير وارا پيغام ڪم نٿا ڪن. توهان تڏهن به ڪوشش ڪري سگهو ٿا، يا ڪنهن ٻئي طريقي سان شيئر ڪريو.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">تصوير، آواز ۽ وڊيو وارا پيغام (MMS) بيٽا ۾ آهن ۽ ڪجهه نيٽ ورڪن سان ڪم نه به ڪري سگهن.</string>
+    <string name="group_sent_separately">گروپ پيغام هر ماڻهوءَ کي الڳ پيغام طور وڃن ٿا.</string>
+</resources>

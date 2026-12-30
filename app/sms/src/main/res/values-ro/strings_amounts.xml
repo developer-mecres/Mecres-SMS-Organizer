@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Pe baza SMS-urilor tale. Sumele reale pot diferi.</string>
+    <string name="fin_transfer_label">Transfer</string>
+    <string name="fin_transfer_choice_title">Ce bani sunt aceștia?</string>
+    <string name="fin_transfer_option">Transfer între conturile mele</string>
+    <string name="fin_transfer_option_sub">De exemplu, muți bani între conturile tale sau plătești factura cardului. Nu se pune nici la intrări, nici la ieșiri.</string>
+    <string name="fin_money_in_option">Bani primiți</string>
+</resources>

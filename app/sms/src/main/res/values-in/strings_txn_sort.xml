@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Urutkan</string>
+    <string name="sort_date_newest">Tanggal: terbaru dulu</string>
+    <string name="sort_date_oldest">Tanggal: terlama dulu</string>
+    <string name="sort_amount_low_high">Jumlah: terkecil dulu</string>
+    <string name="sort_amount_high_low">Jumlah: terbesar dulu</string>
+</resources>

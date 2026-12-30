@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Дар асоси SMS-ҳои шумо. Маблағҳои воқеӣ метавонанд фарқ кунанд.</string>
+    <string name="fin_transfer_label">Интиқол</string>
+    <string name="fin_transfer_choice_title">Ин чӣ пул аст?</string>
+    <string name="fin_transfer_option">Интиқол байни ҳисобҳои худам</string>
+    <string name="fin_transfer_option_sub">Масалан, гузаронидани пул байни ҳисобҳоятон ё пардохти қарзи корт. Ҳамчун воридот ё хароҷот ҳисоб намешавад.</string>
+    <string name="fin_money_in_option">Воридот</string>
+</resources>

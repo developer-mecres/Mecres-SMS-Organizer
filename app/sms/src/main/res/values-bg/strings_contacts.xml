@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Избор на контакти</string>
+    <string name="compose_remove">Премахване на %1$s</string>
+    <string name="compose_no_contacts">Няма контакти с телефонен номер</string>
+    <string name="compose_contacts_denied">Разрешете достъп до контактите, за да избирате хора.</string>
+</resources>

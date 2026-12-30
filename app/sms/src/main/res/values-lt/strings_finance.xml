@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Šie metai</string>
+    <string name="fin_all_time">Visas laikas</string>
+    <string name="fin_spending_by_category">Išlaidos pagal kategoriją</string>
+    <string name="sort_automatic">Automatiškai</string>
+    <string name="choice_stays_note">Jūsų pasirinkimai lieka šiame telefone, nebent sukursite jo atsarginę kopiją.</string>
+</resources>

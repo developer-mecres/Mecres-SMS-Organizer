@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Contactokunata akllay</string>
+    <string name="compose_remove">%1$s-ta qichuy</string>
+    <string name="compose_no_contacts">Manan celular númeroyuq contactokuna kanchu</string>
+    <string name="compose_contacts_denied">Runakunata akllanaykipaq contactokunaman yaykuyta saqiy.</string>
+</resources>
