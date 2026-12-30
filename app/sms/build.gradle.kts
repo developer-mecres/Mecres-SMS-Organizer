@@ -59,6 +59,7 @@ dependencies {
     implementation(project(":sms:otp"))
     implementation(project(":sms:finance"))
     implementation(project(":sms:reminders"))
+    implementation(project(":sms:schedule"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtimeCompose)
     implementation(libs.androidx.appcompat)

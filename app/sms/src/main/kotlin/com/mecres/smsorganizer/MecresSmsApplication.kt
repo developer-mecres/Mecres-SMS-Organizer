@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 class MecresSmsApplication : Application() {
     @Inject lateinit var notifier: SmsNotifier
     @Inject lateinit var userData: UserDataBackup
+    @Inject lateinit var scheduled: com.mecres.smsorganizer.schedule.ScheduledSends
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onCreate() {
@@ -26,6 +27,8 @@ class MecresSmsApplication : Application() {
         OrganizerWork.scheduleDaily(this)
         // Telemetry starts only after consent is known (TelemetryGate). See TelemetryInit.
         TelemetryInit.applyCurrentConsent(this, postHogLater = true)
+        // Scheduled texts: anything due while the app was not running, and the alarm set again.
+        scope.launch { com.mecres.core.common.reporting("MecresSmsApplication.scheduled") { scheduled.run() } }
         scope.launch {
             // Then the rest of a restored record, and the texts read again; stars wait for texts not back yet.
             AutoBackup.finishRestore(this@MecresSmsApplication, userData::importData) { OrganizerWork.read(this@MecresSmsApplication, newMessage = true) }

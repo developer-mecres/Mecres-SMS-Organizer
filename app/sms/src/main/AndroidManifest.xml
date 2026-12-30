@@ -21,6 +21,11 @@
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Scheduled send (owner decision, 30 Dec 2026): exact alarms are asked for the first time someone schedules
+         ("Alarms and reminders", off by default on Android 14+); without them the alarm is inexact. USE_EXACT_ALARM is
+         not used: Play allows it only for alarm clock and calendar apps. Boot: alarms are set again after a restart. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- CHECK AT BUILD: shortService (API 34+) vs specialUse for the OTP overlay service (handoff 7, 19). -->
 
     <uses-feature android:name="android.hardware.telephony" android:required="true" />
@@ -79,6 +84,20 @@
         </activity>
 
         <receiver android:name=".notifications.OtpCopyReceiver" android:exported="false" />
+
+        <!-- Scheduled send: the alarm and the notification buttons are this app's own; the restart, clock and
+             permission broadcasts come only from the system. -->
+        <receiver android:name=".schedule.ScheduleAlarmReceiver" android:exported="false" />
+        <receiver android:name=".schedule.ScheduleActionReceiver" android:exported="false" />
+        <receiver android:name=".schedule.ScheduleBootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Per-app language on Android 12 and below. -->
         <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService" android:enabled="false" android:exported="false">
