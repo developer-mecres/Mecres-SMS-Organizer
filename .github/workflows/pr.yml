@@ -51,6 +51,14 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
+      # Robolectric downloads one Android runtime per SDK from Maven Central, which answers 429 when asked too often;
+      # the legacy tests need four more (SDK 26 to 29). Keep them between runs.
+      - name: Cache Robolectric runtimes
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
       - name: Android unit, Robolectric and Compose tests (incl. the rendering matrix) + debug build
         # roborazzi.test.record writes the screenshots of every rendering check so they can be looked at.
         # The app has two flavors (docs/legacy-android-8-9.md): modern runs every existing app test, unchanged;

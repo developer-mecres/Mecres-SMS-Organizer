@@ -23,7 +23,8 @@ what lint checks there, which touches the modern build. Instead the legacy flavo
 The price is that the compiler no longer stops an API 29+ call in a library module, so three other guards replace it:
 
 1. **Legacy lint across the Android modules:** CI runs `:app:sms:lintLegacyDebug -Pmecres.lintDependencies=true`,
-   which checks the app and our Android library modules against the app's minSdk 26 (NewApi is an error) and prints
+   which checks the app and our Android library modules against Android 8.0 (for that run only, the libraries are
+   given minSdk 26, because lint checks each module against its own minSdk; NewApi is an error) and prints
    the API findings in the log. The modern lint runs as before, without it. Lint does not analyze the pure Kotlin
    modules (core:common, sms:parse and the like); they use no Android APIs, and the emulator run covers their Java
    library calls on the paths it reaches.
