@@ -12,7 +12,16 @@ class TelemetryEventsTest {
             "message_sent", "otp_copied", "otp_read_aloud", "filter_tapped", "search_used",
             "scam_warning_shown", "scam_link_opened_anyway", "reminder_marked_done", "budget_set",
             "backup_enabled", "household_linked", "classifier_unsure_asked",
+            "scheduled_message_created", "scheduled_message_sent", "scheduled_message_not_sent",
         )
+    }
+
+    @Test fun scheduledEventsCarryNoTimeTextOrPeople() {
+        val e = TelemetryEvents.build(TelemetryEvent.SCHEDULED_MESSAGE_CREATED, mapOf("pick" to "quick", "people" to "several", "exact" to "no"))
+        assertThat(e.properties.keys).containsExactly("pick", "people", "exact")
+        assertThrows(IllegalArgumentException::class.java) { TelemetryEvents.build(TelemetryEvent.SCHEDULED_MESSAGE_CREATED, mapOf("at" to "1798600000000")) }
+        assertThrows(IllegalArgumentException::class.java) { TelemetryEvents.build(TelemetryEvent.SCHEDULED_MESSAGE_SENT, mapOf("timing" to "3h")) }
+        TelemetryEvents.build(TelemetryEvent.SCHEDULED_MESSAGE_NOT_SENT, mapOf("reason" to "no_service"))
     }
 
     @Test fun firstScanDoneOnlyCarriesABucket() {

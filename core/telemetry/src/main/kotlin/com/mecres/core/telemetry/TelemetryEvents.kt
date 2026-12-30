@@ -26,6 +26,10 @@ enum class TelemetryEvent(val wireName: String, val allowedProperties: Map<Strin
     BACKUP_ENABLED("backup_enabled"),
     HOUSEHOLD_LINKED("household_linked"),
     CLASSIFIER_UNSURE_ASKED("classifier_unsure_asked"),
+    /** A text was scheduled. Never the time, text or people: only how the time was picked and for how many. */
+    SCHEDULED_MESSAGE_CREATED("scheduled_message_created", mapOf("pick" to setOf("quick", "custom"), "people" to setOf("one", "several"), "exact" to setOf("yes", "no"))),
+    SCHEDULED_MESSAGE_SENT("scheduled_message_sent", mapOf("timing" to setOf("on_time", "late", "early"))),
+    SCHEDULED_MESSAGE_NOT_SENT("scheduled_message_not_sent", mapOf("reason" to setOf("no_service", "not_stored", "late_ask", "sim_missing"))),
 }
 
 data class BuiltEvent(val name: String, val properties: Map<String, String>)
