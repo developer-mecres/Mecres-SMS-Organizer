@@ -199,3 +199,20 @@ a city or legal suffix, a name cut short, or the UPI ID instead of the name each
 
 The 19 December review and its open items are in [docs/review-2026-12-19.md](docs/review-2026-12-19.md).
 Still open with Arif from before: package name, licence, New message button design, support email.
+
+## Picture messages in beta, group messages one by one (asked 30 Dec 2026)
+
+Arif: keep MMS sending, mark it Beta and say it may not work with some carriers; send group messages to each person one by one.
+Before this change a group text went as one group MMS, and went to each person only after MMS had failed on that SIM
+(or the carrier's settings switched MMS off); a photo, voice or video to a group always went as one group MMS.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| M-01 | Beta label where media is attached | Done in code + Needs a phone | The paperclip sheet shows a "Beta" badge and "Photo, voice and video messages (MMS) are in beta and may not work with some carriers." above Camera and Gallery. |
+| M-02 | Beta note while a photo, voice or video is attached | Done in code | The composer note (and the photo preview) shows the beta line; if MMS has been failing on this phone the stronger "aren't working with this carrier" line shows instead. |
+| M-03 | Group texts go to each person | Done in code + Needs a phone | Always, not only after MMS failed; each text is kept in the group's conversation. A group conversation shows "Group messages go to each person as a separate text." |
+| M-04 | Group photo, voice or video goes to each person | Done in code + Needs a phone | One picture message per person (still beta), all in the group's conversation; nothing is sent if any address can't be messaged. |
+| M-05 | Group message analytics | Done | `sms_group` was sent but not in the allowed list, so every group text logged an error instead of an event; `sms_group` and `mms_group` are now allowed (core/telemetry). |
+| M-06 | 35 languages | Done | Translated naturally (not word for word); right to left for Arabic, Urdu, Persian, Hebrew comes from the layout. Old `mms_group_texts` removed. |
+| M-07 | Tests | Written, not run in the cloud | Android SDK host and Maven Central refused the cloud build on 30 Dec; run `./gradlew test` on the laptop. |
+| M-08 | Note colour | Not done | Notes under the composer are red (warning colour); the beta and group notes may deserve a calmer colour. Not changed, to stay clear of other work on this branch. |
