@@ -84,6 +84,7 @@ jobs:
       - name: Legacy lint (every module's code against Android 8.0, NewApi as an error)
         if: always()
         run: |
+          set +e
           ./gradlew :app:sms:lintLegacyDebug -Pmecres.lintDependencies=true; status=$?
           echo "API findings (NewApi is an error; the others are warnings):"
           grep -E "\[(NewApi|InlinedApi|UnusedAttribute|ObsoleteSdkInt)\]" app/sms/build/reports/lint-legacy.txt || echo "none"
