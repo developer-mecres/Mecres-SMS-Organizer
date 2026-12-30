@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Terug</string>
     <string name="common_close">Sluiten</string>
     <string name="common_cancel">Annuleren</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Aan de slag</string>
     <string name="common_change_language">Taal wijzigen</string>
     <string name="common_step_of">Stap %1$d van %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Weergave</string>
     <string name="set_theme">Thema</string>
     <string name="set_theme_follow">Zoals de telefoon</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Gebruiksgegevens delen</string>
     <string name="set_share_data_sub">Welke functies worden gebruikt, en crashes of bugs. Alleen om de app te verbeteren.</string>
     <string name="set_privacy_policy_sub">Eenvoudige versie of juridische tekst</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Contact met support, feedback sturen</string>
     <string name="sup_contact_sub">Stel een vraag of meld een probleem</string>
     <string name="sup_feedback_sub">Vertel ons wat beter kan</string>
@@ -79,8 +73,6 @@
     <string name="sup_attach_screenshot">Screenshot van dit scherm bijvoegen</string>
     <string name="sup_message_sent">Bericht verstuurd</string>
     <string name="sup_thanks_feedback">Bedankt voor je feedback</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Privacybeleid</string>
     <string name="pp_simple_tab">Leg het simpel uit</string>
     <string name="pp_legal_tab">Juridische tekst</string>
@@ -95,8 +87,6 @@
     <string name="pp_consent_body">Deel welke functies je gebruikt en eventuele crashes. Niets persoonlijks.</string>
     <string name="pp_dont_share">Niet delen</string>
     <string name="pp_change_later">Je kunt dit altijd wijzigen in Instellingen.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Berichten</string>
     <string name="nav_reminders">Herinneringen</string>
@@ -105,13 +95,9 @@
     <string name="new_message">Nieuw bericht</string>
     <string name="new_message_short">Nieuw</string>
     <string name="nav_messages_app">Berichten-app</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Alles als gelezen markeren</string>
     <string name="menu_blocked_senders">Geblokkeerde afzenders</string>
     <string name="menu_scam_filter">Oplichtingsfilter</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Alle</string>
     <string name="chip_personal">Persoonlijk</string>
     <string name="chip_transactions">Transacties</string>
@@ -152,8 +138,6 @@
     <string name="blocked_as_scam">Geblokkeerd als oplichting</string>
     <string name="unblock">Deblokkeren</string>
     <string name="blocked_empty">Geen geblokkeerde afzenders. Open een oplichtingsbericht en tik op Afzender blokkeren.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Berichten</string>
     <string name="set_default_filter">Standaardfilter</string>
     <string name="set_default_filter_sub">Zie je als de app opent</string>
@@ -196,8 +180,6 @@
     <string name="set_drive_backup">Back-up naar Google Drive</string>
     <string name="set_drive_backup_off">Uit · niets verlaat je telefoon</string>
     <string name="set_drive_backup_on">%1$s, versleuteld · laatst %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Hulpartikelen</string>
     <string name="help_articles_sub">Standaard-sms-app, codes, back-up, oplichtingsfilter</string>
     <string name="contact_topic_otp">Code verschijnt niet</string>
@@ -214,8 +196,6 @@
     <string name="fb_cat_design">Ontwerp</string>
     <string name="fb_hint">Wat moeten we veranderen?</string>
     <string name="fb_done_body">Gaat direct naar het team dat de app maakt.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Back-up</string>
     <string name="backup_off_body">Uit. Je berichten staan alleen op deze telefoon tot je de back-up aanzet.</string>
     <string name="backup_on_body">Aan. Laatste back-up %1$s.</string>
@@ -237,8 +217,6 @@
     <string name="backup_just_now">Vandaag, zojuist</string>
     <string name="backup_toast_on">Back-up staat aan. Hij draait dagelijks, versleuteld.</string>
     <string name="backup_toast_done">Back-up klaar</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Huishouden</string>
     <string name="hh_link_partner">Koppelen met je partner</string>
     <string name="hh_scan">Scan met de telefoon van je partner</string>
@@ -264,8 +242,6 @@
     <string name="hh_qr">QR-code om te koppelen</string>
     <string name="hh_toast_shared">Gezamenlijke rekening gedeeld met je partner</string>
     <string name="hh_toast_stopped">Delen gestopt</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Wat we verzamelen, alleen om de app te verbeteren</string>
     <string name="pp_sms_features_sub">Zo weten we wat we beter moeten maken</string>
     <string name="pp_sms_crashes_sub">Zo kunnen we oplossen wat kapotgaat</string>
@@ -279,8 +255,6 @@
     <string name="pp_sms_no_ip">Geen IP-adressen bewaard</string>
     <string name="pp_sms_no_ip_sub">Crash- en gebruiksrapporten worden bewaard zonder je IP-adres.</string>
     <string name="pp_policy_version">Versie van het beleid</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Te laat</string>
     <string name="rem_today">Vandaag</string>
     <string name="rem_upcoming">Binnenkort</string>
@@ -301,8 +275,6 @@
     <string name="rem_your_reminder">je herinnering</string>
     <string name="rem_checkin_opens">Online inchecken vanaf %1$s</string>
     <string name="rem_mark_bill_paid">Rekening als betaald markeren</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Overzicht</string>
     <string name="fin_recent">Recente transacties</string>
     <string name="fin_recent_short">Transacties</string>
@@ -356,8 +328,6 @@
     <string name="acc_savings">Spaarrekening</string>
     <string name="acc_salary">Salaris</string>
     <string name="acc_salary_credit">Salaris ontvangen</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Eenmalige code</string>
     <string name="otp_login_code">Inlogcode · %1$d min geldig</string>
     <string name="otp_copy">Code kopiëren</string>
@@ -386,8 +356,6 @@
     <string name="toast_not_scam">Bedankt. De app leert hiervan.</string>
     <string name="toast_describe_first">Beschrijf eerst het probleem</string>
     <string name="lang_choose">Kies je taal</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">Je sms\'jes netjes gesorteerd, met codes, rekeningen en uitgaven op één plek.</string>
     <string name="onb_card_noads">Deze app heeft geen advertenties en dat blijft zo.</string>
     <string name="onb_card_phone">Blijft op je telefoon</string>
@@ -435,8 +403,6 @@
     <string name="lock_pin">Pincode van telefoon gebruiken</string>
     <string name="reopen_body">De app is gesloten. Open hem opnieuw om hem in te stellen.</string>
     <string name="reopen_btn">App openen</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Zonder beperkingen op de achtergrond draaien</string>
     <string name="perm_battery_why">Zorgt dat codes en herinneringen op tijd komen, ook als de app dicht is</string>
     <string name="perm_battery_hint">Tik op Batterij en daarna op Onbeperkt</string>
@@ -463,7 +429,6 @@
     <string name="voice_discard">Verwijderen</string>
     <string name="react_sends">Stuurt ze een sms</string>
     <string name="react_copy">Kopiëren</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">Inplannen</string>
     <string name="sched_send_scheduled">Bericht inplannen</string>
     <string name="sched_clear">Niet inplannen</string>

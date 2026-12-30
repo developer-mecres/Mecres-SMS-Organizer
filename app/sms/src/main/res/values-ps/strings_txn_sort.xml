@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ترتیب د</string>
+    <string name="sort_date_newest">نېټه: نوي لومړی</string>
+    <string name="sort_date_oldest">نېټه: زاړه لومړی</string>
+    <string name="sort_amount_low_high">مبلغ: له لږ نه ډېر</string>
+    <string name="sort_amount_high_low">مبلغ: له ډېر نه لږ</string>
+</resources>

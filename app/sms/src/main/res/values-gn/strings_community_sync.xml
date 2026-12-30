@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Nde pytyvõ oñemondo, ha comunidad actualización ojedescarga, %1$s rupi.</string>
+    <string name="community_sync_note_daily">Nde pytyvõ oñemondo, ha comunidad actualización ojedescarga, peteĩ jey ára ha ára rupi.</string>
+    <string name="community_sync_note_hourly">Nde pytyvõ oñemondo, ha comunidad actualización ojedescarga, peteĩ jey aravo ha aravo rupi.</string>
+</resources>

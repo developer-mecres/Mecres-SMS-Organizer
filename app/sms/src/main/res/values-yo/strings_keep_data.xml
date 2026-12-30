@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Bẹ̀rẹ̀ lákọ̀tun, kí ẹ sì dá ẹ̀dà ìpamọ́ padà</string>
+    <string name="db_restore_body">A máa pa dátà Ìránnilétí àti Owó tí a kò lè ṣí rẹ́, a ó sì tún un kọ́ láti inú àtẹ̀jíṣẹ́ yín. Lẹ́yìn náà ẹ yan fáìlì ẹ̀dà ìpamọ́ yín láti dá ìránnilétí, àmì A ti san, ètò ìnáwó àti ẹ̀ka tiyín padà. A kò ní fọwọ́ kan àtẹ̀jíṣẹ́ SMS yín.</string>
+    <string name="backup_keep_data">Ṣé ẹ fẹ́ yọ áàpù kúrò? Tí Android bá béèrè, ẹ fi àmì sí \"Keep app data\", tí ẹ bá sì tún un fi sórí fóònù, ìránnilétí, dátà Owó àti ètò yín máa padà. Kì í ṣe gbogbo fóònù ló ń fi àṣàyàn yìí hàn, nítorí náà ẹ tún fi fáìlì ẹ̀dà ìpamọ́ pamọ́.</string>
+    <string name="google_backup_title">Ṣe ẹ̀dà ìpamọ́ àwọn yíyàn mi pẹ̀lú Google</string>
+    <string name="google_backup_body">Ẹ̀dà ìpamọ́ ti Android fúnra rẹ̀ máa ń tọ́jú ètò yín, yíyàn ẹ̀ka, ètò ìnáwó, ìránnilétí àti ìràwọ̀ sínú àkáǹtì Google yín, ní àṣírí pẹ̀lú títìpa ojú fóònù yín, kí fóònù tuntun lè gbà wọ́n padà. Àtẹ̀jíṣẹ́ àti ìdúnàádúrà yín kò sí nínú rẹ̀: a máa tún kà wọ́n láti inú SMS yín. Láìsí títìpa ojú fóònù, a kò ní ṣe ẹ̀dà ìpamọ́ nǹkan kan.</string>
+</resources>

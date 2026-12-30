@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ဗီဒီယို မက်ဆေ့ချ် ရိုက်ရန် ဖိထားပါ</string>
+    <string name="video_fits">မက်ဆေ့ချ်တစ်ခုတွင် %d စက္ကန့်ခန့် ဆံ့ပါသည်</string>
+    <string name="video_play">ဗီဒီယို မက်ဆေ့ချ် ဖွင့်ရန်</string>
+    <string name="video_show">ဗီဒီယို ပြရန်</string>
+    <string name="video_camera_needed">ဓာတ်ပုံနှင့် ဗီဒီယို မက်ဆေ့ချ်များ ရိုက်ရန် ကင်မရာကို ခွင့်ပြုပါ</string>
+    <string name="video_to_video">ဗီဒီယို မက်ဆေ့ချ်သို့ ပြောင်းရန်</string>
+    <string name="video_to_voice">အသံမက်ဆေ့ချ်သို့ ပြောင်းရန်</string>
+</resources>

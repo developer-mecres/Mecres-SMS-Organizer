@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sortuj według</string>
+    <string name="sort_date_newest">Data: od najnowszych</string>
+    <string name="sort_date_oldest">Data: od najstarszych</string>
+    <string name="sort_amount_low_high">Kwota: od najniższej</string>
+    <string name="sort_amount_high_low">Kwota: od najwyższej</string>
+</resources>

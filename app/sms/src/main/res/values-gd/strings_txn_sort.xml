@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Seòrsaich a-rèir</string>
+    <string name="sort_date_newest">Ceann-latha: an fheadhainn as ùire an toiseach</string>
+    <string name="sort_date_oldest">Ceann-latha: an fheadhainn as sine an toiseach</string>
+    <string name="sort_amount_low_high">Suim: ìosal gu àrd</string>
+    <string name="sort_amount_high_low">Suim: àrd gu ìosal</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Bevétel</string>
+    <string name="fin_cat_housing">Lakhatás (lakbér/közös költség)</string>
+    <string name="fin_cat_loans_emi">Hitelek és törlesztőrészletek</string>
+    <string name="fin_cat_insurance">Biztosítás</string>
+    <string name="fin_cat_education">Oktatás</string>
+    <string name="fin_cat_children">Gyerekek</string>
+    <string name="fin_cat_gifts_donations">Ajándékok és adományok</string>
+    <string name="fin_cat_taxes_fees">Adók és banki díjak</string>
+    <string name="fin_cat_cash_atm">Készpénz és ATM</string>
+    <string name="fin_cat_personal_care">Szépségápolás</string>
+    <string name="fin_cat_fitness">Fitnesz</string>
+    <string name="fin_cat_pets">Háziállatok</string>
+    <string name="fin_cat_business">Üzlet</string>
+    <string name="fin_cat_investment">Befektetés</string>
+    <string name="fin_cat_ignore">Kihagyás</string>
+    <string name="fin_ignored_label">Kihagyva</string>
+    <string name="fin_ignore_sub">Sehol nem számít bele</string>
+    <string name="fb_top_new_category">Új kategória javaslása</string>
+</resources>

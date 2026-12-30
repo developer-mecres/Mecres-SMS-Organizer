@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Message nataal yi doxuñu ak opérateur bii. Mën nga jéem rekk, walla séddoo ko ci beneen yoon.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Message nataal, vocal ak vidéo (MMS) yi ñu ngi ci beta te mën nañu bañ a dox ak ñenn opérateur.</string>
+    <string name="group_sent_separately">Message yu groupe dinañu dem ci nit ku nekk ni SMS bu boppam.</string>
+</resources>

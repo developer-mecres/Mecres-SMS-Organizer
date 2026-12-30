@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">यो वर्ष</string>
+    <string name="fin_all_time">सुरुदेखि अहिलेसम्म</string>
+    <string name="fin_spending_by_category">क्याटेगरीअनुसार खर्च</string>
+    <string name="sort_automatic">स्वचालित</string>
+    <string name="choice_stays_note">तपाईंले ब्याकअप नगरेसम्म तपाईंका रोजाइ यही फोनमा रहन्छन्।</string>
+</resources>

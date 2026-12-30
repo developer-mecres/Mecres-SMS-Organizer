@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Diazezet war hoc\'h SMS. Ar sammadoù gwir a c\'hall bezañ disheñvel.</string>
+    <string name="fin_transfer_label">Treuzkas</string>
+    <string name="fin_transfer_choice_title">Petra eo an arc\'hant-mañ?</string>
+    <string name="fin_transfer_option">Treuzkas etre ma c\'hontoù</string>
+    <string name="fin_transfer_option_sub">Evel lakaat arc\'hant eus ur gont d\'eben pe paeañ fakturenn ho kartenn. N\'eo ket kontet evel arc\'hant o tont pe o vont.</string>
+    <string name="fin_money_in_option">Arc\'hant o tont</string>
+</resources>

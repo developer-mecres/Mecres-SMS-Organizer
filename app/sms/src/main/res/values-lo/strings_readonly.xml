@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">ອ່ານໄດ້ຢ່າງດຽວ. ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນເພື່ອສົ່ງຂໍ້ຄວາມ.</string>
+    <string name="readonly_no_access">ອະນຸຍາດການເຂົ້າເຖິງ ເພື່ອສະແດງຂໍ້ຄວາມຂອງທ່ານ.</string>
+    <string name="readonly_allow">ອະນຸຍາດ</string>
+</resources>

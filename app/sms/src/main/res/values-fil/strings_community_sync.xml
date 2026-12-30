@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Ipinapadala ang mga ambag mo at dina-download ang mga update ng komunidad mga bawat %1$s.</string>
+    <string name="community_sync_note_hours">Ipinapadala ang mga ambag mo at dina-download ang mga update ng komunidad mga bawat %1$s.</string>
     <string name="community_sync_note_daily">Ipinapadala ang mga ambag mo at dina-download ang mga update ng komunidad mga isang beses sa isang araw.</string>
     <string name="community_sync_note_hourly">Ipinapadala ang mga ambag mo at dina-download ang mga update ng komunidad mga isang beses kada oras.</string>
 </resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Pārskaitījums starp taviem kontiem?</string>
+    <string name="fin_sugg_card_title">Kredītkartes rēķins samaksāts?</string>
+    <string name="fin_sugg_sender_transfer_title">Pārskaitījumi no šī sūtītāja?</string>
+    <string name="fin_sugg_sender_income_title">Ienākumi no šī sūtītāja?</string>
+    <string name="fin_sugg_pair_body">%1$s pārskaitīti no konta %2$s uz kontu %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s no konta %2$s izskatās pēc kartes rēķina apmaksas.</string>
+    <string name="fin_sugg_in_body">%1$s ieskaitīti kontā %2$s.</string>
+    <string name="fin_sugg_sender_one">1 maksājums no %1$s. Iepriekš tam bija izvēlēts šis.</string>
+    <string name="fin_sugg_sender_many">Maksājumi no %2$s: %1$d. Iepriekš tiem bija izvēlēts šis.</string>
+    <string name="fin_sugg_yes_transfer">Atzīmēt kā pārskaitījumu</string>
+    <string name="fin_sugg_yes_income">Atzīmēt kā ienākumus</string>
+    <string name="fin_sugg_no">Nē</string>
+    <string name="fin_suggest_category">Neredzi savu kategoriju? Iesaki jaunu</string>
+</resources>

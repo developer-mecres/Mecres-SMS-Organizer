@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Tots</string>
+    <string name="account_credit">Crèdit</string>
+    <string name="account_debit">Dèbit</string>
+    <string name="card_spent">Gastat</string>
+    <string name="fin_show_balance">Mostra el saldo</string>
+    <string name="fin_show_balance_sub">El saldo surt dels teus SMS; l\'import real pot ser diferent</string>
+    <string name="fin_updated">Actualitzats fa poc</string>
+    <string name="fin_accounts">Comptes</string>
+    <string name="fin_avbl_on">Saldo disp. %1$s</string>
+    <string name="fin_privacy_shared">Els teus missatges es queden en aquest telèfon. Per ajudar a classificar les despeses, només es comparteixen el nom de la botiga o del beneficiari, l\'identificador del pagament, el tipus de pagament i la categoria. Ho pots desactivar a Configuració.</string>
+    <string name="fin_privacy_local">Els teus missatges es queden en aquest telèfon. No se\'n comparteix res.</string>
+</resources>

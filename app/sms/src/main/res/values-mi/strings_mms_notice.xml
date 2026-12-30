@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Kāore ngā karere pikitia e mahi ana me tēnei kamupene waea. Ka taea tonu te whakamātau, te tiri rānei mā tētahi atu ara.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Kei te beta tonu ngā karere whakaahua, reo, ataata hoki (MMS), ā, tērā pea kāore e mahi me ētahi kamupene waea.</string>
+    <string name="group_sent_separately">Ka tukuna ngā karere rōpū ki ia tangata hei karere motuhake.</string>
+</resources>

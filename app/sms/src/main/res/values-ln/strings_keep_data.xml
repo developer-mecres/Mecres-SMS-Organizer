@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Banda sika mpe zongisa sauvegarde</string>
+    <string name="db_restore_body">Ba données ya Ba rappel mpe ya Mbongo oyo ekoki kofungwama te elongwamaka mpe esalemaka lisusu na ba message na yo. Sima pona fichier na yo ya sauvegarde mpo ozongisa ba rappel na yo moko, ba marque Efutami, ba budget mpe ba catégorie. Ba SMS na yo ekosimbama te.</string>
+    <string name="backup_keep_data">Ozali kolongola application? Soki Android etuni, pona \"Conserver les données de l\'application\" mpe soki ozongisi application, ekozongisa ba rappel na yo, ba données ya Mbongo mpe ba paramètres. Ba téléphone nyonso te nde elakisaka liponi oyo, yango wana bomba mpe fichier ya sauvegarde.</string>
+    <string name="google_backup_title">Sauvegarde maponi na ngai na Google</string>
+    <string name="google_backup_body">Sauvegarde ya Android yango moko ebombaka ba paramètres na yo, maponi ya catégorie, ba budget, ba rappel mpe minzoto na compte na yo ya Google, chiffré na verrouillage ya écran na yo, mpo téléphone ya sika ezwa yango lisusu. Ba message na yo mpe ba transaction ezali na kati te: etangamaka lisusu na ba SMS na yo. Soki verrouillage ya écran ezali te, eloko moko ebatelamaka te.</string>
+</resources>

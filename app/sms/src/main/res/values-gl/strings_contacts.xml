@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Escoller contactos</string>
+    <string name="compose_remove">Quitar %1$s</string>
+    <string name="compose_no_contacts">Non hai contactos con número de teléfono</string>
+    <string name="compose_contacts_denied">Permite o acceso aos contactos para escoller persoas.</string>
+</resources>

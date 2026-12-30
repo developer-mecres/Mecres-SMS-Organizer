@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Киреше</string>
+    <string name="fin_cat_housing">Турак жай (ижара/тейлөө)</string>
+    <string name="fin_cat_loans_emi">Кредиттер жана айлык төлөмдөр</string>
+    <string name="fin_cat_insurance">Камсыздандыруу</string>
+    <string name="fin_cat_education">Билим берүү</string>
+    <string name="fin_cat_children">Балдар</string>
+    <string name="fin_cat_gifts_donations">Белектер жана кайрымдуулук</string>
+    <string name="fin_cat_taxes_fees">Салыктар жана банк комиссиялары</string>
+    <string name="fin_cat_cash_atm">Накталай акча жана банкомат</string>
+    <string name="fin_cat_personal_care">Сулуулук жана гигиена</string>
+    <string name="fin_cat_fitness">Фитнес</string>
+    <string name="fin_cat_pets">Үй жаныбарлары</string>
+    <string name="fin_cat_business">Бизнес</string>
+    <string name="fin_cat_investment">Инвестиция</string>
+    <string name="fin_cat_ignore">Эске албоо</string>
+    <string name="fin_ignored_label">Эске алынбайт</string>
+    <string name="fin_ignore_sub">Эч жерде эсептелбейт</string>
+    <string name="fb_top_new_category">Жаңы категория сунуштоо</string>
+</resources>

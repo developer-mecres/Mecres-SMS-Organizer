@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Tuna catégorie mpo na ba dépense ya sika</string>
+    <string name="set_ask_category_sub">Bima ntango SMS elobi ete mbongo ebimi</string>
+    <string name="spend_title">Obimisi %1$s</string>
+    <string name="spend_ask">Oyo ezali catégorie nini?</string>
+    <string name="spend_later">Sikoyo te</string>
+</resources>

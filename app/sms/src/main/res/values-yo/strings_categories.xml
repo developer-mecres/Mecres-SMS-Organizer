@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Owó tó ń wọlé</string>
+    <string name="fin_cat_housing">Ilé (Owó ilé/àtúnṣe)</string>
+    <string name="fin_cat_loans_emi">Gbèsè àti EMI</string>
+    <string name="fin_cat_insurance">Ìdánilójú</string>
+    <string name="fin_cat_education">Ẹ̀kọ́</string>
+    <string name="fin_cat_children">Àwọn ọmọ</string>
+    <string name="fin_cat_gifts_donations">Ẹ̀bùn àti ọrẹ</string>
+    <string name="fin_cat_taxes_fees">Owó orí àti owó báǹkì</string>
+    <string name="fin_cat_cash_atm">Owó lọ́wọ́ àti ATM</string>
+    <string name="fin_cat_personal_care">Ìtọ́jú ara</string>
+    <string name="fin_cat_fitness">Eré ìdárayá</string>
+    <string name="fin_cat_pets">Ẹranko ilé</string>
+    <string name="fin_cat_business">Iṣẹ́ òwò</string>
+    <string name="fin_cat_investment">Ìdókòwò</string>
+    <string name="fin_cat_ignore">Fojú fò ó</string>
+    <string name="fin_ignored_label">A fojú fò ó</string>
+    <string name="fin_ignore_sub">A kò kà á níbikíbi</string>
+    <string name="fb_top_new_category">Dá ẹ̀ka tuntun lábàá</string>
+</resources>

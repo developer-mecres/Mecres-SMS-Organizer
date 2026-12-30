@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Hlela nge</string>
+    <string name="sort_date_newest">Umhla: ezintsha kuqala</string>
+    <string name="sort_date_oldest">Umhla: ezindala kuqala</string>
+    <string name="sort_amount_low_high">Isixa: ukusuka kwesincinci ukuya kwesikhulu</string>
+    <string name="sort_amount_high_low">Isixa: ukusuka kwesikhulu ukuya kwesincinci</string>
+</resources>

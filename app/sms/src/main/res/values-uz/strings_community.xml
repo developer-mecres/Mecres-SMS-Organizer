@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Xarajatlarni hamjamiyat yordamida avtomatik saralash</string>
+    <string name="set_share_categories_sub">Toʻlovlarga boshqa foydalanuvchilar shu doʻkon uchun tanlagan kategoriya asosida «Ovqat» yoki «Sayohat» kabi kategoriya avtomatik qoʻyiladi. Buning evaziga, siz toʻlovni teglaganingizda faqat doʻkon yoki qabul qiluvchi nomi, uning toʻlov ID si, toʻlov turi (masalan, UPI) va kategoriya ulashiladi. Summalaringiz, bank yoki karta maʼlumotlaringiz, telefon raqamingiz va xabarlaringiz hech qachon ulashilmaydi.</string>
+    <string name="community_refresh">Hozir yangilash</string>
+    <string name="community_failed">Yangilab boʻlmadi. Internet aloqasini tekshiring.</string>
+</resources>

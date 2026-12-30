@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ඔබේ SMS මත පදනම්ව. සැබෑ මුදල් වෙනස් විය හැක.</string>
+    <string name="fin_transfer_label">මාරු කිරීම</string>
+    <string name="fin_transfer_choice_title">මේ මොන මුදලක්ද?</string>
+    <string name="fin_transfer_option">මගේ ගිණුම් අතර මාරු කිරීමක්</string>
+    <string name="fin_transfer_option_sub">ඔබේ ගිණුම් අතර මුදල් මාරු කිරීම හෝ කාඩ් බිල ගෙවීම වැනි දේ. ලැබුණු හෝ ගිය මුදල් ලෙස ගණන් නොගනී.</string>
+    <string name="fin_money_in_option">ලැබුණු මුදල්</string>
+</resources>

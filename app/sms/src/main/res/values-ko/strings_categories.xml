@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">장보기</string>
-    <string name="fin_cat_shopping">쇼핑</string>
-    <string name="fin_cat_transport">교통·주유</string>
-    <string name="fin_cat_bills">공과금·요금</string>
-    <string name="fin_cat_entertainment">여가</string>
-    <string name="fin_cat_health">건강</string>
-    <string name="fin_cat_travel">휴가·여행</string>
-    <string name="fin_cat_other">기타</string>
-    <string name="fin_cat_transfer">이체 (집계 제외)</string>
     <string name="fin_cat_income">수입</string>
     <string name="fin_cat_housing">주거 (월세/관리비)</string>
     <string name="fin_cat_loans_emi">대출·할부</string>

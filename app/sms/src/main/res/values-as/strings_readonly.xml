@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">কেৱল পঢ়িব পাৰি। মেছেজ পঠিয়াবলৈ ডিফল্ট কৰক।</string>
+    <string name="readonly_no_access">আপোনাৰ মেছেজ দেখুৱাবলৈ অনুমতি দিয়ক।</string>
+    <string name="readonly_allow">অনুমতি দিয়ক</string>
+</resources>

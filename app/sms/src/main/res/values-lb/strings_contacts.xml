@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Kontakter wielen</string>
+    <string name="compose_remove">%1$s ewechhuelen</string>
+    <string name="compose_no_contacts">Keng Kontakter mat enger Telefonsnummer</string>
+    <string name="compose_contacts_denied">Erlaab den Zougrëff op d\'Kontakter, fir Leit ze wielen.</string>
+</resources>

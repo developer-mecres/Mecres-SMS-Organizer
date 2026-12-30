@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Magsugod pag-usab ug i-restore ang backup</string>
+    <string name="db_restore_body">Ang Reminders ug Finance data nga dili maablihan pagahawan ug himoon pag-usab gikan sa imong mga message. Dayon pilia ang imong backup file aron mabalik ang imong kaugalingong mga reminder, mga marka nga Bayad na, budget ug category. Dili hilabtan ang imong mga text message.</string>
+    <string name="backup_keep_data">Mag-uninstall ka? Kung mangutana ang Android, i-tick ang \"Keep app data\" ug kung i-install nimo pag-usab, mabalik ang imong mga reminder, Finance data ug settings. Dili tanang phone magpakita ani nga option, busa pagtipig pud og backup file.</string>
+    <string name="google_backup_title">I-backup ang akong mga gipili sa Google</string>
+    <string name="google_backup_body">Ang kaugalingong backup sa Android magtipig sa imong settings, mga gipili nga category, budget, reminders ug stars sa imong Google account, encrypted gamit ang imong screen lock, aron makuha kini pag-usab sa bag-ong phone. Wala niini ang imong mga message ug transactions: basahon kini pag-usab gikan sa imong mga text. Kung walay screen lock, walay ma-backup.</string>
+</resources>

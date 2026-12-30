@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">ការចូលរួមរបស់អ្នកត្រូវបានផ្ញើ ហើយការធ្វើបច្ចុប្បន្នភាពពីសហគមន៍ត្រូវបានទាញយក ប្រហែលរៀងរាល់ %1$s ម្ដង។</string>
+    <string name="community_sync_note_daily">ការចូលរួមរបស់អ្នកត្រូវបានផ្ញើ ហើយការធ្វើបច្ចុប្បន្នភាពពីសហគមន៍ត្រូវបានទាញយក ប្រហែលមួយថ្ងៃម្ដង។</string>
+    <string name="community_sync_note_hourly">ការចូលរួមរបស់អ្នកត្រូវបានផ្ញើ ហើយការធ្វើបច្ចុប្បន្នភាពពីសហគមន៍ត្រូវបានទាញយក ប្រហែលមួយម៉ោងម្ដង។</string>
+</resources>

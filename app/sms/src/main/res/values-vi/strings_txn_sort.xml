@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sắp xếp theo</string>
+    <string name="sort_date_newest">Ngày: mới nhất trước</string>
+    <string name="sort_date_oldest">Ngày: cũ nhất trước</string>
+    <string name="sort_amount_low_high">Số tiền: thấp đến cao</string>
+    <string name="sort_amount_high_low">Số tiền: cao đến thấp</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Hamısı</string>
+    <string name="account_credit">Kredit</string>
+    <string name="account_debit">Debet</string>
+    <string name="card_spent">Xərclənib</string>
+    <string name="fin_show_balance">Balansı göstər</string>
+    <string name="fin_show_balance_sub">Balans SMS-lərinizdən götürülür; real məbləğ fərqli ola bilər</string>
+    <string name="fin_updated">Bu yaxınlarda yenilənib</string>
+    <string name="fin_accounts">Hesablar</string>
+    <string name="fin_avbl_on">Mövcud balans, %1$s</string>
+    <string name="fin_privacy_shared">Mesajlarınız bu telefonda qalır. Xərcləri çeşidləməyə kömək üçün yalnız mağaza və ya alıcının adı, ödəniş ID-si, ödəniş növü və kateqoriya paylaşılır. Bunu Ayarlarda deaktiv edə bilərsiniz.</string>
+    <string name="fin_privacy_local">Mesajlarınız bu telefonda qalır. Onlardan heç nə paylaşılmır.</string>
+</resources>

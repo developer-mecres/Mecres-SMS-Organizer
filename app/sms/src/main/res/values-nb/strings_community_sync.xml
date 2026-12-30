@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Bidragene dine sendes, og oppdateringer fra fellesskapet lastes ned, omtrent hver %1$s.</string>
+    <string name="community_sync_note_daily">Bidragene dine sendes, og oppdateringer fra fellesskapet lastes ned, omtrent én gang om dagen.</string>
+    <string name="community_sync_note_hourly">Bidragene dine sendes, og oppdateringer fra fellesskapet lastes ned, omtrent én gang i timen.</string>
+</resources>

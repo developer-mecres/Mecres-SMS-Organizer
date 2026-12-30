@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Mauthenga a zithunzi sakugwira ntchito ndi netiweki iyi. Mukhozabe kuyesa, kapena kuchigawana mwa njira ina.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Mauthenga a zithunzi, mawu ndi makanema (MMS) ali mu beta ndipo mwina sangagwire ntchito ndi ma netiweki ena.</string>
+    <string name="group_sent_separately">Mauthenga a gulu amapita kwa munthu aliyense ngati uthenga wosiyana.</string>
+</resources>

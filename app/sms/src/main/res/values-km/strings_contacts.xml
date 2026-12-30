@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">ជ្រើសរើសទំនាក់ទំនង</string>
+    <string name="compose_remove">ដក %1$s ចេញ</string>
+    <string name="compose_no_contacts">គ្មានទំនាក់ទំនងដែលមានលេខទូរសព្ទ</string>
+    <string name="compose_contacts_denied">អនុញ្ញាតឱ្យចូលប្រើទំនាក់ទំនង ដើម្បីជ្រើសរើសមនុស្ស។</string>
+</resources>

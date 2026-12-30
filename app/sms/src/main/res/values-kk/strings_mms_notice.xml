@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Бұл операторда суретті хабарлар жұмыс істемей тұр. Бәрібір жіберіп көруге немесе басқа жолмен бөлісуге болады.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Фото, дауыстық және бейне хабарлар (MMS) бета нұсқада, кейбір операторларда жұмыс істемеуі мүмкін.</string>
+    <string name="group_sent_separately">Топтық хабарлар әр адамға бөлек SMS болып жіберіледі.</string>
+</resources>

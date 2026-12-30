@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">तुमचें योगदान धाडटात, आनी समुदायाचे अपडेट डाउनलोड करतात, सादारण दर %1$s.</string>
+    <string name="community_sync_note_daily">तुमचें योगदान धाडटात, आनी समुदायाचे अपडेट डाउनलोड करतात, सादारण दिसाक एक फावट.</string>
+    <string name="community_sync_note_hourly">तुमचें योगदान धाडटात, आनी समुदायाचे अपडेट डाउनलोड करतात, सादारण वराक एक फावट.</string>
+</resources>

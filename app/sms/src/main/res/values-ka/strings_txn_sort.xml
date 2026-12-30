@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">დალაგება</string>
+    <string name="sort_date_newest">თარიღი: ჯერ ახალი</string>
+    <string name="sort_date_oldest">თარიღი: ჯერ ძველი</string>
+    <string name="sort_amount_low_high">თანხა: ზრდადობით</string>
+    <string name="sort_amount_high_low">თანხა: კლებადობით</string>
+</resources>

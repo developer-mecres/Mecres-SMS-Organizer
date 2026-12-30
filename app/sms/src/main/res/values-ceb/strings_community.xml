@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Auto-sort sa imong mga gasto, sa tabang sa community</string>
+    <string name="set_share_categories_sub">Ang mga bayad automatic nga makakuha og category sama sa Pagkaon o Biyahe, base sa gipili sa ubang users para sa parehas nga tindahan. Baylo niini, kung mag-tag ka, ang pangalan ra sa tindahan o payee, ang payment ID niini, ang klase sa bayad (sama sa UPI) ug ang category ang i-share. Dili gyud i-share ang imong mga kantidad, detalye sa bangko o card, numero sa phone o mga message.</string>
+    <string name="community_refresh">I-refresh karon</string>
+    <string name="community_failed">Dili ma-update. Susiha ang imong connection.</string>
+</resources>

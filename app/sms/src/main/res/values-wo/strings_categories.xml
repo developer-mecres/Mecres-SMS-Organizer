@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Revenu</string>
+    <string name="fin_cat_housing">Kër (Loyer/entretien)</string>
+    <string name="fin_cat_loans_emi">Prêt ak EMI</string>
+    <string name="fin_cat_insurance">Assurance</string>
+    <string name="fin_cat_education">Njàng</string>
+    <string name="fin_cat_children">Xale yi</string>
+    <string name="fin_cat_gifts_donations">May ak sarax</string>
+    <string name="fin_cat_taxes_fees">Impôts ak frais bank</string>
+    <string name="fin_cat_cash_atm">Cash ak GAB</string>
+    <string name="fin_cat_personal_care">Topptoo sa bopp</string>
+    <string name="fin_cat_fitness">Sport</string>
+    <string name="fin_cat_pets">Rabi kër</string>
+    <string name="fin_cat_business">Business</string>
+    <string name="fin_cat_investment">Investissement</string>
+    <string name="fin_cat_ignore">Bàyyi ko</string>
+    <string name="fin_ignored_label">Bàyyi nañu ko</string>
+    <string name="fin_ignore_sub">Duñu ko waññ fenn</string>
+    <string name="fb_top_new_category">Digle benn xeet bu bees</string>
+</resources>

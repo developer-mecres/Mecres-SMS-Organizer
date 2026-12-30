@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">ଆୟ</string>
+    <string name="fin_cat_housing">ଘର (ଭଡ଼ା/ମେଣ୍ଟେନାନ୍ସ)</string>
+    <string name="fin_cat_loans_emi">ଲୋନ୍ ଓ EMI</string>
+    <string name="fin_cat_insurance">ବୀମା</string>
+    <string name="fin_cat_education">ପାଠପଢ଼ା</string>
+    <string name="fin_cat_children">ପିଲାମାନେ</string>
+    <string name="fin_cat_gifts_donations">ଉପହାର ଓ ଦାନ</string>
+    <string name="fin_cat_taxes_fees">ଟ୍ୟାକ୍ସ ଓ ବ୍ୟାଙ୍କ ଚାର୍ଜ</string>
+    <string name="fin_cat_cash_atm">କ୍ୟାସ୍ ଓ ATM</string>
+    <string name="fin_cat_personal_care">ପର୍ସନାଲ୍ କେୟାର୍</string>
+    <string name="fin_cat_fitness">ଫିଟନେସ୍</string>
+    <string name="fin_cat_pets">ପୋଷା ଜୀବଜନ୍ତୁ</string>
+    <string name="fin_cat_business">ବ୍ୟବସାୟ</string>
+    <string name="fin_cat_investment">ନିବେଶ</string>
+    <string name="fin_cat_ignore">ଅଣଦେଖା କରନ୍ତୁ</string>
+    <string name="fin_ignored_label">ଅଣଦେଖା କରାଗଲା</string>
+    <string name="fin_ignore_sub">କେଉଁଠି ବି ଗଣାଯାଏ ନାହିଁ</string>
+    <string name="fb_top_new_category">ନୂଆ କ୍ୟାଟେଗୋରୀ ପରାମର୍ଶ ଦିଅନ୍ତୁ</string>
+</resources>

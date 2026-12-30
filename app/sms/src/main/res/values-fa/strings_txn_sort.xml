@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">مرتب‌سازی</string>
+    <string name="sort_date_newest">تاریخ: جدیدترین اول</string>
+    <string name="sort_date_oldest">تاریخ: قدیمی‌ترین اول</string>
+    <string name="sort_amount_low_high">مبلغ: کم به زیاد</string>
+    <string name="sort_amount_high_low">مبلغ: زیاد به کم</string>
+</resources>

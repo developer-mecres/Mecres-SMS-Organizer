@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Yambani mwatsopano ndi kubwezeretsa backup</string>
+    <string name="db_restore_body">Zikumbutso ndi zambiri za Ndalama zomwe sizingatsegulidwe zimachotsedwa ndi kupangidwanso kuchokera m\'mauthenga anu. Kenako sankhani fayilo yanu ya backup kuti mubwezeretse zikumbutso zanu, zizindikiro za Zalipiridwa, bajeti ndi mitundu. Mauthenga anu a SMS sakhudzidwa.</string>
+    <string name="backup_keep_data">Mukuchotsa app? Ngati Android ifunsa, chongani \"Keep app data\" ndipo mukaiyikanso, zikumbutso zanu, zambiri za Ndalama ndi zokonda zimabwerera. Si foni iliyonse imaonetsa chisankho ichi, choncho sungani fayilo ya backup nayonso.</string>
+    <string name="google_backup_title">Sungani zosankha zanga ndi Google</string>
+    <string name="google_backup_body">Backup ya Android yokha imasunga zokonda zanu, zosankha za mitundu, bajeti, zikumbutso ndi nyenyezi mu akaunti yanu ya Google, zotetezedwa mwachinsinsi ndi loko ya sikirini yanu, kotero foni yatsopano imazibwezeretsa. Mauthenga anu ndi zandalama sizili mmenemo: zimawerengedwanso kuchokera m\'mauthenga anu. Popanda loko ya sikirini, palibe chimene chimasungidwa.</string>
+</resources>

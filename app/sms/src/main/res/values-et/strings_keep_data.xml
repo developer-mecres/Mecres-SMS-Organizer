@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Alusta puhtalt lehelt ja taasta varukoopia</string>
+    <string name="db_restore_body">Meeldetuletuste ja rahaasjade andmed, mida ei saa avada, kustutatakse ja luuakse sinu sõnumitest uuesti. Seejärel vali oma varundusfail, et tuua tagasi oma meeldetuletused, makstuks märkimised, eelarved ja kategooriad. Sinu SMS-sõnumeid see ei puuduta.</string>
+    <string name="backup_keep_data">Desinstallid? Kui Android küsib, märgi „Säilita rakenduse andmed” ja uuesti installimisel tulevad tagasi sinu meeldetuletused, rahaasjade andmed ja seaded. Kõik telefonid seda valikut ei näita, nii et hoia alles ka varundusfail.</string>
+    <string name="google_backup_title">Varunda mu valikud Google\'iga</string>
+    <string name="google_backup_body">Androidi enda varundus hoiab sinu seadeid, kategooriavalikuid, eelarveid, meeldetuletusi ja tärne sinu Google\'i kontol, krüpteerituna sinu ekraanilukuga, nii et uus telefon saab need tagasi. Sinu sõnumeid ja tehinguid seal pole: need loetakse uuesti sinu SMS-idest. Ilma ekraanilukuta ei varundata midagi.</string>
+</resources>

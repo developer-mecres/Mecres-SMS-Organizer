@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Whakaraupapa aunoa i ō whakapaunga, mā te āwhina a te hapori</string>
+    <string name="set_share_categories_sub">Ka whiwhi aunoa ngā utu i tētahi kāwai pērā i te Kai, i te Haerenga rānei, i runga i ngā kōwhiringa a ētahi atu kaiwhakamahi mō taua toa anō. Hei utu, ina tūtohu koe i tētahi, ko te ingoa anake o te toa, o te kaiutu rānei, tōna ID utu, te momo utu (pērā i te UPI) me te kāwai ka tiria. Kāore rawa ō moni, ō taipitopito pēke, kāri rānei, tō nama waea, ō karere rānei e tiria.</string>
+    <string name="community_refresh">Whakahou ināianei</string>
+    <string name="community_failed">Kāore i taea te whakahou. Tirohia tō hononga.</string>
+</resources>

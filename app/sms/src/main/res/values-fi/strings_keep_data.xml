@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Aloita alusta ja palauta varmuuskopio</string>
+    <string name="db_restore_body">Muistutukset ja Raha-asioiden tiedot, joita ei voi avata, tyhjennetään ja rakennetaan uudelleen viesteistäsi. Valitse sitten varmuuskopiotiedostosi, niin saat takaisin omat muistutuksesi, Maksettu-merkinnät, budjetit ja luokat. Tekstiviesteihisi ei kosketa.</string>
+    <string name="backup_keep_data">Poistatko sovelluksen? Jos Android kysyy, valitse ”Säilytä sovelluksen data”, niin uudelleenasennus palauttaa muistutuksesi, Raha-asioiden tiedot ja asetukset. Kaikki puhelimet eivät näytä tätä valintaa, joten pidä myös varmuuskopiotiedosto tallessa.</string>
+    <string name="google_backup_title">Varmuuskopioi valintani Googleen</string>
+    <string name="google_backup_body">Androidin oma varmuuskopio säilyttää asetuksesi, luokkavalintasi, budjettisi, muistutuksesi ja tähtimerkintäsi Google-tililläsi näytön lukituksella salattuna, joten uusi puhelin saa ne takaisin. Viestisi ja tilitapahtumasi eivät ole siinä mukana: ne luetaan uudelleen tekstiviesteistäsi. Ilman näytön lukitusta mitään ei varmuuskopioida.</string>
+</resources>

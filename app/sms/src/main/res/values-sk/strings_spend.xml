@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Pýtať sa na kategóriu pri nových výdavkoch</string>
+    <string name="set_ask_category_sub">Zobrazí okno, keď SMS oznámi platbu</string>
+    <string name="spend_title">Minuté: %1$s</string>
+    <string name="spend_ask">Do akej kategórie to patrí?</string>
+    <string name="spend_later">Teraz nie</string>
+</resources>

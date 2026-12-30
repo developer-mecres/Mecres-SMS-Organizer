@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Len na čítanie. Na odosielanie správ nastav aplikáciu ako predvolenú.</string>
+    <string name="readonly_no_access">Povoľ prístup, aby sa zobrazili tvoje správy.</string>
+    <string name="readonly_allow">Povoliť</string>
+</resources>

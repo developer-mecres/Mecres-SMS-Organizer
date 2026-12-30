@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Balstīts uz tavām īsziņām. Faktiskās summas var atšķirties.</string>
+    <string name="fin_transfer_label">Pārskaitījums</string>
+    <string name="fin_transfer_choice_title">Kas ir šī nauda?</string>
+    <string name="fin_transfer_option">Pārskaitījums starp maniem kontiem</string>
+    <string name="fin_transfer_option_sub">Piemēram, naudas pārvietošana starp taviem kontiem vai kartes rēķina apmaksa. Netiek skaitīts kā ienākumi vai izdevumi.</string>
+    <string name="fin_money_in_option">Ienākumi</string>
+</resources>

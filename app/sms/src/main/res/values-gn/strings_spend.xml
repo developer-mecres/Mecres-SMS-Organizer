@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Eporandu categoría gasto pyahúpe</string>
+    <string name="set_ask_category_sub">Ojehechauka peteĩ mensaje he\'íramo ojeporuha pirapire</string>
+    <string name="spend_title">Reiporu %1$s</string>
+    <string name="spend_ask">Mba\'e categoría-pa kóva?</string>
+    <string name="spend_later">Upéi</string>
+</resources>

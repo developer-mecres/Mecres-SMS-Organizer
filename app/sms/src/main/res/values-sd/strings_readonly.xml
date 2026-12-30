@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">صرف پڙهڻ لاءِ. پيغام موڪلڻ لاءِ ڊفالٽ بڻايو.</string>
+    <string name="readonly_no_access">توهان جا پيغام ڏيکارڻ لاءِ رسائي ڏيو.</string>
+    <string name="readonly_allow">اجازت ڏيو</string>
+</resources>

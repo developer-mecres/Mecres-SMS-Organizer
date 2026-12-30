@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Ptát se na kategorii u nových výdajů</string>
+    <string name="set_ask_category_sub">Zobrazí okno, když SMS oznámí platbu</string>
+    <string name="spend_title">Utraceno: %1$s</string>
+    <string name="spend_ask">Do jaké kategorie to patří?</string>
+    <string name="spend_later">Teď ne</string>
+</resources>

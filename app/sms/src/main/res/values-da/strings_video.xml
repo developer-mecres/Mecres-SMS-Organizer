@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Hold nede for at optage en videobesked</string>
+    <string name="video_fits">Cirka %d sekunder kan være i én besked</string>
+    <string name="video_play">Afspil videobesked</string>
+    <string name="video_show">Vis video</string>
+    <string name="video_camera_needed">Giv adgang til kameraet for at tage billeder og optage videobeskeder</string>
+    <string name="video_to_video">Skift til videobesked</string>
+    <string name="video_to_voice">Skift til talebesked</string>
+</resources>

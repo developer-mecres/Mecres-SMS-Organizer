@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Pridržite za snemanje videosporočila</string>
+    <string name="video_fits">V eno sporočilo gre približno %d s</string>
+    <string name="video_play">Predvajaj videosporočilo</string>
+    <string name="video_show">Prikaži video</string>
+    <string name="video_camera_needed">Dovolite uporabo fotoaparata za fotografije in videosporočila</string>
+    <string name="video_to_video">Preklopi na videosporočilo</string>
+    <string name="video_to_voice">Preklopi na glasovno sporočilo</string>
+</resources>

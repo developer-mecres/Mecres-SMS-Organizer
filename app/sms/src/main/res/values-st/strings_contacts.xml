@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Kgetha dikhontheke</string>
+    <string name="compose_remove">Tlosa %1$s</string>
+    <string name="compose_no_contacts">Ha ho dikhontheke tse nang le nomoro ya fono</string>
+    <string name="compose_contacts_denied">Dumella phihlello ya dikhontheke ho kgetha batho.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Mari inopinda</string>
+    <string name="fin_cat_housing">Imba (Rendi/kugadzirisa)</string>
+    <string name="fin_cat_loans_emi">Zvikwereti neEMI</string>
+    <string name="fin_cat_insurance">Inishuwarenzi</string>
+    <string name="fin_cat_education">Dzidzo</string>
+    <string name="fin_cat_children">Vana</string>
+    <string name="fin_cat_gifts_donations">Zvipo nemipiro</string>
+    <string name="fin_cat_taxes_fees">Mitero nemachaji ebhanga</string>
+    <string name="fin_cat_cash_atm">Cash neATM</string>
+    <string name="fin_cat_personal_care">Kuzvitarisira</string>
+    <string name="fin_cat_fitness">Kurovedza muviri</string>
+    <string name="fin_cat_pets">Zvipfuwo</string>
+    <string name="fin_cat_business">Bhizimisi</string>
+    <string name="fin_cat_investment">Kudyara mari</string>
+    <string name="fin_cat_ignore">Furatira</string>
+    <string name="fin_ignored_label">Zvafuratirwa</string>
+    <string name="fin_ignore_sub">Hazviverengwi kupi nekupi</string>
+    <string name="fb_top_new_category">Kurudzira chikamu chitsva</string>
+</resources>

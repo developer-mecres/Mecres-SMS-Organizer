@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Паводле вашых SMS. Сапраўдныя сумы могуць адрознівацца.</string>
+    <string name="fin_transfer_label">Перавод</string>
+    <string name="fin_transfer_choice_title">Што гэта за грошы?</string>
+    <string name="fin_transfer_option">Перавод паміж маімі рахункамі</string>
+    <string name="fin_transfer_option_sub">Напрыклад, вы перакінулі грошы паміж сваімі рахункамі або пагасілі доўг па картцы. Не лічыцца ні паступленнем, ні выдаткам.</string>
+    <string name="fin_money_in_option">Паступленне</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Myndskilaboð virka ekki hjá þessu símafyrirtæki. Þú getur samt reynt, eða deilt þessu á annan hátt.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Mynd-, tal- og myndbandsskilaboð (MMS) eru í beta og virka hugsanlega ekki hjá öllum símafyrirtækjum.</string>
+    <string name="group_sent_separately">Hópskilaboð fara til hvers og eins sem sér SMS.</string>
+</resources>

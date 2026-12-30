@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Ia-o de la capăt și restaurează un backup</string>
+    <string name="db_restore_body">Mementourile și datele din Finanțe care nu pot fi deschise se șterg și se refac din mesajele tale. Apoi alege fișierul de backup ca să-ți recuperezi mementourile proprii, marcajele Plătit, bugetele și categoriile. Mesajele text nu sunt atinse.</string>
+    <string name="backup_keep_data">Dezinstalezi aplicația? Dacă Android te întreabă, bifează „Păstrează datele aplicației” și, după reinstalare, îți revin mementourile, datele din Finanțe și setările. Nu toate telefoanele arată această opțiune, așa că păstrează și un fișier de backup.</string>
+    <string name="google_backup_title">Salvează alegerile mele în backupul Google</string>
+    <string name="google_backup_body">Backupul propriu al Android îți păstrează setările, alegerile de categorii, bugetele, mementourile și stelele în contul Google, criptate cu blocarea ecranului, ca un telefon nou să le primească înapoi. Mesajele și tranzacțiile nu sunt incluse: se citesc din nou din SMS-uri. Fără blocarea ecranului, nu se salvează nimic.</string>
+</resources>

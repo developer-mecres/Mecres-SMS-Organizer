@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Dooro xiriirada</string>
+    <string name="compose_remove">Ka saar %1$s</string>
+    <string name="compose_no_contacts">Ma jiraan xiriiro leh lambar taleefan</string>
+    <string name="compose_contacts_denied">U oggolow gelitaanka xiriirada si aad dadka u doorato.</string>
+</resources>

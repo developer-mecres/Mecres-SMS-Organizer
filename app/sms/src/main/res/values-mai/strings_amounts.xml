@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">अहाँक SMS पर आधारित। असल रकम अलग भ\' सकैत अछि।</string>
+    <string name="fin_transfer_label">ट्रांसफर</string>
+    <string name="fin_transfer_choice_title">ई पैसा कथीक अछि?</string>
+    <string name="fin_transfer_option">हमर अपने अकाउंटक बीच ट्रांसफर</string>
+    <string name="fin_transfer_option_sub">जेना अपन अकाउंटक बीच पैसा भेजब वा कार्डक बिल भरब। एकरा आएल वा गेल पैसा मे नहि गानल जाइत अछि।</string>
+    <string name="fin_money_in_option">आएल पैसा</string>
+</resources>

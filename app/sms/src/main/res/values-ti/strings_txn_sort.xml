@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ሰርዕ ብ</string>
+    <string name="sort_date_newest">ዕለት፦ ሓድሽ ቅድም</string>
+    <string name="sort_date_oldest">ዕለት፦ ኣረጊት ቅድም</string>
+    <string name="sort_amount_low_high">መጠን፦ ካብ ትሑት ናብ ልዑል</string>
+    <string name="sort_amount_high_low">መጠን፦ ካብ ልዑል ናብ ትሑት</string>
+</resources>

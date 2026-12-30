@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Հիմնված է ձեր SMS-ների վրա։ Իրական գումարները կարող են տարբերվել։</string>
+    <string name="fin_transfer_label">Փոխանցում</string>
+    <string name="fin_transfer_choice_title">Ի՞նչ գումար է սա</string>
+    <string name="fin_transfer_option">Փոխանցում իմ հաշիվների միջև</string>
+    <string name="fin_transfer_option_sub">Օրինակ՝ գումար ձեր հաշիվների միջև տեղափոխելը կամ քարտի պարտքը մարելը։ Չի հաշվվում որպես մուտք կամ ելք։</string>
+    <string name="fin_money_in_option">Մուտք</string>
+</resources>

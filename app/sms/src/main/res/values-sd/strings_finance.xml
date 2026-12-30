@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">هي سال</string>
+    <string name="fin_all_time">سڄو وقت</string>
+    <string name="fin_spending_by_category">ڪيٽيگري موجب خرچ</string>
+    <string name="sort_automatic">پاڻمرادو</string>
+    <string name="choice_stays_note">توهان جون چونڊون هن فون تي رهن ٿيون، جيستائين توهان انهن جو بيڪ اپ نه ڪريو.</string>
+</resources>

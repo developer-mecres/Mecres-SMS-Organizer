@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Kaka kotanga. Tya par défaut mpo otinda ba message.</string>
+    <string name="readonly_no_access">Pesa nzela mpo ba message na yo emonana.</string>
+    <string name="readonly_allow">Pesa nzela</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Comezar de novo e restaurar unha copia</string>
+    <string name="db_restore_body">Os datos de Recordatorios e Finanzas que non se poden abrir bórranse e vólvense crear a partir das túas mensaxes. Despois escolle o ficheiro de copia para recuperar os teus recordatorios, as marcas de Pagado, os orzamentos e as categorías. As túas mensaxes de texto non se tocan.</string>
+    <string name="backup_keep_data">Vas desinstalar a app? Se Android cho pregunta, marca «Conservar os datos da aplicación» e, cando a volvas instalar, recuperarás os recordatorios, os datos de Finanzas e a configuración. Non todos os teléfonos mostran esta opción, así que garda tamén un ficheiro de copia.</string>
+    <string name="google_backup_title">Facer copia das miñas eleccións con Google</string>
+    <string name="google_backup_body">A copia de seguranza propia de Android garda a configuración, as categorías que escolliches, os orzamentos, os recordatorios e as destacadas na túa conta de Google, cifrados co bloqueo de pantalla, para que un teléfono novo os recupere. As mensaxes e as transaccións non están nela: vólvense ler das túas mensaxes de texto. Sen bloqueo de pantalla, non se fai ningunha copia.</string>
+</resources>

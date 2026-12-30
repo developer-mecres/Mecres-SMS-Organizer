@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Сезнең өлеш якынча %1$s саен җибәрелә, җәмгыять яңартулары да шул вакытта йөкләнә.</string>
+    <string name="community_sync_note_daily">Сезнең өлеш якынча көнгә бер тапкыр җибәрелә, җәмгыять яңартулары да шул вакытта йөкләнә.</string>
+    <string name="community_sync_note_hourly">Сезнең өлеш якынча сәгатенә бер тапкыр җибәрелә, җәмгыять яңартулары да шул вакытта йөкләнә.</string>
+</resources>

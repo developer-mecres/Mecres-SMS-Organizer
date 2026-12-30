@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">توهان جي SMS تي ٻڌل. اصل رقمون مختلف ٿي سگهن ٿيون.</string>
+    <string name="fin_transfer_label">منتقلي</string>
+    <string name="fin_transfer_choice_title">هي پئسا ڇا جا آهن؟</string>
+    <string name="fin_transfer_option">منهنجي اڪائونٽن وچ ۾ منتقلي</string>
+    <string name="fin_transfer_option_sub">جيئن پنهنجن اڪائونٽن وچ ۾ پئسا منتقل ڪرڻ يا ڪارڊ جو بل ادا ڪرڻ. آيل يا ويل پئسن ۾ ڳڻيو نٿو وڃي.</string>
+    <string name="fin_money_in_option">آيل پئسا</string>
+</resources>

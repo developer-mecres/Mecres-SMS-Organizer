@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">خواربار</string>
-    <string name="fin_cat_shopping">خرید</string>
-    <string name="fin_cat_transport">حمل‌ونقل و سوخت</string>
-    <string name="fin_cat_bills">قبض‌ها و خدمات</string>
-    <string name="fin_cat_entertainment">سرگرمی</string>
-    <string name="fin_cat_health">سلامت</string>
-    <string name="fin_cat_travel">تعطیلات و سفر</string>
-    <string name="fin_cat_other">سایر</string>
-    <string name="fin_cat_transfer">انتقال (حساب نمی‌شود)</string>
     <string name="fin_cat_income">درآمد</string>
     <string name="fin_cat_housing">مسکن (اجاره/شارژ)</string>
     <string name="fin_cat_loans_emi">وام و اقساط</string>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">تۆھپىلىرىڭىز تەخمىنەن ھەر %1$s دە بىر قېتىم يوللىنىدۇ ۋە جامائەت يېڭىلانمىلىرى چۈشۈرۈلىدۇ.</string>
+    <string name="community_sync_note_daily">تۆھپىلىرىڭىز تەخمىنەن كۈندە بىر قېتىم يوللىنىدۇ ۋە جامائەت يېڭىلانمىلىرى چۈشۈرۈلىدۇ.</string>
+    <string name="community_sync_note_hourly">تۆھپىلىرىڭىز تەخمىنەن سائەتتە بىر قېتىم يوللىنىدۇ ۋە جامائەت يېڭىلانمىلىرى چۈشۈرۈلىدۇ.</string>
+</resources>

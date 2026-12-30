@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Az SMS-eid alapján. A tényleges összegek eltérhetnek.</string>
+    <string name="fin_transfer_label">Átvezetés</string>
+    <string name="fin_transfer_choice_title">Mi ez a pénz?</string>
+    <string name="fin_transfer_option">Átvezetés a saját számláim között</string>
+    <string name="fin_transfer_option_sub">Például pénz mozgatása a számláid között, vagy a hitelkártya-számla befizetése. Nem számít bevételnek vagy kiadásnak.</string>
+    <string name="fin_money_in_option">Bevétel</string>
+</resources>

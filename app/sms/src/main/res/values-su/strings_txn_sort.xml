@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Urutkeun dumasar</string>
+    <string name="sort_date_newest">Tanggal: panganyarna heula</string>
+    <string name="sort_date_oldest">Tanggal: pangkolotna heula</string>
+    <string name="sort_amount_low_high">Jumlah: leutik ka gedé</string>
+    <string name="sort_amount_high_low">Jumlah: gedé ka leutik</string>
+</resources>

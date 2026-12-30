@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">ኣብ መንጎ ሕሳባትኩም ዝተገብረ ዝውውር ድዩ?</string>
+    <string name="fin_sugg_card_title">ሕሳብ ክረዲት ካርድ ተኸፊሉ ድዩ?</string>
+    <string name="fin_sugg_sender_transfer_title">ካብዚ ለኣኺ ዝመጹ ዝውውራት ድዮም?</string>
+    <string name="fin_sugg_sender_income_title">ካብዚ ለኣኺ ዝመጸ እቶት ድዩ?</string>
+    <string name="fin_sugg_pair_body">%1$s ካብ %2$s ወጺኡ ናብ %3$s ኣትዩ።</string>
+    <string name="fin_sugg_out_body">ካብ %2$s ዝወጽአ %1$s ክፍሊት ሕሳብ ካርድ ይመስል።</string>
+    <string name="fin_sugg_in_body">%1$s ናብ %2$s ኣትዩ።</string>
+    <string name="fin_sugg_sender_one">1 ክፍሊት ካብ %1$s። ቅድሚ ሕጂ ነዚ ንዕኡ መሪጽኩምሉ።</string>
+    <string name="fin_sugg_sender_many">%1$d ክፍሊታት ካብ %2$s። ቅድሚ ሕጂ ነዚ ንዕኡ መሪጽኩምሉ።</string>
+    <string name="fin_sugg_yes_transfer">ከም ዝውውር ምልክት ግበር</string>
+    <string name="fin_sugg_yes_income">ከም እቶት ምልክት ግበር</string>
+    <string name="fin_sugg_no">ኣይፋል</string>
+    <string name="fin_suggest_category">ምድብኩም ኣይረኸብኩምን? ሓድሽ ኣማኽሩ</string>
+</resources>

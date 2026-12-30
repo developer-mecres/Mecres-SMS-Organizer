@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Velja tengiliði</string>
+    <string name="compose_remove">Fjarlægja %1$s</string>
+    <string name="compose_no_contacts">Engir tengiliðir með símanúmer</string>
+    <string name="compose_contacts_denied">Leyfðu aðgang að tengiliðum til að velja fólk.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">मात्र पढ़ि सकैत छी। मैसेज पठेबाक लेल डिफ़ॉल्ट बनाउ।</string>
+    <string name="readonly_no_access">अहाँक मैसेज देखेबाक लेल अनुमति दियौ।</string>
+    <string name="readonly_allow">अनुमति दियौ</string>
+</resources>

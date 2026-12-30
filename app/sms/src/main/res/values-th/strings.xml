@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">กลับ</string>
     <string name="common_close">ปิด</string>
     <string name="common_cancel">ยกเลิก</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">เริ่มต้น</string>
     <string name="common_change_language">เปลี่ยนภาษา</string>
     <string name="common_step_of">ขั้นตอน %1$d จาก %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">รูปลักษณ์</string>
     <string name="set_theme">ธีม</string>
     <string name="set_theme_follow">ตามโทรศัพท์</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">แชร์ข้อมูลการใช้งาน</string>
     <string name="set_share_data_sub">ฟีเจอร์ที่ใช้ และข้อขัดข้องหรือบั๊ก เพื่อปรับปรุงแอปเท่านั้น</string>
     <string name="set_privacy_policy_sub">ภาษาง่าย ๆ หรือภาษากฎหมาย</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">ติดต่อฝ่ายสนับสนุน ส่งความคิดเห็น</string>
     <string name="sup_contact_sub">ถามคำถามหรือแจ้งปัญหา</string>
     <string name="sup_feedback_sub">บอกเราว่าอะไรควรดีขึ้น</string>
@@ -78,8 +72,6 @@
     <string name="sup_attach_screenshot">แนบภาพหน้าจอนี้</string>
     <string name="sup_message_sent">ส่งข้อความแล้ว</string>
     <string name="sup_thanks_feedback">ขอบคุณสำหรับความคิดเห็น</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">นโยบายความเป็นส่วนตัว</string>
     <string name="pp_simple_tab">อธิบายแบบเข้าใจง่าย</string>
     <string name="pp_legal_tab">ภาษากฎหมาย</string>
@@ -94,8 +86,6 @@
     <string name="pp_consent_body">แชร์ว่าคุณใช้ฟีเจอร์ไหนและมีข้อขัดข้องอะไรบ้าง ไม่มีข้อมูลส่วนตัว</string>
     <string name="pp_dont_share">ไม่แชร์</string>
     <string name="pp_change_later">คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">ข้อความ</string>
     <string name="nav_reminders">เตือนความจำ</string>
@@ -104,13 +94,9 @@
     <string name="new_message">ข้อความใหม่</string>
     <string name="new_message_short">ใหม่</string>
     <string name="nav_messages_app">แอปส่งข้อความ</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">ทำเครื่องหมายว่าอ่านแล้วทั้งหมด</string>
     <string name="menu_blocked_senders">ผู้ส่งที่บล็อกไว้</string>
     <string name="menu_scam_filter">ตัวกรองมิจฉาชีพ</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">ทั้งหมด</string>
     <string name="chip_personal">ส่วนตัว</string>
     <string name="chip_transactions">ธุรกรรม</string>
@@ -151,8 +137,6 @@
     <string name="blocked_as_scam">บล็อกเพราะเป็นมิจฉาชีพ</string>
     <string name="unblock">เลิกบล็อก</string>
     <string name="blocked_empty">ยังไม่มีใครถูกบล็อก เปิดข้อความมิจฉาชีพแล้วแตะ \"บล็อกผู้ส่ง\"</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">ข้อความ</string>
     <string name="set_default_filter">ตัวกรองเริ่มต้น</string>
     <string name="set_default_filter_sub">แสดงเมื่อเปิดแอป</string>
@@ -195,8 +179,6 @@
     <string name="set_drive_backup">สำรองข้อมูลไปยัง Google Drive</string>
     <string name="set_drive_backup_off">ปิด · ไม่มีอะไรออกจากโทรศัพท์</string>
     <string name="set_drive_backup_on">%1$s เข้ารหัสแล้ว · ล่าสุด: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">บทความช่วยเหลือ</string>
     <string name="help_articles_sub">แอป SMS เริ่มต้น, OTP, การสำรองข้อมูล, ตัวกรองมิจฉาชีพ</string>
     <string name="contact_topic_otp">ไม่เห็น OTP</string>
@@ -213,8 +195,6 @@
     <string name="fb_cat_design">การออกแบบ</string>
     <string name="fb_hint">เราควรเปลี่ยนอะไร</string>
     <string name="fb_done_body">ส่งตรงถึงทีมที่สร้างแอป</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">สำรองข้อมูล</string>
     <string name="backup_off_body">ปิด ข้อความของคุณอยู่ในโทรศัพท์เครื่องนี้เท่านั้นจนกว่าคุณจะเปิดการสำรองข้อมูล</string>
     <string name="backup_on_body">เปิด สำรองล่าสุด %1$s</string>
@@ -236,8 +216,6 @@
     <string name="backup_just_now">วันนี้ เมื่อสักครู่</string>
     <string name="backup_toast_on">เปิดการสำรองแล้ว ทำงานทุกวัน มีการเข้ารหัส</string>
     <string name="backup_toast_done">สำรองข้อมูลเสร็จแล้ว</string>
-
-    <!-- sms_household -->
     <string name="hh_title">ครอบครัว</string>
     <string name="hh_link_partner">เชื่อมต่อกับคู่ชีวิต</string>
     <string name="hh_scan">สแกนด้วยโทรศัพท์ของคู่ชีวิต</string>
@@ -263,8 +241,6 @@
     <string name="hh_qr">คิวอาร์โค้ดสำหรับเชื่อมต่อ</string>
     <string name="hh_toast_shared">แชร์บัญชีร่วมกับคู่ชีวิตแล้ว</string>
     <string name="hh_toast_stopped">หยุดแชร์แล้ว</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">สิ่งที่เราเก็บ เพื่อปรับปรุงแอปเท่านั้น</string>
     <string name="pp_sms_features_sub">เพื่อให้รู้ว่าควรปรับปรุงอะไร</string>
     <string name="pp_sms_crashes_sub">เพื่อแก้สิ่งที่เสีย</string>
@@ -278,8 +254,6 @@
     <string name="pp_sms_no_ip">ไม่เก็บที่อยู่ IP</string>
     <string name="pp_sms_no_ip_sub">รายงานข้อขัดข้องและการใช้งานถูกเก็บโดยไม่มีที่อยู่ IP ของคุณ</string>
     <string name="pp_policy_version">เวอร์ชันนโยบาย</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">เลยกำหนด</string>
     <string name="rem_today">วันนี้</string>
     <string name="rem_upcoming">ที่กำลังจะมาถึง</string>
@@ -300,8 +274,6 @@
     <string name="rem_your_reminder">การแจ้งเตือนของคุณ</string>
     <string name="rem_checkin_opens">เช็กอินออนไลน์เปิด %1$s</string>
     <string name="rem_mark_bill_paid">ทำเครื่องหมายว่าจ่ายบิลแล้ว</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">ภาพรวม</string>
     <string name="fin_recent">ธุรกรรมล่าสุด</string>
     <string name="fin_recent_short">ธุรกรรม</string>
@@ -355,8 +327,6 @@
     <string name="acc_savings">เงินออม</string>
     <string name="acc_salary">เงินเดือน</string>
     <string name="acc_salary_credit">เงินเดือนเข้าแล้ว</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">รหัสใช้ครั้งเดียว</string>
     <string name="otp_login_code">รหัสเข้าสู่ระบบ · ใช้ได้ %1$d นาที</string>
     <string name="otp_copy">คัดลอกรหัส</string>
@@ -385,8 +355,6 @@
     <string name="toast_not_scam">ขอบคุณ แอปจะเรียนรู้จากสิ่งนี้</string>
     <string name="toast_describe_first">อธิบายปัญหาก่อน</string>
     <string name="lang_choose">เลือกภาษาของคุณ</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">SMS เป็นระเบียบ OTP บิล และค่าใช้จ่ายอยู่ในที่เดียว</string>
     <string name="onb_card_noads">แอปนี้ไม่มีโฆษณาและจะไม่มีตลอดไป</string>
     <string name="onb_card_phone">อยู่ในโทรศัพท์</string>
@@ -434,8 +402,6 @@
     <string name="lock_pin">ใช้ PIN โทรศัพท์</string>
     <string name="reopen_body">ปิดแอปแล้ว เปิดอีกครั้งเพื่อตั้งค่า</string>
     <string name="reopen_btn">เปิดแอป</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">ทำงานเบื้องหลังได้ไม่จำกัด</string>
     <string name="perm_battery_why">เพื่อให้ OTP และการเตือนมาตรงเวลาแม้ปิดแอปอยู่</string>
     <string name="perm_battery_hint">แตะแบตเตอรี่ แล้วแตะไม่จำกัด</string>
@@ -462,7 +428,6 @@
     <string name="voice_discard">ลบ</string>
     <string name="react_sends">ส่ง SMS ถึงอีกฝ่าย</string>
     <string name="react_copy">คัดลอก</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">ตั้งเวลา</string>
     <string name="sched_send_scheduled">ตั้งเวลาส่งข้อความ</string>
     <string name="sched_clear">ไม่ตั้งเวลา</string>

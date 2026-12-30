@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Tsotlhe</string>
+    <string name="account_credit">Kredite</string>
+    <string name="account_debit">Debite</string>
+    <string name="card_spent">Tse di dirisitsweng</string>
+    <string name="fin_show_balance">Bontsha madi a a setseng</string>
+    <string name="fin_show_balance_sub">Madi a a setseng a tswa mo SMS ya gago; palo ya tota e ka farologana</string>
+    <string name="fin_updated">Tse di ntšhafaditsweng bosheng</string>
+    <string name="fin_accounts">Diakhaonto</string>
+    <string name="fin_avbl_on">Madi a a teng ka %1$s</string>
+    <string name="fin_privacy_shared">Melaetsa ya gago e nna mo founung e. Go thusa go tlhaola tiriso ya madi, go abelanwa fela leina la lebenkele kgotsa la yo o mo duelang, ID ya tuelo, mofuta wa tuelo le legoro. O ka tima se mo Dithulaganyong.</string>
+    <string name="fin_privacy_local">Melaetsa ya gago e nna mo founung e. Ga go sepe sa yone se se abelanwang.</string>
+</resources>

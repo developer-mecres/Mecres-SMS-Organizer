@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Siirto omien tiliesi välillä?</string>
+    <string name="fin_sugg_card_title">Luottokorttilasku maksettu?</string>
+    <string name="fin_sugg_sender_transfer_title">Siirtoja tältä lähettäjältä?</string>
+    <string name="fin_sugg_sender_income_title">Tuloja tältä lähettäjältä?</string>
+    <string name="fin_sugg_pair_body">%1$s lähti tililtä %2$s ja tuli tilille %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s tililtä %2$s näyttää luottokorttilaskun maksulta.</string>
+    <string name="fin_sugg_in_body">%1$s tuli tilille %2$s.</string>
+    <string name="fin_sugg_sender_one">1 maksu lähettäjältä %1$s. Valitsit tämän sille aiemmin.</string>
+    <string name="fin_sugg_sender_many">%1$d maksua lähettäjältä %2$s. Valitsit tämän niille aiemmin.</string>
+    <string name="fin_sugg_yes_transfer">Merkitse siirroksi</string>
+    <string name="fin_sugg_yes_income">Merkitse tuloksi</string>
+    <string name="fin_sugg_no">Ei</string>
+    <string name="fin_suggest_category">Eikö luokkaasi löydy? Ehdota uutta</string>
+</resources>

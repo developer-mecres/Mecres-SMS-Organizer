@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Issortja skont</string>
+    <string name="sort_date_newest">Data: l-aktar ġodda l-ewwel</string>
+    <string name="sort_date_oldest">Data: l-eqdem l-ewwel</string>
+    <string name="sort_amount_low_high">Ammont: mill-inqas għall-akbar</string>
+    <string name="sort_amount_high_low">Ammont: mill-akbar għall-inqas</string>
+</resources>

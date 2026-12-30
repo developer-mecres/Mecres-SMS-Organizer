@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">戻る</string>
     <string name="common_close">閉じる</string>
     <string name="common_cancel">キャンセル</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">はじめる</string>
     <string name="common_change_language">言語を変更</string>
     <string name="common_step_of">ステップ %1$d/%2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">表示</string>
     <string name="set_theme">テーマ</string>
     <string name="set_theme_follow">端末の設定に合わせる</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">利用データを共有</string>
     <string name="set_share_data_sub">使われている機能と、クラッシュや不具合。アプリの改善だけに使います。</string>
     <string name="set_privacy_policy_sub">わかりやすい説明か法的な文言</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">サポートに問い合わせ、フィードバックを送信</string>
     <string name="sup_contact_sub">質問や問題の報告</string>
     <string name="sup_feedback_sub">改善してほしい点を教えてください</string>
@@ -78,8 +72,6 @@
     <string name="sup_attach_screenshot">この画面のスクリーンショットを添付</string>
     <string name="sup_message_sent">メッセージを送信しました</string>
     <string name="sup_thanks_feedback">フィードバックありがとうございます</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">プライバシーポリシー</string>
     <string name="pp_simple_tab">わかりやすく説明</string>
     <string name="pp_legal_tab">法的な文言</string>
@@ -94,8 +86,6 @@
     <string name="pp_consent_body">使っている機能と、起きたクラッシュを共有します。個人的な情報は含みません。</string>
     <string name="pp_dont_share">共有しない</string>
     <string name="pp_change_later">設定からいつでも変更できます。</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">メッセージ</string>
     <string name="nav_reminders">リマインダー</string>
@@ -104,13 +94,9 @@
     <string name="new_message">新規メッセージ</string>
     <string name="new_message_short">新規</string>
     <string name="nav_messages_app">メッセージアプリ</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">すべて既読にする</string>
     <string name="menu_blocked_senders">ブロックした送信者</string>
     <string name="menu_scam_filter">詐欺フィルター</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">すべて</string>
     <string name="chip_personal">個人</string>
     <string name="chip_transactions">取引</string>
@@ -151,8 +137,6 @@
     <string name="blocked_as_scam">詐欺としてブロック済み</string>
     <string name="unblock">ブロックを解除</string>
     <string name="blocked_empty">ブロック中の送信者はいません。詐欺メッセージを開いて「送信者をブロック」をタップしてください。</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">メッセージ</string>
     <string name="set_default_filter">デフォルトのフィルター</string>
     <string name="set_default_filter_sub">アプリを開いたときに表示</string>
@@ -195,8 +179,6 @@
     <string name="set_drive_backup">Google ドライブにバックアップ</string>
     <string name="set_drive_backup_off">オフ · 端末の外には何も送られません</string>
     <string name="set_drive_backup_on">%1$s、暗号化済み · 前回: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">ヘルプ記事</string>
     <string name="help_articles_sub">デフォルトの SMS アプリ、OTP、バックアップ、詐欺フィルター</string>
     <string name="contact_topic_otp">OTP が表示されない</string>
@@ -213,8 +195,6 @@
     <string name="fb_cat_design">デザイン</string>
     <string name="fb_hint">どこを変えてほしいですか？</string>
     <string name="fb_done_body">アプリを作っているチームに直接届きます。</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">バックアップ</string>
     <string name="backup_off_body">オフ。バックアップをオンにするまで、メッセージはこの端末の中だけに保存されます。</string>
     <string name="backup_on_body">オン。前回のバックアップ: %1$s。</string>
@@ -236,8 +216,6 @@
     <string name="backup_just_now">今日、たった今</string>
     <string name="backup_toast_on">バックアップをオンにしました。毎日、暗号化して実行します。</string>
     <string name="backup_toast_done">バックアップが完了しました</string>
-
-    <!-- sms_household -->
     <string name="hh_title">家族</string>
     <string name="hh_link_partner">配偶者と連携</string>
     <string name="hh_scan">配偶者の端末でスキャン</string>
@@ -263,8 +241,6 @@
     <string name="hh_qr">連携用の QR コード</string>
     <string name="hh_toast_shared">共同口座を配偶者と共有しました</string>
     <string name="hh_toast_stopped">共有を停止しました</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">収集する情報（アプリの改善にのみ使用）</string>
     <string name="pp_sms_features_sub">何を改善すべきか知るため</string>
     <string name="pp_sms_crashes_sub">不具合を直すため</string>
@@ -278,8 +254,6 @@
     <string name="pp_sms_no_ip">IP アドレスは保存しません</string>
     <string name="pp_sms_no_ip_sub">クラッシュと利用状況のレポートは、IP アドレスなしで保存されます。</string>
     <string name="pp_policy_version">ポリシーのバージョン</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">期限切れ</string>
     <string name="rem_today">今日</string>
     <string name="rem_upcoming">今後の予定</string>
@@ -300,8 +274,6 @@
     <string name="rem_your_reminder">リマインダー一覧</string>
     <string name="rem_checkin_opens">Web チェックインは %1$s に開始</string>
     <string name="rem_mark_bill_paid">請求を支払い済みにする</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">概要</string>
     <string name="fin_recent">最近の取引</string>
     <string name="fin_recent_short">取引</string>
@@ -355,8 +327,6 @@
     <string name="acc_savings">貯金</string>
     <string name="acc_salary">給与</string>
     <string name="acc_salary_credit">給与が振り込まれました</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">ワンタイムコード</string>
     <string name="otp_login_code">ログインコード · 有効期限 %1$d 分</string>
     <string name="otp_copy">コードをコピー</string>
@@ -385,8 +355,6 @@
     <string name="toast_not_scam">ありがとうございます。アプリが学習します。</string>
     <string name="toast_describe_first">先に問題の内容を入力してください</string>
     <string name="lang_choose">言語を選択</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">SMS を整理して、OTP、請求、支出をひとまとめに。</string>
     <string name="onb_card_noads">このアプリには広告がなく、これからもありません。</string>
     <string name="onb_card_phone">端末の中だけ</string>
@@ -434,8 +402,6 @@
     <string name="lock_pin">端末の PIN を使う</string>
     <string name="reopen_body">アプリを閉じました。設定するにはもう一度開いてください。</string>
     <string name="reopen_btn">アプリを開く</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">バックグラウンドで制限なく動かす</string>
     <string name="perm_battery_why">アプリを閉じていても、OTP とリマインダーが時間どおりに届くようにします</string>
     <string name="perm_battery_hint">［バッテリー］をタップして、［制限なし］を選んでください</string>
@@ -462,7 +428,6 @@
     <string name="voice_discard">削除</string>
     <string name="react_sends">相手にSMSを送信します</string>
     <string name="react_copy">コピー</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">予約</string>
     <string name="sched_send_scheduled">メッセージを予約</string>
     <string name="sched_clear">予約しない</string>

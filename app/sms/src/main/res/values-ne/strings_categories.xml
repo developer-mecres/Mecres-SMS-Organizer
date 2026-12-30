@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">आम्दानी</string>
+    <string name="fin_cat_housing">घर (भाडा/मर्मत)</string>
+    <string name="fin_cat_loans_emi">ऋण र EMI</string>
+    <string name="fin_cat_insurance">बीमा</string>
+    <string name="fin_cat_education">शिक्षा</string>
+    <string name="fin_cat_children">बालबालिका</string>
+    <string name="fin_cat_gifts_donations">उपहार र दान</string>
+    <string name="fin_cat_taxes_fees">कर र बैंक शुल्क</string>
+    <string name="fin_cat_cash_atm">नगद र ATM</string>
+    <string name="fin_cat_personal_care">व्यक्तिगत हेरचाह</string>
+    <string name="fin_cat_fitness">फिटनेस</string>
+    <string name="fin_cat_pets">घरपालुवा जनावर</string>
+    <string name="fin_cat_business">व्यापार</string>
+    <string name="fin_cat_investment">लगानी</string>
+    <string name="fin_cat_ignore">बेवास्ता गर्ने</string>
+    <string name="fin_ignored_label">बेवास्ता गरिएको</string>
+    <string name="fin_ignore_sub">कतै पनि गनिँदैन</string>
+    <string name="fb_top_new_category">नयाँ क्याटेगरीको सुझाव दिनुहोस्</string>
+</resources>

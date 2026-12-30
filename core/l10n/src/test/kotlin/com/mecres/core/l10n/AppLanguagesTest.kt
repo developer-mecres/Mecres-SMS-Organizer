@@ -5,20 +5,36 @@ import org.junit.Test
 import java.io.File
 
 class AppLanguagesTest {
-    @Test fun exactlyThe35ApprovedLanguages() {
+    /** The 120 languages, in the same order as Mecres Resource Monitor (Arif, Dec 30 2026). The 35 of Dec 19 are all kept. */
+    @Test fun exactlyThe120Languages() {
         assertThat(AppLanguages.all.map { it.tag }).containsExactly(
-            "en", "es", "pt-BR", "fr", "de", "ru", "ar", "it", "nl", "pl", "uk", "tr", "ro", "el",
-            "hi", "bn", "ur", "ta", "te", "mr", "gu", "kn", "pa", "id", "ms", "vi", "th", "fil",
-            "ja", "ko", "zh-Hans", "zh-Hant", "fa", "he", "sw",
+            "en", "es", "es-419", "pt-BR", "pt-PT", "fr", "fr-CA", "en-GB", "de", "it", "nl", "pl", "uk", "ru",
+            "be", "ro", "el", "cs", "sk", "hu", "sv", "da", "nb", "fi", "is", "et", "lv", "lt",
+            "sl", "hr", "bs", "sr-Latn", "sr-Cyrl", "mk", "bg", "sq", "ca", "eu", "gl", "ga", "cy", "gd",
+            "br", "mt", "lb", "fy", "tr", "az", "kk", "uz", "ky", "tk", "tg", "tt", "mn", "hy",
+            "ka", "ar", "he", "fa", "ur", "ps", "sd", "ckb", "ug", "kmr", "hi", "bn", "pa", "mr",
+            "gu", "ta", "te", "kn", "ml", "or", "as", "ne", "si", "kok", "mai", "id", "ms", "jv",
+            "su", "vi", "th", "lo", "km", "my", "fil", "ceb", "ja", "ko", "zh-Hans", "zh-Hant", "mi", "sw",
+            "am", "ti", "om", "so", "ha", "yo", "ig", "zu", "xh", "af", "st", "tn", "nso", "rw",
+            "sn", "ny", "mg", "ln", "wo", "qu", "gn", "ht",
         ).inOrder()
     }
 
-    @Test fun noDuplicates() {
-        assertThat(AppLanguages.all.map { it.tag }.toSet()).hasSize(35)
+    @Test fun theOriginal35AreStillThere() {
+        assertThat(AppLanguages.all.map { it.tag }).containsAtLeast(
+            "en", "es", "pt-BR", "fr", "de", "ru", "ar", "it", "nl", "pl", "uk", "tr", "ro", "el",
+            "hi", "bn", "ur", "ta", "te", "mr", "gu", "kn", "pa", "id", "ms", "vi", "th", "fil",
+            "ja", "ko", "zh-Hans", "zh-Hant", "fa", "he", "sw",
+        )
     }
 
-    @Test fun rtlLanguagesAreArabicUrduPersianHebrew() {
-        assertThat(AppLanguages.all.filter { it.isRtl }.map { it.tag }).containsExactly("ar", "ur", "fa", "he")
+    @Test fun noDuplicates() {
+        assertThat(AppLanguages.all.map { it.tag }.toSet()).hasSize(120)
+        assertThat(AppLanguages.all.map { it.resourceQualifier }.toSet()).hasSize(120)
+    }
+
+    @Test fun rightToLeftLanguages() {
+        assertThat(AppLanguages.all.filter { it.isRtl }.map { it.tag }).containsExactly("ar", "he", "fa", "ur", "ps", "sd", "ckb", "ug")
     }
 
     @Test fun everyLanguageHasItsOwnScriptName() {
@@ -38,6 +54,13 @@ class AppLanguagesTest {
         assertThat(AppLanguages.byTag("he")!!.resourceQualifier).isEqualTo("iw")
         assertThat(AppLanguages.byTag("id")!!.resourceQualifier).isEqualTo("in")
         assertThat(AppLanguages.byTag("hi")!!.resourceQualifier).isEqualTo("hi")
+        assertThat(AppLanguages.byTag("pt-PT")!!.resourceQualifier).isEqualTo("pt-rPT")
+        assertThat(AppLanguages.byTag("en-GB")!!.resourceQualifier).isEqualTo("en-rGB")
+        assertThat(AppLanguages.byTag("fr-CA")!!.resourceQualifier).isEqualTo("fr-rCA")
+        assertThat(AppLanguages.byTag("es-419")!!.resourceQualifier).isEqualTo("b+es+419")
+        assertThat(AppLanguages.byTag("sr-Latn")!!.resourceQualifier).isEqualTo("b+sr+Latn")
+        assertThat(AppLanguages.byTag("sr-Cyrl")!!.resourceQualifier).isEqualTo("sr") // Cyrillic is Android's default for sr
+        assertThat(AppLanguages.byTag("ckb")!!.resourceQualifier).isEqualTo("ckb")
     }
 
     @Test fun pseudoLocalesForLayoutTests() {
@@ -48,10 +71,10 @@ class AppLanguagesTest {
         assertThat(AppLanguages.prScreenshotLocales).containsExactly("en", "ar", "hi", "de", "en-XA", "ar-XB")
     }
 
-    @Test fun localesConfigXmlListsExactlyThe35() {
+    @Test fun localesConfigXmlListsExactlyThe120() {
         val xml = AppLanguages.localesConfigXml()
         for (lang in AppLanguages.all) assertThat(xml).contains("android:name=\"${lang.tag}\"")
-        assertThat(Regex("<locale ").findAll(xml).count()).isEqualTo(35)
+        assertThat(Regex("<locale ").findAll(xml).count()).isEqualTo(120)
     }
 
     @Test fun committedLocalesConfigMatchesTheList() {
@@ -68,5 +91,15 @@ class AppLanguagesTest {
         for (l in AppLanguages.all.filter { it.tag != "en" }) {
             assertThat(File(root, "app/sms/src/main/res/values-${l.resourceQualifier}/strings.xml").exists()).isTrue()
         }
+    }
+
+    /** app/sms/build.gradle.kts keeps exactly these languages' resources (localeFilters), so none is dropped from the APK. */
+    @Test fun buildKeepsEveryLanguage() {
+        val root = generateSequence(File("").absoluteFile) { it.parentFile }
+            .first { File(it, "settings.gradle.kts").exists() && File(it, "app").exists() }
+        val gradle = File(root, "app/sms/build.gradle.kts").readText()
+        val block = Regex("localeFilters \\+= listOf\\((.*?)\\)", RegexOption.DOT_MATCHES_ALL).find(gradle)!!.groupValues[1]
+        val filters = Regex("\"([^\"]+)\"").findAll(block).map { it.groupValues[1] }.toList()
+        assertThat(filters).containsExactlyElementsIn(AppLanguages.all.map { it.resourceQualifier.ifEmpty { "en" } })
     }
 }

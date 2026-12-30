@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">अहाँक योगदान लगभग हर %1$s पर पठाओल जाइत अछि, आ कम्युनिटीक अपडेट डाउनलोड होइत अछि।</string>
+    <string name="community_sync_note_daily">अहाँक योगदान लगभग दिन मे एक बेर पठाओल जाइत अछि, आ कम्युनिटीक अपडेट डाउनलोड होइत अछि।</string>
+    <string name="community_sync_note_hourly">अहाँक योगदान लगभग घंटा मे एक बेर पठाओल जाइत अछि, आ कम्युनिटीक अपडेट डाउनलोड होइत अछि।</string>
+</resources>

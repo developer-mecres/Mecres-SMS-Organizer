@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sanjani ndalama zanu pawokha, mothandizidwa ndi ena</string>
+    <string name="set_share_categories_sub">Malipiro amapatsidwa mtundu monga Chakudya kapena Maulendo pawokha, kutengera zomwe ogwiritsa ntchito ena anasankha pa shopu yomweyo. Pobwezera, mukaika mtundu, dzina la shopu kapena la wolandira, ID yake ya malipiro, njira ya malipiro (monga UPI) ndi mtundu wokha ndizo zimagawidwa. Sitigawana konse ndalama zanu, zambiri za banki kapena khadi, nambala ya foni kapena mauthenga anu.</string>
+    <string name="community_refresh">Tsitsimutsani tsopano</string>
+    <string name="community_failed">Sitinathe kusintha. Onani intaneti yanu.</string>
+</resources>

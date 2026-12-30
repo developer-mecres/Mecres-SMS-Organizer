@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Bara läsläge. Ange som standard för att skicka meddelanden.</string>
+    <string name="readonly_no_access">Ge åtkomst för att visa dina meddelanden.</string>
+    <string name="readonly_allow">Tillåt</string>
+</resources>

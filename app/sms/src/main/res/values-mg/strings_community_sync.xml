@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Alefa ny anjaranao, ary alaina ny fanavaozan\'ny fiarahamonina, eo ho eo isaky ny %1$s.</string>
+    <string name="community_sync_note_daily">Alefa ny anjaranao, ary alaina ny fanavaozan\'ny fiarahamonina, eo ho eo indray mandeha isan\'andro.</string>
+    <string name="community_sync_note_hourly">Alefa ny anjaranao, ary alaina ny fanavaozan\'ny fiarahamonina, eo ho eo indray mandeha isan\'ora.</string>
+</resources>

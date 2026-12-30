@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Töhfələriniz təxminən hər %1$s göndərilir və icma yeniləmələri yüklənir.</string>
+    <string name="community_sync_note_daily">Töhfələriniz təxminən gündə bir dəfə göndərilir və icma yeniləmələri yüklənir.</string>
+    <string name="community_sync_note_hourly">Töhfələriniz təxminən saatda bir dəfə göndərilir və icma yeniləmələri yüklənir.</string>
+</resources>

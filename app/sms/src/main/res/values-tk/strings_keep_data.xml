@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Täzeden başla we ätiýaçlyk nusgany dikelt</string>
+    <string name="db_restore_body">Açyp bolmaýan Ýatlatmalar we Maliýe maglumatlary arassalanýar we habarlaryňyzdan täzeden gurulýar. Soňra öz ýatlatmalaryňyzy, \"Tölendi\" belliklerini, býudžetleriňizi we kategoriýalaryňyzy yzyna getirmek üçin ätiýaçlyk faýlyňyzy saýlaň. SMS habarlaryňyza degilmeýär.</string>
+    <string name="backup_keep_data">Programmany aýyrýarsyňyzmy? Android sorasa, \"Programmanyň maglumatlaryny sakla\" diýen ýeri belläň, şonda gaýtadan gurnanyňyzda ýatlatmalaryňyz, Maliýe maglumatlaryňyz we sazlamalaryňyz yzyna geler. Bu saýlaw her telefonda görünmeýär, şonuň üçin ätiýaçlyk faýlyny hem saklaň.</string>
+    <string name="google_backup_title">Saýlawlarymyň ätiýaçlyk nusgasyny Google-da sakla</string>
+    <string name="google_backup_body">Androidiň öz ätiýaçlyk nusgasy sazlamalaryňyzy, kategoriýa saýlawlaryňyzy, býudžetleri, ýatlatmalary we ýyldyzlary Google hasabyňyzda ekran gulpuňyz bilen şifrläp saklaýar, şeýdip täze telefon olary yzyna alýar. Habarlaryňyz we amallaryňyz munda ýok: olar SMS-leriňizden täzeden okalýar. Ekran gulpy bolmasa, hiç zadyň ätiýaçlyk nusgasy alynmaýar.</string>
+</resources>

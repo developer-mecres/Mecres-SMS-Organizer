@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Haaraatti jalqabii kuusaa deebisi</string>
+    <string name="db_restore_body">Odeeffannoon Yaadachiiftuu fi Maallaqaa banamuu hin dandeenye ni haqama, ergaawwan kee irraas irra deebi\'ee ijaarama. Achiis yaadachiiftuu, mallattoo Kaffalameera, baajata fi ramaddii kee deebifachuuf faayilii kuusaa kee filadhu. Ergaawwan barreeffamaa kee hin tuqaman.</string>
+    <string name="backup_keep_data">Haquuf jirtaa? Yoo Android si gaafate, \"Keep app data\" filadhu; yeroo irra deebiitee fe\'attu yaadachiiftuu, odeeffannoo Maallaqaa fi qindaa\'inni kee ni deebi\'u. Bilbilli hundi filannoo kana hin agarsiisu, kanaaf faayilii kuusaas qabadhu.</string>
+    <string name="google_backup_title">Filannoo koo Google waliin kuusi</string>
+    <string name="google_backup_body">Kuusaan Android ofii isaa qindaa\'ina, filannoo ramaddii, baajata, yaadachiiftuu fi urjiilee kee herrega Google kee keessatti, cufaa iskiriinii keetiin iccitiin eegamee olkaa\'a; kanaaf bilbilli haaraan deebisee argata. Ergaawwan fi sochiin maallaqaa kee isa keessa hin jiran: ergaawwan barreeffamaa kee irraa irra deebi\'anii dubbifamu. Cufaan iskiriinii yoo hin jiraanne, wanti tokkollee hin kuusamu.</string>
+</resources>

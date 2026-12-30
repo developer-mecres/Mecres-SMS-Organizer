@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Visi</string>
+    <string name="account_credit">Kredīts</string>
+    <string name="account_debit">Debets</string>
+    <string name="card_spent">Iztērēts</string>
+    <string name="fin_show_balance">Rādīt atlikumu</string>
+    <string name="fin_show_balance_sub">Atlikums ņemts no tavām īsziņām; faktiskā summa var atšķirties</string>
+    <string name="fin_updated">Nesen atjaunināts</string>
+    <string name="fin_accounts">Konti</string>
+    <string name="fin_avbl_on">Atlikums uz %1$s</string>
+    <string name="fin_privacy_shared">Tavas ziņas paliek šajā tālrunī. Lai palīdzētu kārtot tēriņus, tiek kopīgots tikai veikala vai saņēmēja nosaukums, maksājuma ID, maksājuma veids un kategorija. To vari izslēgt iestatījumos.</string>
+    <string name="fin_privacy_local">Tavas ziņas paliek šajā tālrunī. No tām nekas netiek kopīgots.</string>
+</resources>

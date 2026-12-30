@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sórtáil do chaiteachas go huathoibríoch, le cabhair an phobail</string>
+    <string name="set_share_categories_sub">Faigheann íocaíochtaí catagóir ar nós Bia nó Taisteal go huathoibríoch, bunaithe ar an méid a roghnaigh úsáideoirí eile don siopa céanna. Mar chúiteamh, nuair a chuireann tú clib ar cheann, ní chomhroinntear ach ainm an tsiopa nó an íocaí, ID na híocaíochta, cineál na híocaíochta (mar UPI) agus an chatagóir. Ní chomhroinntear riamh do mhéideanna, sonraí do bhainc ná do chárta, d\'uimhir fóin ná do theachtaireachtaí.</string>
+    <string name="community_refresh">Athnuaigh anois</string>
+    <string name="community_failed">Níorbh fhéidir nuashonrú. Seiceáil do cheangal.</string>
+</resources>

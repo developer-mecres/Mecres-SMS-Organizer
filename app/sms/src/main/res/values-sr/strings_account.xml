@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Све</string>
+    <string name="account_credit">Кредитне</string>
+    <string name="account_debit">Дебитне</string>
+    <string name="card_spent">Потрошено</string>
+    <string name="fin_show_balance">Прикажи стање</string>
+    <string name="fin_show_balance_sub">Стање се узима из SMS порука; стварни износ може да се разликује</string>
+    <string name="fin_updated">Недавно ажурирано</string>
+    <string name="fin_accounts">Рачуни</string>
+    <string name="fin_avbl_on">Расп. стање %1$s</string>
+    <string name="fin_privacy_shared">Твоје поруке остају на овом телефону. Да бисмо лакше разврстали потрошњу, деле се само назив продавнице или примаоца, ID плаћања, врста плаћања и категорија. Ово можеш да искључиш у Подешавањима.</string>
+    <string name="fin_privacy_local">Твоје поруке остају на овом телефону. Ништа из њих се не дели.</string>
+</resources>

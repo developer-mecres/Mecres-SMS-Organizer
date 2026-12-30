@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Înapoi</string>
     <string name="common_close">Închide</string>
     <string name="common_cancel">Anulează</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Hai să începem</string>
     <string name="common_change_language">Schimbă limba</string>
     <string name="common_step_of">Pasul %1$d din %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Aspect</string>
     <string name="set_theme">Temă</string>
     <string name="set_theme_follow">Ca pe telefon</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Trimite date de utilizare</string>
     <string name="set_share_data_sub">Ce funcții sunt folosite, plus blocări sau erori. Doar ca să îmbunătățim aplicația.</string>
     <string name="set_privacy_policy_sub">Varianta simplă sau limbaj juridic</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Contactează asistența, trimite feedback</string>
     <string name="sup_contact_sub">Pune o întrebare sau raportează o problemă</string>
     <string name="sup_feedback_sub">Spune-ne ce să îmbunătățim</string>
@@ -80,8 +74,6 @@
     <string name="sup_attach_screenshot">Atașează o captură a acestui ecran</string>
     <string name="sup_message_sent">Mesaj trimis</string>
     <string name="sup_thanks_feedback">Mulțumim pentru feedback</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Politica de confidențialitate</string>
     <string name="pp_simple_tab">Explică-mi simplu</string>
     <string name="pp_legal_tab">Limbaj juridic</string>
@@ -96,8 +88,6 @@
     <string name="pp_consent_body">Trimite ce funcții folosești și eventualele blocări. Nimic personal.</string>
     <string name="pp_dont_share">Nu trimite</string>
     <string name="pp_change_later">Poți schimba asta oricând din Setări.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Mesaje</string>
     <string name="nav_reminders">Mementouri</string>
@@ -106,13 +96,9 @@
     <string name="new_message">Mesaj nou</string>
     <string name="new_message_short">Nou</string>
     <string name="nav_messages_app">Aplicație de mesaje</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Marchează tot ca citit</string>
     <string name="menu_blocked_senders">Expeditori blocați</string>
     <string name="menu_scam_filter">Filtru anti-țeapă</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Toate</string>
     <string name="chip_personal">Personale</string>
     <string name="chip_transactions">Tranzacții</string>
@@ -153,8 +139,6 @@
     <string name="blocked_as_scam">Blocat ca țeapă</string>
     <string name="unblock">Deblochează</string>
     <string name="blocked_empty">Niciun expeditor blocat. Deschide un mesaj-țeapă și atinge Blochează expeditorul.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Mesaje</string>
     <string name="set_default_filter">Filtru implicit</string>
     <string name="set_default_filter_sub">Afișat când deschizi aplicația</string>
@@ -197,8 +181,6 @@
     <string name="set_drive_backup">Backup pe Google Drive</string>
     <string name="set_drive_backup_off">Dezactivat · nimic nu pleacă de pe telefon</string>
     <string name="set_drive_backup_on">%1$s, criptat · ultimul: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Articole de ajutor</string>
     <string name="help_articles_sub">Aplicația SMS implicită, coduri, backup, filtru anti-țeapă</string>
     <string name="contact_topic_otp">Codul nu apare</string>
@@ -215,8 +197,6 @@
     <string name="fb_cat_design">Design</string>
     <string name="fb_hint">Ce ar trebui să schimbăm?</string>
     <string name="fb_done_body">Ajunge direct la echipa care face aplicația.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Backup</string>
     <string name="backup_off_body">Dezactivat. Mesajele tale rămân doar pe acest telefon până activezi backupul.</string>
     <string name="backup_on_body">Activat. Ultimul backup: %1$s.</string>
@@ -238,8 +218,6 @@
     <string name="backup_just_now">Azi, chiar acum</string>
     <string name="backup_toast_on">Backupul e activat. Rulează zilnic, criptat.</string>
     <string name="backup_toast_done">Backup terminat</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Familie</string>
     <string name="hh_link_partner">Conectează-te cu partenerul</string>
     <string name="hh_scan">Scanează cu telefonul partenerului</string>
@@ -265,8 +243,6 @@
     <string name="hh_qr">Cod QR pentru conectare</string>
     <string name="hh_toast_shared">Contul comun e partajat cu partenerul</string>
     <string name="hh_toast_stopped">Partajare oprită</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Ce colectăm, doar ca să îmbunătățim aplicația</string>
     <string name="pp_sms_features_sub">Ca să știm ce să facem mai bine</string>
     <string name="pp_sms_crashes_sub">Ca să reparăm ce se strică</string>
@@ -280,8 +256,6 @@
     <string name="pp_sms_no_ip">Nu stocăm adrese IP</string>
     <string name="pp_sms_no_ip_sub">Rapoartele de blocări și utilizare sunt păstrate fără adresa ta IP.</string>
     <string name="pp_policy_version">Varianta politicii</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Restante</string>
     <string name="rem_today">Azi</string>
     <string name="rem_upcoming">În curând</string>
@@ -302,8 +276,6 @@
     <string name="rem_your_reminder">mementoul tău</string>
     <string name="rem_checkin_opens">Check-in online de pe %1$s</string>
     <string name="rem_mark_bill_paid">Marchează factura ca plătită</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Prezentare</string>
     <string name="fin_recent">Tranzacții recente</string>
     <string name="fin_recent_short">Tranzacții</string>
@@ -357,8 +329,6 @@
     <string name="acc_savings">Economii</string>
     <string name="acc_salary">Salariu</string>
     <string name="acc_salary_credit">Încasare salariu</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Cod unic</string>
     <string name="otp_login_code">Cod de autentificare · valabil %1$d min</string>
     <string name="otp_copy">Copiază codul</string>
@@ -387,8 +357,6 @@
     <string name="toast_not_scam">Mulțumim. Aplicația învață din asta.</string>
     <string name="toast_describe_first">Descrie întâi problema</string>
     <string name="lang_choose">Alege limba</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">SMS-urile tale ordonate, cu coduri, facturi și cheltuieli într-un singur loc.</string>
     <string name="onb_card_noads">Aplicația nu are reclame și nu va avea.</string>
     <string name="onb_card_phone">Rămâne pe telefon</string>
@@ -436,8 +404,6 @@
     <string name="lock_pin">Folosește PIN-ul telefonului</string>
     <string name="reopen_body">Aplicația s-a închis. Deschide-o din nou ca s-o configurezi.</string>
     <string name="reopen_btn">Deschide aplicația</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Rulează în fundal fără limite</string>
     <string name="perm_battery_why">Ca codurile și mementourile să vină la timp, chiar și cu aplicația închisă</string>
     <string name="perm_battery_hint">Atinge Baterie, apoi Fără restricții</string>
@@ -464,7 +430,6 @@
     <string name="voice_discard">Ștergeți</string>
     <string name="react_sends">Le trimite un SMS</string>
     <string name="react_copy">Copiați</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">Programează</string>
     <string name="sched_send_scheduled">Programează mesajul</string>
     <string name="sched_clear">Nu programa</string>

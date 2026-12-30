@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sortera utgifter automatiskt, med hjälp från communityn</string>
+    <string name="set_share_categories_sub">Betalningar får automatiskt en kategori, till exempel Mat eller Resor, utifrån vad andra användare har valt för samma butik. I gengäld delas bara butikens eller mottagarens namn, dess betalnings-ID, betalningstypen (till exempel UPI) och kategorin när du taggar en betalning. Aldrig dina belopp, bank- eller kortuppgifter, ditt telefonnummer eller dina meddelanden.</string>
+    <string name="community_refresh">Uppdatera nu</string>
+    <string name="community_failed">Det gick inte att uppdatera. Kontrollera anslutningen.</string>
+</resources>

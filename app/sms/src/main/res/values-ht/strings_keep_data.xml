@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Rekòmanse a zewo epi restore yon sovgad</string>
+    <string name="db_restore_body">Rapèl ak done Finans ki pa ka louvri yo efase epi rebati apati mesaj ou yo. Apre sa, chwazi fichye sovgad ou pou retounen pwòp rapèl ou, mak Peye yo, bidjè ak kategori ou yo. Yo pa manyen mesaj tèks ou yo.</string>
+    <string name="backup_keep_data">W ap dezenstale? Si Android mande, tcheke \"Conserver les données\" epi lè ou reenstale l, rapèl ou, done Finans ak paramèt ou ap tounen. Se pa tout telefòn ki montre chwa sa a, kidonk kenbe yon fichye sovgad tou.</string>
+    <string name="google_backup_title">Sove chwa m yo ak Google</string>
+    <string name="google_backup_body">Pwòp sovgad Android kenbe paramèt ou, chwa kategori ou, bidjè, rapèl ak etwal ou nan kont Google ou, chifre ak verouyaj ekran ou, pou yon nouvo telefòn ka jwenn yo ankò. Mesaj ak tranzaksyon ou yo pa ladan l: yo li yo ankò nan tèks ou yo. Si pa gen verouyaj ekran, anyen pa sove.</string>
+</resources>

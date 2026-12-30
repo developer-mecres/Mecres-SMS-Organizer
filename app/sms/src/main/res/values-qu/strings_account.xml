@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Llapan</string>
+    <string name="account_credit">Yaykuq</string>
+    <string name="account_debit">Lluqsiq</string>
+    <string name="card_spent">Gastasqa</string>
+    <string name="fin_show_balance">Saldota rikuchiy</string>
+    <string name="fin_show_balance_sub">Saldoqa SMS-niykikunamantam hamun; chiqaq qullqiqa hukniray kanman</string>
+    <string name="fin_updated">Kunallan musuqchasqa</string>
+    <string name="fin_accounts">Cuentakuna</string>
+    <string name="fin_avbl_on">Saldo disponible %1$s-pi</string>
+    <string name="fin_privacy_shared">Mensajeykikunaqa kay celularpim qhipakun. Gastoykikunata t\'aqanapaq yanapanapaq, tiendaq utaq pagasqa runaq sutin, pago ID, pagoq rikchaynin, t\'aqanpas compartikun, chayllam. Kaytaqa Configuraciónpi wañuchiyta atinki.</string>
+    <string name="fin_privacy_local">Mensajeykikunaqa kay celularpim qhipakun. Manan imapas chaykunamanta compartikunchu.</string>
+</resources>

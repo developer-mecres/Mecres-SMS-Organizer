@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Les messages avec image ne fonctionnent pas avec ce fournisseur. Vous pouvez quand même essayer, ou partager l\'image autrement.</string>
+    <string name="mms_beta">Bêta</string>
+    <string name="mms_beta_note">Les messages avec photo, audio ou vidéo (MMS) sont en version bêta et pourraient ne pas fonctionner avec certains fournisseurs.</string>
+    <string name="group_sent_separately">Les messages de groupe sont envoyés à chaque personne dans un texto séparé.</string>
+</resources>

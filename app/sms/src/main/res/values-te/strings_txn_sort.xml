@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">క్రమంలో పెట్టు</string>
+    <string name="sort_date_newest">తేదీ: కొత్తవి ముందు</string>
+    <string name="sort_date_oldest">తేదీ: పాతవి ముందు</string>
+    <string name="sort_amount_low_high">మొత్తం: తక్కువ నుండి ఎక్కువ</string>
+    <string name="sort_amount_high_low">మొత్తం: ఎక్కువ నుండి తక్కువ</string>
+</resources>

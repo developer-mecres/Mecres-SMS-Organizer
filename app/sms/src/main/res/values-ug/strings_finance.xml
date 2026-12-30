@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">بۇ يىل</string>
+    <string name="fin_all_time">ھەممە ۋاقىت</string>
+    <string name="fin_spending_by_category">تۈر بويىچە چىقىم</string>
+    <string name="sort_automatic">ئاپتوماتىك</string>
+    <string name="choice_stays_note">زاپاسلىمىسىڭىز، تاللىغانلىرىڭىز مۇشۇ تېلېفوندىلا قالىدۇ.</string>
+</resources>

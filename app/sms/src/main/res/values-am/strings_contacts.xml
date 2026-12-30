@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">እውቂያዎችን ይምረጡ</string>
+    <string name="compose_remove">%1$sን አስወግድ</string>
+    <string name="compose_no_contacts">ስልክ ቁጥር ያለው እውቂያ የለም</string>
+    <string name="compose_contacts_denied">ሰዎችን ለመምረጥ እውቂያዎችዎን እንዲደርስ ይፍቀዱ።</string>
+</resources>

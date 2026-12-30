@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Pangutan-a ang category sa bag-ong gasto</string>
+    <string name="set_ask_category_sub">Mo-pop up kung ang text nag-ingon nga naay nagasto nga kwarta</string>
+    <string name="spend_title">Nigasto ka og %1$s</string>
+    <string name="spend_ask">Unsang category ni?</string>
+    <string name="spend_later">Unya na lang</string>
+</resources>

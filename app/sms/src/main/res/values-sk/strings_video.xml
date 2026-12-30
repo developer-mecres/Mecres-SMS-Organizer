@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Podrž a nahraj videosprávu</string>
+    <string name="video_fits">Do jednej správy sa zmestí približne %d s</string>
+    <string name="video_play">Prehrať videosprávu</string>
+    <string name="video_show">Zobraziť video</string>
+    <string name="video_camera_needed">Na fotky a videosprávy povoľ prístup k fotoaparátu</string>
+    <string name="video_to_video">Prepnúť na videosprávu</string>
+    <string name="video_to_voice">Prepnúť na hlasovú správu</string>
+</resources>

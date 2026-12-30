@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Sannadkan</string>
+    <string name="fin_all_time">Waqtiga oo dhan</string>
+    <string name="fin_spending_by_category">Kharashka qaybaha</string>
+    <string name="sort_automatic">Si toos ah</string>
+    <string name="choice_stays_note">Doorashooyinkaagu waxay ku jiraan taleefankan, haddii aadan kaydin mooyee.</string>
+</resources>

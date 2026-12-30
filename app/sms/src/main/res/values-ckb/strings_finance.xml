@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ئەمساڵ</string>
+    <string name="fin_all_time">هەموو کات</string>
+    <string name="fin_spending_by_category">خەرجی بە پێی پۆل</string>
+    <string name="sort_automatic">خۆکار</string>
+    <string name="choice_stays_note">هەڵبژاردنەکانت لەسەر ئەم مۆبایلە دەمێننەوە مەگەر باکئەپی بکەیت.</string>
+</resources>

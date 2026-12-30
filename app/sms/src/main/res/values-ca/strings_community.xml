@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Classifica les despeses automàticament amb l\'ajuda de la comunitat</string>
+    <string name="set_share_categories_sub">Els pagaments reben automàticament una categoria, com Menjar o Viatges, segons el que han triat altres usuaris per a la mateixa botiga. A canvi, quan n\'etiquetes un, només es comparteixen el nom de la botiga o del beneficiari, l\'identificador del pagament, el tipus de pagament (com ara UPI) i la categoria. Mai els imports, les dades del banc o de la targeta, el número de telèfon ni els missatges.</string>
+    <string name="community_refresh">Actualitza ara</string>
+    <string name="community_failed">No s\'ha pogut actualitzar. Comprova la connexió.</string>
+</resources>

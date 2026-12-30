@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Baasii kee gargaarsa hawaasaatiin ofumaan qoqqoodi</string>
+    <string name="set_share_categories_sub">Kaffaltiiwwan, waan fayyadamtoonni biroo suuqii sanaaf filatan irratti hundaa\'uun, ramaddii akka Nyaata ykn Imala ofumaan argatu. Faana isaatti, yeroo ati tokko mallatteessitu, maqaa suuqii ykn nama kaffaltii fudhatu, ID kaffaltii isaa, gosa kaffaltii (akka UPI) fi ramaddii qofatu qoodama. Hanga maallaqaa, odeeffannoo baankii ykn kaardii, lakkoofsa bilbilaa ykn ergaawwan kee gonkumaa hin qoodamu.</string>
+    <string name="community_refresh">Amma haaromsi</string>
+    <string name="community_failed">Haaromsuu hin dandeenye. Walqunnamtii kee ilaali.</string>
+</resources>

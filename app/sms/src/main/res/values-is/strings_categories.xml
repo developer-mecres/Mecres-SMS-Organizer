@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Tekjur</string>
+    <string name="fin_cat_housing">Húsnæði (leiga/hússjóður)</string>
+    <string name="fin_cat_loans_emi">Lán og afborganir</string>
+    <string name="fin_cat_insurance">Tryggingar</string>
+    <string name="fin_cat_education">Menntun</string>
+    <string name="fin_cat_children">Börn</string>
+    <string name="fin_cat_gifts_donations">Gjafir og styrkir</string>
+    <string name="fin_cat_taxes_fees">Skattar og bankagjöld</string>
+    <string name="fin_cat_cash_atm">Reiðufé og hraðbankar</string>
+    <string name="fin_cat_personal_care">Snyrting og umhirða</string>
+    <string name="fin_cat_fitness">Líkamsrækt</string>
+    <string name="fin_cat_pets">Gæludýr</string>
+    <string name="fin_cat_business">Rekstur</string>
+    <string name="fin_cat_investment">Fjárfestingar</string>
+    <string name="fin_cat_ignore">Hunsa</string>
+    <string name="fin_ignored_label">Hunsað</string>
+    <string name="fin_ignore_sub">Ekki talið með neins staðar</string>
+    <string name="fb_top_new_category">Stinga upp á nýjum flokki</string>
+</resources>

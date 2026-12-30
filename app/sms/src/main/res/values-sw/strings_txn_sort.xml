@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Panga kwa</string>
+    <string name="sort_date_newest">Tarehe: mpya kwanza</string>
+    <string name="sort_date_oldest">Tarehe: za zamani kwanza</string>
+    <string name="sort_amount_low_high">Kiasi: kidogo hadi kikubwa</string>
+    <string name="sort_amount_high_low">Kiasi: kikubwa hadi kidogo</string>
+</resources>

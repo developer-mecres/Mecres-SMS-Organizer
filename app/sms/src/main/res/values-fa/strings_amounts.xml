@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">بر اساس پیامک‌های شما. مبلغ واقعی ممکن است فرق کند.</string>
+    <string name="fin_transfer_label">انتقال</string>
+    <string name="fin_transfer_choice_title">این پول بابت چیست؟</string>
+    <string name="fin_transfer_option">انتقال بین حساب‌های خودم</string>
+    <string name="fin_transfer_option_sub">مثل جابه‌جا کردن پول بین حساب‌های خودتان یا پرداخت قبض کارت اعتباری. جزو ورودی یا خروجی حساب نمی‌شود.</string>
+    <string name="fin_money_in_option">پول ورودی</string>
+</resources>

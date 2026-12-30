@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">문자 내용을 기준으로 합니다. 실제 금액과 다를 수 있어요.</string>
+    <string name="fin_transfer_label">이체</string>
+    <string name="fin_transfer_choice_title">어떤 돈인가요?</string>
+    <string name="fin_transfer_option">내 계좌 간 이체</string>
+    <string name="fin_transfer_option_sub">내 계좌끼리 돈을 옮기거나 카드 대금을 낸 경우 등이에요. 입금이나 출금으로 집계하지 않아요.</string>
+    <string name="fin_money_in_option">입금</string>
+</resources>

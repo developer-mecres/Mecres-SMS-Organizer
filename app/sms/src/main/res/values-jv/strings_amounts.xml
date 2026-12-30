@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Adhedhasar SMS panjenengan. Jumlah sing sejatine bisa beda.</string>
+    <string name="fin_transfer_label">Transfer</string>
+    <string name="fin_transfer_choice_title">Dhuwit iki kanggo apa?</string>
+    <string name="fin_transfer_option">Transfer antarane rekeningku</string>
+    <string name="fin_transfer_option_sub">Kayata mindhah dhuwit antarane rekening panjenengan utawa mbayar tagihan kertu. Ora diitung dadi dhuwit mlebu utawa metu.</string>
+    <string name="fin_money_in_option">Dhuwit mlebu</string>
+</resources>

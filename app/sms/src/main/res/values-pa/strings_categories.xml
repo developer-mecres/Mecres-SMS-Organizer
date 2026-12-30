@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">ਕਰਿਆਨਾ</string>
-    <string name="fin_cat_shopping">ਸ਼ੌਪਿੰਗ</string>
-    <string name="fin_cat_transport">ਆਉਣ-ਜਾਣ ਅਤੇ ਤੇਲ</string>
-    <string name="fin_cat_bills">ਬਿੱਲ ਅਤੇ ਯੂਟਿਲਿਟੀ</string>
-    <string name="fin_cat_entertainment">ਮਨੋਰੰਜਨ</string>
-    <string name="fin_cat_health">ਸਿਹਤ</string>
-    <string name="fin_cat_travel">ਛੁੱਟੀਆਂ ਅਤੇ ਘੁੰਮਣਾ</string>
-    <string name="fin_cat_other">ਹੋਰ</string>
-    <string name="fin_cat_transfer">ਟ੍ਰਾਂਸਫ਼ਰ (ਗਿਣਿਆ ਨਹੀਂ ਜਾਂਦਾ)</string>
     <string name="fin_cat_income">ਆਮਦਨ</string>
     <string name="fin_cat_housing">ਘਰ (ਕਿਰਾਇਆ/ਮੇਂਟੇਨੈਂਸ)</string>
     <string name="fin_cat_loans_emi">ਕਰਜ਼ਾ ਅਤੇ EMI</string>

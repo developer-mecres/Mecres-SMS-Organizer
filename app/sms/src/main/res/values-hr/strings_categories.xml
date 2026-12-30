@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Prihodi</string>
+    <string name="fin_cat_housing">Stanovanje (najam/pričuva)</string>
+    <string name="fin_cat_loans_emi">Krediti i rate</string>
+    <string name="fin_cat_insurance">Osiguranje</string>
+    <string name="fin_cat_education">Obrazovanje</string>
+    <string name="fin_cat_children">Djeca</string>
+    <string name="fin_cat_gifts_donations">Darovi i donacije</string>
+    <string name="fin_cat_taxes_fees">Porezi i bankovne naknade</string>
+    <string name="fin_cat_cash_atm">Gotovina i bankomati</string>
+    <string name="fin_cat_personal_care">Osobna njega</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Kućni ljubimci</string>
+    <string name="fin_cat_business">Posao</string>
+    <string name="fin_cat_investment">Ulaganja</string>
+    <string name="fin_cat_ignore">Zanemari</string>
+    <string name="fin_ignored_label">Zanemareno</string>
+    <string name="fin_ignore_sub">Ne računa se nigdje</string>
+    <string name="fb_top_new_category">Predloži novu kategoriju</string>
+</resources>

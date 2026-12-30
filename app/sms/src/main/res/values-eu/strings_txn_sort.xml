@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Ordenatu honen arabera</string>
+    <string name="sort_date_newest">Data: berrienak lehenik</string>
+    <string name="sort_date_oldest">Data: zaharrenak lehenik</string>
+    <string name="sort_amount_low_high">Zenbatekoa: txikitik handira</string>
+    <string name="sort_amount_high_low">Zenbatekoa: handitik txikira</string>
+</resources>

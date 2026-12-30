@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Este ano</string>
+    <string name="fin_all_time">Desde o principio</string>
+    <string name="fin_spending_by_category">Gasto por categoría</string>
+    <string name="sort_automatic">Automático</string>
+    <string name="choice_stays_note">As túas eleccións quedan neste teléfono, a non ser que fagas unha copia de seguranza.</string>
+</resources>

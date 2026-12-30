@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Kontributet e tua dërgohen dhe përditësimet e komunitetit shkarkohen afërsisht çdo %1$s.</string>
+    <string name="community_sync_note_daily">Kontributet e tua dërgohen dhe përditësimet e komunitetit shkarkohen afërsisht një herë në ditë.</string>
+    <string name="community_sync_note_hourly">Kontributet e tua dërgohen dhe përditësimet e komunitetit shkarkohen afërsisht një herë në orë.</string>
+</resources>

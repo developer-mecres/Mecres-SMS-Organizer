@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Bildemeldinger fungerer ikke med denne operatøren. Du kan prøve likevel, eller dele det på en annen måte.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Bilde-, tale- og videomeldinger (MMS) er i beta og fungerer kanskje ikke med alle operatører.</string>
+    <string name="group_sent_separately">Gruppemeldinger sendes til hver person som en egen SMS.</string>
+</resources>

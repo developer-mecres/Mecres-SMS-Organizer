@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Tertiplemek</string>
+    <string name="sort_date_newest">Sene: täzeler ilki</string>
+    <string name="sort_date_oldest">Sene: köneler ilki</string>
+    <string name="sort_amount_low_high">Mukdar: azdan köpe</string>
+    <string name="sort_amount_high_low">Mukdar: köpden aza</string>
+</resources>

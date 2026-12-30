@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Classez vos dépenses automatiquement, avec l\'aide de la communauté</string>
+    <string name="set_share_categories_sub">Les paiements reçoivent automatiquement une catégorie, comme Repas ou Voyages, selon ce que d\'autres utilisateurs ont choisi pour le même commerce. En retour, quand vous en étiquetez un, seuls le nom du commerce ou du bénéficiaire, son identifiant de paiement, le type de paiement (comme UPI) et la catégorie sont partagés. Jamais vos montants, vos renseignements bancaires ou de carte, votre numéro de téléphone ni vos messages.</string>
+    <string name="community_refresh">Actualiser</string>
+    <string name="community_failed">Mise à jour impossible. Vérifiez votre connexion.</string>
+</resources>

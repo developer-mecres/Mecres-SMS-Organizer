@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Ваши данные для сообщества отправляются, а его обновления загружаются примерно раз в %1$s.</string>
+    <string name="community_sync_note_hours">Ваши данные для сообщества отправляются, а его обновления загружаются примерно раз в %1$s.</string>
     <string name="community_sync_note_daily">Ваши данные для сообщества отправляются, а его обновления загружаются примерно раз в день.</string>
     <string name="community_sync_note_hourly">Ваши данные для сообщества отправляются, а его обновления загружаются примерно раз в час.</string>
 </resources>

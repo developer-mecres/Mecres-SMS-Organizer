@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Ukudlulisela phakathi kwama-akhawunti akho?</string>
+    <string name="fin_sugg_card_title">Ibhili lekhadi lesikweletu likhokhiwe?</string>
+    <string name="fin_sugg_sender_transfer_title">Ukudlulisela okuvela kulo mthumeli?</string>
+    <string name="fin_sugg_sender_income_title">Imali engenayo evela kulo mthumeli?</string>
+    <string name="fin_sugg_pair_body">U-%1$s uphume ku-%2$s wangena ku-%3$s.</string>
+    <string name="fin_sugg_out_body">U-%1$s ophuma ku-%2$s ubukeka njengokukhokha ibhili lekhadi.</string>
+    <string name="fin_sugg_in_body">U-%1$s ungene ku-%2$s.</string>
+    <string name="fin_sugg_sender_one">Inkokhelo eyi-1 evela ku-%1$s. Wake wakhetha lokhu kuyo ngaphambilini.</string>
+    <string name="fin_sugg_sender_many">Izinkokhelo ezingu-%1$d ezivela ku-%2$s. Wake wakhetha lokhu kuzo ngaphambilini.</string>
+    <string name="fin_sugg_yes_transfer">Maka njengokudlulisela</string>
+    <string name="fin_sugg_yes_income">Maka njengemali engenayo</string>
+    <string name="fin_sugg_no">Cha</string>
+    <string name="fin_suggest_category">Awusiboni isigaba sakho? Phakamisa esisodwa</string>
+</resources>

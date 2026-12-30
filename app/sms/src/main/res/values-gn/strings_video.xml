@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Ejopy egraba hag̃ua mensaje de video</string>
+    <string name="video_fits">Peteĩ mensaje-pe oike %d segundo rupi</string>
+    <string name="video_play">Ehecha mensaje de video</string>
+    <string name="video_show">Ehechauka video</string>
+    <string name="video_camera_needed">Emoneĩ cámara ejapo hag̃ua ta\'ãnga ha mensaje de video</string>
+    <string name="video_to_video">Emoambue mensaje de video-pe</string>
+    <string name="video_to_voice">Emoambue mensaje de voz-pe</string>
+</resources>

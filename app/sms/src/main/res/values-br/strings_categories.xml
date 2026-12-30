@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Gounid</string>
+    <string name="fin_cat_housing">Lojeiz (Feurm/kempenn)</string>
+    <string name="fin_cat_loans_emi">Prestoù hag EMI</string>
+    <string name="fin_cat_insurance">Asurañs</string>
+    <string name="fin_cat_education">Deskadurezh</string>
+    <string name="fin_cat_children">Bugale</string>
+    <string name="fin_cat_gifts_donations">Profoù ha donezonoù</string>
+    <string name="fin_cat_taxes_fees">Tailhoù ha frejoù bank</string>
+    <string name="fin_cat_cash_atm">Arc\'hant ha bilhetaoueg</string>
+    <string name="fin_cat_personal_care">Prederioù personel</string>
+    <string name="fin_cat_fitness">Sport</string>
+    <string name="fin_cat_pets">Loened-ti</string>
+    <string name="fin_cat_business">Embregerezh</string>
+    <string name="fin_cat_investment">Postadurioù</string>
+    <string name="fin_cat_ignore">Ober van</string>
+    <string name="fin_ignored_label">Lezet a-gostez</string>
+    <string name="fin_ignore_sub">N\'eo kontet e lec\'h ebet</string>
+    <string name="fb_top_new_category">Kinnig ur rummad nevez</string>
+</resources>

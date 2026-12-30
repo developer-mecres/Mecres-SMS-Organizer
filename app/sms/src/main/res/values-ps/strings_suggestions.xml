@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">ستاسو د حسابونو ترمنځ لېږد؟</string>
+    <string name="fin_sugg_card_title">د کریډټ کارت بل ورکړل شو؟</string>
+    <string name="fin_sugg_sender_transfer_title">له دې لېږونکي لېږدونه؟</string>
+    <string name="fin_sugg_sender_income_title">له دې لېږونکي عاید؟</string>
+    <string name="fin_sugg_pair_body">%1$s له %2$s څخه ووتل او %3$s ته ورغلل.</string>
+    <string name="fin_sugg_out_body">له %2$s څخه %1$s د کارت د بل تادیه ښکاري.</string>
+    <string name="fin_sugg_in_body">%1$s %2$s ته راغلل.</string>
+    <string name="fin_sugg_sender_one">له %1$s څخه 1 تادیه. تاسو مخکې د دې لپاره همدا ټاکلي و.</string>
+    <string name="fin_sugg_sender_many">له %2$s څخه %1$d تادیې. تاسو مخکې د دې لپاره همدا ټاکلي و.</string>
+    <string name="fin_sugg_yes_transfer">لېږد په نښه کړئ</string>
+    <string name="fin_sugg_yes_income">عاید په نښه کړئ</string>
+    <string name="fin_sugg_no">نه</string>
+    <string name="fin_suggest_category">خپله کټګوري نه وینئ؟ یوه وړاندیز کړئ</string>
+</resources>

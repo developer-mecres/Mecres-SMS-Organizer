@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Բոլորը</string>
+    <string name="account_credit">Մուտք</string>
+    <string name="account_debit">Ելք</string>
+    <string name="card_spent">Ծախսված</string>
+    <string name="fin_show_balance">Ցույց տալ մնացորդը</string>
+    <string name="fin_show_balance_sub">Մնացորդը վերցված է ձեր SMS-ներից, իրական գումարը կարող է տարբերվել</string>
+    <string name="fin_updated">Վերջերս թարմացված</string>
+    <string name="fin_accounts">Հաշիվներ</string>
+    <string name="fin_avbl_on">Հասանելի մնացորդը՝ %1$s դրությամբ</string>
+    <string name="fin_privacy_shared">Ձեր հաղորդագրությունները մնում են այս հեռախոսում։ Ծախսերը դասավորելու համար փոխանցվում են միայն խանութի կամ ստացողի անունը, վճարման ID-ն, վճարման տեսակը և կատեգորիան։ Սա կարող եք անջատել Կարգավորումներում։</string>
+    <string name="fin_privacy_local">Ձեր հաղորդագրությունները մնում են այս հեռախոսում։ Դրանցից ոչինչ չի փոխանցվում։</string>
+</resources>

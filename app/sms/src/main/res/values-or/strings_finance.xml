@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ଏହି ବର୍ଷ</string>
+    <string name="fin_all_time">ସବୁ ସମୟ</string>
+    <string name="fin_spending_by_category">କ୍ୟାଟେଗୋରୀ ଅନୁସାରେ ଖର୍ଚ୍ଚ</string>
+    <string name="sort_automatic">ଅଟୋମେଟିକ୍</string>
+    <string name="choice_stays_note">ବ୍ୟାକଅପ୍ ନ ନେଲେ ଆପଣଙ୍କ ପସନ୍ଦ ଏହି ଫୋନ୍‌ରେ ହିଁ ରହେ।</string>
+</resources>

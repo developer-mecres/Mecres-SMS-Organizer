@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">食料品</string>
-    <string name="fin_cat_shopping">ショッピング</string>
-    <string name="fin_cat_transport">交通・ガソリン</string>
-    <string name="fin_cat_bills">公共料金・請求</string>
-    <string name="fin_cat_entertainment">娯楽</string>
-    <string name="fin_cat_health">医療・健康</string>
-    <string name="fin_cat_travel">旅行・休暇</string>
-    <string name="fin_cat_other">その他</string>
-    <string name="fin_cat_transfer">振替（集計外）</string>
     <string name="fin_cat_income">収入</string>
     <string name="fin_cat_housing">住まい（家賃/管理費）</string>
     <string name="fin_cat_loans_emi">ローン・分割払い</string>

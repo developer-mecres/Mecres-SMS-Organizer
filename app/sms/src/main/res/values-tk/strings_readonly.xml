@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Diňe okamak üçin. Habar ibermek üçin esasy SMS programmasy ediň.</string>
+    <string name="readonly_no_access">Habarlaryňyzy görkezmek üçin rugsat beriň.</string>
+    <string name="readonly_allow">Rugsat ber</string>
+</resources>

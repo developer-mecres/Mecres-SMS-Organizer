@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Il-messaġġi bir-ritratti mhux qed jaħdmu ma\' dan l-operatur. Xorta tista\' tipprova, jew taqsamha b\'mod ieħor.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Il-messaġġi bir-ritratti, bil-vuċi u bil-vidjo (MMS) għadhom fil-beta u jistgħu ma jaħdmux ma\' xi operaturi.</string>
+    <string name="group_sent_separately">Il-messaġġi tal-grupp jaslu għand kull persuna bħala messaġġ separat.</string>
+</resources>

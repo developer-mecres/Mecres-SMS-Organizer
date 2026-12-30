@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">आपका योगदान भेजा जाता है और समुदाय के अपडेट डाउनलोड होते हैं, लगभग हर %1$s में।</string>
+    <string name="community_sync_note_hours">आपका योगदान भेजा जाता है और समुदाय के अपडेट डाउनलोड होते हैं, लगभग हर %1$s में।</string>
     <string name="community_sync_note_daily">आपका योगदान भेजा जाता है और समुदाय के अपडेट डाउनलोड होते हैं, लगभग दिन में एक बार।</string>
     <string name="community_sync_note_hourly">आपका योगदान भेजा जाता है और समुदाय के अपडेट डाउनलोड होते हैं, लगभग हर घंटे।</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ອີງຕາມ SMS ຂອງທ່ານ. ຈຳນວນເງິນຈິງອາດແຕກຕ່າງ.</string>
+    <string name="fin_transfer_label">ໂອນ</string>
+    <string name="fin_transfer_choice_title">ເງິນນີ້ແມ່ນຫຍັງ?</string>
+    <string name="fin_transfer_option">ໂອນລະຫວ່າງບັນຊີຂອງຂ້ອຍ</string>
+    <string name="fin_transfer_option_sub">ເຊັ່ນ: ຍ້າຍເງິນລະຫວ່າງບັນຊີຂອງທ່ານ ຫຼື ຈ່າຍບິນບັດ. ບໍ່ນັບເປັນເງິນເຂົ້າ ຫຼື ເງິນອອກ.</string>
+    <string name="fin_money_in_option">ເງິນເຂົ້າ</string>
+</resources>

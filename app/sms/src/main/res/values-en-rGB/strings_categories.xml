@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Income</string>
+    <string name="fin_cat_housing">Housing (Rent/maintenance)</string>
+    <string name="fin_cat_loans_emi">Loans and EMI</string>
+    <string name="fin_cat_insurance">Insurance</string>
+    <string name="fin_cat_education">Education</string>
+    <string name="fin_cat_children">Children</string>
+    <string name="fin_cat_gifts_donations">Gifts and donations</string>
+    <string name="fin_cat_taxes_fees">Taxes and bank fees</string>
+    <string name="fin_cat_cash_atm">Cash and ATM</string>
+    <string name="fin_cat_personal_care">Personal care</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Pets</string>
+    <string name="fin_cat_business">Business</string>
+    <string name="fin_cat_investment">Investment</string>
+    <string name="fin_cat_ignore">Ignore</string>
+    <string name="fin_ignored_label">Ignored</string>
+    <string name="fin_ignore_sub">Not counted anywhere</string>
+    <string name="fb_top_new_category">Suggest a new category</string>
+</resources>

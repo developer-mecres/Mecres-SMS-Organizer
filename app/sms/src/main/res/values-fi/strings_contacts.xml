@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Valitse yhteystiedot</string>
+    <string name="compose_remove">Poista %1$s</string>
+    <string name="compose_no_contacts">Ei yhteystietoja, joilla on puhelinnumero</string>
+    <string name="compose_contacts_denied">Salli yhteystietojen käyttö, jotta voit valita vastaanottajia.</string>
+</resources>

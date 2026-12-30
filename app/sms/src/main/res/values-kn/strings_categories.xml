@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">ದಿನಸಿ</string>
-    <string name="fin_cat_shopping">ಶಾಪಿಂಗ್</string>
-    <string name="fin_cat_transport">ಓಡಾಟ ಮತ್ತು ಇಂಧನ</string>
-    <string name="fin_cat_bills">ಬಿಲ್ ಮತ್ತು ಯುಟಿಲಿಟಿ</string>
-    <string name="fin_cat_entertainment">ಮನರಂಜನೆ</string>
-    <string name="fin_cat_health">ಆರೋಗ್ಯ</string>
-    <string name="fin_cat_travel">ರಜೆ ಮತ್ತು ಪ್ರವಾಸ</string>
-    <string name="fin_cat_other">ಇತರೆ</string>
-    <string name="fin_cat_transfer">ಟ್ರಾನ್ಸ್‌ಫರ್ (ಲೆಕ್ಕಕ್ಕಿಲ್ಲ)</string>
     <string name="fin_cat_income">ಆದಾಯ</string>
     <string name="fin_cat_housing">ಮನೆ (ಬಾಡಿಗೆ/ಮೆಂಟೆನೆನ್ಸ್)</string>
     <string name="fin_cat_loans_emi">ಸಾಲ ಮತ್ತು EMI</string>

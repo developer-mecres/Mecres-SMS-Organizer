@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Hlela nge</string>
+    <string name="sort_date_newest">Usuku: okusha kuqala</string>
+    <string name="sort_date_oldest">Usuku: okudala kuqala</string>
+    <string name="sort_amount_low_high">Inani: kusuka kokuncane kuya kokukhulu</string>
+    <string name="sort_amount_high_low">Inani: kusuka kokukhulu kuya kokuncane</string>
+</resources>

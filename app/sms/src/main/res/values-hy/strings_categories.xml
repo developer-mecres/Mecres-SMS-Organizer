@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Եկամուտ</string>
+    <string name="fin_cat_housing">Բնակարան (վարձ/սպասարկում)</string>
+    <string name="fin_cat_loans_emi">Վարկեր և ամսական մարումներ</string>
+    <string name="fin_cat_insurance">Ապահովագրություն</string>
+    <string name="fin_cat_education">Կրթություն</string>
+    <string name="fin_cat_children">Երեխաներ</string>
+    <string name="fin_cat_gifts_donations">Նվերներ և նվիրատվություններ</string>
+    <string name="fin_cat_taxes_fees">Հարկեր և բանկային միջնորդավճարներ</string>
+    <string name="fin_cat_cash_atm">Կանխիկ և բանկոմատ</string>
+    <string name="fin_cat_personal_care">Անձնական խնամք</string>
+    <string name="fin_cat_fitness">Ֆիթնես</string>
+    <string name="fin_cat_pets">Ընտանի կենդանիներ</string>
+    <string name="fin_cat_business">Բիզնես</string>
+    <string name="fin_cat_investment">Ներդրումներ</string>
+    <string name="fin_cat_ignore">Անտեսել</string>
+    <string name="fin_ignored_label">Անտեսված</string>
+    <string name="fin_ignore_sub">Ոչ մի տեղ չի հաշվվում</string>
+    <string name="fb_top_new_category">Առաջարկել նոր կատեգորիա</string>
+</resources>

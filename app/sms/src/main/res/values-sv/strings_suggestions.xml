@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Överföring mellan dina konton?</string>
+    <string name="fin_sugg_card_title">Kreditkortsfakturan betald?</string>
+    <string name="fin_sugg_sender_transfer_title">Överföringar från den här avsändaren?</string>
+    <string name="fin_sugg_sender_income_title">Inkomst från den här avsändaren?</string>
+    <string name="fin_sugg_pair_body">%1$s gick ut från %2$s och in på %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s från %2$s ser ut som en betalning av kortfakturan.</string>
+    <string name="fin_sugg_in_body">%1$s kom in på %2$s.</string>
+    <string name="fin_sugg_sender_one">1 betalning från %1$s. Du har valt det här för den tidigare.</string>
+    <string name="fin_sugg_sender_many">%1$d betalningar från %2$s. Du har valt det här för dem tidigare.</string>
+    <string name="fin_sugg_yes_transfer">Markera som Överföring</string>
+    <string name="fin_sugg_yes_income">Markera som Inkomst</string>
+    <string name="fin_sugg_no">Nej</string>
+    <string name="fin_suggest_category">Saknar du din kategori? Föreslå en</string>
+</resources>

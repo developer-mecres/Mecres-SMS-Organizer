@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Ar c\'hemennadennoù skeudenn ne dreont ket gant an oberier-mañ. Gallout a rit klask memes tra, pe e rannañ en un doare all.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Ar c\'hemennadennoù skeudenn, mouezh ha video (MMS) a zo e beta ha marteze ne dreint ket gant oberierien zo.</string>
+    <string name="group_sent_separately">Ar c\'hemennadennoù strollad a ya da bep den evel un SMS a-ziforc\'h.</string>
+</resources>

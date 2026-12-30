@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Jo útjeften automatysk sortearje, mei help fan de mienskip</string>
+    <string name="set_share_categories_sub">Betellingen krije automatysk in kategory lykas Iten of Reizgje, op basis fan wat oare brûkers foar deselde winkel keazen hawwe. Yn ruil dêrfoar wurde, as jo in betelling labelje, allinnich de namme fan de winkel of ûntfanger, de betellings-ID, it type betelling (lykas UPI) en de kategory dield. Nea jo bedraggen, bank- of kaartgegevens, telefoannûmer of berjochten.</string>
+    <string name="community_refresh">No bywurkje</string>
+    <string name="community_failed">Bywurkjen slagge net. Kontrolearje jo ferbining.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Začni znova in obnovi varnostno kopijo</string>
+    <string name="db_restore_body">Podatki opomnikov in financ, ki jih ni mogoče odpreti, se počistijo in znova zgradijo iz vaših sporočil. Nato izberite datoteko z varnostno kopijo, da vrnete svoje opomnike, oznake Plačano, proračune in kategorije. Vaših SMS-ov to ne spremeni.</string>
+    <string name="backup_keep_data">Odstranjujete aplikacijo? Če vas Android vpraša, označite „Ohrani podatke aplikacije“ in ponovna namestitev vrne vaše opomnike, podatke financ in nastavitve. Vsi telefoni te možnosti ne prikažejo, zato imejte tudi datoteko z varnostno kopijo.</string>
+    <string name="google_backup_title">Varnostno kopiraj moje izbire v Google</string>
+    <string name="google_backup_body">Androidovo varnostno kopiranje hrani vaše nastavitve, izbire kategorij, proračune, opomnike in zvezdice v vašem Google Računu, šifrirane z zaklepanjem zaslona, tako da jih dobite nazaj v novem telefonu. Vaših sporočil in transakcij ni v njem: znova se preberejo iz vaših SMS-ov. Brez zaklepanja zaslona se nič ne varnostno kopira.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Yan olùbásọ̀rọ̀</string>
+    <string name="compose_remove">Yọ %1$s kúrò</string>
+    <string name="compose_no_contacts">Kò sí olùbásọ̀rọ̀ tó ní nọ́ńbà fóònù</string>
+    <string name="compose_contacts_denied">Ẹ gba ààyè sí olùbásọ̀rọ̀ láti lè yan ènìyàn.</string>
+</resources>

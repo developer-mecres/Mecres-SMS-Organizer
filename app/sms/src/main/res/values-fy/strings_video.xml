@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Hâld yndrukt om in fideoberjocht op te nimmen</string>
+    <string name="video_fits">Sa\'n %d sekonden passe yn ien berjocht</string>
+    <string name="video_play">Fideoberjocht ôfspylje</string>
+    <string name="video_show">Fideo toane</string>
+    <string name="video_camera_needed">Jou de kamera tagong om foto\'s en fideoberjochten te meitsjen</string>
+    <string name="video_to_video">Wikselje nei fideoberjocht</string>
+    <string name="video_to_voice">Wikselje nei spraakberjocht</string>
+</resources>

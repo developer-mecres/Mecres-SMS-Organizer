@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Suratly habarlar bu operatorda işlemeýär. Ýene synanyşyp ýa-da başga ýol bilen paýlaşyp bilersiňiz.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Surat, ses we wideo habarlary (MMS) beta görnüşinde we käbir operatorlarda işlemezligi mümkin.</string>
+    <string name="group_sent_separately">Topar habarlary her adama aýry SMS bolup gidýär.</string>
+</resources>

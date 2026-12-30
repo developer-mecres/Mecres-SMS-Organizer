@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">এই কেৰিয়াৰত ছবিৰ মেছেজ কাম কৰা নাই। আপুনি তথাপি চেষ্টা কৰিব পাৰে, বা আন উপায়েৰে শ্বেয়াৰ কৰিব পাৰে।</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">ফটো, ভইচ আৰু ভিডিঅ\' মেছেজ (MMS) বেটাত আছে আৰু কিছুমান কেৰিয়াৰত কাম নকৰিব পাৰে।</string>
+    <string name="group_sent_separately">গ্ৰুপ মেছেজ প্ৰতিজনলৈ বেলেগ বেলেগ মেছেজ হিচাপে যায়।</string>
+</resources>

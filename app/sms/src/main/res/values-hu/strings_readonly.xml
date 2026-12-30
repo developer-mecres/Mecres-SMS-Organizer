@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Csak olvasható. Üzenetküldéshez állítsd be alapértelmezettnek.</string>
+    <string name="readonly_no_access">Engedélyezd a hozzáférést az üzeneteid megjelenítéséhez.</string>
+    <string name="readonly_allow">Engedélyezés</string>
+</resources>

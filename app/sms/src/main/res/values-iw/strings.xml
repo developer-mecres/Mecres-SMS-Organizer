@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">חזרה</string>
     <string name="common_close">סגירה</string>
     <string name="common_cancel">ביטול</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">מתחילים</string>
     <string name="common_change_language">שינוי שפה</string>
     <string name="common_step_of">שלב %1$d מתוך %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">מראה</string>
     <string name="set_theme">עיצוב</string>
     <string name="set_theme_follow">כמו בטלפון</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">שיתוף נתוני שימוש</string>
     <string name="set_share_data_sub">באילו תכונות משתמשים, וקריסות או באגים. רק כדי לשפר את האפליקציה.</string>
     <string name="set_privacy_policy_sub">גרסה פשוטה או נוסח משפטי</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">פנייה לתמיכה, שליחת משוב</string>
     <string name="sup_contact_sub">לשאול שאלה או לדווח על בעיה</string>
     <string name="sup_feedback_sub">ספרו לנו מה לשפר</string>
@@ -81,8 +75,6 @@
     <string name="sup_attach_screenshot">צירוף צילום של המסך הזה</string>
     <string name="sup_message_sent">ההודעה נשלחה</string>
     <string name="sup_thanks_feedback">תודה על המשוב</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">מדיניות הפרטיות</string>
     <string name="pp_simple_tab">בפשטות</string>
     <string name="pp_legal_tab">נוסח משפטי</string>
@@ -97,8 +89,6 @@
     <string name="pp_consent_body">שיתוף התכונות שבהן משתמשים וקריסות, אם יש. שום דבר אישי.</string>
     <string name="pp_dont_share">לא לשתף</string>
     <string name="pp_change_later">אפשר לשנות את זה מתי שרוצים בהגדרות.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">הודעות</string>
     <string name="nav_reminders">תזכורות</string>
@@ -107,13 +97,9 @@
     <string name="new_message">הודעה חדשה</string>
     <string name="new_message_short">חדשה</string>
     <string name="nav_messages_app">אפליקציית הודעות</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">סימון הכול כנקרא</string>
     <string name="menu_blocked_senders">שולחים חסומים</string>
     <string name="menu_scam_filter">מסנן הונאות</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">הכול</string>
     <string name="chip_personal">אישי</string>
     <string name="chip_transactions">תנועות</string>
@@ -154,8 +140,6 @@
     <string name="blocked_as_scam">נחסם כהונאה</string>
     <string name="unblock">ביטול חסימה</string>
     <string name="blocked_empty">אין שולחים חסומים. פותחים הודעת הונאה ומקישים על חסימת השולח.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">הודעות</string>
     <string name="set_default_filter">מסנן ברירת מחדל</string>
     <string name="set_default_filter_sub">מוצג כשהאפליקציה נפתחת</string>
@@ -198,8 +182,6 @@
     <string name="set_drive_backup">גיבוי ל-Google Drive</string>
     <string name="set_drive_backup_off">כבוי · שום דבר לא יוצא מהטלפון</string>
     <string name="set_drive_backup_on">%1$s, מוצפן · אחרון: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">מאמרי עזרה</string>
     <string name="help_articles_sub">אפליקציית SMS ברירת מחדל, קודים, גיבוי, מסנן הונאות</string>
     <string name="contact_topic_otp">הקוד לא מופיע</string>
@@ -216,8 +198,6 @@
     <string name="fb_cat_design">עיצוב</string>
     <string name="fb_hint">מה כדאי לנו לשנות?</string>
     <string name="fb_done_body">זה מגיע ישירות לצוות שבונה את האפליקציה.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">גיבוי</string>
     <string name="backup_off_body">כבוי. ההודעות שלך נשארות רק בטלפון הזה עד שמפעילים גיבוי.</string>
     <string name="backup_on_body">פועל. גיבוי אחרון: %1$s.</string>
@@ -239,8 +219,6 @@
     <string name="backup_just_now">היום, ממש עכשיו</string>
     <string name="backup_toast_on">הגיבוי פועל. רץ כל יום, מוצפן.</string>
     <string name="backup_toast_done">הגיבוי הסתיים</string>
-
-    <!-- sms_household -->
     <string name="hh_title">משק הבית</string>
     <string name="hh_link_partner">קישור עם בן או בת הזוג</string>
     <string name="hh_scan">סורקים בטלפון של בן או בת הזוג</string>
@@ -266,8 +244,6 @@
     <string name="hh_qr">קוד QR לקישור</string>
     <string name="hh_toast_shared">החשבון המשותף שותף עם בן או בת הזוג</string>
     <string name="hh_toast_stopped">השיתוף הופסק</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">מה אנחנו אוספים, רק כדי לשפר את האפליקציה</string>
     <string name="pp_sms_features_sub">כדי לדעת מה לשפר</string>
     <string name="pp_sms_crashes_sub">כדי לתקן מה שנשבר</string>
@@ -281,8 +257,6 @@
     <string name="pp_sms_no_ip">לא שומרים כתובות IP</string>
     <string name="pp_sms_no_ip_sub">דוחות קריסה ושימוש נשמרים בלי כתובת ה-IP שלך.</string>
     <string name="pp_policy_version">גרסת המדיניות</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">באיחור</string>
     <string name="rem_today">היום</string>
     <string name="rem_upcoming">בקרוב</string>
@@ -303,8 +277,6 @@
     <string name="rem_your_reminder">תזכורת שלך</string>
     <string name="rem_checkin_opens">צ\'ק-אין אונליין נפתח ב-%1$s</string>
     <string name="rem_mark_bill_paid">סימון החשבון כשולם</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">סקירה</string>
     <string name="fin_recent">תנועות אחרונות</string>
     <string name="fin_recent_short">תנועות</string>
@@ -358,8 +330,6 @@
     <string name="acc_savings">חיסכון</string>
     <string name="acc_salary">משכורת</string>
     <string name="acc_salary_credit">הפקדת משכורת</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">קוד חד-פעמי</string>
     <string name="otp_login_code">קוד כניסה · בתוקף %1$d דקות</string>
     <string name="otp_copy">העתקת הקוד</string>
@@ -388,8 +358,6 @@
     <string name="toast_not_scam">תודה. האפליקציה לומדת מזה.</string>
     <string name="toast_describe_first">קודם צריך לתאר את הבעיה</string>
     <string name="lang_choose">בחירת שפה</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">ה-SMS שלך מסודרים, עם קודים, חשבונות והוצאות במקום אחד.</string>
     <string name="onb_card_noads">באפליקציה אין פרסומות ולא יהיו.</string>
     <string name="onb_card_phone">הכול נשאר בטלפון</string>
@@ -437,8 +405,6 @@
     <string name="lock_pin">שימוש בקוד PIN של הטלפון</string>
     <string name="reopen_body">האפליקציה נסגרה. פותחים אותה שוב כדי להגדיר.</string>
     <string name="reopen_btn">פתיחת האפליקציה</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">לפעול ברקע בלי הגבלות</string>
     <string name="perm_battery_why">כדי שקודים ותזכורות יגיעו בזמן גם כשהאפליקציה סגורה</string>
     <string name="perm_battery_hint">יש להקיש על סוללה ואז על ללא הגבלה</string>
@@ -465,7 +431,6 @@
     <string name="voice_discard">מחיקה</string>
     <string name="react_sends">שולח אליהם הודעת טקסט</string>
     <string name="react_copy">העתקה</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">תזמון</string>
     <string name="sched_send_scheduled">תזמון הודעה</string>
     <string name="sched_clear">בלי תזמון</string>

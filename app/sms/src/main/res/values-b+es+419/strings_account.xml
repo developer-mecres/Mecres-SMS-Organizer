@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Todo</string>
+    <string name="account_credit">Ingresos</string>
+    <string name="account_debit">Gastos</string>
+    <string name="card_spent">Gastado</string>
+    <string name="fin_show_balance">Mostrar saldo</string>
+    <string name="fin_show_balance_sub">El saldo sale de tus SMS; el monto real puede ser distinto</string>
+    <string name="fin_updated">Actualizado hace poco</string>
+    <string name="fin_accounts">Cuentas</string>
+    <string name="fin_avbl_on">Saldo disponible al %1$s</string>
+    <string name="fin_privacy_shared">Tus mensajes se quedan en este celular. Para ayudar a ordenar los gastos, solo se comparten el nombre del comercio o beneficiario, el ID de pago, el tipo de pago y la categoría. Puedes desactivarlo en Configuración.</string>
+    <string name="fin_privacy_local">Tus mensajes se quedan en este celular. No se comparte nada de ellos.</string>
+</resources>

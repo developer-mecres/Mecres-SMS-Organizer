@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">የምስል መልእክቶች በዚህ የኔትወርክ አቅራቢ አይሠሩም። አሁንም መሞከር ወይም በሌላ መንገድ ማጋራት ይችላሉ።</string>
+    <string name="mms_beta">ቤታ</string>
+    <string name="mms_beta_note">የፎቶ፣ የድምፅ እና የቪዲዮ መልእክቶች (MMS) በቤታ ደረጃ ላይ ናቸው፤ ከአንዳንድ የኔትወርክ አቅራቢዎች ጋር ላይሠሩ ይችላሉ።</string>
+    <string name="group_sent_separately">የቡድን መልእክቶች ለእያንዳንዱ ሰው እንደ የተለየ ኤስኤምኤስ ይላካሉ።</string>
+</resources>

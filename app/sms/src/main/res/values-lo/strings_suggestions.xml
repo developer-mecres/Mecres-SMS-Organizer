@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">ໂອນລະຫວ່າງບັນຊີຂອງທ່ານເອງບໍ?</string>
+    <string name="fin_sugg_card_title">ຈ່າຍບິນບັດເຄຣດິດແລ້ວບໍ?</string>
+    <string name="fin_sugg_sender_transfer_title">ເງິນໂອນຈາກຜູ້ສົ່ງນີ້ບໍ?</string>
+    <string name="fin_sugg_sender_income_title">ລາຍຮັບຈາກຜູ້ສົ່ງນີ້ບໍ?</string>
+    <string name="fin_sugg_pair_body">%1$s ອອກຈາກ %2$s ແລະ ເຂົ້າ %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s ຈາກ %2$s ເບິ່ງຄືເປັນການຈ່າຍບິນບັດ.</string>
+    <string name="fin_sugg_in_body">%1$s ເຂົ້າ %2$s.</string>
+    <string name="fin_sugg_sender_one">1 ການຈ່າຍຈາກ %1$s. ທ່ານເຄີຍເລືອກແບບນີ້ໃຫ້ມັນມາກ່ອນ.</string>
+    <string name="fin_sugg_sender_many">%1$d ການຈ່າຍຈາກ %2$s. ທ່ານເຄີຍເລືອກແບບນີ້ໃຫ້ມັນມາກ່ອນ.</string>
+    <string name="fin_sugg_yes_transfer">ໝາຍວ່າເປັນການໂອນ</string>
+    <string name="fin_sugg_yes_income">ໝາຍວ່າເປັນລາຍຮັບ</string>
+    <string name="fin_sugg_no">ບໍ່</string>
+    <string name="fin_suggest_category">ບໍ່ເຫັນໝວດໝູ່ທີ່ຕ້ອງການບໍ? ສະເໜີໝວດໝູ່ໃໝ່</string>
+</resources>

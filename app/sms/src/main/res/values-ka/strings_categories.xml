@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">შემოსავალი</string>
+    <string name="fin_cat_housing">საცხოვრებელი (ქირა/მომსახურება)</string>
+    <string name="fin_cat_loans_emi">სესხები და განვადება</string>
+    <string name="fin_cat_insurance">დაზღვევა</string>
+    <string name="fin_cat_education">განათლება</string>
+    <string name="fin_cat_children">ბავშვები</string>
+    <string name="fin_cat_gifts_donations">საჩუქრები და შემოწირულობები</string>
+    <string name="fin_cat_taxes_fees">გადასახადები და ბანკის საკომისიო</string>
+    <string name="fin_cat_cash_atm">ნაღდი ფული და ბანკომატი</string>
+    <string name="fin_cat_personal_care">პირადი მოვლა</string>
+    <string name="fin_cat_fitness">ფიტნესი</string>
+    <string name="fin_cat_pets">შინაური ცხოველები</string>
+    <string name="fin_cat_business">ბიზნესი</string>
+    <string name="fin_cat_investment">ინვესტიციები</string>
+    <string name="fin_cat_ignore">იგნორირება</string>
+    <string name="fin_ignored_label">იგნორირებული</string>
+    <string name="fin_ignore_sub">არსად არ ითვლება</string>
+    <string name="fb_top_new_category">ახალი კატეგორიის შეთავაზება</string>
+</resources>

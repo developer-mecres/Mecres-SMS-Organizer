@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Boshidan boshlash va zaxirani tiklash</string>
+    <string name="db_restore_body">Ochib boʻlmaydigan Eslatmalar va Moliya maʼlumotlari tozalanadi va xabarlaringizdan qayta tuziladi. Keyin oʻz eslatmalaringiz, «Toʻlangan» belgilari, byudjetlar va kategoriyalarni qaytarish uchun zaxira faylingizni tanlang. SMS xabarlaringizga tegilmaydi.</string>
+    <string name="backup_keep_data">Oʻchirib tashlayapsizmi? Android soʻrasa, «Ilova maʼlumotlarini saqlash» belgisini qoʻying, shunda qayta oʻrnatganingizda eslatmalar, Moliya maʼlumotlari va sozlamalar qaytadi. Bu tanlov hamma telefonlarda chiqmaydi, shuning uchun zaxira faylini ham saqlab qoʻying.</string>
+    <string name="google_backup_title">Tanlovlarimni Google’da zaxiralash</string>
+    <string name="google_backup_body">Androidning oʻz zaxira xizmati sozlamalaringiz, kategoriya tanlovlari, byudjetlar, eslatmalar va yulduzchalarni Google hisobingizda ekran qulfingiz bilan shifrlangan holda saqlaydi, shunda yangi telefonda ular qaytadi. Xabarlar va tranzaksiyalar unga kirmaydi: ular SMSlaringizdan qayta oʻqiladi. Ekran qulfi boʻlmasa, hech narsa zaxiralanmaydi.</string>
+</resources>

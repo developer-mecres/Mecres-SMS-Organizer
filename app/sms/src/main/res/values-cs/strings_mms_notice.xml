@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Zprávy s obrázky u tohoto operátora nefungují. Můžeš to i tak zkusit, nebo to sdílet jinak.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Zprávy s fotkou, hlasem a videem (MMS) jsou v betaverzi a u některých operátorů nemusí fungovat.</string>
+    <string name="group_sent_separately">Skupinové zprávy jdou každému zvlášť jako samostatná SMS.</string>
+</resources>

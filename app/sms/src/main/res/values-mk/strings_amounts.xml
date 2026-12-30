@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Според твоите SMS пораки. Вистинските износи може да се разликуваат.</string>
+    <string name="fin_transfer_label">Трансфер</string>
+    <string name="fin_transfer_choice_title">Какви се овие пари?</string>
+    <string name="fin_transfer_option">Трансфер меѓу мои сметки</string>
+    <string name="fin_transfer_option_sub">На пример префрлање пари меѓу твоите сметки или плаќање на сметката за картичката. Не се смета како прилив или одлив.</string>
+    <string name="fin_money_in_option">Прилив</string>
+</resources>

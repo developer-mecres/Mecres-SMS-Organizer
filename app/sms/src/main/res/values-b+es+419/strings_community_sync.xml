@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Tus aportes se envían y las novedades de la comunidad se descargan más o menos cada %1$s.</string>
+    <string name="community_sync_note_daily">Tus aportes se envían y las novedades de la comunidad se descargan más o menos una vez al día.</string>
+    <string name="community_sync_note_hourly">Tus aportes se envían y las novedades de la comunidad se descargan más o menos una vez por hora.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Ka tukuna ō tāpaetanga, ka tikiake hoki ngā whakahou a te hapori, tata ki ia %1$s.</string>
+    <string name="community_sync_note_daily">Ka tukuna ō tāpaetanga, ka tikiake hoki ngā whakahou a te hapori, tata ki te kotahi i te rā.</string>
+    <string name="community_sync_note_hourly">Ka tukuna ō tāpaetanga, ka tikiake hoki ngā whakahou a te hapori, tata ki te kotahi i te hāora.</string>
+</resources>

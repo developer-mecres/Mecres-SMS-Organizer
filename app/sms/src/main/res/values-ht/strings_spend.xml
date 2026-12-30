@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Mande kategori pou nouvo depans</string>
+    <string name="set_ask_category_sub">Parèt lè yon tèks di yo depanse lajan</string>
+    <string name="spend_title">Ou depanse %1$s</string>
+    <string name="spend_ask">Ki kategori sa a ye?</string>
+    <string name="spend_later">Pa kounye a</string>
+</resources>

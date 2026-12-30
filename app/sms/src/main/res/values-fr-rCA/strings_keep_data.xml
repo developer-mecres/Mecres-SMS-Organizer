@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Repartir à zéro et restaurer une sauvegarde</string>
+    <string name="db_restore_body">Les données de Rappels et de Finances qui ne peuvent pas être ouvertes sont effacées et reconstruites à partir de vos messages. Choisissez ensuite votre fichier de sauvegarde pour récupérer vos propres rappels, vos marques Payé, vos budgets et vos catégories. Vos textos ne sont pas touchés.</string>
+    <string name="backup_keep_data">Vous désinstallez l\'appli? Si Android vous le demande, cochez « Conserver les données de l\'appli » : en la réinstallant, vous retrouverez vos rappels, vos données Finances et vos paramètres. Ce choix n\'apparaît pas sur tous les téléphones, alors gardez aussi un fichier de sauvegarde.</string>
+    <string name="google_backup_title">Sauvegarder mes choix avec Google</string>
+    <string name="google_backup_body">La sauvegarde intégrée d\'Android garde vos paramètres, vos choix de catégories, vos budgets, vos rappels et vos favoris dans votre compte Google, chiffrés avec votre verrouillage d\'écran, pour qu\'un nouveau téléphone les récupère. Vos messages et vos transactions n\'y sont pas : ils sont relus à partir de vos textos. Sans verrouillage d\'écran, rien n\'est sauvegardé.</string>
+</resources>

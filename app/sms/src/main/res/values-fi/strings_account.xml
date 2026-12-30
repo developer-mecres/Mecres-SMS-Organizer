@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Kaikki</string>
+    <string name="account_credit">Tulot</string>
+    <string name="account_debit">Menot</string>
+    <string name="card_spent">Käytetty</string>
+    <string name="fin_show_balance">Näytä saldo</string>
+    <string name="fin_show_balance_sub">Saldo perustuu tekstiviesteihisi; todellinen summa voi poiketa</string>
+    <string name="fin_updated">Äskettäin päivitetty</string>
+    <string name="fin_accounts">Tilit</string>
+    <string name="fin_avbl_on">Käytettävissä (%1$s)</string>
+    <string name="fin_privacy_shared">Viestisi pysyvät tässä puhelimessa. Kulujen lajittelun avuksi jaetaan vain kaupan tai maksunsaajan nimi, maksutunnus, maksutapa ja luokka. Voit kytkeä tämän pois asetuksista.</string>
+    <string name="fin_privacy_local">Viestisi pysyvät tässä puhelimessa. Niistä ei jaeta mitään.</string>
+</resources>

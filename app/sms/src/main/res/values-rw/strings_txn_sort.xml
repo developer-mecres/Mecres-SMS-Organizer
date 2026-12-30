@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Tondeka ukurikije</string>
+    <string name="sort_date_newest">Itariki: ibishya mbere</string>
+    <string name="sort_date_oldest">Itariki: ibya kera mbere</string>
+    <string name="sort_amount_low_high">Amafaranga: make ujya kuri menshi</string>
+    <string name="sort_amount_high_low">Amafaranga: menshi ujya kuri make</string>
+</resources>

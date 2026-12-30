@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Sākt no jauna un atjaunot dublējumu</string>
+    <string name="db_restore_body">Atgādinājumu un finanšu dati, kurus nevar atvērt, tiek notīrīti un no jauna izveidoti no tavām ziņām. Pēc tam izvēlies savu dublējuma failu, lai atgūtu savus atgādinājumus, atzīmes “Samaksāts”, budžetus un kategorijas. Tavas īsziņas netiek skartas.</string>
+    <string name="backup_keep_data">Atinstalē? Ja Android jautā, atzīmē “Saglabāt lietotnes datus”, un pēc atkārtotas instalēšanas tavi atgādinājumi, finanšu dati un iestatījumi atgriezīsies. Ne visi tālruņi rāda šo izvēli, tāpēc glabā arī dublējuma failu.</string>
+    <string name="google_backup_title">Dublēt manas izvēles Google kontā</string>
+    <string name="google_backup_body">Android iebūvētā dublēšana glabā tavus iestatījumus, kategoriju izvēles, budžetus, atgādinājumus un zvaigznītes tavā Google kontā, šifrētus ar tava ekrāna bloķēšanu, lai jauns tālrunis tos atgūtu. Tavu ziņu un darījumu tur nav: tie tiek atkal nolasīti no tavām īsziņām. Bez ekrāna bloķēšanas nekas netiek dublēts.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Ka moka</string>
+    <string name="account_credit">Kredite</string>
+    <string name="account_debit">Debite</string>
+    <string name="card_spent">Tše di dirišitšwego</string>
+    <string name="fin_show_balance">Bontšha tšhelete ye e šetšego</string>
+    <string name="fin_show_balance_sub">Tšhelete ye e šetšego e tšwa go SMS ya gago; palo ya nnete e ka fapana</string>
+    <string name="fin_updated">Tše di mpshafaditšwego morago bjale</string>
+    <string name="fin_accounts">Diakhaonto</string>
+    <string name="fin_avbl_on">Tšhelete ye e lego gona ka %1$s</string>
+    <string name="fin_privacy_shared">Melaetša ya gago e dula founung ye. Go thuša go hlopha tšhomišo ya tšhelete, go abelanwa fela leina la lebenkele goba la yo o mo lefago, ID ya tefo, mokgwa wa tefo le mohuta. O ka tima se ka Dipeakanyong.</string>
+    <string name="fin_privacy_local">Melaetša ya gago e dula founung ye. Ga go selo sa yona seo se abelanwago.</string>
+</resources>

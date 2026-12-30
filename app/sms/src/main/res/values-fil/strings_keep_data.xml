@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Magsimula ulit at i-restore ang backup</string>
+    <string name="db_restore_body">Buburahin ang data ng Paalala at Pananalapi na hindi mabuksan at bubuuin ulit mula sa mga mensahe mo. Pagkatapos, piliin ang backup file mo para maibalik ang sarili mong mga paalala, mga markang Bayad na, budget at kategorya. Hindi gagalawin ang mga text message mo.</string>
+    <string name="backup_keep_data">Ia-uninstall mo ba? Kung magtanong ang Android, i-check ang \"Panatilihin ang data ng app\" para pag nag-reinstall ka, babalik ang mga paalala, data ng Pananalapi at settings mo. Hindi lahat ng phone ay may ganitong option, kaya mag-iwan ka rin ng backup file.</string>
+    <string name="google_backup_title">I-backup ang mga pinili ko sa Google</string>
+    <string name="google_backup_body">Ang sariling backup ng Android ay nagtatabi ng settings, mga piniling kategorya, budget, paalala at star mo sa Google account mo, naka-encrypt gamit ang screen lock mo, para maibalik ang mga ito sa bagong phone. Hindi kasama rito ang mga mensahe at transaksyon mo: binabasa ulit ang mga ito mula sa mga text mo. Kung walang screen lock, walang mab-backup.</string>
+</resources>

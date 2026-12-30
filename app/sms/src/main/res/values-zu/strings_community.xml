@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Hlela ukusebenzisa imali ngokuzenzakalela, ngosizo lomphakathi</string>
+    <string name="set_share_categories_sub">Izinkokhelo zithola isigaba esifana noKudla noma uKuhamba ngokuzenzakalela, ngokusekelwe kulokho abanye abasebenzisi abakukhethele isitolo esifanayo. Ngokubuyisela, uma ufaka ithegi, kwabelwana kuphela ngegama lesitolo noma lomamukeli, i-ID yalo yenkokhelo, uhlobo lwenkokhelo (njenge-UPI) nesigaba. Akwabelwana neze ngamanani akho, imininingwane yebhange noma yekhadi, inombolo yefoni noma imilayezo.</string>
+    <string name="community_refresh">Vuselela manje</string>
+    <string name="community_failed">Akwenzekanga ukubuyekeza. Hlola ukuxhumana kwakho.</string>
+</resources>

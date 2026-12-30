@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">In base ai tuoi SMS. Gli importi reali possono variare.</string>
+    <string name="fin_transfer_label">Giroconto</string>
+    <string name="fin_transfer_choice_title">Che soldi sono questi?</string>
+    <string name="fin_transfer_option">Giroconto tra i miei conti</string>
+    <string name="fin_transfer_option_sub">Ad esempio spostare soldi tra i tuoi conti o pagare l\'estratto conto della carta. Non conta né come entrata né come uscita.</string>
+    <string name="fin_money_in_option">Entrata</string>
+</resources>

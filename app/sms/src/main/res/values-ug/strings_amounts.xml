@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ئۇچۇرلىرىڭىزغا ئاساسلانغان. ئەمەلىي سومما پەرقلىق بولۇشى مۇمكىن.</string>
+    <string name="fin_transfer_label">يۆتكەش</string>
+    <string name="fin_transfer_choice_title">بۇ قانداق پۇل؟</string>
+    <string name="fin_transfer_option">ئۆز ھېساباتلىرىم ئارىسىدا يۆتكەش</string>
+    <string name="fin_transfer_option_sub">مەسىلەن، ئۆز ھېساباتلىرىڭىز ئارىسىدا پۇل يۆتكەش ياكى كارتا ھېساباتىنى تۆلەش. كىرىم ياكى چىقىمغا ھېسابلانمايدۇ.</string>
+    <string name="fin_money_in_option">كىرىم</string>
+</resources>

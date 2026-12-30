@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Kanda ufashe kugira ngo ufate ubutumwa bwa videwo</string>
+    <string name="video_fits">Amasegonda agera kuri %d akwira mu butumwa bumwe</string>
+    <string name="video_play">Reba ubutumwa bwa videwo</string>
+    <string name="video_show">Erekana videwo</string>
+    <string name="video_camera_needed">Emera kamera kugira ngo ufate amafoto n\'ubutumwa bwa videwo</string>
+    <string name="video_to_video">Hindura ube ubutumwa bwa videwo</string>
+    <string name="video_to_voice">Hindura ube ubutumwa bw\'ijwi</string>
+</resources>

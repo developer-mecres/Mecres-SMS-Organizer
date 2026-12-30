@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Kōwhiri hoapā</string>
+    <string name="compose_remove">Tango i a %1$s</string>
+    <string name="compose_no_contacts">Kāore he hoapā he nama waea tōna</string>
+    <string name="compose_contacts_denied">Whakaaetia te uru ki ngā hoapā kia kōwhiri ai i ngā tāngata.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Jou bydraes word omtrent elke %1$s gestuur, en gemeenskapsbywerkings afgelaai.</string>
+    <string name="community_sync_note_daily">Jou bydraes word omtrent een keer per dag gestuur, en gemeenskapsbywerkings afgelaai.</string>
+    <string name="community_sync_note_hourly">Jou bydraes word omtrent een keer per uur gestuur, en gemeenskapsbywerkings afgelaai.</string>
+</resources>

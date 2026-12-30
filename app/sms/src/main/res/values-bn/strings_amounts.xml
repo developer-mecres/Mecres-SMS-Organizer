@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">আপনার SMS থেকে হিসাব করা। আসল পরিমাণ আলাদা হতে পারে।</string>
+    <string name="fin_transfer_label">ট্রান্সফার</string>
+    <string name="fin_transfer_choice_title">এই টাকাটা কীসের?</string>
+    <string name="fin_transfer_option">আমার নিজের অ্যাকাউন্টগুলোর মধ্যে ট্রান্সফার</string>
+    <string name="fin_transfer_option_sub">যেমন নিজের অ্যাকাউন্টগুলোর মধ্যে টাকা সরানো বা কার্ডের বিল দেওয়া। টাকা আসা বা যাওয়ার হিসাবে ধরা হয় না।</string>
+    <string name="fin_money_in_option">টাকা এসেছে</string>
+</resources>

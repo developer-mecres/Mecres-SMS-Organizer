@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Botšiša mohuta wa tšhomišo ye mpsha ya tšhelete</string>
+    <string name="set_ask_category_sub">E tšwelele ge molaetša o re tšhelete e dirišitšwe</string>
+    <string name="spend_title">O dirišitše %1$s</string>
+    <string name="spend_ask">Se ke mohuta ofe?</string>
+    <string name="spend_later">E sego bjale</string>
+</resources>

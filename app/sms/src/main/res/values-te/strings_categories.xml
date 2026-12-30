@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">కిరాణా</string>
-    <string name="fin_cat_shopping">షాపింగ్</string>
-    <string name="fin_cat_transport">ప్రయాణం మరియు ఇంధనం</string>
-    <string name="fin_cat_bills">బిల్లులు మరియు యుటిలిటీలు</string>
-    <string name="fin_cat_entertainment">వినోదం</string>
-    <string name="fin_cat_health">ఆరోగ్యం</string>
-    <string name="fin_cat_travel">సెలవులు మరియు టూర్</string>
-    <string name="fin_cat_other">ఇతర</string>
-    <string name="fin_cat_transfer">ట్రాన్స్‌ఫర్ (లెక్కలోకి రాదు)</string>
     <string name="fin_cat_income">ఆదాయం</string>
     <string name="fin_cat_housing">ఇల్లు (అద్దె/మెయింటెనెన్స్)</string>
     <string name="fin_cat_loans_emi">లోన్లు మరియు EMI</string>

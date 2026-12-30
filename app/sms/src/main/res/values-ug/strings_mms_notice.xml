@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">بۇ ئالاقە شىركىتىدە رەسىملىك ئۇچۇر ئىشلىمەيۋاتىدۇ. يەنىلا سىناپ باقسىڭىز ياكى باشقا يول بىلەن ھەمبەھىرلىسىڭىز بولىدۇ.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">رەسىم، ئاۋاز ۋە سىن ئۇچۇرلىرى (MMS) سىناق باسقۇچىدا (Beta)، بەزى ئالاقە شىركەتلىرىدە ئىشلىمەسلىكى مۇمكىن.</string>
+    <string name="group_sent_separately">گۇرۇپپا ئۇچۇرلىرى ھەر بىر كىشىگە ئايرىم ئۇچۇر بولۇپ بارىدۇ.</string>
+</resources>

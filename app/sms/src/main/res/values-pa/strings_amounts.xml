@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ਤੁਹਾਡੇ SMS ’ਤੇ ਅਧਾਰਿਤ। ਅਸਲ ਰਕਮ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ।</string>
+    <string name="fin_transfer_label">ਟ੍ਰਾਂਸਫ਼ਰ</string>
+    <string name="fin_transfer_choice_title">ਇਹ ਪੈਸੇ ਕਿਸ ਚੀਜ਼ ਦੇ ਹਨ?</string>
+    <string name="fin_transfer_option">ਮੇਰੇ ਆਪਣੇ ਖਾਤਿਆਂ ਵਿਚਕਾਰ ਟ੍ਰਾਂਸਫ਼ਰ</string>
+    <string name="fin_transfer_option_sub">ਜਿਵੇਂ ਆਪਣੇ ਖਾਤਿਆਂ ਵਿਚਕਾਰ ਪੈਸੇ ਭੇਜਣਾ ਜਾਂ ਕਾਰਡ ਦਾ ਬਿੱਲ ਭਰਨਾ। ਇਹ ਆਏ ਜਾਂ ਗਏ ਪੈਸਿਆਂ ਵਿੱਚ ਨਹੀਂ ਗਿਣਿਆ ਜਾਂਦਾ।</string>
+    <string name="fin_money_in_option">ਆਏ ਪੈਸੇ</string>
+</resources>

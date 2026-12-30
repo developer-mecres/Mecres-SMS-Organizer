@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Waxyaabaha aad ku darsato waa la diraa, cusboonaysiinta bulshadana waa la soo dejiyaa, qiyaastii %1$s kasta.</string>
+    <string name="community_sync_note_daily">Waxyaabaha aad ku darsato waa la diraa, cusboonaysiinta bulshadana waa la soo dejiyaa, qiyaastii maalintii hal mar.</string>
+    <string name="community_sync_note_hourly">Waxyaabaha aad ku darsato waa la diraa, cusboonaysiinta bulshadana waa la soo dejiyaa, qiyaastii saacaddii hal mar.</string>
+</resources>

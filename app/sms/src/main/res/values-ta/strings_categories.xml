@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">மளிகை</string>
-    <string name="fin_cat_shopping">ஷாப்பிங்</string>
-    <string name="fin_cat_transport">போக்குவரத்து மற்றும் எரிபொருள்</string>
-    <string name="fin_cat_bills">பில்கள் மற்றும் பயன்பாடுகள்</string>
-    <string name="fin_cat_entertainment">பொழுதுபோக்கு</string>
-    <string name="fin_cat_health">உடல்நலம்</string>
-    <string name="fin_cat_travel">விடுமுறை</string>
-    <string name="fin_cat_other">மற்றவை</string>
-    <string name="fin_cat_transfer">பரிமாற்றம் (கணக்கில் இல்லை)</string>
     <string name="fin_cat_income">வருமானம்</string>
     <string name="fin_cat_housing">வீடு (வாடகை/பராமரிப்பு)</string>
     <string name="fin_cat_loans_emi">கடன் மற்றும் EMI</string>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Hasi hutsetik eta leheneratu babeskopia bat</string>
+    <string name="db_restore_body">Ireki ezin diren Gogorarazpenak eta Finantzen datuak garbitu eta zure mezuetatik berreraikitzen dira. Gero, aukeratu zure babeskopia-fitxategia zure gogorarazpenak, Ordainduta markak, aurrekontuak eta kategoriak berreskuratzeko. Zure testu-mezuak ez dira ukitzen.</string>
+    <string name="backup_keep_data">Desinstalatzera zoaz? Android-ek galdetzen badu, markatu \"Mantendu aplikazioaren datuak\", eta berriro instalatzean zure gogorarazpenak, Finantzen datuak eta ezarpenak berreskuratuko dituzu. Telefono guztiek ez dute aukera hori erakusten; beraz, gorde babeskopia-fitxategi bat ere.</string>
+    <string name="google_backup_title">Egin nire aukeren babeskopia Google-n</string>
+    <string name="google_backup_body">Android-en babeskopiak zure ezarpenak, kategoria-aukerak, aurrekontuak, gogorarazpenak eta izarrak gordetzen ditu zure Google kontuan, pantailaren blokeoarekin enkriptatuta, telefono berri batek berreskura ditzan. Zure mezuak eta transakzioak ez daude bertan: zure testu-mezuetatik berriro irakurtzen dira. Pantailaren blokeorik gabe, ez da ezeren babeskopiarik egiten.</string>
+</resources>

@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">Lebensmittel</string>
-    <string name="fin_cat_shopping">Shopping</string>
-    <string name="fin_cat_transport">Verkehr und Tanken</string>
-    <string name="fin_cat_bills">Rechnungen und Nebenkosten</string>
-    <string name="fin_cat_entertainment">Unterhaltung</string>
-    <string name="fin_cat_health">Gesundheit</string>
-    <string name="fin_cat_travel">Urlaub</string>
-    <string name="fin_cat_other">Sonstiges</string>
-    <string name="fin_cat_transfer">Umbuchung (nicht gezählt)</string>
     <string name="fin_cat_income">Einnahmen</string>
     <string name="fin_cat_housing">Wohnen (Miete/Nebenkosten)</string>
     <string name="fin_cat_loans_emi">Kredite und Raten</string>

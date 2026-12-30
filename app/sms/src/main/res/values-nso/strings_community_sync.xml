@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Seo o se abelanago se a romelwa, gomme dimpshafatšo tša setšhaba di a laolwa, ka nako ya go ka ba %1$s ye nngwe le ye nngwe.</string>
+    <string name="community_sync_note_daily">Seo o se abelanago se a romelwa, gomme dimpshafatšo tša setšhaba di a laolwa, ka nako ya go ka ba gatee ka letšatši.</string>
+    <string name="community_sync_note_hourly">Seo o se abelanago se a romelwa, gomme dimpshafatšo tša setšhaba di a laolwa, ka nako ya go ka ba gatee ka iri.</string>
+</resources>

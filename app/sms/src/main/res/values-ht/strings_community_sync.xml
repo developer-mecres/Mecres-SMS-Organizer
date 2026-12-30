@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Kontribisyon ou yo voye, epi mizajou kominote a telechaje, apeprè chak %1$s.</string>
+    <string name="community_sync_note_daily">Kontribisyon ou yo voye, epi mizajou kominote a telechaje, apeprè yon fwa pa jou.</string>
+    <string name="community_sync_note_hourly">Kontribisyon ou yo voye, epi mizajou kominote a telechaje, apeprè yon fwa chak èdtan.</string>
+</resources>

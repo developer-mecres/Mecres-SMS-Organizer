@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Latelanya ka</string>
+    <string name="sort_date_newest">Letšatšikgwedi: tše mpsha pele</string>
+    <string name="sort_date_oldest">Letšatšikgwedi: tša kgale pele</string>
+    <string name="sort_amount_low_high">Palo: go tloga fase go ya godimo</string>
+    <string name="sort_amount_high_low">Palo: go tloga godimo go ya fase</string>
+</resources>

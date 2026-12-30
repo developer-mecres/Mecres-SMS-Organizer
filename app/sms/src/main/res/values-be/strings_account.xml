@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Усе</string>
+    <string name="account_credit">Крэдытныя</string>
+    <string name="account_debit">Дэбетавыя</string>
+    <string name="card_spent">Патрачана</string>
+    <string name="fin_show_balance">Паказваць баланс</string>
+    <string name="fin_show_balance_sub">Баланс бярэцца з вашых SMS, сапраўдная сума можа адрознівацца</string>
+    <string name="fin_updated">Нядаўна абноўлена</string>
+    <string name="fin_accounts">Рахункі</string>
+    <string name="fin_avbl_on">Даступна на %1$s</string>
+    <string name="fin_privacy_shared">Вашы паведамленні застаюцца на гэтым тэлефоне. Каб дапамагчы сартаваць выдаткі, перадаюцца толькі назва крамы або атрымальніка, ідэнтыфікатар плацяжу, тып плацяжу і катэгорыя. Гэта можна выключыць у наладах.</string>
+    <string name="fin_privacy_local">Вашы паведамленні застаюцца на гэтым тэлефоне. З іх нічога не перадаецца.</string>
+</resources>

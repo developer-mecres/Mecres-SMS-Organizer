@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">කියවීමට පමණයි. පණිවිඩ යැවීමට පෙරනිමි ලෙස සකසන්න.</string>
+    <string name="readonly_no_access">ඔබේ පණිවිඩ පෙන්වීමට ප්‍රවේශය දෙන්න.</string>
+    <string name="readonly_allow">ඉඩ දෙන්න</string>
+</resources>

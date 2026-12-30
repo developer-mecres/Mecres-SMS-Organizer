@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">សួរប្រភេទសម្រាប់ការចំណាយថ្មី</string>
+    <string name="set_ask_category_sub">លោតផ្ទាំងសួរ ពេលមានសារ SMS ប្រាប់ថាបានចាយលុយ</string>
+    <string name="spend_title">អ្នកបានចាយ %1$s</string>
+    <string name="spend_ask">តើនេះជាប្រភេទអ្វី?</string>
+    <string name="spend_later">ពេលក្រោយ</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">Katkılarının gönderilmesi ve topluluk güncellemelerinin indirilmesi yaklaşık %1$s arayla yapılır.</string>
+    <string name="community_sync_note_hours">Katkılarının gönderilmesi ve topluluk güncellemelerinin indirilmesi yaklaşık %1$s arayla yapılır.</string>
     <string name="community_sync_note_daily">Katkılarının gönderilmesi ve topluluk güncellemelerinin indirilmesi yaklaşık günde bir kez yapılır.</string>
     <string name="community_sync_note_hourly">Katkılarının gönderilmesi ve topluluk güncellemelerinin indirilmesi yaklaşık saatte bir yapılır.</string>
 </resources>

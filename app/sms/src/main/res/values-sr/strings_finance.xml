@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Ове године</string>
+    <string name="fin_all_time">Од почетка</string>
+    <string name="fin_spending_by_category">Потрошња по категоријама</string>
+    <string name="sort_automatic">Аутоматски</string>
+    <string name="choice_stays_note">Твоји избори остају на овом телефону, осим ако не направиш резервну копију.</string>
+</resources>

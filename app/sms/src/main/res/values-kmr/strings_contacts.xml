@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Kontaktan hilbijêre</string>
+    <string name="compose_remove">%1$s rake</string>
+    <string name="compose_no_contacts">Kontaktên bi hejmara telefonê tune</string>
+    <string name="compose_contacts_denied">Ji bo hilbijartina kesan destûra gihîştina kontaktan bide.</string>
+</resources>

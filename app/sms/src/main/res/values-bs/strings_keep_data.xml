@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Počni ispočetka i vrati sigurnosnu kopiju</string>
+    <string name="db_restore_body">Podaci Podsjetnika i Finansija koji se ne mogu otvoriti brišu se i ponovo prave iz tvojih poruka. Zatim izaberi fajl sigurnosne kopije da vratiš svoje podsjetnike, oznake Plaćeno, budžete i kategorije. Tvoje SMS poruke ostaju netaknute.</string>
+    <string name="backup_keep_data">Deinstaliraš aplikaciju? Ako Android pita, označi „Zadrži podatke aplikacije“ i ponovna instalacija će vratiti tvoje podsjetnike, podatke Finansija i postavke. Ne prikazuju svi telefoni ovu opciju, pa napravi i fajl sigurnosne kopije.</string>
+    <string name="google_backup_title">Sačuvaj moje izbore u Google sigurnosnu kopiju</string>
+    <string name="google_backup_body">Androidova vlastita sigurnosna kopija čuva tvoje postavke, izabrane kategorije, budžete, podsjetnike i zvjezdice na tvom Google računu, šifrovane zaključavanjem ekrana, pa ih novi telefon može vratiti. Tvoje poruke i transakcije nisu u njoj: ponovo se čitaju iz tvojih SMS poruka. Bez zaključavanja ekrana ništa se ne kopira.</string>
+</resources>

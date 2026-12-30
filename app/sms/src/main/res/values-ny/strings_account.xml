@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Zonse</string>
+    <string name="account_credit">Zolowa</string>
+    <string name="account_debit">Zotuluka</string>
+    <string name="card_spent">Zagwiritsidwa</string>
+    <string name="fin_show_balance">Onetsani balansi</string>
+    <string name="fin_show_balance_sub">Balansi imachokera ku SMS yanu; ndalama zenizeni zingasiyane</string>
+    <string name="fin_updated">Zasinthidwa posachedwa</string>
+    <string name="fin_accounts">Maakaunti</string>
+    <string name="fin_avbl_on">Balansi pa %1$s</string>
+    <string name="fin_privacy_shared">Mauthenga anu amakhala pa foni iyi. Pothandiza kusanja ndalama zogwiritsidwa, dzina la shopu kapena la wolandira, ID ya malipiro, njira ya malipiro ndi mtundu wake zokha ndizo zimagawidwa. Mukhoza kuzimitsa izi mu Zokonda.</string>
+    <string name="fin_privacy_local">Mauthenga anu amakhala pa foni iyi. Palibe chilichonse chochokera mmenemo chomwe chimagawidwa.</string>
+</resources>

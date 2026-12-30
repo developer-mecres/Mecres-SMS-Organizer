@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">এই অনুসৰি সজাওক</string>
+    <string name="sort_date_newest">তাৰিখ: নতুনটো আগত</string>
+    <string name="sort_date_oldest">তাৰিখ: পুৰণিটো আগত</string>
+    <string name="sort_amount_low_high">পৰিমাণ: কমৰ পৰা বেছিলৈ</string>
+    <string name="sort_amount_high_low">পৰিমাণ: বেছিৰ পৰা কমলৈ</string>
+</resources>

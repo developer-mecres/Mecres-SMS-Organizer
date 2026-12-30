@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Izvēlēties kontaktpersonas</string>
+    <string name="compose_remove">Noņemt %1$s</string>
+    <string name="compose_no_contacts">Nav kontaktpersonu ar tālruņa numuru</string>
+    <string name="compose_contacts_denied">Atļauj piekļuvi kontaktpersonām, lai izvēlētos cilvēkus.</string>
+</resources>

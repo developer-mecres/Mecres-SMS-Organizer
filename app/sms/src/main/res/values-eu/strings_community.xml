@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sailkatu gastuak automatikoki, komunitatearen laguntzaz</string>
+    <string name="set_share_categories_sub">Ordainketek kategoria bat (Janaria edo Bidaiak, adibidez) jasotzen dute automatikoki, beste erabiltzaile batzuek denda berarentzat aukeratutakoaren arabera. Trukean, zuk bat etiketatzen duzunean, dendaren edo hartzailearen izena, haren ordainketa-IDa, ordainketa mota (UPI, adibidez) eta kategoria soilik partekatzen dira. Inoiz ez zure zenbatekoak, bankuko edo txarteleko datuak, telefono-zenbakia edo mezuak.</string>
+    <string name="community_refresh">Freskatu orain</string>
+    <string name="community_failed">Ezin izan da eguneratu. Egiaztatu konexioa.</string>
+</resources>

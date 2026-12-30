@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Nyonso</string>
+    <string name="account_credit">Crédit</string>
+    <string name="account_debit">Débit</string>
+    <string name="card_spent">Ebimisami</string>
+    <string name="fin_show_balance">Lakisa solde</string>
+    <string name="fin_show_balance_sub">Solde euti na ba SMS na yo; motuya ya solo ekoki kokesana</string>
+    <string name="fin_updated">Ebongolami sika</string>
+    <string name="fin_accounts">Ba compte</string>
+    <string name="fin_avbl_on">Solde na %1$s</string>
+    <string name="fin_privacy_shared">Ba message na yo etikalaka na téléphone oyo. Mpo na kosalisa kokabola ba dépense, kaka nkombo ya magazini to ya moto ofuti, ID ya paiement, lolenge ya paiement mpe catégorie nde ekabolamaka. Okoki kozimisa yango na Paramètres.</string>
+    <string name="fin_privacy_local">Ba message na yo etikalaka na téléphone oyo. Eloko moko te euti na yango ekabolamaka.</string>
+</resources>

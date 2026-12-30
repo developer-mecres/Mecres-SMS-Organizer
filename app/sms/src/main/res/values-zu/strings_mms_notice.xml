@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Imilayezo yezithombe ayisebenzi kule nethiwekhi. Usengazama, noma wabelane ngayo ngenye indlela.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Imilayezo yezithombe, yezwi neyevidiyo (MMS) isesesimweni se-beta futhi ingase ingasebenzi kwamanye amanethiwekhi.</string>
+    <string name="group_sent_separately">Imilayezo yeqembu iya kumuntu ngamunye njengomlayezo ohlukile.</string>
+</resources>

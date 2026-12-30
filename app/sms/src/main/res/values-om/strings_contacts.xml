@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Quunnamtii filadhu</string>
+    <string name="compose_remove">%1$s haqi</string>
+    <string name="compose_no_contacts">Quunnamtiin lakkoofsa bilbilaa qabu hin jiru</string>
+    <string name="compose_contacts_denied">Namoota filachuuf quunnamtii akka argatu hayyami.</string>
+</resources>

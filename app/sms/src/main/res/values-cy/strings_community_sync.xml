@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Mae eich cyfraniadau\'n cael eu hanfon, a diweddariadau\'r gymuned yn cael eu llwytho i lawr, tua bob %1$s.</string>
+    <string name="community_sync_note_daily">Mae eich cyfraniadau\'n cael eu hanfon, a diweddariadau\'r gymuned yn cael eu llwytho i lawr, tua unwaith y dydd.</string>
+    <string name="community_sync_note_hourly">Mae eich cyfraniadau\'n cael eu hanfon, a diweddariadau\'r gymuned yn cael eu llwytho i lawr, tua unwaith yr awr.</string>
+</resources>

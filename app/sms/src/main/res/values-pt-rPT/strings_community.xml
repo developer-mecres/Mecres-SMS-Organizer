@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Organizar os gastos automaticamente, com a ajuda da comunidade</string>
+    <string name="set_share_categories_sub">Os pagamentos recebem automaticamente uma categoria, como Comida ou Viagens, com base no que outros utilizadores escolheram para a mesma loja. Em troca, quando etiqueta um pagamento, só são partilhados o nome da loja ou do beneficiário, o seu ID de pagamento, o tipo de pagamento (como UPI) e a categoria. Nunca os seus valores, dados do banco ou do cartão, número de telefone ou mensagens.</string>
+    <string name="community_refresh">Atualizar agora</string>
+    <string name="community_failed">Não foi possível atualizar. Verifique a ligação.</string>
+</resources>

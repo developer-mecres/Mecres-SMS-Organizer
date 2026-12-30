@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">អានបានតែប៉ុណ្ណោះ។ កំណត់ជាលំនាំដើម ដើម្បីផ្ញើសារ។</string>
+    <string name="readonly_no_access">អនុញ្ញាតការចូលប្រើ ដើម្បីបង្ហាញសាររបស់អ្នក។</string>
+    <string name="readonly_allow">អនុញ្ញាត</string>
+</resources>

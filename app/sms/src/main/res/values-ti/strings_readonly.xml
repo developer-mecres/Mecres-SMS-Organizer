@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">ንምንባብ ጥራይ። መልእኽቲ ንምልኣኽ ንቡር ግበርዎ።</string>
+    <string name="readonly_no_access">መልእኽትታትኩም ንምርኣይ ፍቓድ ሃቡ።</string>
+    <string name="readonly_allow">ፍቐድ</string>
+</resources>

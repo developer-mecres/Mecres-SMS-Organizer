@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Op basis van je sms\'jes. Werkelijke bedragen kunnen afwijken.</string>
+    <string name="fin_transfer_label">Overboeking</string>
+    <string name="fin_transfer_choice_title">Wat voor geld is dit?</string>
+    <string name="fin_transfer_option">Overboeking tussen mijn rekeningen</string>
+    <string name="fin_transfer_option_sub">Bijvoorbeeld geld tussen je eigen rekeningen zetten of je creditcardrekening betalen. Telt niet mee als geld binnen of geld uit.</string>
+    <string name="fin_money_in_option">Geld binnen</string>
+</resources>

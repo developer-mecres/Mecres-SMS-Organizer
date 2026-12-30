@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Сите</string>
+    <string name="account_credit">Кредитна</string>
+    <string name="account_debit">Дебитна</string>
+    <string name="card_spent">Потрошено</string>
+    <string name="fin_show_balance">Прикажи салдо</string>
+    <string name="fin_show_balance_sub">Салдото е од твоите SMS пораки; вистинскиот износ може да се разликува</string>
+    <string name="fin_updated">Неодамна ажурирано</string>
+    <string name="fin_accounts">Сметки</string>
+    <string name="fin_avbl_on">Расп. салдо на %1$s</string>
+    <string name="fin_privacy_shared">Пораките ти остануваат на овој телефон. За полесно подредување на трошоците, се споделуваат само името на продавницата или примачот, ID на плаќањето, видот на плаќањето и категоријата. Ова можеш да го исклучиш во Поставки.</string>
+    <string name="fin_privacy_local">Пораките ти остануваат на овој телефон. Ништо од нив не се споделува.</string>
+</resources>

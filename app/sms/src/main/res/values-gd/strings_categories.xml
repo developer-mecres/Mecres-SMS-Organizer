@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Teachd-a-steach</string>
+    <string name="fin_cat_housing">Taigheadas (Màl/cumail suas)</string>
+    <string name="fin_cat_loans_emi">Iasadan is ath-phàighidhean</string>
+    <string name="fin_cat_insurance">Àrachas</string>
+    <string name="fin_cat_education">Foghlam</string>
+    <string name="fin_cat_children">Clann</string>
+    <string name="fin_cat_gifts_donations">Tiodhlacan is tabhartasan</string>
+    <string name="fin_cat_taxes_fees">Cìsean is cosgaisean banca</string>
+    <string name="fin_cat_cash_atm">Airgead-làimhe is ATM</string>
+    <string name="fin_cat_personal_care">Cùram pearsanta</string>
+    <string name="fin_cat_fitness">Fallaineachd</string>
+    <string name="fin_cat_pets">Peataichean</string>
+    <string name="fin_cat_business">Gnìomhachas</string>
+    <string name="fin_cat_investment">Tasgadh</string>
+    <string name="fin_cat_ignore">Leig seachad</string>
+    <string name="fin_ignored_label">Air a leigeil seachad</string>
+    <string name="fin_ignore_sub">Cha tèid a chunntadh idir</string>
+    <string name="fb_top_new_category">Mol roinn-seòrsa ùr</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Sıfırdan başla və ehtiyat nüsxəni bərpa et</string>
+    <string name="db_restore_body">Açıla bilməyən Xatırlatmalar və Maliyyə məlumatları təmizlənir və mesajlarınızdan yenidən qurulur. Sonra öz xatırlatmalarınızı, \"Ödənilib\" qeydlərinizi, büdcələrinizi və kateqoriyalarınızı qaytarmaq üçün ehtiyat faylınızı seçin. SMS mesajlarınıza toxunulmur.</string>
+    <string name="backup_keep_data">Tətbiqi silirsiniz? Android soruşsa, \"Tətbiq məlumatlarını saxla\" seçimini işarələyin, yenidən quraşdıranda xatırlatmalarınız, Maliyyə məlumatlarınız və ayarlarınız geri qayıdacaq. Bu seçim hər telefonda görünmür, ona görə ehtiyat faylı da saxlayın.</string>
+    <string name="google_backup_title">Seçimlərimi Google-da ehtiyat nüsxəyə saxla</string>
+    <string name="google_backup_body">Android-in öz ehtiyat nüsxəsi ayarlarınızı, kateqoriya seçimlərinizi, büdcələri, xatırlatmaları və ulduzları Google hesabınızda, ekran kilidinizlə şifrələnmiş şəkildə saxlayır, beləliklə yeni telefon onları geri alır. Mesajlarınız və əməliyyatlarınız burada yoxdur: onlar SMS-lərinizdən yenidən oxunur. Ekran kilidi yoxdursa, heç nə ehtiyat nüsxəyə saxlanılmır.</string>
+</resources>

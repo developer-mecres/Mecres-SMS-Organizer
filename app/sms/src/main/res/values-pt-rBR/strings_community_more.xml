@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Community, change category and backup delete strings (29-30 Dec 2026), translated by Mecres. -->
 <resources>
     <string name="cat_change">Mudar categoria</string>
     <string name="cat_change_title">Mover para a categoria</string>

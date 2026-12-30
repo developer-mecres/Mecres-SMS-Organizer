@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Šogad</string>
+    <string name="fin_all_time">Viss laiks</string>
+    <string name="fin_spending_by_category">Tēriņi pa kategorijām</string>
+    <string name="sort_automatic">Automātiski</string>
+    <string name="choice_stays_note">Tavas izvēles paliek šajā tālrunī, ja vien tu to nedublē.</string>
+</resources>

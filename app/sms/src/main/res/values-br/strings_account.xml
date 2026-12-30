@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Pep tra</string>
+    <string name="account_credit">Kred</string>
+    <string name="account_debit">Debed</string>
+    <string name="card_spent">Dispignet</string>
+    <string name="fin_show_balance">Diskouez ar saldo</string>
+    <string name="fin_show_balance_sub">Ar saldo a zeu eus hoc\'h SMS; ar sammad gwir a c\'hall bezañ disheñvel</string>
+    <string name="fin_updated">Hizivaet nevez zo</string>
+    <string name="fin_accounts">Kontoù</string>
+    <string name="fin_avbl_on">Saldo hegerz d\'an %1$s</string>
+    <string name="fin_privacy_shared">Ho kemennadennoù a chom war ar pellgomzer-mañ. Evit sikour da renkañ an dispignoù, n\'eus nemet anv ar stal pe an degemerer, ID ar paeamant, doare ar paeamant hag ar rummad a vez rannet. Gallout a rit lazhañ an dra-se en Arventennoù.</string>
+    <string name="fin_privacy_local">Ho kemennadennoù a chom war ar pellgomzer-mañ. Netra diouto ne vez rannet.</string>
+</resources>

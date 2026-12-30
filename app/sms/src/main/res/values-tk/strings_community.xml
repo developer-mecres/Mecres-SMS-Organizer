@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Çykdajylary jemgyýetiň kömegi bilen awtomatik tertiple</string>
+    <string name="set_share_categories_sub">Tölegler şol bir dükan üçin beýleki ulanyjylaryň saýlanyna görä awtomatik ýagdaýda Iýmit ýa-da Syýahat ýaly kategoriýa alýar. Munuň öwezine, siz bir tölegi belläniňizde diňe dükanyň ýa-da alyjynyň ady, onuň töleg ID-si, töleg görnüşi (meselem, UPI) we kategoriýa paýlaşylýar. Mukdarlaryňyz, bank ýa-da kart maglumatlaryňyz, telefon belgiňiz we habarlaryňyz hiç haçan paýlaşylmaýar.</string>
+    <string name="community_refresh">Häzir täzele</string>
+    <string name="community_failed">Täzeläp bolmady. Internet baglanyşygyňyzy barlaň.</string>
+</resources>

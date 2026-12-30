@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Moni whiwhi</string>
+    <string name="fin_cat_housing">Whare (Rēti/tiaki)</string>
+    <string name="fin_cat_loans_emi">Taurewa me ngā utu ā-marama</string>
+    <string name="fin_cat_insurance">Inihua</string>
+    <string name="fin_cat_education">Mātauranga</string>
+    <string name="fin_cat_children">Tamariki</string>
+    <string name="fin_cat_gifts_donations">Koha me ngā takoha</string>
+    <string name="fin_cat_taxes_fees">Tāke me ngā utu pēke</string>
+    <string name="fin_cat_cash_atm">Moni pepa me te ATM</string>
+    <string name="fin_cat_personal_care">Tiaki whaiaro</string>
+    <string name="fin_cat_fitness">Whakapakari tinana</string>
+    <string name="fin_cat_pets">Mōkai</string>
+    <string name="fin_cat_business">Pakihi</string>
+    <string name="fin_cat_investment">Haumi</string>
+    <string name="fin_cat_ignore">Waiho</string>
+    <string name="fin_ignored_label">Kua waiho</string>
+    <string name="fin_ignore_sub">Kāore e tatauria ki hea</string>
+    <string name="fb_top_new_category">Marohi kāwai hou</string>
+</resources>

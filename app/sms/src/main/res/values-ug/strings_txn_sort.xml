@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">رەتلەش</string>
+    <string name="sort_date_newest">چېسلا: يېڭىسى ئالدىدا</string>
+    <string name="sort_date_oldest">چېسلا: كونىسى ئالدىدا</string>
+    <string name="sort_amount_low_high">سومما: تۆۋەندىن يۇقىرىغا</string>
+    <string name="sort_amount_high_low">سومما: يۇقىرىدىن تۆۋەنگە</string>
+</resources>

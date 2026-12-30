@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Tout</string>
+    <string name="account_credit">Kredi</string>
+    <string name="account_debit">Debi</string>
+    <string name="card_spent">Depanse</string>
+    <string name="fin_show_balance">Montre balans</string>
+    <string name="fin_show_balance_sub">Balans lan soti nan SMS ou; montan reyèl la ka diferan</string>
+    <string name="fin_updated">Fèk mete ajou</string>
+    <string name="fin_accounts">Kont</string>
+    <string name="fin_avbl_on">Balans disponib %1$s</string>
+    <string name="fin_privacy_shared">Mesaj ou yo rete sou telefòn sa a. Pou ede klase depans ou, se sèlman non boutik la oswa moun ki resevwa peman an, ID peman an, kalite peman an ak kategori a ki pataje. Ou ka etenn sa nan Paramèt.</string>
+    <string name="fin_privacy_local">Mesaj ou yo rete sou telefòn sa a. Anyen nan yo pa pataje.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Põhineb sinu SMS-idel. Tegelikud summad võivad erineda.</string>
+    <string name="fin_transfer_label">Ülekanne</string>
+    <string name="fin_transfer_choice_title">Mis raha see on?</string>
+    <string name="fin_transfer_option">Ülekanne minu kontode vahel</string>
+    <string name="fin_transfer_option_sub">Näiteks raha liigutamine oma kontode vahel või kaardiarve tasumine. Seda ei arvestata sissetuleku ega väljaminekuna.</string>
+    <string name="fin_money_in_option">Sissetulek</string>
+</resources>

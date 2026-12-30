@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Drži za snimanje video poruke</string>
+    <string name="video_fits">U jednu poruku stane otprilike %d s videa</string>
+    <string name="video_play">Reproduciraj video poruku</string>
+    <string name="video_show">Prikaži video</string>
+    <string name="video_camera_needed">Dopusti pristup kameri za fotografije i video poruke</string>
+    <string name="video_to_video">Prebaci na video poruku</string>
+    <string name="video_to_voice">Prebaci na glasovnu poruku</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Deng Ausgabe mat Hëllef vun der Communautéit automatesch sortéieren</string>
+    <string name="set_share_categories_sub">Bezuelunge kréien automatesch eng Kategorie wéi Iessen oder Reesen, op Basis vun deem, wat aner Benotzer fir datselwecht Geschäft gewielt hunn. Dofir ginn, wann s du eng Bezuelung taggs, nëmmen den Numm vum Geschäft oder Empfänger, seng Bezuelungs-ID, d\'Aart vun der Bezuelung (z. B. UPI) an d\'Kategorie gedeelt. Ni deng Beträg, Bank- oder Kaartendetailer, deng Telefonsnummer oder deng Messagen.</string>
+    <string name="community_refresh">Elo aktualiséieren</string>
+    <string name="community_failed">Konnt net aktualiséiert ginn. Kontrolléier deng Verbindung.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Tulot</string>
+    <string name="fin_cat_housing">Asuminen (vuokra/vastike)</string>
+    <string name="fin_cat_loans_emi">Lainat ja lyhennykset</string>
+    <string name="fin_cat_insurance">Vakuutukset</string>
+    <string name="fin_cat_education">Koulutus</string>
+    <string name="fin_cat_children">Lapset</string>
+    <string name="fin_cat_gifts_donations">Lahjat ja lahjoitukset</string>
+    <string name="fin_cat_taxes_fees">Verot ja pankkimaksut</string>
+    <string name="fin_cat_cash_atm">Käteinen ja automaatti</string>
+    <string name="fin_cat_personal_care">Kauneus ja hyvinvointi</string>
+    <string name="fin_cat_fitness">Liikunta</string>
+    <string name="fin_cat_pets">Lemmikit</string>
+    <string name="fin_cat_business">Yritys</string>
+    <string name="fin_cat_investment">Sijoitukset</string>
+    <string name="fin_cat_ignore">Ohita</string>
+    <string name="fin_ignored_label">Ohitettu</string>
+    <string name="fin_ignore_sub">Ei lasketa mihinkään</string>
+    <string name="fb_top_new_category">Ehdota uutta luokkaa</string>
+</resources>

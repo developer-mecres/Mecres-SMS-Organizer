@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">重新开始并恢复备份</string>
+    <string name="db_restore_body">无法打开的提醒和财务数据会被清除，并根据你的短信重新生成。然后选择你的备份文件，找回你自己添加的提醒、“已付”标记、预算和类别。你的短信不会受到任何影响。</string>
+    <string name="backup_keep_data">要卸载吗？如果 Android 询问，请勾选“保留应用数据”，重新安装后，提醒、财务数据和设置都会回来。不是每部手机都有这个选项，所以也请保留一份备份文件。</string>
+    <string name="google_backup_title">用 Google 备份我的选择</string>
+    <string name="google_backup_body">Android 自带的备份会把你的设置、类别选择、预算、提醒和星标保存到你的 Google 账号，并用你的锁屏加密，换新手机时就能找回。其中不包括短信和交易记录：它们会从你的短信中重新读取。如果没有设置锁屏，就不会备份任何内容。</string>
+</resources>

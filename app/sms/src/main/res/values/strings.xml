@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mecres SMS Organizer: source strings (English). Translations are supplied in values-*/; do not machine-translate. -->
+<!-- Mecres SMS Organizer: source strings (English). Translations live in values-*/ and are edited in Weblate (WEBLATE.md, docs/TRANSLATING.md). -->
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- common -->

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Орлого</string>
+    <string name="fin_cat_housing">Орон сууц (түрээс, СӨХ)</string>
+    <string name="fin_cat_loans_emi">Зээл ба сарын төлбөр</string>
+    <string name="fin_cat_insurance">Даатгал</string>
+    <string name="fin_cat_education">Боловсрол</string>
+    <string name="fin_cat_children">Хүүхэд</string>
+    <string name="fin_cat_gifts_donations">Бэлэг ба хандив</string>
+    <string name="fin_cat_taxes_fees">Татвар ба банкны шимтгэл</string>
+    <string name="fin_cat_cash_atm">Бэлэн мөнгө ба ATM</string>
+    <string name="fin_cat_personal_care">Хувийн арчилгаа</string>
+    <string name="fin_cat_fitness">Фитнесс</string>
+    <string name="fin_cat_pets">Тэжээвэр амьтан</string>
+    <string name="fin_cat_business">Бизнес</string>
+    <string name="fin_cat_investment">Хөрөнгө оруулалт</string>
+    <string name="fin_cat_ignore">Тооцохгүй</string>
+    <string name="fin_ignored_label">Тооцоогүй</string>
+    <string name="fin_ignore_sub">Хаана ч тооцогдохгүй</string>
+    <string name="fb_top_new_category">Шинэ ангилал санал болгох</string>
+</resources>

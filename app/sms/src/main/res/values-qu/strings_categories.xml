@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Yaykuq qullqi</string>
+    <string name="fin_cat_housing">Wasi (Alquiler/mantenimiento)</string>
+    <string name="fin_cat_loans_emi">Préstamokuna, cuotakunapas</string>
+    <string name="fin_cat_insurance">Seguro</string>
+    <string name="fin_cat_education">Yachay</string>
+    <string name="fin_cat_children">Wawakuna</string>
+    <string name="fin_cat_gifts_donations">Regalokuna, donacionkunapas</string>
+    <string name="fin_cat_taxes_fees">Impuestokuna, banco comisionkunapas</string>
+    <string name="fin_cat_cash_atm">Efectivo, cajeropas</string>
+    <string name="fin_cat_personal_care">Kikin cuidakuy</string>
+    <string name="fin_cat_fitness">Ejercicio</string>
+    <string name="fin_cat_pets">Uywakuna</string>
+    <string name="fin_cat_business">Negocio</string>
+    <string name="fin_cat_investment">Inversión</string>
+    <string name="fin_cat_ignore">Ama yupaychu</string>
+    <string name="fin_ignored_label">Mana yupasqa</string>
+    <string name="fin_ignore_sub">Mana maypipas yupasqa</string>
+    <string name="fb_top_new_category">Musuq t\'aqata sugeriy</string>
+</resources>

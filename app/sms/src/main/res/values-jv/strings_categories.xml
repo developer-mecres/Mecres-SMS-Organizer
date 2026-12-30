@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Pemasukan</string>
+    <string name="fin_cat_housing">Omah (sewa/iuran)</string>
+    <string name="fin_cat_loans_emi">Utangan lan cicilan</string>
+    <string name="fin_cat_insurance">Asuransi</string>
+    <string name="fin_cat_education">Pendhidhikan</string>
+    <string name="fin_cat_children">Bocah</string>
+    <string name="fin_cat_gifts_donations">Hadiah lan sumbangan</string>
+    <string name="fin_cat_taxes_fees">Pajek lan biaya bank</string>
+    <string name="fin_cat_cash_atm">Tunai lan ATM</string>
+    <string name="fin_cat_personal_care">Perawatan awak</string>
+    <string name="fin_cat_fitness">Olahraga</string>
+    <string name="fin_cat_pets">Kewan ingon</string>
+    <string name="fin_cat_business">Bisnis</string>
+    <string name="fin_cat_investment">Investasi</string>
+    <string name="fin_cat_ignore">Lirwakake</string>
+    <string name="fin_ignored_label">Dilirwakake</string>
+    <string name="fin_ignore_sub">Ora diitung ing ngendi wae</string>
+    <string name="fb_top_new_category">Usulake kategori anyar</string>
+</resources>

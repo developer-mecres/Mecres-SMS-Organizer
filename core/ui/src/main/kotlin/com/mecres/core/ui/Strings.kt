@@ -5,7 +5,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
  * Text lookup by the key names of the supplied translation files (docs/decisions.md D-009). Library modules
- * cannot see the app's R class, so the app provides a lookup backed by its resources (all 35 languages);
+ * cannot see the app's R class, so the app provides a lookup backed by its resources (all 120 languages);
  * tests and previews get the English fallback for the shared keys, and the key itself for anything else.
  */
 fun interface StringLookup {

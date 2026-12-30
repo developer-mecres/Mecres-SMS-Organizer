@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Ba message ya foto ezali kotambola te na opérateur oyo. Okoki kaka komeka, to kokabola yango na nzela mosusu.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Ba message ya foto, ya mongongo mpe ya vidéo (MMS) ezali na beta mpe ekoki kotambola te na ba opérateur mosusu.</string>
+    <string name="group_sent_separately">Ba message ya groupe ekendeke epai ya moto na moto lokola SMS ya ye moko.</string>
+</resources>

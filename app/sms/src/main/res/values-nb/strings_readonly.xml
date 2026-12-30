@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Bare lesing. Velg som standard for å sende meldinger.</string>
+    <string name="readonly_no_access">Gi tilgang for å vise meldingene dine.</string>
+    <string name="readonly_allow">Tillat</string>
+</resources>

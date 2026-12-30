@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Vybrať kontakty</string>
+    <string name="compose_remove">Odobrať %1$s</string>
+    <string name="compose_no_contacts">Žiadne kontakty s telefónnym číslom</string>
+    <string name="compose_contacts_denied">Na výber ľudí povoľ prístup ku kontaktom.</string>
+</resources>

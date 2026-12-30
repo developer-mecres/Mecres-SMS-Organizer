@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Waxay ku salaysan tahay SMS-kaaga. Qadarka dhabta ahi wuu kala duwanaan karaa.</string>
+    <string name="fin_transfer_label">Wareejin</string>
+    <string name="fin_transfer_choice_title">Lacagtani waa maxay?</string>
+    <string name="fin_transfer_option">Wareejin u dhexeysa akoonnadayda</string>
+    <string name="fin_transfer_option_sub">Sida lacag u wareejinta akoonnadaada dhexdooda ama bixinta biilka kaarkaaga. Looma tiriyo lacag soo gashay ama baxday.</string>
+    <string name="fin_money_in_option">Lacag soo gashay</string>
+</resources>

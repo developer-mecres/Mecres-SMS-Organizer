@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Izberi stike</string>
+    <string name="compose_remove">Odstrani %1$s</string>
+    <string name="compose_no_contacts">Ni stikov s telefonsko številko</string>
+    <string name="compose_contacts_denied">Dovolite dostop do stikov, da lahko izberete osebe.</string>
+</resources>

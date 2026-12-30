@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Rendit sipas</string>
+    <string name="sort_date_newest">Data: më të rejat në fillim</string>
+    <string name="sort_date_oldest">Data: më të vjetrat në fillim</string>
+    <string name="sort_amount_low_high">Shuma: nga më e vogla te më e madhja</string>
+    <string name="sort_amount_high_low">Shuma: nga më e madhja te më e vogla</string>
+</resources>

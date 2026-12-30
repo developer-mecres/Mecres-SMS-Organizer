@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">重新開始並還原備份</string>
+    <string name="db_restore_body">無法開啟的提醒和財務資料會被清除，並根據你的簡訊重新建立。接著選擇你的備份檔案，找回你自己新增的提醒、「已付」標記、預算和類別。你的簡訊完全不會受到影響。</string>
+    <string name="backup_keep_data">要解除安裝嗎？如果 Android 有詢問，請勾選「保留應用程式資料」，重新安裝後，提醒、財務資料和設定都會回來。不是每支手機都有這個選項，所以也請保留一份備份檔案。</string>
+    <string name="google_backup_title">用 Google 備份我的選擇</string>
+    <string name="google_backup_body">Android 內建的備份會把你的設定、類別選擇、預算、提醒和星號存到你的 Google 帳戶，並以你的螢幕鎖定加密，換新手機時就能找回。其中不包含簡訊和交易紀錄：它們會從你的簡訊重新讀取。如果沒有設定螢幕鎖定，就不會備份任何內容。</string>
+</resources>

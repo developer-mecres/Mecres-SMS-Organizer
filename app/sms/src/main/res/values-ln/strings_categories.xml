@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Mbongo ekoti</string>
+    <string name="fin_cat_housing">Ndako (Location/entretien)</string>
+    <string name="fin_cat_loans_emi">Ba niongo mpe EMI</string>
+    <string name="fin_cat_insurance">Assurance</string>
+    <string name="fin_cat_education">Kelasi</string>
+    <string name="fin_cat_children">Bana</string>
+    <string name="fin_cat_gifts_donations">Ba cadeau mpe makabo</string>
+    <string name="fin_cat_taxes_fees">Ba mpako mpe ba frais ya banque</string>
+    <string name="fin_cat_cash_atm">Mbongo ya maboko mpe ATM</string>
+    <string name="fin_cat_personal_care">Komibatela</string>
+    <string name="fin_cat_fitness">Sport</string>
+    <string name="fin_cat_pets">Ba nyama ya ndako</string>
+    <string name="fin_cat_business">Mombongo</string>
+    <string name="fin_cat_investment">Investissement</string>
+    <string name="fin_cat_ignore">Kotala te</string>
+    <string name="fin_ignored_label">Etalami te</string>
+    <string name="fin_ignore_sub">Etangamaka esika moko te</string>
+    <string name="fb_top_new_category">Pesa likanisi ya catégorie ya sika</string>
+</resources>

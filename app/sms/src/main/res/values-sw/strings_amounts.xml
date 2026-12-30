@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Kulingana na SMS zako. Kiasi halisi kinaweza kutofautiana.</string>
+    <string name="fin_transfer_label">Uhamisho</string>
+    <string name="fin_transfer_choice_title">Pesa hizi ni za nini?</string>
+    <string name="fin_transfer_option">Uhamisho kati ya akaunti zangu</string>
+    <string name="fin_transfer_option_sub">Kama kuhamisha pesa kati ya akaunti zako au kulipa bili ya kadi yako. Hauhesabiwi kama pesa zilizoingia wala zilizotoka.</string>
+    <string name="fin_money_in_option">Pesa zilizoingia</string>
+</resources>

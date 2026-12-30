@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">သင့် SMS ကို အခြေခံထားသည်။ အမှန်တကယ် ပမာဏများ ကွာနိုင်ပါသည်။</string>
+    <string name="fin_transfer_label">ငွေလွှဲ</string>
+    <string name="fin_transfer_choice_title">ဒီငွေက ဘာငွေလဲ?</string>
+    <string name="fin_transfer_option">ကိုယ့်အကောင့်များကြား ငွေလွှဲ</string>
+    <string name="fin_transfer_option_sub">သင့်အကောင့်များကြား ငွေရွှေ့ခြင်း သို့မဟုတ် ကတ်ဘေလ် ပေးခြင်းကဲ့သို့။ ဝင်ငွေ သို့မဟုတ် ထွက်ငွေအဖြစ် မတွက်ပါ။</string>
+    <string name="fin_money_in_option">ဝင်ငွေ</string>
+</resources>

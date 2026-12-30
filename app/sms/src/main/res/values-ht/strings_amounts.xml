@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Baze sou SMS ou. Montan reyèl yo ka varye.</string>
+    <string name="fin_transfer_label">Transfè</string>
+    <string name="fin_transfer_choice_title">Kisa lajan sa a ye?</string>
+    <string name="fin_transfer_option">Transfè ant kont mwen yo</string>
+    <string name="fin_transfer_option_sub">Tankou lè ou deplase lajan ant kont ou yo oswa ou peye bòdwo kat ou. Li pa konte kòm lajan ki antre oswa ki soti.</string>
+    <string name="fin_money_in_option">Lajan ki antre</string>
+</resources>

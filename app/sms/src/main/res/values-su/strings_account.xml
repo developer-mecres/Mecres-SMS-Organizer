@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Sadaya</string>
+    <string name="account_credit">Kiridit</string>
+    <string name="account_debit">Debit</string>
+    <string name="card_spent">Kapaké</string>
+    <string name="fin_show_balance">Témbongkeun saldo</string>
+    <string name="fin_show_balance_sub">Saldo dicandak tina SMS anjeun; jumlah saleresna tiasa béda</string>
+    <string name="fin_updated">Karék diropéa</string>
+    <string name="fin_accounts">Rekening</string>
+    <string name="fin_avbl_on">Saldo nu sayogi tanggal %1$s</string>
+    <string name="fin_privacy_shared">Pesen anjeun tetep dina HP ieu. Pikeun ngabantu milah pengeluaran, ngan ngaran toko atawa panarima, ID pamayaran, jenis pamayaran jeung kategori nu dibagikeun. Anjeun tiasa mareuman ieu di Setélan.</string>
+    <string name="fin_privacy_local">Pesen anjeun tetep dina HP ieu. Euweuh eusina nu dibagikeun.</string>
+</resources>

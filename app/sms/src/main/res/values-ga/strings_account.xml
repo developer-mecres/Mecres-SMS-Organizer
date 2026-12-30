@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Gach rud</string>
+    <string name="account_credit">Creidmheas</string>
+    <string name="account_debit">Dochar</string>
+    <string name="card_spent">Caite</string>
+    <string name="fin_show_balance">Taispeáin an t-iarmhéid</string>
+    <string name="fin_show_balance_sub">Tagann an t-iarmhéid ó do SMS; d\'fhéadfadh an méid ceart a bheith difriúil</string>
+    <string name="fin_updated">Nuashonraithe le déanaí</string>
+    <string name="fin_accounts">Cuntais</string>
+    <string name="fin_avbl_on">Iarmhéid ar fáil ar %1$s</string>
+    <string name="fin_privacy_shared">Fanann do theachtaireachtaí ar an bhfón seo. Chun cabhrú le caiteachas a shórtáil, ní chomhroinntear ach ainm an tsiopa nó an íocaí, ID na híocaíochta, cineál na híocaíochta agus an chatagóir. Is féidir leat é seo a mhúchadh i Socruithe.</string>
+    <string name="fin_privacy_local">Fanann do theachtaireachtaí ar an bhfón seo. Ní chomhroinntear faic astu.</string>
+</resources>

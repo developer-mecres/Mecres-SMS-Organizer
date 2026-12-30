@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Seòrsaich na cosgaisean agad leotha fhèin, le taic na coimhearsnachd</string>
+    <string name="set_share_categories_sub">Gheibh pàighidhean roinn-seòrsa mar Biadh no Siubhal leotha fhèin, a-rèir na thagh daoine eile airson na h-aon bhùtha. Mar mhalairt, nuair a chuireas tu taga air fear, cha tèid ach ainm na bùtha no an neach a fhuair am pàigheadh, ID a\' phàighidh, seòrsa a\' phàighidh (mar UPI) agus an roinn-seòrsa a cho-roinneadh. Cha tèid na suimean agad, fiosrachadh a\' bhanca no na cairt agad, an àireamh fòn agad no na teachdaireachdan agad a cho-roinneadh gu bràth.</string>
+    <string name="community_refresh">Ath-nuadhaich an-dràsta</string>
+    <string name="community_failed">Cha b\' urrainn dhuinn ùrachadh. Thoir sùil air a\' cheangal agad.</string>
+</resources>

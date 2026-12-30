@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Kategori pengeluaran otomatis, dibantu komunitas</string>
+    <string name="set_share_categories_sub">Pamayaran meunang kategori saperti Kadaharan atawa Lalampahan sacara otomatis, dumasar kana pilihan pamaké séjén pikeun toko nu sarua. Salaku gantina, waktu anjeun méré kategori, ngan ngaran toko atawa panarima, ID pamayaranana, jenis pamayaran (saperti UPI) jeung kategorina nu dibagikeun. Jumlah artos, data bank atawa kartu, nomer telepon jeung pesen anjeun moal pernah dibagikeun.</string>
+    <string name="community_refresh">Ropéa ayeuna</string>
+    <string name="community_failed">Gagal ngaropéa. Pariksa sambungan internét.</string>
+</resources>

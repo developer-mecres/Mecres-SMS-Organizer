@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Karong tuiga</string>
+    <string name="fin_all_time">Tanang panahon</string>
+    <string name="fin_spending_by_category">Gasto matag category</string>
+    <string name="sort_automatic">Automatic</string>
+    <string name="choice_stays_note">Ang imong mga gipili magpabilin ani nga phone gawas kung i-backup nimo kini.</string>
+</resources>

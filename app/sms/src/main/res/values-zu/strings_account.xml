@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Konke</string>
+    <string name="account_credit">Ikhredithi</string>
+    <string name="account_debit">Idebhithi</string>
+    <string name="card_spent">Kusetshenzisiwe</string>
+    <string name="fin_show_balance">Bonisa ibhalansi</string>
+    <string name="fin_show_balance_sub">Ibhalansi ivela ku-SMS yakho; inani langempela lingahluka</string>
+    <string name="fin_updated">Kubuyekezwe muva nje</string>
+    <string name="fin_accounts">Ama-akhawunti</string>
+    <string name="fin_avbl_on">Ibhalansi ekhona ngo-%1$s</string>
+    <string name="fin_privacy_shared">Imilayezo yakho ihlala kule foni. Ukusiza ukuhlela ukusebenzisa imali, kwabelwana kuphela ngegama lesitolo noma lomamukeli, i-ID yenkokhelo, uhlobo lwenkokhelo nesigaba. Ungakuvala lokhu kuzilungiselelo.</string>
+    <string name="fin_privacy_local">Imilayezo yakho ihlala kule foni. Akukho lutho kuyo olwabiwayo.</string>
+</resources>

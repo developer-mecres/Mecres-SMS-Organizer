@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">अहाँक अपने अकाउंटक बीच ट्रांसफर?</string>
+    <string name="fin_sugg_card_title">क्रेडिट कार्डक बिल भरल गेल?</string>
+    <string name="fin_sugg_sender_transfer_title">एहि सेंडर सँ ट्रांसफर?</string>
+    <string name="fin_sugg_sender_income_title">एहि सेंडर सँ आमदनी?</string>
+    <string name="fin_sugg_pair_body">%1$s, %2$s सँ निकलल आ %3$s मे गेल।</string>
+    <string name="fin_sugg_out_body">%2$s सँ गेल %1$s कार्डक बिल भुगतान जकाँ लगैत अछि।</string>
+    <string name="fin_sugg_in_body">%1$s, %2$s मे आएल।</string>
+    <string name="fin_sugg_sender_one">%1$s सँ 1 पेमेंट। पहिने अहाँ एकरा लेल यैह चुनने छलहुँ।</string>
+    <string name="fin_sugg_sender_many">%2$s सँ %1$d पेमेंट। पहिने अहाँ एकरा लेल यैह चुनने छलहुँ।</string>
+    <string name="fin_sugg_yes_transfer">ट्रांसफर मार्क करू</string>
+    <string name="fin_sugg_yes_income">आमदनी मार्क करू</string>
+    <string name="fin_sugg_no">नहि</string>
+    <string name="fin_suggest_category">अपन कैटेगरी नहि देखा रहल अछि? एकटा सुझाउ</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Bishingiye kuri SMS zanyu. Amafaranga nyayo ashobora gutandukana.</string>
+    <string name="fin_transfer_label">Kwimura</string>
+    <string name="fin_transfer_choice_title">Aya mafaranga ni ayahe?</string>
+    <string name="fin_transfer_option">Kwimura hagati ya konti zanjye</string>
+    <string name="fin_transfer_option_sub">Nko kwimura amafaranga hagati ya konti zanyu cyangwa kwishyura fagitire y\'ikarita yanyu. Ntibibarwa nk\'amafaranga yinjiye cyangwa yasohotse.</string>
+    <string name="fin_money_in_option">Ayinjiye</string>
+</resources>

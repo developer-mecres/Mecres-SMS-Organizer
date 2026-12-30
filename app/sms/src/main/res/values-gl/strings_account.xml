@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Todas</string>
+    <string name="account_credit">Crédito</string>
+    <string name="account_debit">Débito</string>
+    <string name="card_spent">Gastado</string>
+    <string name="fin_show_balance">Mostrar saldo</string>
+    <string name="fin_show_balance_sub">O saldo sae dos teus SMS; o importe real pode ser diferente</string>
+    <string name="fin_updated">Actualizadas hai pouco</string>
+    <string name="fin_accounts">Contas</string>
+    <string name="fin_avbl_on">Saldo disp. %1$s</string>
+    <string name="fin_privacy_shared">As túas mensaxes quedan neste teléfono. Para axudar a clasificar os gastos, só se comparten o nome da tenda ou do beneficiario, o ID do pagamento, o tipo de pagamento e a categoría. Podes desactivalo en Configuración.</string>
+    <string name="fin_privacy_local">As túas mensaxes quedan neste teléfono. Non se comparte nada delas.</string>
+</resources>

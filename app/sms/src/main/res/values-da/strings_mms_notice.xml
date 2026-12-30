@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Billedbeskeder virker ikke med dette teleselskab. Du kan stadig prøve eller dele det på en anden måde.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Billed-, tale- og videobeskeder (mms) er i beta og virker måske ikke hos alle teleselskaber.</string>
+    <string name="group_sent_separately">Gruppebeskeder sendes til hver person som en separat sms.</string>
+</resources>

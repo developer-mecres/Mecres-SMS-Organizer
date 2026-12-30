@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Cùm sìos gus teachdaireachd video a chlàradh</string>
+    <string name="video_fits">Thèid mu %d diogan ann an aon teachdaireachd</string>
+    <string name="video_play">Cluich an teachdaireachd video</string>
+    <string name="video_show">Seall a\' video</string>
+    <string name="video_camera_needed">Ceadaich an camara gus dealbhan is teachdaireachdan video a thogail</string>
+    <string name="video_to_video">Leum gu teachdaireachd video</string>
+    <string name="video_to_voice">Leum gu teachdaireachd-ghutha</string>
+</resources>

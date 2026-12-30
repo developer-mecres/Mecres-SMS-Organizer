@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Уку өчен генә. Хәбәр җибәрү өчен төп кушымта итеп куегыз.</string>
+    <string name="readonly_no_access">Хәбәрләрегезне күрсәтү өчен рөхсәт бирегез.</string>
+    <string name="readonly_allow">Рөхсәт итү</string>
+</resources>

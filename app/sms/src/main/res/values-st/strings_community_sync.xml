@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Seo o se kentseng se romelwa, mme dintjhafatso tsa setjhaba di jarollwa, hoo e ka bang kamora %1$s e nngwe le e nngwe.</string>
+    <string name="community_sync_note_daily">Seo o se kentseng se romelwa, mme dintjhafatso tsa setjhaba di jarollwa, hoo e ka bang hanngwe ka letsatsi.</string>
+    <string name="community_sync_note_hourly">Seo o se kentseng se romelwa, mme dintjhafatso tsa setjhaba di jarollwa, hoo e ka bang hanngwe ka hora.</string>
+</resources>

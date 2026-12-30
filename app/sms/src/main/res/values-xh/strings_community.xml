@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Hlela inkcitho yakho ngokuzenzekelayo, ngoncedo loluntu</string>
+    <string name="set_share_categories_sub">Iintlawulo zifumana udidi olufana nolu-Ukutya okanye u-Ukuhamba ngokuzenzekelayo, ngokusekelwe koko abanye abasebenzisi bakukhethileyo kwivenkile efanayo. Ukubuyisela, xa ufaka ithegi, kwabelwana kuphela ngegama levenkile okanye lomamkeli, i-ID yalo yentlawulo, uhlobo lwentlawulo (njenge-UPI) nodidi. Akuzange kwabelwane ngezixa zakho, iinkcukacha zebhanki okanye zekhadi, inombolo yefowuni okanye imiyalezo.</string>
+    <string name="community_refresh">Hlaziya ngoku</string>
+    <string name="community_failed">Akukwazekanga ukuhlaziya. Jonga uqhagamshelo lwakho.</string>
+</resources>

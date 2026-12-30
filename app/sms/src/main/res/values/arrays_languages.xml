@@ -1,118 +1,373 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Language picker (Settings > Language). Same order as the mockups. "Follow phone" is set_lang_follow and sits above this list.
      First line = native name (never translated). Second line = the name in the current app language: build it at runtime with
-     Locale.forLanguageTag(tag).getDisplayName(currentAppLocale) so it is correct in all 35 languages without hand translation.
+     Locale.forLanguageTag(tag).getDisplayName(currentAppLocale) so it is correct in all 120 languages without hand translation.
      app_language_english_names is only a fallback for the second line when the app runs in English. -->
 <resources>
     <string-array name="app_language_tags" translatable="false">
         <item>en</item>
         <item>es</item>
+        <item>es-419</item>
         <item>pt-BR</item>
+        <item>pt-PT</item>
         <item>fr</item>
+        <item>fr-CA</item>
+        <item>en-GB</item>
         <item>de</item>
-        <item>ru</item>
-        <item>ar</item>
         <item>it</item>
         <item>nl</item>
         <item>pl</item>
         <item>uk</item>
+        <item>ru</item>
+        <item>be</item>
+        <item>ro</item>
+        <item>el</item>
+        <item>cs</item>
+        <item>sk</item>
+        <item>hu</item>
+        <item>sv</item>
+        <item>da</item>
+        <item>nb</item>
+        <item>fi</item>
+        <item>is</item>
+        <item>et</item>
+        <item>lv</item>
+        <item>lt</item>
+        <item>sl</item>
+        <item>hr</item>
+        <item>bs</item>
+        <item>sr-Latn</item>
+        <item>sr-Cyrl</item>
+        <item>mk</item>
+        <item>bg</item>
+        <item>sq</item>
+        <item>ca</item>
+        <item>eu</item>
+        <item>gl</item>
+        <item>ga</item>
+        <item>cy</item>
+        <item>gd</item>
+        <item>br</item>
+        <item>mt</item>
+        <item>lb</item>
+        <item>fy</item>
         <item>tr</item>
+        <item>az</item>
+        <item>kk</item>
+        <item>uz</item>
+        <item>ky</item>
+        <item>tk</item>
+        <item>tg</item>
+        <item>tt</item>
+        <item>mn</item>
+        <item>hy</item>
+        <item>ka</item>
+        <item>ar</item>
+        <item>he</item>
+        <item>fa</item>
+        <item>ur</item>
+        <item>ps</item>
+        <item>sd</item>
+        <item>ckb</item>
+        <item>ug</item>
+        <item>kmr</item>
         <item>hi</item>
         <item>bn</item>
-        <item>ur</item>
-        <item>ta</item>
-        <item>te</item>
+        <item>pa</item>
         <item>mr</item>
         <item>gu</item>
+        <item>ta</item>
+        <item>te</item>
         <item>kn</item>
+        <item>ml</item>
+        <item>or</item>
+        <item>as</item>
+        <item>ne</item>
+        <item>si</item>
+        <item>kok</item>
+        <item>mai</item>
         <item>id</item>
         <item>ms</item>
+        <item>jv</item>
+        <item>su</item>
         <item>vi</item>
         <item>th</item>
+        <item>lo</item>
+        <item>km</item>
+        <item>my</item>
         <item>fil</item>
+        <item>ceb</item>
         <item>ja</item>
         <item>ko</item>
         <item>zh-Hans</item>
         <item>zh-Hant</item>
-        <item>fa</item>
+        <item>mi</item>
         <item>sw</item>
-        <item>ro</item>
-        <item>el</item>
-        <item>he</item>
-        <item>pa</item>
+        <item>am</item>
+        <item>ti</item>
+        <item>om</item>
+        <item>so</item>
+        <item>ha</item>
+        <item>yo</item>
+        <item>ig</item>
+        <item>zu</item>
+        <item>xh</item>
+        <item>af</item>
+        <item>st</item>
+        <item>tn</item>
+        <item>nso</item>
+        <item>rw</item>
+        <item>sn</item>
+        <item>ny</item>
+        <item>mg</item>
+        <item>ln</item>
+        <item>wo</item>
+        <item>qu</item>
+        <item>gn</item>
+        <item>ht</item>
     </string-array>
     <string-array name="app_language_native_names" translatable="false">
         <item>English</item>
-        <item>Español</item>
+        <item>Español (España)</item>
+        <item>Español (Latinoamérica)</item>
         <item>Português (Brasil)</item>
-        <item>Français</item>
+        <item>Português (Portugal)</item>
+        <item>Français (France)</item>
+        <item>Français (Canada)</item>
+        <item>English (UK)</item>
         <item>Deutsch</item>
-        <item>Русский</item>
-        <item>العربية</item>
         <item>Italiano</item>
         <item>Nederlands</item>
         <item>Polski</item>
         <item>Українська</item>
+        <item>Русский</item>
+        <item>Беларуская</item>
+        <item>Română</item>
+        <item>Ελληνικά</item>
+        <item>Čeština</item>
+        <item>Slovenčina</item>
+        <item>Magyar</item>
+        <item>Svenska</item>
+        <item>Dansk</item>
+        <item>Norsk bokmål</item>
+        <item>Suomi</item>
+        <item>Íslenska</item>
+        <item>Eesti</item>
+        <item>Latviešu</item>
+        <item>Lietuvių</item>
+        <item>Slovenščina</item>
+        <item>Hrvatski</item>
+        <item>Bosanski</item>
+        <item>Srpski (latinica)</item>
+        <item>Српски (ћирилица)</item>
+        <item>Македонски</item>
+        <item>Български</item>
+        <item>Shqip</item>
+        <item>Català</item>
+        <item>Euskara</item>
+        <item>Galego</item>
+        <item>Gaeilge</item>
+        <item>Cymraeg</item>
+        <item>Gàidhlig</item>
+        <item>Brezhoneg</item>
+        <item>Malti</item>
+        <item>Lëtzebuergesch</item>
+        <item>Frysk</item>
         <item>Türkçe</item>
+        <item>Azərbaycan dili</item>
+        <item>Қазақ тілі</item>
+        <item>Oʻzbekcha</item>
+        <item>Кыргызча</item>
+        <item>Türkmençe</item>
+        <item>Тоҷикӣ</item>
+        <item>Татарча</item>
+        <item>Монгол</item>
+        <item>Հայերեն</item>
+        <item>ქართული</item>
+        <item>العربية</item>
+        <item>עברית</item>
+        <item>فارسی</item>
+        <item>اردو</item>
+        <item>پښتو</item>
+        <item>سنڌي</item>
+        <item>کوردیی ناوەندی</item>
+        <item>ئۇيغۇرچە</item>
+        <item>Kurdî (Kurmancî)</item>
         <item>हिन्दी</item>
         <item>বাংলা</item>
-        <item>اردو</item>
-        <item>தமிழ்</item>
-        <item>తెలుగు</item>
+        <item>ਪੰਜਾਬੀ</item>
         <item>मराठी</item>
         <item>ગુજરાતી</item>
+        <item>தமிழ்</item>
+        <item>తెలుగు</item>
         <item>ಕನ್ನಡ</item>
+        <item>മലയാളം</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>অসমীয়া</item>
+        <item>नेपाली</item>
+        <item>සිංහල</item>
+        <item>कोंकणी</item>
+        <item>मैथिली</item>
         <item>Bahasa Indonesia</item>
         <item>Bahasa Melayu</item>
+        <item>Basa Jawa</item>
+        <item>Basa Sunda</item>
         <item>Tiếng Việt</item>
         <item>ไทย</item>
+        <item>ລາວ</item>
+        <item>ខ្មែរ</item>
+        <item>မြန်မာ</item>
         <item>Filipino</item>
+        <item>Cebuano</item>
         <item>日本語</item>
         <item>한국어</item>
         <item>简体中文</item>
         <item>繁體中文</item>
-        <item>فارسی</item>
+        <item>Te Reo Māori</item>
         <item>Kiswahili</item>
-        <item>Română</item>
-        <item>Ελληνικά</item>
-        <item>עברית</item>
-        <item>ਪੰਜਾਬੀ</item>
+        <item>አማርኛ</item>
+        <item>ትግርኛ</item>
+        <item>Afaan Oromoo</item>
+        <item>Soomaali</item>
+        <item>Hausa</item>
+        <item>Yorùbá</item>
+        <item>Igbo</item>
+        <item>isiZulu</item>
+        <item>isiXhosa</item>
+        <item>Afrikaans</item>
+        <item>Sesotho</item>
+        <item>Setswana</item>
+        <item>Sesotho sa Leboa</item>
+        <item>Ikinyarwanda</item>
+        <item>chiShona</item>
+        <item>Chichewa</item>
+        <item>Malagasy</item>
+        <item>Lingála</item>
+        <item>Wolof</item>
+        <item>Runasimi</item>
+        <item>Avañe\'ẽ</item>
+        <item>Kreyòl ayisyen</item>
     </string-array>
     <string-array name="app_language_english_names" translatable="false">
         <item>English</item>
-        <item>Spanish</item>
-        <item>Portuguese, Brazil</item>
-        <item>French</item>
+        <item>Spanish (Spain)</item>
+        <item>Spanish (Latin America)</item>
+        <item>Portuguese (Brazil)</item>
+        <item>Portuguese (Portugal)</item>
+        <item>French (France)</item>
+        <item>French (Canada)</item>
+        <item>English (UK)</item>
         <item>German</item>
-        <item>Russian</item>
-        <item>Arabic</item>
         <item>Italian</item>
         <item>Dutch</item>
         <item>Polish</item>
         <item>Ukrainian</item>
-        <item>Turkish</item>
-        <item>Hindi</item>
-        <item>Bengali</item>
-        <item>Urdu</item>
-        <item>Tamil</item>
-        <item>Telugu</item>
-        <item>Marathi</item>
-        <item>Gujarati</item>
-        <item>Kannada</item>
-        <item>Indonesian</item>
-        <item>Malay</item>
-        <item>Vietnamese</item>
-        <item>Thai</item>
-        <item>Filipino</item>
-        <item>Japanese</item>
-        <item>Korean</item>
-        <item>Chinese, simplified</item>
-        <item>Chinese, traditional</item>
-        <item>Persian</item>
-        <item>Swahili</item>
+        <item>Russian</item>
+        <item>Belarusian</item>
         <item>Romanian</item>
         <item>Greek</item>
+        <item>Czech</item>
+        <item>Slovak</item>
+        <item>Hungarian</item>
+        <item>Swedish</item>
+        <item>Danish</item>
+        <item>Norwegian (Bokmål)</item>
+        <item>Finnish</item>
+        <item>Icelandic</item>
+        <item>Estonian</item>
+        <item>Latvian</item>
+        <item>Lithuanian</item>
+        <item>Slovenian</item>
+        <item>Croatian</item>
+        <item>Bosnian</item>
+        <item>Serbian (Latin)</item>
+        <item>Serbian (Cyrillic)</item>
+        <item>Macedonian</item>
+        <item>Bulgarian</item>
+        <item>Albanian</item>
+        <item>Catalan</item>
+        <item>Basque</item>
+        <item>Galician</item>
+        <item>Irish</item>
+        <item>Welsh</item>
+        <item>Scottish Gaelic</item>
+        <item>Breton</item>
+        <item>Maltese</item>
+        <item>Luxembourgish</item>
+        <item>Western Frisian</item>
+        <item>Turkish</item>
+        <item>Azerbaijani</item>
+        <item>Kazakh</item>
+        <item>Uzbek</item>
+        <item>Kyrgyz</item>
+        <item>Turkmen</item>
+        <item>Tajik</item>
+        <item>Tatar</item>
+        <item>Mongolian</item>
+        <item>Armenian</item>
+        <item>Georgian</item>
+        <item>Arabic</item>
         <item>Hebrew</item>
-        <item>Punjabi</item>
+        <item>Persian</item>
+        <item>Urdu</item>
+        <item>Pashto</item>
+        <item>Sindhi</item>
+        <item>Central Kurdish</item>
+        <item>Uyghur</item>
+        <item>Kurdish (Kurmanji)</item>
+        <item>Hindi</item>
+        <item>Bengali</item>
+        <item>Punjabi (Gurmukhi)</item>
+        <item>Marathi</item>
+        <item>Gujarati</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Kannada</item>
+        <item>Malayalam</item>
+        <item>Odia</item>
+        <item>Assamese</item>
+        <item>Nepali</item>
+        <item>Sinhala</item>
+        <item>Konkani</item>
+        <item>Maithili</item>
+        <item>Indonesian</item>
+        <item>Malay</item>
+        <item>Javanese</item>
+        <item>Sundanese</item>
+        <item>Vietnamese</item>
+        <item>Thai</item>
+        <item>Lao</item>
+        <item>Khmer</item>
+        <item>Burmese</item>
+        <item>Filipino</item>
+        <item>Cebuano</item>
+        <item>Japanese</item>
+        <item>Korean</item>
+        <item>Chinese (Simplified)</item>
+        <item>Chinese (Traditional)</item>
+        <item>Māori</item>
+        <item>Swahili</item>
+        <item>Amharic</item>
+        <item>Tigrinya</item>
+        <item>Oromo</item>
+        <item>Somali</item>
+        <item>Hausa</item>
+        <item>Yoruba</item>
+        <item>Igbo</item>
+        <item>Zulu</item>
+        <item>Xhosa</item>
+        <item>Afrikaans</item>
+        <item>Southern Sotho</item>
+        <item>Setswana</item>
+        <item>Northern Sotho</item>
+        <item>Kinyarwanda</item>
+        <item>Shona</item>
+        <item>Chichewa</item>
+        <item>Malagasy</item>
+        <item>Lingala</item>
+        <item>Wolof</item>
+        <item>Quechua</item>
+        <item>Guarani</item>
+        <item>Haitian Creole</item>
     </string-array>
 </resources>

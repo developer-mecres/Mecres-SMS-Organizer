@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Y cyfan</string>
+    <string name="account_credit">Credyd</string>
+    <string name="account_debit">Debyd</string>
+    <string name="card_spent">Wedi\'i wario</string>
+    <string name="fin_show_balance">Dangos y balans</string>
+    <string name="fin_show_balance_sub">Mae\'r balans yn dod o\'ch SMS; gall y swm go iawn fod yn wahanol</string>
+    <string name="fin_updated">Wedi\'u diweddaru\'n ddiweddar</string>
+    <string name="fin_accounts">Cyfrifon</string>
+    <string name="fin_avbl_on">Balans ar gael ar %1$s</string>
+    <string name="fin_privacy_shared">Mae eich negeseuon yn aros ar y ffôn hwn. I helpu i drefnu gwario, dim ond enw\'r siop neu\'r talai, ID y taliad, y math o daliad a\'r categori sy\'n cael eu rhannu. Gallwch chi droi hyn i ffwrdd yn y Gosodiadau.</string>
+    <string name="fin_privacy_local">Mae eich negeseuon yn aros ar y ffôn hwn. Does dim byd ohonyn nhw\'n cael ei rannu.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ኣብ ኤስኤምኤስኩም ዝተመስረተ እዩ። እቲ ሓቀኛ መጠን ክፈላለ ይኽእል።</string>
+    <string name="fin_transfer_label">ዝውውር</string>
+    <string name="fin_transfer_choice_title">እዚ ገንዘብ እንታይ እዩ?</string>
+    <string name="fin_transfer_option">ኣብ መንጎ ሕሳባተይ ዝተገብረ ዝውውር</string>
+    <string name="fin_transfer_option_sub">ንኣብነት ኣብ መንጎ ሕሳባትኩም ገንዘብ ምስግጋር ወይ ሕሳብ ካርድኩም ምኽፋል። ከም ዝኣተወ ወይ ዝወጽአ ገንዘብ ኣይቑጸርን።</string>
+    <string name="fin_money_in_option">ዝኣተወ ገንዘብ</string>
+</resources>

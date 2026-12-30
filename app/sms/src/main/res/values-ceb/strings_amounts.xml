@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Base sa imong SMS. Mahimong lahi ang tinuod nga kantidad.</string>
+    <string name="fin_transfer_label">Transfer</string>
+    <string name="fin_transfer_choice_title">Unsa ni nga kwarta?</string>
+    <string name="fin_transfer_option">Transfer tali sa akong mga account</string>
+    <string name="fin_transfer_option_sub">Sama sa pagbalhin og kwarta tali sa imong mga account o pagbayad sa imong card bill. Dili iapil isip kwarta nga misulod o migawas.</string>
+    <string name="fin_money_in_option">Misulod</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Tànnal contacts</string>
+    <string name="compose_remove">Dindi %1$s</string>
+    <string name="compose_no_contacts">Amul contact bu am nimero telefon</string>
+    <string name="compose_contacts_denied">May accès ci contacts yi ngir tànn nit ñi.</string>
+</resources>

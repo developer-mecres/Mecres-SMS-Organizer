@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Flokkaðu útgjöld sjálfkrafa, með hjálp samfélagsins</string>
+    <string name="set_share_categories_sub">Greiðslur fá sjálfkrafa flokk eins og Matur eða Ferðalög, út frá því sem aðrir notendur völdu fyrir sömu verslun. Á móti, þegar þú flokkar greiðslu, er aðeins deilt nafni verslunar eða viðtakanda, greiðsluauðkenni hennar, greiðslutegund (eins og UPI) og flokknum. Aldrei upphæðum, banka- eða kortaupplýsingum, símanúmeri eða skilaboðum.</string>
+    <string name="community_refresh">Uppfæra núna</string>
+    <string name="community_failed">Ekki tókst að uppfæra. Athugaðu nettenginguna.</string>
+</resources>

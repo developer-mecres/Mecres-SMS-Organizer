@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Si toos ah u kala sooc kharashkaaga, caawimada bulshada</string>
+    <string name="set_share_categories_sub">Lacag bixintu waxay si toos ah u helaysaa qayb sida Cunto ama Safar, iyadoo lagu salaynayo waxa isticmaalayaasha kale u doorteen isla dukaankaas. Taas beddelkeeda, marka aad mid summadayso, waxaa la wadaagaa kaliya magaca dukaanka ama qofka lacagta la siiyay, aqoonsiga lacag bixinta, nooca lacag bixinta (sida UPI) iyo qaybta. Weligood lama wadaago qadarkaaga lacagta, faahfaahinta bangigaaga ama kaarkaaga, lambarka taleefankaaga ama fariimahaaga.</string>
+    <string name="community_refresh">Hadda cusboonaysii</string>
+    <string name="community_failed">Lama cusboonaysiin karin. Hubi xiriirkaaga internetka.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Beşdariyên te tên şandin û nûkirinên civakê tên daxistin, nêzîkî her %1$s carekê.</string>
+    <string name="community_sync_note_daily">Beşdariyên te tên şandin û nûkirinên civakê tên daxistin, nêzîkî rojê carekê.</string>
+    <string name="community_sync_note_hourly">Beşdariyên te tên şandin û nûkirinên civakê tên daxistin, nêzîkî saetê carekê.</string>
+</resources>

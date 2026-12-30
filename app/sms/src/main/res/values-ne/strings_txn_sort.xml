@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">यसअनुसार मिलाउने</string>
+    <string name="sort_date_newest">मिति: नयाँ पहिले</string>
+    <string name="sort_date_oldest">मिति: पुरानो पहिले</string>
+    <string name="sort_amount_low_high">रकम: कमदेखि बढी</string>
+    <string name="sort_amount_high_low">रकम: बढीदेखि कम</string>
+</resources>

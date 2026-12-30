@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Πίσω</string>
     <string name="common_close">Κλείσιμο</string>
     <string name="common_cancel">Ακύρωση</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Ας ξεκινήσουμε</string>
     <string name="common_change_language">Αλλαγή γλώσσας</string>
     <string name="common_step_of">Βήμα %1$d από %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Εμφάνιση</string>
     <string name="set_theme">Θέμα</string>
     <string name="set_theme_follow">Όπως στο τηλέφωνο</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Κοινοποίηση δεδομένων χρήσης</string>
     <string name="set_share_data_sub">Ποιες λειτουργίες χρησιμοποιούνται, και κολλήματα ή σφάλματα. Μόνο για να βελτιώσουμε την εφαρμογή.</string>
     <string name="set_privacy_policy_sub">Απλή εκδοχή ή νομική διατύπωση</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Επικοινωνία με την υποστήριξη, αποστολή σχολίων</string>
     <string name="sup_contact_sub">Κάντε μια ερώτηση ή αναφέρετε ένα πρόβλημα</string>
     <string name="sup_feedback_sub">Πείτε μας τι να βελτιώσουμε</string>
@@ -79,8 +73,6 @@
     <string name="sup_attach_screenshot">Επισύναψη στιγμιότυπου αυτής της οθόνης</string>
     <string name="sup_message_sent">Το μήνυμα στάλθηκε</string>
     <string name="sup_thanks_feedback">Ευχαριστούμε για τα σχόλια</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Πολιτική απορρήτου</string>
     <string name="pp_simple_tab">Απλά λόγια</string>
     <string name="pp_legal_tab">Νομική διατύπωση</string>
@@ -95,8 +87,6 @@
     <string name="pp_consent_body">Στείλτε ποιες λειτουργίες χρησιμοποιείτε και τυχόν κολλήματα. Τίποτα προσωπικό.</string>
     <string name="pp_dont_share">Να μην κοινοποιείται</string>
     <string name="pp_change_later">Μπορείτε να το αλλάξετε όποτε θέλετε από τις Ρυθμίσεις.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Μηνύματα</string>
     <string name="nav_reminders">Υπενθυμίσεις</string>
@@ -105,13 +95,9 @@
     <string name="new_message">Νέο μήνυμα</string>
     <string name="new_message_short">Νέο</string>
     <string name="nav_messages_app">Εφαρμογή μηνυμάτων</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Σήμανση όλων ως αναγνωσμένα</string>
     <string name="menu_blocked_senders">Αποκλεισμένοι αποστολείς</string>
     <string name="menu_scam_filter">Φίλτρο απάτης</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Όλα</string>
     <string name="chip_personal">Προσωπικά</string>
     <string name="chip_transactions">Συναλλαγές</string>
@@ -152,8 +138,6 @@
     <string name="blocked_as_scam">Αποκλείστηκε ως απάτη</string>
     <string name="unblock">Άρση αποκλεισμού</string>
     <string name="blocked_empty">Δεν υπάρχουν αποκλεισμένοι αποστολείς. Ανοίξτε ένα μήνυμα απάτης και πατήστε Αποκλεισμός αποστολέα.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Μηνύματα</string>
     <string name="set_default_filter">Προεπιλεγμένο φίλτρο</string>
     <string name="set_default_filter_sub">Εμφανίζεται όταν ανοίγει η εφαρμογή</string>
@@ -196,8 +180,6 @@
     <string name="set_drive_backup">Αντίγραφο στο Google Drive</string>
     <string name="set_drive_backup_off">Ανενεργό · τίποτα δεν φεύγει από το τηλέφωνο</string>
     <string name="set_drive_backup_on">%1$s, κρυπτογραφημένο · τελευταίο: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Άρθρα βοήθειας</string>
     <string name="help_articles_sub">Προεπιλεγμένη εφαρμογή SMS, κωδικοί, αντίγραφα, φίλτρο απάτης</string>
     <string name="contact_topic_otp">Δεν εμφανίζεται ο κωδικός</string>
@@ -214,8 +196,6 @@
     <string name="fb_cat_design">Σχεδίαση</string>
     <string name="fb_hint">Τι να αλλάξουμε;</string>
     <string name="fb_done_body">Πάει κατευθείαν στην ομάδα που φτιάχνει την εφαρμογή.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Αντίγραφο ασφαλείας</string>
     <string name="backup_off_body">Ανενεργό. Τα μηνύματά σας μένουν μόνο σε αυτό το τηλέφωνο μέχρι να ενεργοποιήσετε το αντίγραφο.</string>
     <string name="backup_on_body">Ενεργό. Τελευταίο αντίγραφο: %1$s.</string>
@@ -237,8 +217,6 @@
     <string name="backup_just_now">Σήμερα, μόλις τώρα</string>
     <string name="backup_toast_on">Το αντίγραφο ενεργοποιήθηκε. Γίνεται καθημερινά, κρυπτογραφημένο.</string>
     <string name="backup_toast_done">Το αντίγραφο ολοκληρώθηκε</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Νοικοκυριό</string>
     <string name="hh_link_partner">Σύνδεση με τον σύντροφό σας</string>
     <string name="hh_scan">Σαρώστε με το τηλέφωνο του συντρόφου σας</string>
@@ -264,8 +242,6 @@
     <string name="hh_qr">Κωδικός QR σύνδεσης</string>
     <string name="hh_toast_shared">Ο κοινός λογαριασμός κοινοποιήθηκε στον σύντροφό σας</string>
     <string name="hh_toast_stopped">Η κοινοποίηση σταμάτησε</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Τι συλλέγουμε, μόνο για να βελτιώσουμε την εφαρμογή</string>
     <string name="pp_sms_features_sub">Για να ξέρουμε τι να βελτιώσουμε</string>
     <string name="pp_sms_crashes_sub">Για να διορθώνουμε ό,τι χαλάει</string>
@@ -279,8 +255,6 @@
     <string name="pp_sms_no_ip">Δεν αποθηκεύονται διευθύνσεις IP</string>
     <string name="pp_sms_no_ip_sub">Οι αναφορές σφαλμάτων και χρήσης κρατιούνται χωρίς τη διεύθυνση IP σας.</string>
     <string name="pp_policy_version">Εκδοχή πολιτικής</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Εκπρόθεσμα</string>
     <string name="rem_today">Σήμερα</string>
     <string name="rem_upcoming">Προσεχώς</string>
@@ -301,8 +275,6 @@
     <string name="rem_your_reminder">δική σας υπενθύμιση</string>
     <string name="rem_checkin_opens">Το online check-in ανοίγει %1$s</string>
     <string name="rem_mark_bill_paid">Σήμανση λογαριασμού ως πληρωμένου</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Επισκόπηση</string>
     <string name="fin_recent">Πρόσφατες συναλλαγές</string>
     <string name="fin_recent_short">Συναλλαγές</string>
@@ -356,8 +328,6 @@
     <string name="acc_savings">Ταμιευτήριο</string>
     <string name="acc_salary">Μισθοδοσία</string>
     <string name="acc_salary_credit">Πίστωση μισθού</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Κωδικός μίας χρήσης</string>
     <string name="otp_login_code">Κωδικός σύνδεσης · ισχύει %1$d λεπτά</string>
     <string name="otp_copy">Αντιγραφή κωδικού</string>
@@ -386,8 +356,6 @@
     <string name="toast_not_scam">Ευχαριστούμε. Η εφαρμογή μαθαίνει από αυτό.</string>
     <string name="toast_describe_first">Περιγράψτε πρώτα το πρόβλημα</string>
     <string name="lang_choose">Επιλέξτε γλώσσα</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">Τα SMS σας τακτοποιημένα, με κωδικούς, λογαριασμούς και έξοδα σε ένα μέρος.</string>
     <string name="onb_card_noads">Η εφαρμογή δεν έχει διαφημίσεις και δεν θα έχει.</string>
     <string name="onb_card_phone">Μένουν στο τηλέφωνό σας</string>
@@ -435,8 +403,6 @@
     <string name="lock_pin">Χρήση PIN τηλεφώνου</string>
     <string name="reopen_body">Η εφαρμογή έκλεισε. Ανοίξτε την ξανά για να τη ρυθμίσετε.</string>
     <string name="reopen_btn">Άνοιγμα εφαρμογής</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Λειτουργία στο παρασκήνιο χωρίς όρια</string>
     <string name="perm_battery_why">Για να έρχονται έγκαιρα οι κωδικοί και οι υπενθυμίσεις, ακόμη κι όταν η εφαρμογή είναι κλειστή</string>
     <string name="perm_battery_hint">Πατήστε Μπαταρία και μετά Χωρίς περιορισμούς</string>
@@ -463,7 +429,6 @@
     <string name="voice_discard">Διαγραφή</string>
     <string name="react_sends">Στέλνει ένα SMS</string>
     <string name="react_copy">Αντιγραφή</string>
-    <!-- Scheduled send (30 Dec 2026) -->
     <string name="sched_button">Προγραμματισμός</string>
     <string name="sched_send_scheduled">Προγραμματισμός μηνύματος</string>
     <string name="sched_clear">Χωρίς προγραμματισμό</string>

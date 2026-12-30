@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">सगळीं</string>
+    <string name="account_credit">जमा</string>
+    <string name="account_debit">डेबिट</string>
+    <string name="card_spent">खर्च</string>
+    <string name="fin_show_balance">बॅलन्स दाखयात</string>
+    <string name="fin_show_balance_sub">बॅलन्स तुमच्या SMS वयल्यान येता; खरी रक्कम वेगळी आसूं येता</string>
+    <string name="fin_updated">हालींच अपडेट केल्लें</string>
+    <string name="fin_accounts">खातीं</string>
+    <string name="fin_avbl_on">%1$s दिसा उपलब्ध बॅलन्स</string>
+    <string name="fin_privacy_shared">तुमचे मेसेज ह्याच फोनार उरतात. खर्च वेवस्थीत करपाक मदत जावंक, फकत दुकानाचें वा पयशे घेवप्याचें नांव, पेमेंट ID, पेमेंटाचो प्रकार आनी वर्ग शेअर जाता. तुमी हें सेटिंग्सांत बंद करूं येता.</string>
+    <string name="fin_privacy_local">तुमचे मेसेज ह्याच फोनार उरतात. तांतलें कांयच शेअर जायना.</string>
+</resources>

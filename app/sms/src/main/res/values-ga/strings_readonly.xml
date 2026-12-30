@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Léamh amháin. Socraigh mar réamhshocrú chun teachtaireachtaí a sheoladh.</string>
+    <string name="readonly_no_access">Ceadaigh rochtain chun do theachtaireachtaí a thaispeáint.</string>
+    <string name="readonly_allow">Ceadaigh</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Hoia all, et videosõnum salvestada</string>
+    <string name="video_fits">Ühte sõnumisse mahub umbes %d sekundit</string>
+    <string name="video_play">Esita videosõnum</string>
+    <string name="video_show">Näita videot</string>
+    <string name="video_camera_needed">Luba kaamera kasutamine, et teha fotosid ja videosõnumeid</string>
+    <string name="video_to_video">Lülitu videosõnumile</string>
+    <string name="video_to_voice">Lülitu häälsõnumile</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Li gorî SMSên te. Mîqdarên rastîn dibe ku cuda bin.</string>
+    <string name="fin_transfer_label">Veguhastin</string>
+    <string name="fin_transfer_choice_title">Ev pere çi ye?</string>
+    <string name="fin_transfer_option">Veguhastin di navbera hesabên min de</string>
+    <string name="fin_transfer_option_sub">Wek veguhastina pereyan di navbera hesabên te de an dayîna fatûreya karta te. Wek pereyê hatî an çûyî nayê hesibandin.</string>
+    <string name="fin_money_in_option">Pereyê hatî</string>
+</resources>

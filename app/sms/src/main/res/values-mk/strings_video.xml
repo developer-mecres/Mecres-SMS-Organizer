@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Држи за да снимиш видеопорака</string>
+    <string name="video_fits">Во една порака собираат околу %d секунди</string>
+    <string name="video_play">Пушти видеопорака</string>
+    <string name="video_show">Прикажи видео</string>
+    <string name="video_camera_needed">Дозволи ја камерата за фотографии и видеопораки</string>
+    <string name="video_to_video">Префрли на видеопорака</string>
+    <string name="video_to_voice">Префрли на гласовна порака</string>
+</resources>

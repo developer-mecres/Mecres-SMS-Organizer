@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Stèidhichte air na SMS agad. Dh\'fhaodadh na fìor shuimean a bhith eadar-dhealaichte.</string>
+    <string name="fin_transfer_label">Gluasad</string>
+    <string name="fin_transfer_choice_title">Dè an t-airgead a tha seo?</string>
+    <string name="fin_transfer_option">Gluasad eadar na cunntasan agam</string>
+    <string name="fin_transfer_option_sub">Mar eisimpleir, airgead a ghluasad eadar na cunntasan agad no bile na cairt agad a phàigheadh. Cha tèid a chunntadh mar airgead a-steach no a-mach.</string>
+    <string name="fin_money_in_option">Airgead a-steach</string>
+</resources>

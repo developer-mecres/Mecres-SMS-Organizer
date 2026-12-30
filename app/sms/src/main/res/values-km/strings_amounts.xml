@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ផ្អែកលើសារ SMS របស់អ្នក។ ចំនួនទឹកប្រាក់ពិតប្រាកដអាចខុសគ្នា។</string>
+    <string name="fin_transfer_label">ផ្ទេរ</string>
+    <string name="fin_transfer_choice_title">តើលុយនេះជាអ្វី?</string>
+    <string name="fin_transfer_option">ផ្ទេររវាងគណនីរបស់ខ្ញុំ</string>
+    <string name="fin_transfer_option_sub">ដូចជាការផ្ទេរលុយរវាងគណនីរបស់អ្នក ឬការបង់វិក្កយបត្រកាត។ មិនរាប់ជាលុយចូល ឬលុយចេញទេ។</string>
+    <string name="fin_money_in_option">លុយចូល</string>
+</resources>

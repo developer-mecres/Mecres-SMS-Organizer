@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Танҳо хондан. Барои фиристодани паёмҳо онро пешфарз кунед.</string>
+    <string name="readonly_no_access">Барои нишон додани паёмҳоятон иҷозат диҳед.</string>
+    <string name="readonly_allow">Иҷозат додан</string>
+</resources>

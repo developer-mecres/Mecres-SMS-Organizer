@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Барои сабти паёми видеоӣ пахш карда нигоҳ доред</string>
+    <string name="video_fits">Ба як паём тақрибан %d сония ҷо мешавад</string>
+    <string name="video_play">Пахши паёми видеоӣ</string>
+    <string name="video_show">Нишон додани видео</string>
+    <string name="video_camera_needed">Барои гирифтани сурат ва паёмҳои видеоӣ ба камера иҷозат диҳед</string>
+    <string name="video_to_video">Гузаштан ба паёми видеоӣ</string>
+    <string name="video_to_voice">Гузаштан ба паёми овозӣ</string>
+</resources>

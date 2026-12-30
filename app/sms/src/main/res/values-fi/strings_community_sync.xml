@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Osallistumisesi lähetetään ja yhteisön päivitykset ladataan säännöllisesti, väli on noin %1$s.</string>
+    <string name="community_sync_note_daily">Osallistumisesi lähetetään ja yhteisön päivitykset ladataan noin kerran päivässä.</string>
+    <string name="community_sync_note_hourly">Osallistumisesi lähetetään ja yhteisön päivitykset ladataan noin kerran tunnissa.</string>
+</resources>

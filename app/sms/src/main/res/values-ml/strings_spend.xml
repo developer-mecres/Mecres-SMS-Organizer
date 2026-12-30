@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">പുതിയ ചെലവുകൾക്ക് കാറ്റഗറി ചോദിക്കുക</string>
+    <string name="set_ask_category_sub">പണം ചെലവായെന്ന് മെസേജ് വരുമ്പോൾ പോപ്പ്-അപ്പ് കാണിക്കുക</string>
+    <string name="spend_title">നിങ്ങൾ %1$s ചെലവാക്കി</string>
+    <string name="spend_ask">ഇത് ഏത് കാറ്റഗറിയാണ്?</string>
+    <string name="spend_later">ഇപ്പോൾ വേണ്ട</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ভিডিঅ\' মেছেজ ৰেকৰ্ড কৰিবলৈ টিপি ধৰি ৰাখক</string>
+    <string name="video_fits">এটা মেছেজত প্ৰায় %d ছেকেণ্ড ধৰে</string>
+    <string name="video_play">ভিডিঅ\' মেছেজ চলাওক</string>
+    <string name="video_show">ভিডিঅ\' দেখুৱাওক</string>
+    <string name="video_camera_needed">ফটো আৰু ভিডিঅ\' মেছেজ ল\'বলৈ কেমেৰাক অনুমতি দিয়ক</string>
+    <string name="video_to_video">ভিডিঅ\' মেছেজলৈ যাওক</string>
+    <string name="video_to_voice">ভইচ মেছেজলৈ যাওক</string>
+</resources>

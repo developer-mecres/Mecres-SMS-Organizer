@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">စီရန်</string>
+    <string name="sort_date_newest">ရက်စွဲ: အသစ်ဆုံး အရင်</string>
+    <string name="sort_date_oldest">ရက်စွဲ: အဟောင်းဆုံး အရင်</string>
+    <string name="sort_amount_low_high">ငွေပမာဏ: နည်းမှ များ</string>
+    <string name="sort_amount_high_low">ငွေပမာဏ: များမှ နည်း</string>
+</resources>

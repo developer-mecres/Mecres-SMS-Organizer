@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Ordenar por</string>
+    <string name="sort_date_newest">Fecha: más recientes primero</string>
+    <string name="sort_date_oldest">Fecha: más antiguos primero</string>
+    <string name="sort_amount_low_high">Importe: de menor a mayor</string>
+    <string name="sort_amount_high_low">Importe: de mayor a menor</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Ozi foto anaghị arụ ọrụ na netwọk a. I ka nwere ike ịnwa, ma ọ bụ kesaa ya n\'ụzọ ọzọ.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Ozi foto, olu na vidiyo (MMS) ka nọ na beta, ọ nwere ike ghara ịrụ ọrụ na ụfọdụ netwọk.</string>
+    <string name="group_sent_separately">Ozi otu na-aga nye onye ọ bụla dị ka ozi SMS nke ya iche.</string>
+</resources>

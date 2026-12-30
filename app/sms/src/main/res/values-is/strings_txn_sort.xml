@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Raða eftir</string>
+    <string name="sort_date_newest">Dagsetning: nýjast fyrst</string>
+    <string name="sort_date_oldest">Dagsetning: elst fyrst</string>
+    <string name="sort_amount_low_high">Upphæð: lægst til hæst</string>
+    <string name="sort_amount_high_low">Upphæð: hæst til lægst</string>
+</resources>

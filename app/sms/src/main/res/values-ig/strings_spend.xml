@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Jụọ ụdị maka mmefu ego ọhụrụ</string>
+    <string name="set_ask_category_sub">Pụta mgbe ozi kwuru na e mefuru ego</string>
+    <string name="spend_title">I mefuru %1$s</string>
+    <string name="spend_ask">Kedu ụdị nke a bụ?</string>
+    <string name="spend_later">Ọ bụghị ugbu a</string>
+</resources>

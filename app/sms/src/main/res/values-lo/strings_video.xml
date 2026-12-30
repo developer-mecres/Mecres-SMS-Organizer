@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ກົດຄ້າງໄວ້ເພື່ອອັດຂໍ້ຄວາມວິດີໂອ</string>
+    <string name="video_fits">ໜຶ່ງຂໍ້ຄວາມໃສ່ໄດ້ປະມານ %d ວິນາທີ</string>
+    <string name="video_play">ຫຼິ້ນຂໍ້ຄວາມວິດີໂອ</string>
+    <string name="video_show">ສະແດງວິດີໂອ</string>
+    <string name="video_camera_needed">ອະນຸຍາດກ້ອງຖ່າຍຮູບ ເພື່ອຖ່າຍຮູບ ແລະ ຂໍ້ຄວາມວິດີໂອ</string>
+    <string name="video_to_video">ປ່ຽນເປັນຂໍ້ຄວາມວິດີໂອ</string>
+    <string name="video_to_voice">ປ່ຽນເປັນຂໍ້ຄວາມສຽງ</string>
+</resources>

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Transfer suggestions and "Suggest one" (29 Dec 2026), translated for natural local wording, not word for word. -->
 <resources>
     <string name="fin_sugg_own_title">हा तुमच्या स्वतःच्या खात्यांमधला ट्रान्सफर आहे का?</string>
     <string name="fin_sugg_card_title">क्रेडिट कार्डचे बिल भरले का?</string>

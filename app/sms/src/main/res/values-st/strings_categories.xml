@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Lekeno</string>
+    <string name="fin_cat_housing">Bodulo (Rente/tlhokomelo)</string>
+    <string name="fin_cat_loans_emi">Dikadimo le ditefo tsa kgwedi</string>
+    <string name="fin_cat_insurance">Inshorense</string>
+    <string name="fin_cat_education">Thuto</string>
+    <string name="fin_cat_children">Bana</string>
+    <string name="fin_cat_gifts_donations">Dimpho le menehelo</string>
+    <string name="fin_cat_taxes_fees">Lekgetho le ditefiso tsa banka</string>
+    <string name="fin_cat_cash_atm">Kheshe le ATM</string>
+    <string name="fin_cat_personal_care">Tlhokomelo ya botho</string>
+    <string name="fin_cat_fitness">Boikwetliso</string>
+    <string name="fin_cat_pets">Diphoofolo tsa lapeng</string>
+    <string name="fin_cat_business">Kgwebo</string>
+    <string name="fin_cat_investment">Matsete</string>
+    <string name="fin_cat_ignore">Hlokomoloha</string>
+    <string name="fin_ignored_label">E hlokomolohilwe</string>
+    <string name="fin_ignore_sub">Ha e balwe kae kapa kae</string>
+    <string name="fb_top_new_category">Sisinya lekala le letjha</string>
+</resources>

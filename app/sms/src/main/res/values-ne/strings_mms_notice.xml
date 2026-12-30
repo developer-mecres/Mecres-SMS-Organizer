@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">यो क्यारियरमा फोटो म्यासेज चलिरहेको छैन। तपाईं फेरि पनि प्रयास गर्न सक्नुहुन्छ, वा अर्कै तरिकाले सेयर गर्न सक्नुहुन्छ।</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">फोटो, भ्वाइस र भिडियो म्यासेज (MMS) बेटामा छन् र केही क्यारियरमा नचल्न सक्छन्।</string>
+    <string name="group_sent_separately">समूह म्यासेज हरेक व्यक्तिलाई छुट्टाछुट्टै म्यासेजको रूपमा जान्छ।</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ସବୁ</string>
+    <string name="account_credit">ଜମା</string>
+    <string name="account_debit">ଡେବିଟ୍</string>
+    <string name="card_spent">ଖର୍ଚ୍ଚ</string>
+    <string name="fin_show_balance">ବାଲାନ୍ସ ଦେଖାନ୍ତୁ</string>
+    <string name="fin_show_balance_sub">ବାଲାନ୍ସ ଆପଣଙ୍କ SMS ରୁ ନିଆଯାଇଛି; ପ୍ରକୃତ ରାଶି ଅଲଗା ହୋଇପାରେ</string>
+    <string name="fin_updated">ନିକଟରେ ଅପଡେଟ୍ ହୋଇଛି</string>
+    <string name="fin_accounts">ଆକାଉଣ୍ଟ୍</string>
+    <string name="fin_avbl_on">%1$s ରେ ଉପଲବ୍ଧ ବାଲାନ୍ସ</string>
+    <string name="fin_privacy_shared">ଆପଣଙ୍କ ମେସେଜ୍ ଏହି ଫୋନ୍‌ରେ ହିଁ ରହେ। ଖର୍ଚ୍ଚ ସଜାଇବାରେ ସାହାଯ୍ୟ ପାଇଁ କେବଳ ଦୋକାନ ବା ଟଙ୍କା ପାଉଥିବା ବ୍ୟକ୍ତିଙ୍କ ନାମ, ପେମେଣ୍ଟ ID, ପେମେଣ୍ଟର ପ୍ରକାର ଓ କ୍ୟାଟେଗୋରୀ ସେୟାର୍ ହୁଏ। ଆପଣ ସେଟିଂସ୍‌ରେ ଏହା ବନ୍ଦ କରିପାରିବେ।</string>
+    <string name="fin_privacy_local">ଆପଣଙ୍କ ମେସେଜ୍ ଏହି ଫୋନ୍‌ରେ ହିଁ ରହେ। ସେଥିରୁ କିଛି ବି ସେୟାର୍ ହୁଏ ନାହିଁ।</string>
+</resources>

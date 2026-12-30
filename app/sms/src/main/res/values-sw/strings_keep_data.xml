@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Anza upya na urejeshe nakala</string>
+    <string name="db_restore_body">Data ya Vikumbusho na Fedha isiyoweza kufunguliwa itafutwa na kujengwa upya kutoka kwenye ujumbe wako. Kisha chagua faili yako ya nakala ili kurudisha vikumbusho vyako mwenyewe, alama za Imelipwa, bajeti na makundi. SMS zako hazitaguswa.</string>
+    <string name="backup_keep_data">Unaondoa programu? Android ikikuuliza, weka tiki kwenye \"Hifadhi data ya programu\" na ukisakinisha upya utarudishiwa vikumbusho, data ya Fedha na mipangilio yako. Si kila simu inaonyesha chaguo hili, kwa hiyo weka pia faili ya nakala.</string>
+    <string name="google_backup_title">Hifadhi chaguo zangu kwa Google</string>
+    <string name="google_backup_body">Nakala ya Android yenyewe huhifadhi mipangilio, chaguo za makundi, bajeti, vikumbusho na nyota zako kwenye akaunti yako ya Google, zikiwa zimesimbwa kwa kufuli ya skrini yako, ili simu mpya izipate tena. Ujumbe na miamala yako haimo humo: husomwa tena kutoka kwenye SMS zako. Bila kufuli ya skrini, hakuna kinachohifadhiwa.</string>
+</resources>

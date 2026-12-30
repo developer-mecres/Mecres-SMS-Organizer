@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Haltu inni til að taka upp myndbandsskilaboð</string>
+    <string name="video_fits">Um það bil %d sekúndur rúmast í einum skilaboðum</string>
+    <string name="video_play">Spila myndbandsskilaboð</string>
+    <string name="video_show">Sýna myndband</string>
+    <string name="video_camera_needed">Leyfðu myndavélina til að taka myndir og myndbandsskilaboð</string>
+    <string name="video_to_video">Skipta yfir í myndbandsskilaboð</string>
+    <string name="video_to_voice">Skipta yfir í talskilaboð</string>
+</resources>

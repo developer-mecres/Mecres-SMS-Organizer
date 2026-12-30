@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Na h-uile</string>
+    <string name="account_credit">Creideas</string>
+    <string name="account_debit">Fiachan</string>
+    <string name="card_spent">Air a chosg</string>
+    <string name="fin_show_balance">Seall an cothromachadh</string>
+    <string name="fin_show_balance_sub">Thig an cothromachadh o na SMS agad; dh\'fhaodadh an fhìor shuim a bhith eadar-dhealaichte</string>
+    <string name="fin_updated">Air ùrachadh o chionn goirid</string>
+    <string name="fin_accounts">Cunntasan</string>
+    <string name="fin_avbl_on">Cothromachadh ri fhaighinn %1$s</string>
+    <string name="fin_privacy_shared">Fanaidh na teachdaireachdan agad air an fhòn seo. Gus cosgaisean a sheòrsachadh, cha tèid ach ainm na bùtha no an neach a fhuair am pàigheadh, ID a\' phàighidh, seòrsa a\' phàighidh agus an roinn-seòrsa a cho-roinneadh. \'S urrainn dhut seo a chur dheth sna Roghainnean.</string>
+    <string name="fin_privacy_local">Fanaidh na teachdaireachdan agad air an fhòn seo. Cha tèid dad dhiubh a cho-roinneadh.</string>
+</resources>

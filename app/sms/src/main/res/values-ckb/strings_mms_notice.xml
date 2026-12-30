@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">نامەی وێنەدار لەگەڵ ئەم کۆمپانیای پەیوەندییە کار ناکات. هێشتا دەتوانیت هەوڵ بدەیت، یان بە ڕێگەیەکی تر هاوبەشی بکەیت.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">نامەی وێنە، دەنگ و ڤیدیۆ (MMS) لە قۆناغی Betaدان و لەوانەیە لەگەڵ هەندێک کۆمپانیای پەیوەندی کار نەکەن.</string>
+    <string name="group_sent_separately">نامەکانی گرووپ بۆ هەر کەسێک وەک نامەیەکی جیا دەڕۆن.</string>
+</resources>

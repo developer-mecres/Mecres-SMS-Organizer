@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Иреттөө</string>
+    <string name="sort_date_newest">Күнү: адегенде жаңылары</string>
+    <string name="sort_date_oldest">Күнү: адегенде эскилери</string>
+    <string name="sort_amount_low_high">Суммасы: аздан көпкө</string>
+    <string name="sort_amount_high_low">Суммасы: көптөн азга</string>
+</resources>

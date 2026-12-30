@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Mulai dari awal dan pulihkan cadangan</string>
+    <string name="db_restore_body">Data Pengingat dan Keuangan yang tidak bisa dibuka akan dihapus dan dibuat ulang dari pesan Anda. Lalu pilih file cadangan Anda untuk mengembalikan pengingat buatan Anda sendiri, tanda Lunas, anggaran, dan kategori. SMS Anda tidak akan diubah.</string>
+    <string name="backup_keep_data">Mau uninstal? Jika Android bertanya, centang \"Simpan data aplikasi\" agar saat diinstal ulang, pengingat, data Keuangan, dan setelan Anda kembali. Tidak semua ponsel menampilkan pilihan ini, jadi simpan juga file cadangan.</string>
+    <string name="google_backup_title">Cadangkan pilihan saya di Google</string>
+    <string name="google_backup_body">Cadangan bawaan Android menyimpan setelan, pilihan kategori, anggaran, pengingat, dan bintang Anda di Akun Google Anda, dienkripsi dengan kunci layar Anda, sehingga ponsel baru bisa mendapatkannya kembali. Pesan dan transaksi Anda tidak termasuk: semuanya dibaca ulang dari SMS Anda. Tanpa kunci layar, tidak ada yang dicadangkan.</string>
+</resources>

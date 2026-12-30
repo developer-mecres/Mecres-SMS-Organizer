@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Vprašaj za kategorijo novih stroškov</string>
+    <string name="set_ask_category_sub">Pojavno okno, ko SMS sporoča, da je bil porabljen denar</string>
+    <string name="spend_title">Porabili ste %1$s</string>
+    <string name="spend_ask">Katera kategorija je to?</string>
+    <string name="spend_later">Ne zdaj</string>
+</resources>

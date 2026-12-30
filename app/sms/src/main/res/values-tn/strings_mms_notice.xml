@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Melaetsa ya ditshwantsho ga e dire le neteweke e. O santse o ka leka, kgotsa wa e abelana ka tsela e nngwe.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Melaetsa ya ditshwantsho, ya lentswe le ya bidio (MMS) e santse e le mo Beta mme e ka se dire le dineteweke dingwe.</string>
+    <string name="group_sent_separately">Melaetsa ya setlhopha e ya kwa mothong mongwe le mongwe jaaka molaetsa o le esi.</string>
+</resources>

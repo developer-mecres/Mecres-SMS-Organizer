@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Mantén premido para gravar unha mensaxe de vídeo</string>
+    <string name="video_fits">Caben uns %d segundos nunha mensaxe</string>
+    <string name="video_play">Reproducir mensaxe de vídeo</string>
+    <string name="video_show">Mostrar vídeo</string>
+    <string name="video_camera_needed">Permite o acceso á cámara para facer fotos e mensaxes de vídeo</string>
+    <string name="video_to_video">Cambiar a mensaxe de vídeo</string>
+    <string name="video_to_voice">Cambiar a mensaxe de voz</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Ayusin ayon sa</string>
+    <string name="sort_date_newest">Petsa: pinakabago muna</string>
+    <string name="sort_date_oldest">Petsa: pinakaluma muna</string>
+    <string name="sort_amount_low_high">Halaga: mababa hanggang mataas</string>
+    <string name="sort_amount_high_low">Halaga: mataas hanggang mababa</string>
+</resources>

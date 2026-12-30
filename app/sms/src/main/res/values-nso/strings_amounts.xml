@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Go ya ka SMS ya gago. Dipalo tša nnete di ka fapana.</string>
+    <string name="fin_transfer_label">Phetišetšo</string>
+    <string name="fin_transfer_choice_title">Tšhelete ye ke ya eng?</string>
+    <string name="fin_transfer_option">Phetišetšo magareng ga diakhaonto tša ka</string>
+    <string name="fin_transfer_option_sub">Go swana le go fetišetša tšhelete magareng ga diakhaonto tša gago goba go lefa bili ya karata ya gago. Ga e balwe bjalo ka tšhelete ye e tsenago goba ye e tšwago.</string>
+    <string name="fin_money_in_option">Tšhelete ye e tsenago</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">ආදායම</string>
+    <string name="fin_cat_housing">නිවාස (කුලිය/නඩත්තුව)</string>
+    <string name="fin_cat_loans_emi">ණය සහ වාරික</string>
+    <string name="fin_cat_insurance">රක්ෂණය</string>
+    <string name="fin_cat_education">අධ්‍යාපනය</string>
+    <string name="fin_cat_children">ළමයි</string>
+    <string name="fin_cat_gifts_donations">තෑගි සහ පරිත්‍යාග</string>
+    <string name="fin_cat_taxes_fees">බදු සහ බැංකු ගාස්තු</string>
+    <string name="fin_cat_cash_atm">මුදල් සහ ATM</string>
+    <string name="fin_cat_personal_care">පුද්ගලික සත්කාර</string>
+    <string name="fin_cat_fitness">ෆිට්නස්</string>
+    <string name="fin_cat_pets">සුරතල් සතුන්</string>
+    <string name="fin_cat_business">ව්‍යාපාර</string>
+    <string name="fin_cat_investment">ආයෝජන</string>
+    <string name="fin_cat_ignore">නොසලකා හරින්න</string>
+    <string name="fin_ignored_label">නොසලකා හැරිය</string>
+    <string name="fin_ignore_sub">කොහේවත් ගණන් නොගනී</string>
+    <string name="fb_top_new_category">අලුත් කාණ්ඩයක් යෝජනා කරන්න</string>
+</resources>

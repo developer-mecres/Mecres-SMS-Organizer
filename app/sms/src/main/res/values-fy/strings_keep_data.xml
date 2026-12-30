@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Op \'e nij begjinne en in backup weromsette</string>
+    <string name="db_restore_body">Gegevens fan Oantinkers en Finânsjes dy\'t net iepene wurde kinne, wurde wiske en opnij opboud út jo berjochten. Kies dan jo backupbestân om jo eigen oantinkers, Betelle-markearringen, budzjetten en kategoryen werom te krijen. Jo sms\'en wurde net oanrekke.</string>
+    <string name="backup_keep_data">Wolle jo de app fuortsmite? As Android it freget, finkje dan \"Appgegevens bewarje\" oan, dan krije jo nei it opnij ynstallearjen jo oantinkers, finânsjegegevens en ynstellingen werom. Net elke telefoan lit dizze kar sjen, dus meitsje ek in backupbestân.</string>
+    <string name="google_backup_title">Myn karren mei Google backuppe</string>
+    <string name="google_backup_body">De eigen backup fan Android bewarret jo ynstellingen, kategorykarren, budzjetten, oantinkers en stjerren yn jo Google-account, fersifere mei jo skermslot, sadat in nije telefoan se werom kriget. Jo berjochten en transaksjes sitte der net yn: dy wurde opnij út jo sms\'en lêzen. Sûnder skermslot wurdt der neat backupt.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">ኣበርክቶኹም ዝለኣኽን ሓደስቲ ሓበሬታታት ማሕበረሰብ ዝውረድን ብግምት ኣብ ነፍሲ ወከፍ %1$s እዩ።</string>
+    <string name="community_sync_note_daily">ኣበርክቶኹም ዝለኣኽን ሓደስቲ ሓበሬታታት ማሕበረሰብ ዝውረድን ብግምት ኣብ መዓልቲ ሓደ ግዜ እዩ።</string>
+    <string name="community_sync_note_hourly">ኣበርክቶኹም ዝለኣኽን ሓደስቲ ሓበሬታታት ማሕበረሰብ ዝውረድን ብግምት ኣብ ሰዓት ሓደ ግዜ እዩ።</string>
+</resources>

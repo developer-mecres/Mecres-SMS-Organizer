@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Euti na ba SMS na yo. Ba motuya ya solo ekoki kokesana.</string>
+    <string name="fin_transfer_label">Transfert</string>
+    <string name="fin_transfer_choice_title">Mbongo oyo ezali ya nini?</string>
+    <string name="fin_transfer_option">Transfert kati na ba compte na ngai</string>
+    <string name="fin_transfer_option_sub">Lokola kotinda mbongo kati na ba compte na yo to kofuta facture ya carte na yo. Etangamaka te lokola mbongo ekoti to ebimi.</string>
+    <string name="fin_money_in_option">Mbongo ekoti</string>
+</resources>

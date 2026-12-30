@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Dumasar kana SMS anjeun. Jumlah saleresna tiasa béda.</string>
+    <string name="fin_transfer_label">Transfer</string>
+    <string name="fin_transfer_choice_title">Artos ieu kanggo naon?</string>
+    <string name="fin_transfer_option">Transfer antara rekening abdi</string>
+    <string name="fin_transfer_option_sub">Saperti mindahkeun artos antara rekening anjeun atawa mayar tagihan kartu. Teu diitung salaku artos asup atawa kaluar.</string>
+    <string name="fin_money_in_option">Artos asup</string>
+</resources>

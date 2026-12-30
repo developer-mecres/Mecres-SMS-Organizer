@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Vetëm për lexim. Caktoje si të parazgjedhur për të dërguar mesazhe.</string>
+    <string name="readonly_no_access">Lejo qasjen për të shfaqur mesazhet e tua.</string>
+    <string name="readonly_allow">Lejo</string>
+</resources>

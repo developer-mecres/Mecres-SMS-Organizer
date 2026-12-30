@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Drécken an halen, fir eng Videomessage opzehuelen</string>
+    <string name="video_fits">Ongeféier %d Sekonne passen an eng Message</string>
+    <string name="video_play">Videomessage ofspillen</string>
+    <string name="video_show">Video weisen</string>
+    <string name="video_camera_needed">Erlaab d\'Kamera, fir Fotoen a Videomessagen ze maachen</string>
+    <string name="video_to_video">Op Videomessage wiesselen</string>
+    <string name="video_to_voice">Op Sproochmessage wiesselen</string>
+</resources>

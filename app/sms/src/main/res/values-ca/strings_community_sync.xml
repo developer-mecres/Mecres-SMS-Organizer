@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Les teves contribucions s\'envien, i les actualitzacions de la comunitat es baixen, aproximadament cada %1$s.</string>
+    <string name="community_sync_note_daily">Les teves contribucions s\'envien, i les actualitzacions de la comunitat es baixen, aproximadament un cop al dia.</string>
+    <string name="community_sync_note_hourly">Les teves contribucions s\'envien, i les actualitzacions de la comunitat es baixen, aproximadament un cop cada hora.</string>
+</resources>

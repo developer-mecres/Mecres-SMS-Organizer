@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Контактілерді таңдау</string>
+    <string name="compose_remove">Алып тастау: %1$s</string>
+    <string name="compose_no_contacts">Телефон нөмірі бар контакт жоқ</string>
+    <string name="compose_contacts_denied">Адамдарды таңдау үшін контактілерге рұқсат беріңіз.</string>
+</resources>

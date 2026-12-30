@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Category names and Ignore (29 Dec 2026), translated for natural local wording. -->
 <resources>
-    <string name="fin_cat_groceries">ของใช้ในบ้าน</string>
-    <string name="fin_cat_shopping">ช้อปปิ้ง</string>
-    <string name="fin_cat_transport">เดินทางและน้ำมัน</string>
-    <string name="fin_cat_bills">บิลและค่าน้ำค่าไฟ</string>
-    <string name="fin_cat_entertainment">บันเทิง</string>
-    <string name="fin_cat_health">สุขภาพ</string>
-    <string name="fin_cat_travel">ท่องเที่ยวพักผ่อน</string>
-    <string name="fin_cat_other">อื่นๆ</string>
-    <string name="fin_cat_transfer">โอนเงิน (ไม่นับ)</string>
     <string name="fin_cat_income">รายได้</string>
     <string name="fin_cat_housing">ที่อยู่อาศัย (ค่าเช่า/ส่วนกลาง)</string>
     <string name="fin_cat_loans_emi">สินเชื่อและผ่อนชำระ</string>

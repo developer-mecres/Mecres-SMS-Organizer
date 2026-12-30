@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Iminikelo yakho iyathunyelwa, nezibuyekezo zomphakathi zidawunilodwe, cishe njalo emva kuka-%1$s.</string>
+    <string name="community_sync_note_daily">Iminikelo yakho iyathunyelwa, nezibuyekezo zomphakathi zidawunilodwe, cishe kanye ngosuku.</string>
+    <string name="community_sync_note_hourly">Iminikelo yakho iyathunyelwa, nezibuyekezo zomphakathi zidawunilodwe, cishe kanye ngehora.</string>
+</resources>

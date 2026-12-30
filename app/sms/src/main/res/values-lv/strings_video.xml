@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Turi, lai ierakstītu video ziņu</string>
+    <string name="video_fits">Vienā ziņā ietilpst aptuveni %d sekundes</string>
+    <string name="video_play">Atskaņot video ziņu</string>
+    <string name="video_show">Rādīt video</string>
+    <string name="video_camera_needed">Atļauj izmantot kameru, lai uzņemtu foto un video ziņas</string>
+    <string name="video_to_video">Pārslēgties uz video ziņu</string>
+    <string name="video_to_voice">Pārslēgties uz balss ziņu</string>
+</resources>

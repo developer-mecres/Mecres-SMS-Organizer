@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">ඔබේ දායකත්වය යවන අතර, ප්‍රජා යාවත්කාලීන බාගත කරන්නේ ආසන්න වශයෙන් සෑම %1$s කටම වරක්.</string>
+    <string name="community_sync_note_daily">ඔබේ දායකත්වය යවන අතර, ප්‍රජා යාවත්කාලීන බාගත කරන්නේ ආසන්න වශයෙන් දිනකට වරක්.</string>
+    <string name="community_sync_note_hourly">ඔබේ දායකත්වය යවන අතර, ප්‍රජා යාවත්කාලීන බාගත කරන්නේ ආසන්න වශයෙන් පැයකට වරක්.</string>
+</resources>

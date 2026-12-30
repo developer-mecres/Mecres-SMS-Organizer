@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Pirapire oikéva</string>
+    <string name="fin_cat_housing">Óga (Alquiler/mantenimiento)</string>
+    <string name="fin_cat_loans_emi">Préstamo ha cuota</string>
+    <string name="fin_cat_insurance">Seguro</string>
+    <string name="fin_cat_education">Educación</string>
+    <string name="fin_cat_children">Mitã</string>
+    <string name="fin_cat_gifts_donations">Jopói ha donación</string>
+    <string name="fin_cat_taxes_fees">Impuesto ha comisión banco</string>
+    <string name="fin_cat_cash_atm">Efectivo ha cajero</string>
+    <string name="fin_cat_personal_care">Cuidado personal</string>
+    <string name="fin_cat_fitness">Gimnasio ha deporte</string>
+    <string name="fin_cat_pets">Mymba</string>
+    <string name="fin_cat_business">Negocio</string>
+    <string name="fin_cat_investment">Inversión</string>
+    <string name="fin_cat_ignore">Eheja rei</string>
+    <string name="fin_ignored_label">Ojeheja rei</string>
+    <string name="fin_ignore_sub">Noñemboguapýi mamove</string>
+    <string name="fb_top_new_category">Eme\'ẽ peteĩ categoría pyahu</string>
+</resources>

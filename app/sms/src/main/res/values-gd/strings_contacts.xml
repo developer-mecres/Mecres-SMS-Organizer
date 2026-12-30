@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Tagh luchd-aithne</string>
+    <string name="compose_remove">Thoir air falbh %1$s</string>
+    <string name="compose_no_contacts">Chan eil neach-aithne ann le àireamh fòn</string>
+    <string name="compose_contacts_denied">Ceadaich inntrigeadh dhan luchd-aithne gus daoine a thaghadh.</string>
+</resources>

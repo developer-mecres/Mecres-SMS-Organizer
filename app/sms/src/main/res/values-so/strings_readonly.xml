@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Akhris keliya. Ka dhig caadi si aad fariimo u dirto.</string>
+    <string name="readonly_no_access">Oggolow gelitaanka si loo tuso fariimahaaga.</string>
+    <string name="readonly_allow">Oggolow</string>
+</resources>

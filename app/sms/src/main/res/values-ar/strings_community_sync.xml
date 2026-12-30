@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="community_sync_note_hours" formatted="true">تُرسَل مساهماتك وتُنزَّل تحديثات المجتمع كل %1$s تقريبًا.</string>
+    <string name="community_sync_note_hours">تُرسَل مساهماتك وتُنزَّل تحديثات المجتمع كل %1$s تقريبًا.</string>
     <string name="community_sync_note_daily">تُرسَل مساهماتك وتُنزَّل تحديثات المجتمع مرة واحدة يوميًا تقريبًا.</string>
     <string name="community_sync_note_hourly">تُرسَل مساهماتك وتُنزَّل تحديثات المجتمع كل ساعة تقريبًا.</string>
 </resources>

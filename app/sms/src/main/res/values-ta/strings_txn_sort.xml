@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">வரிசைப்படுத்து</string>
+    <string name="sort_date_newest">தேதி: புதியவை முதலில்</string>
+    <string name="sort_date_oldest">தேதி: பழையவை முதலில்</string>
+    <string name="sort_amount_low_high">தொகை: குறைவு முதல் அதிகம்</string>
+    <string name="sort_amount_high_low">தொகை: அதிகம் முதல் குறைவு</string>
+</resources>

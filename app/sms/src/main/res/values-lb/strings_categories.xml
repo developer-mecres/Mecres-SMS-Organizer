@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Akommes</string>
+    <string name="fin_cat_housing">Wunnen (Loyer/Entretien)</string>
+    <string name="fin_cat_loans_emi">Prêten a Rate</string>
+    <string name="fin_cat_insurance">Versécherung</string>
+    <string name="fin_cat_education">Ausbildung</string>
+    <string name="fin_cat_children">Kanner</string>
+    <string name="fin_cat_gifts_donations">Kaddoen an Donen</string>
+    <string name="fin_cat_taxes_fees">Steieren a Bankfraisen</string>
+    <string name="fin_cat_cash_atm">Cash a Bancomat</string>
+    <string name="fin_cat_personal_care">Kierperfleeg</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Déieren</string>
+    <string name="fin_cat_business">Beruff</string>
+    <string name="fin_cat_investment">Investitiounen</string>
+    <string name="fin_cat_ignore">Ignoréieren</string>
+    <string name="fin_ignored_label">Ignoréiert</string>
+    <string name="fin_ignore_sub">Gëtt néierens gezielt</string>
+    <string name="fb_top_new_category">Eng nei Kategorie virschloen</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Eduki sakatuta bideo-mezu bat grabatzeko</string>
+    <string name="video_fits">%d segundo inguru sartzen dira mezu bakoitzean</string>
+    <string name="video_play">Erreproduzitu bideo-mezua</string>
+    <string name="video_show">Erakutsi bideoa</string>
+    <string name="video_camera_needed">Eman kamera erabiltzeko baimena argazkiak eta bideo-mezuak egiteko</string>
+    <string name="video_to_video">Aldatu bideo-mezura</string>
+    <string name="video_to_voice">Aldatu ahots-mezura</string>
+</resources>

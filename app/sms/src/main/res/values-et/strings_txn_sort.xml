@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sordi</string>
+    <string name="sort_date_newest">Kuupäev: uusimad enne</string>
+    <string name="sort_date_oldest">Kuupäev: vanimad enne</string>
+    <string name="sort_amount_low_high">Summa: väiksemast suuremani</string>
+    <string name="sort_amount_high_low">Summa: suuremast väiksemani</string>
+</resources>

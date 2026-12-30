@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Denak</string>
+    <string name="account_credit">Kreditua</string>
+    <string name="account_debit">Zordunketa</string>
+    <string name="card_spent">Gastatuta</string>
+    <string name="fin_show_balance">Erakutsi saldoa</string>
+    <string name="fin_show_balance_sub">Saldoa zure SMSetatik dator; benetako zenbatekoa desberdina izan daiteke</string>
+    <string name="fin_updated">Duela gutxi eguneratuak</string>
+    <string name="fin_accounts">Kontuak</string>
+    <string name="fin_avbl_on">Saldo erabilgarria (%1$s)</string>
+    <string name="fin_privacy_shared">Zure mezuak telefono honetan geratzen dira. Gastuak sailkatzen laguntzeko, dendaren edo hartzailearen izena, ordainketa-IDa, ordainketa mota eta kategoria soilik partekatzen dira. Ezarpenetan desaktiba dezakezu.</string>
+    <string name="fin_privacy_local">Zure mezuak telefono honetan geratzen dira. Haietatik ez da ezer partekatzen.</string>
+</resources>

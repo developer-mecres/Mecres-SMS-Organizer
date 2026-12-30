@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Incwm</string>
+    <string name="fin_cat_housing">Tŷ (Rhent/cynnal a chadw)</string>
+    <string name="fin_cat_loans_emi">Benthyciadau ac EMI</string>
+    <string name="fin_cat_insurance">Yswiriant</string>
+    <string name="fin_cat_education">Addysg</string>
+    <string name="fin_cat_children">Plant</string>
+    <string name="fin_cat_gifts_donations">Anrhegion a rhoddion</string>
+    <string name="fin_cat_taxes_fees">Trethi a ffioedd banc</string>
+    <string name="fin_cat_cash_atm">Arian parod a pheiriant twll yn y wal</string>
+    <string name="fin_cat_personal_care">Gofal personol</string>
+    <string name="fin_cat_fitness">Ffitrwydd</string>
+    <string name="fin_cat_pets">Anifeiliaid anwes</string>
+    <string name="fin_cat_business">Busnes</string>
+    <string name="fin_cat_investment">Buddsoddi</string>
+    <string name="fin_cat_ignore">Anwybyddu</string>
+    <string name="fin_ignored_label">Wedi\'i anwybyddu</string>
+    <string name="fin_ignore_sub">Ddim yn cael ei gyfrif yn unman</string>
+    <string name="fb_top_new_category">Awgrymu categori newydd</string>
+</resources>

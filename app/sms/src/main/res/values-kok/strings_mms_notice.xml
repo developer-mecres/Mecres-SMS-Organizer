@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">ह्या नेटवर्का वांगडा फोटो मेसेज चलनात. तुमी अजूनय यत्न करूं येता, वा दुसऱ्या रितीन शेअर करात.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">फोटो, व्हॉयस आनी व्हिडिओ मेसेज (MMS) Beta आसात आनी थोड्या नेटवर्कां वांगडा चलचे नात.</string>
+    <string name="group_sent_separately">ग्रूप मेसेज दरेक मनशाक वेगळो टेक्स्ट मेसेज म्हूण वता.</string>
+</resources>
