@@ -7,7 +7,9 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 ## Scheduled send (asked 30 Dec 2026 05:21 UTC; design picks approved 05:34 UTC)
 
 Mockup: "Scheduled send: clickable mockup" (claude.ai). Logic in `sms/schedule` (JVM, tested); Android side in
-`app/sms/.../schedule`. Not merged.
+`app/sms/.../schedule`. Not merged. CI on 30 Dec 2026 (4e78b7d): JVM tests, Android tests, build and lint pass.
+Screen tests (ScheduleUiTest) cover the clock, hold Send, the chosen time, the bubble and the list. No Robolectric
+tests yet for the alarm, restart, notification and sending parts; those are on the real-phone list (S-16).
 
 | # | Item | Status | What is done / what is left |
 |---|---|---|---|
