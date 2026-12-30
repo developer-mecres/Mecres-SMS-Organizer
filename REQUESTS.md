@@ -214,5 +214,5 @@ Before this change a group text went as one group MMS, and went to each person o
 | M-04 | Group photo, voice or video goes to each person | Done in code + Needs a phone | One picture message per person (still beta), all in the group's conversation; nothing is sent if any address can't be messaged. |
 | M-05 | Group message analytics | Done | `sms_group` was sent but not in the allowed list, so every group text logged an error instead of an event; `sms_group` and `mms_group` are now allowed (core/telemetry). |
 | M-06 | 35 languages | Done | Translated naturally (not word for word); right to left for Arabic, Urdu, Persian, Hebrew comes from the layout. Old `mms_group_texts` removed. |
-| M-07 | Tests | Written, not run in the cloud | Android SDK host and Maven Central refused the cloud build on 30 Dec; run `./gradlew test` on the laptop. |
+| M-07 | Tests | Done | SendRouteTest (4), MmsNoticeTest (6), MmsTransportTest (+3), ConversationScreenTest (+2), TelemetryEventsTest: all pass on GitHub CI (Android and JVM jobs green on d83fef9, 30 Dec). Needs a phone: real carriers. |
 | M-08 | Note colour | Not done | Notes under the composer are red (warning colour); the beta and group notes may deserve a calmer colour. Not changed, to stay clear of other work on this branch. |
