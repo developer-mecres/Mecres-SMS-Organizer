@@ -59,6 +59,24 @@ jobs:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
           restore-keys: robolectric-
+      # A cache is not shared between sibling branches, so a first run on a branch still downloads. Robolectric gives up
+      # on the first 429; curl waits and tries again. It uses a runtime already in ~/.m2 without downloading it.
+      # Names are Robolectric 4.16's runtimes for SDK 26, 27, 28 and 29 (check them when Robolectric is upgraded).
+      - name: Fetch the Robolectric runtimes for Android 8, 9 and 10 (with retries)
+        run: |
+          base=https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented
+          for v in 8.0.0_r4-robolectric-r1-i7 8.1.0-robolectric-4611349-i7 9-robolectric-4913185-2-i7 10-robolectric-5803371-i7; do
+            dir=~/.m2/repository/org/robolectric/android-all-instrumented/$v; jar=$dir/android-all-instrumented-$v.jar
+            if [ -s "$jar" ]; then echo "cached $v"; continue; fi
+            mkdir -p "$dir"
+            if curl -fsSL --retry 8 --retry-all-errors --retry-delay 20 -o "$jar.part" "$base/$v/android-all-instrumented-$v.jar" \
+              && curl -fsSL --retry 8 --retry-all-errors --retry-delay 20 -o "$jar.sha1" "$base/$v/android-all-instrumented-$v.jar.sha1" \
+              && [ "$(sha1sum "$jar.part" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$jar.sha1")" ]; then
+              mv "$jar.part" "$jar"; echo "fetched $v"
+            else
+              rm -f "$jar.part"; echo "::warning::could not fetch $v; Robolectric will try itself"
+            fi
+          done
       - name: Android unit, Robolectric and Compose tests (incl. the rendering matrix) + debug build
         # roborazzi.test.record writes the screenshots of every rendering check so they can be looked at.
         # The app has two flavors (docs/legacy-android-8-9.md): modern runs every existing app test, unchanged;
