@@ -1,5 +1,9 @@
 package com.mecres.smsorganizer.schedule
 
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 import android.content.Context
 import android.provider.Telephony
 import android.telephony.ServiceState
@@ -159,8 +163,14 @@ class ScheduledSends @Inject constructor(
         )
     }
 
-    /** Unknown counts as in service: the sender's own retries then handle a failure. */
+    /**
+     * Unknown counts as in service: the sender's own retries then handle a failure. Reading the service state needs
+     * READ_PHONE_STATE (checked here); without location access Android returns it with the cell details removed,
+     * which is all this needs, so the app does not ask for location.
+     */
+    @SuppressLint("MissingPermission") // READ_PHONE_STATE is checked just above the call; location is not needed
     private fun inService(subId: Int?): Boolean {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) return true
         val state = reporting("ScheduledSends.service") {
             val phone = context.getSystemService(TelephonyManager::class.java) ?: return@reporting null
             (if (subId != null) phone.createForSubscriptionId(subId) else phone).serviceState?.state
