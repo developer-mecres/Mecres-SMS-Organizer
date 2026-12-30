@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.common.AtomicFiles
 import android.app.backup.BackupManager
 import android.content.Context
 import com.mecres.core.common.ErrorReport
@@ -65,7 +66,7 @@ object AutoBackup {
         try {
             record.parentFile!!.mkdirs()
             tmp.writeBytes(bytes)
-            if (!tmp.renameTo(record)) throw IOException("backup record could not be stored")
+            AtomicFiles.replace(tmp, record)
             backup()
         } finally {
             tmp.delete()
@@ -137,6 +138,7 @@ object AutoBackup {
             .put("reactions", JSONObject(left.pendingReactions as Map<*, *>))
         val tmp = File(f.parentFile, "$PENDING.tmp")
         tmp.writeText(json.toString())
-        if (!tmp.renameTo(f)) { tmp.delete(); ErrorReport.report("AutoBackup.8", IOException("pending marks not stored")) }
+        // Replaces the earlier list in one step (a plain rename fails on Windows when the file exists).
+        try { AtomicFiles.replace(tmp, f) } catch (e: IOException) { ErrorReport.report("AutoBackup.8", e) }
     }
 }

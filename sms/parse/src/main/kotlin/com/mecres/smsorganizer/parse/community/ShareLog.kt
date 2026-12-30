@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer.parse.community
 
+import com.mecres.core.common.AtomicFiles
 import com.mecres.core.common.reporting
 import java.io.File
 import java.util.UUID
@@ -122,7 +123,7 @@ class ShareLog(private val file: File, private val clock: () -> Long = System::c
         file.parentFile?.mkdirs()
         val tmp = File(file.path + ".tmp")
         tmp.writeText(list.joinToString("") { toJson(it).toString() + "\n" })
-        if (!tmp.renameTo(file)) { file.delete(); check(tmp.renameTo(file)) { "share log not saved" } }
+        AtomicFiles.replace(tmp, file)
     }
 
     private fun toJson(e: ShareEntry) = JsonObject(

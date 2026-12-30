@@ -1,5 +1,6 @@
 package com.mecres.smsorganizer
 
+import com.mecres.core.common.AtomicFiles
 import android.content.Context
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
@@ -144,8 +145,8 @@ object Community {
     private fun writeAtomically(target: File, bytes: ByteArray) {
         val next = File(target.path + ".new")
         next.writeBytes(bytes)
-        target.delete()
-        check(next.renameTo(target)) { "not saved" }
+        // One step: the last verified list stays in place until the new one is complete.
+        AtomicFiles.replace(next, target)
     }
 
     private fun parse(text: String?): Map<String, Long>? {
