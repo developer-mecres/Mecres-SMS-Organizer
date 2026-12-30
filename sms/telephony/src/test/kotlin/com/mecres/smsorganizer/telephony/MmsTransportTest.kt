@@ -170,7 +170,7 @@ class MmsTransportTest {
     @Test fun aPictureToAGroupGoesToEachPersonAsTheirOwnMessageInTheGroupConversation(): Unit = runBlocking {
         val last = transport.sendToEach(listOf("+15550101", "+15550102", "+15550101"), "look", byteArrayOf(1, 2, 3), 1, threadId = 77)!!
         val store = MmsStore(ctx)
-        val sent = store.rows("msg_box = ${android.provider.Telephony.Mms.OUTBOX}", emptyArray())
+        val sent = store.rows("msg_box = ${Mms.OUTBOX}", emptyArray())
         // One message per person, a repeated number counted once, each to one person only.
         assertThat(sent).hasSize(2)
         assertThat(sent.map { store.loadOutgoing(it.id)!!.to }).containsExactly(listOf("+15550101"), listOf("+15550102"))
@@ -183,7 +183,7 @@ class MmsTransportTest {
 
     @Test fun aGroupPictureWithOneAddressThatCannotBeMessagedSendsNothing(): Unit = runBlocking {
         assertThat(transport.sendToEach(listOf("+15550101", "Bank"), "look", byteArrayOf(1, 2, 3), 1, threadId = 77)).isNull()
-        assertThat(MmsStore(ctx).rows("msg_box = ${android.provider.Telephony.Mms.OUTBOX}", emptyArray())).isEmpty()
+        assertThat(MmsStore(ctx).rows("msg_box = ${Mms.OUTBOX}", emptyArray())).isEmpty()
     }
 
     @Test fun aGroupMessageWithNothingInItSendsNothing(): Unit = runBlocking {
