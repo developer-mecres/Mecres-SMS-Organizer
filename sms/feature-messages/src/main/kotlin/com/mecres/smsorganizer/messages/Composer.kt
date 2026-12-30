@@ -162,9 +162,10 @@ private fun SendButton(enabled: Boolean, scheduled: Boolean, onSend: () -> Unit,
     Box(
         Modifier.padding(start = 8.dp).size(52.dp).clip(CircleShape).background(background)
             .combinedClickable(
-                enabled = enabled || onLongPress != null, role = Role.Button,
+                // Holding Send schedules, so it is off whenever sending is off (empty text, or not the default SMS app).
+                enabled = enabled, role = Role.Button,
                 onLongClickLabel = onLongPress?.let { str("sched_button") }, onLongClick = onLongPress,
-                onClick = { if (enabled) onSend() },
+                onClick = onSend,
             )
             .testTag("send"),
         contentAlignment = Alignment.Center,
