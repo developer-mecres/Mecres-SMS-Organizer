@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -72,8 +73,9 @@ class ScheduleUiTest {
         compose.setContent {
             ConversationScreen(conversation, scheduled = listOf(waiting("b1")), onScheduledTap = { tapped += it.key })
         }
-        compose.onNodeWithTag("scheduled_b1").assertIsDisplayed().performClick()
-        compose.onNodeWithTag("scheduled_status_b1").assertIsDisplayed()
+        // The bubble is one button; its text, time and state are read out together.
+        compose.onNodeWithTag("scheduled_b1").assertIsDisplayed()
+            .assertTextContains("Happy birthday").assertTextContains("Scheduled").performClick()
         assertThat(tapped).containsExactly("b1")
     }
 
