@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseDsn, reporter, scrub } from "../src/core/report.js";
 import { handle } from "../src/core/http.js";
-import { signerFromJwk } from "../src/core/signing.js";
+import { lazySigner, signerFromJwk } from "../src/core/signing.js";
 import { createApp } from "../src/node/server.js";
 import { sqlite } from "../src/node/db.js";
 
@@ -105,4 +105,21 @@ test("the Node host reports a failed purge to Sentry and keeps serving", async (
   assert.deepEqual(seen, ["purge"]);
   server.close();
   real.close();
+});
+
+test("the signing key is read only when a list is signed, and a broken one is reported each time", async () => {
+  const seen = [];
+  const sign = lazySigner("not json", (e, c) => seen.push(c.where));
+  assert.equal(seen.length, 0, "nothing is started before a request needs it");
+  assert.equal(await sign("a"), null);
+  assert.equal(await sign("b"), null);
+  assert.deepEqual(seen, ["signing_key", "signing_key"]);
+});
+
+test("a good key signs, also for many requests at once", async () => {
+  const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const sign = lazySigner(JSON.stringify(await crypto.subtle.exportKey("jwk", pair.privateKey)));
+  for (const signature of await Promise.all(["a", "a", "a"].map(sign))) {
+    assert.ok(await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pair.publicKey, Buffer.from(signature, "base64"), new TextEncoder().encode("a")));
+  }
 });

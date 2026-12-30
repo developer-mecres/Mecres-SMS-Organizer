@@ -18,6 +18,9 @@ The Worker changed after `d595251`:
 
 No schema change since `d595251`, so a rollback to `138222e1` stays safe.
 
+**Done on 30 Dec:** steps 1-3, 5 and 6. Sentry project `sms-categories-worker` in org `mecres-sms-organizer`,
+`SENTRY_DSN` set, all 9 live checks passed.
+
 ## Steps
 
 1. Get the code: `git fetch origin && git checkout feat/message-category-community && git pull`.

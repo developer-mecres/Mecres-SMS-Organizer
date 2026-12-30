@@ -1,7 +1,7 @@
 // Cloudflare adapter: rate limit bindings, the edge cache and one Durable Object holding the SQLite database.
 import { DurableObject } from "cloudflare:workers";
 import { handle } from "../core/http.js";
-import { signerFromJwk } from "../core/signing.js";
+import { lazySigner } from "../core/signing.js";
 import { isMobileAsn } from "../core/rules.js";
 import { VoteStore } from "../core/store.js";
 import { reporter } from "../core/report.js";
@@ -25,9 +25,9 @@ function signing(env) {
   if (!env.SIGNING_KEY) return undefined;
   if (signerKey !== env.SIGNING_KEY) {
     signerKey = env.SIGNING_KEY;
-    signer = signerFromJwk(env.SIGNING_KEY, (e, c) => reporting(env).capture(e, c));
+    signer = lazySigner(env.SIGNING_KEY, (e, c) => reporting(env).capture(e, c));
   }
-  return async (text) => (await signer)?.(text) ?? null;
+  return signer;
 }
 
 export default {
