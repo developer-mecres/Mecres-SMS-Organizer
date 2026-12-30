@@ -22,8 +22,11 @@ what lint checks there, which touches the modern build. Instead the legacy flavo
 `tools:overrideLibrary` for our own modules only (third-party libraries with a higher minSdk still fail the build).
 The price is that the compiler no longer stops an API 29+ call in a library module, so three other guards replace it:
 
-1. **Legacy lint across all modules:** CI runs `:app:sms:lintLegacyDebug -Pmecres.lintDependencies=true`, which checks
-   every module's code against the app's minSdk 26 (NewApi is an error). The modern lint runs as before, without it.
+1. **Legacy lint across the Android modules:** CI runs `:app:sms:lintLegacyDebug -Pmecres.lintDependencies=true`,
+   which checks the app and our Android library modules against the app's minSdk 26 (NewApi is an error) and prints
+   the API findings in the log. The modern lint runs as before, without it. Lint does not analyze the pure Kotlin
+   modules (core:common, sms:parse and the like); they use no Android APIs, and the emulator run covers their Java
+   library calls on the paths it reaches.
 2. **Source scan:** `LegacyApiScanTest` fails when a source file outside the allowed, version-checked files uses a
    framework class that does not exist on Android 8 or 9 (for example RoleManager).
 3. **Real emulators:** a CI job installs the legacy APK on Android 8.0, 8.1 and 9 emulators (and the modern APK on

@@ -62,7 +62,7 @@ android {
     if (providers.gradleProperty("mecres.lintDependencies").orNull == "true") {
         lint.checkDependencies = true
         lint.textReport = true
-        lint.textOutput = file("stdout")
+        lint.textOutput = layout.buildDirectory.file("reports/lint-legacy.txt").get().asFile
     }
 }
 

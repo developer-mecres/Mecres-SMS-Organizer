@@ -83,7 +83,12 @@ jobs:
         run: ./gradlew --continue lintDebug :app:sms:lintModernDebug
       - name: Legacy lint (every module's code against Android 8.0, NewApi as an error)
         if: always()
-        run: ./gradlew :app:sms:lintLegacyDebug -Pmecres.lintDependencies=true
+        run: |
+          ./gradlew :app:sms:lintLegacyDebug -Pmecres.lintDependencies=true; status=$?
+          echo "API findings (NewApi is an error; the others are warnings):"
+          grep -E "\[(NewApi|InlinedApi|UnusedAttribute|ObsoleteSdkInt)\]" app/sms/build/reports/lint-legacy.txt || echo "none"
+          tail -1 app/sms/build/reports/lint-legacy.txt || true
+          exit $status
       - name: Upload lint reports
         if: always()
         uses: actions/upload-artifact@v4

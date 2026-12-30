@@ -4,6 +4,21 @@ Every change Arif asked for, one line each, so nothing is missed. Status words:
 **Done** (complete and tested), **Partial** (says exactly what is and is not done), **Not done**,
 **Needs a phone** (cannot be proved off a real device). An item is never marked Done on a partial version.
 
+## Legacy build for Android 8 and 9 (asked 30 Dec 2026 05:41 and 05:47 UTC)
+
+Plan and every difference: `docs/legacy-android-8-9.md`. Branch feat/legacy-android-8-9, draft PR 13. Not merged.
+
+| # | Item | Status | What is done / what is left |
+|---|---|---|---|
+| LG-01 | Separate legacy version, modern code least impacted (Arif) | Done | `legacy` flavor (minSdk 26) beside `modern` (unchanged, default). Three shared files get an Android-version check whose Android 10+ branch is the old code. Every existing test runs unchanged in the modern test task. |
+| LG-02 | Android 8 and 9 both (Arif) | Done in code + Needs a phone | Robolectric at SDK 26, 27 and 28; emulator smoke tests on Android 8.0, 8.1 and 9 (and 10 for the modern build). |
+| LG-03 | Do it carefully: plan first (Arif) | Done | Plan with 21 items in the doc and in the PR description, before the code. |
+| LG-04 | Default SMS app without RoleManager | Done in code + Needs a phone | Telephony default-SMS package check and the system's "Change SMS app?" dialog below Android 10. |
+| LG-05 | Picture messages on Android 8.0 and 8.1 (no ImageDecoder) | Done in code + Needs a phone | BitmapFactory with the same limits; found by the API scan. |
+| LG-06 | Guards that keep it working | Done | Legacy lint across all modules, a scan for API 27+ classes, emulator job in CI. |
+| LG-07 | Play release of both builds | Open, for Arif | Same package, legacy versionCode one lower. From the second joint release bumpVersion must step by 2 (changes modern numbering). Play's handling of two bundles in one release not verified. |
+| LG-08 | Opus plans, Sonnet codes, Haiku runs tests (Arif) | Not possible here | Model choice per step can't be set from this chat; all of it ran on Opus. |
+
 ## Scheduled send (asked 30 Dec 2026 05:21 UTC; design picks approved 05:34 UTC)
 
 Mockup: "Scheduled send: clickable mockup" (claude.ai). Logic in `sms/schedule` (JVM, tested); Android side in
