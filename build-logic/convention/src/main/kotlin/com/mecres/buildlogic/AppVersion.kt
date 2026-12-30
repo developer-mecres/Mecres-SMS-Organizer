@@ -13,6 +13,16 @@ object AppVersion {
     private val nameFormat = DateTimeFormatter.ofPattern("yyyy.MM.dd")
 
     fun versionName(date: LocalDate): String = date.format(nameFormat)
+
+    /**
+     * versionCode of the legacy build for Android 8 and 9 (docs/legacy-android-8-9.md): one below the modern build's,
+     * because Play gives a phone the highest code it can install and the build for the higher API level must have the
+     * higher code. Never below 1.
+     */
+    fun legacyCode(modernCode: Int): Int {
+        require(modernCode in FIRST_CODE..MAX_CODE) { "versionCode out of range: $modernCode" }
+        return modernCode - 1
+    }
 }
 
 data class VersionState(val date: LocalDate, val code: Int) {

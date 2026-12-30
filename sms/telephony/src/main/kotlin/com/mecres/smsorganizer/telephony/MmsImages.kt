@@ -9,6 +9,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
 import java.io.ByteArrayOutputStream
 
 object MmsImages {
@@ -27,7 +28,7 @@ object MmsImages {
         var side = 1600
         var quality = 85
         while (side >= 320) {
-            val bitmap = decode(ImageDecoder.createSource(context.contentResolver, source), side) ?: return null
+            val bitmap = decodeUri(context, source, side) ?: return null
             val flat = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
             Canvas(flat).apply { drawColor(Color.WHITE); drawBitmap(bitmap, 0f, 0f, null) }
             val out = ByteArrayOutputStream()
@@ -41,7 +42,12 @@ object MmsImages {
 
     /** For a received picture part: size checked before decoding, scaled down to [maxSide]. */
     fun decodePart(context: Context, partId: Long, maxSide: Int): Bitmap? =
-        decode(ImageDecoder.createSource(context.contentResolver, ContentUris.withAppendedId(Uri.parse("content://mms/part"), partId)), maxSide)
+        decodeUri(context, ContentUris.withAppendedId(Uri.parse("content://mms/part"), partId), maxSide)
+
+    /** ImageDecoder is Android 9+; Android 8.0 and 8.1 decode with BitmapFactory, same limits (docs/legacy-android-8-9.md, L-21). */
+    private fun decodeUri(context: Context, uri: Uri, maxSide: Int): Bitmap? =
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) LegacyBitmaps.decode(context.contentResolver, uri, maxSide, MAX_PIXELS)
+        else decode(ImageDecoder.createSource(context.contentResolver, uri), maxSide)
 
     private fun decode(source: ImageDecoder.Source, maxSide: Int): Bitmap? = try {
         ImageDecoder.decodeBitmap(source) { decoder, info, _ ->

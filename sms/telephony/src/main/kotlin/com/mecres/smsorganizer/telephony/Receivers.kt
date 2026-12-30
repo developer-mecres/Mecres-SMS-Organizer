@@ -7,6 +7,7 @@ import android.app.role.RoleManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.IBinder
 import android.provider.BlockedNumberContract
 import android.provider.Telephony
@@ -17,16 +18,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
 object DefaultSmsRole {
+    /** Android 10+: the role, exactly as before. Android 8 and 9 have no RoleManager (docs/legacy-android-8-9.md, L-01). */
     fun isHeld(context: Context): Boolean =
-        context.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_SMS) == true
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) LegacyDefaultSms.isDefault(context)
+        else context.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_SMS) == true
 
     /** The role, or just the permission to read: enough to show messages, never to send or change them. */
     fun canRead(context: Context): Boolean =
         isHeld(context) || context.checkSelfPermission(android.Manifest.permission.READ_SMS) == android.content.pm.PackageManager.PERMISSION_GRANTED
 
-    /** Shown from the onboarding row "Default SMS app" (handoff 4). */
+    /** Shown from the onboarding row "Default SMS app" (handoff 4). Android 8 and 9: the system's "Change SMS app?" (L-02). */
     fun requestIntent(context: Context): Intent? =
-        context.getSystemService(RoleManager::class.java)?.takeIf { it.isRoleAvailable(RoleManager.ROLE_SMS) }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) LegacyDefaultSms.requestIntent(context)
+        else context.getSystemService(RoleManager::class.java)?.takeIf { it.isRoleAvailable(RoleManager.ROLE_SMS) }
             ?.createRequestRoleIntent(RoleManager.ROLE_SMS)
 }
 

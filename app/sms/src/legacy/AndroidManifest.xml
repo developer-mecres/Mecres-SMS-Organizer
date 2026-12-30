@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy build for Android 8 and 9 (docs/legacy-android-8-9.md). Our own library modules say minSdk 29 so that
+     their tests and lint stay as they are; their code checks the Android version where 8 and 9 differ.
+     Only our modules are listed: a third-party library that needs more than API 26 still fails the build. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-sdk tools:overrideLibrary="com.mecres.smsorganizer.telephony,com.mecres.smsorganizer.data,com.mecres.smsorganizer.onboarding,com.mecres.smsorganizer.messages,com.mecres.smsorganizer.settings,com.mecres.core.ui,com.mecres.core.designsystem,com.mecres.core.testing" />
+</manifest>
