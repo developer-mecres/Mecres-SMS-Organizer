@@ -36,6 +36,8 @@ data class ShareEntry(
 class ShareLog(private val file: File, private val clock: () -> Long = System::currentTimeMillis) {
     private val lock = ReentrantLock()
     private var cache: MutableList<ShareEntry>? = null
+    /** The waiting entry each new one replaced, so its Undo can bring it back. Memory only and bounded: an Undo lasts seconds. */
+    private val replaced = LinkedHashMap<String, ShareEntry>()
 
     /** Adds [payload], replacing a waiting entry with the same [key]. Null when today's cap is reached. */
     fun enqueue(kind: ShareKind, key: String, payload: String, holdMillis: Long): String? = lock.withLock {
@@ -44,18 +46,30 @@ class ShareLog(private val file: File, private val clock: () -> Long = System::c
         val waiting = list.indexOfFirst { it.key == key && it.status == ShareStatus.WAITING }
         if (waiting < 0 && list.count { it.createdAt > now - DAY } >= DAILY_CAP) return null
         val entry = ShareEntry(UUID.randomUUID().toString(), kind, key, payload, now, now + holdMillis, null, 0, ShareStatus.WAITING)
-        if (waiting >= 0) list[waiting] = entry else list += entry
+        if (waiting >= 0) {
+            replaced[entry.id] = list[waiting]
+            while (replaced.size > MAX_REPLACED) replaced.remove(replaced.keys.first())
+            list[waiting] = entry
+        } else {
+            list += entry
+        }
         trim(list)
         save(list)
         entry.id
     }
 
-    /** Takes back an entry that has not gone yet (the undo of a change). */
+    /**
+     * Takes back an entry that has not gone yet (the undo of a change). When it had replaced a waiting entry for the same
+     * thing, that one comes back as it was, so undoing the second of two quick changes leaves the first one queued.
+     */
     fun cancel(id: String): Boolean = lock.withLock {
         val list = load()
-        val removed = list.removeAll { it.id == id && it.status == ShareStatus.WAITING }
-        if (removed) save(list)
-        removed
+        val at = list.indexOfFirst { it.id == id && it.status == ShareStatus.WAITING }
+        val earlier = replaced.remove(id)
+        if (at < 0) return false
+        if (earlier != null && list.none { it.key == earlier.key && it.status == ShareStatus.WAITING && it.id != id }) list[at] = earlier else list.removeAt(at)
+        save(list)
+        true
     }
 
     /** Entries ready to go, oldest first. */
@@ -142,6 +156,7 @@ class ShareLog(private val file: File, private val clock: () -> Long = System::c
 
     companion object {
         const val DAILY_CAP = 50
+        private const val MAX_REPLACED = 64
         const val MAX_ENTRIES = 300
         const val RETRY_MILLIS = 15 * 60_000L
         const val MAX_RETRY_MILLIS = 6 * 3_600_000L

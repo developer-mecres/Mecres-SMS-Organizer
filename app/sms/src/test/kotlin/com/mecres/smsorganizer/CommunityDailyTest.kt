@@ -104,6 +104,17 @@ class CommunityDailyTest {
         assertThat(calls).doesNotContain("POST /v1/votes")
     }
 
+    // Emulator, 30 Dec 2026: two quick changes to one shop and an Undo showed "You shared this" with nothing queued.
+    @Test fun undoOfTheSecondOfTwoQuickChangesLeavesTheFirstQueuedAndMarked(): Unit = runBlocking {
+        Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.FOOD)!!
+        val second = Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.SHOPPING)!!
+        Community.cancelVote(context, second)
+        val waiting = Community.log(context).entries().single()
+        assertThat(waiting.status).isEqualTo(ShareStatus.WAITING)
+        assertThat(waiting.payload).contains("food_dining")
+        assertThat(Community.sharedVendors(context).first()).contains("cafe noir")
+    }
+
     @Test fun undoAfterTheDailyRunKeepsWhatWasSentAndAnEarlierMark(): Unit = runBlocking {
         val first = Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.FOOD)!!
         assertThat(first.newlyMarked).containsExactly("cafe noir")

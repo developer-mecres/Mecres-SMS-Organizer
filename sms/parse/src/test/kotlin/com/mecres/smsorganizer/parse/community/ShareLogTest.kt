@@ -112,4 +112,42 @@ class ShareLogTest {
         assertThat(log.due(max = 100)).hasSize(40)
         assertThat(log().due(max = 100)).hasSize(40) // and all of it reached the file
     }
+
+    // Found on the emulator, 30 Dec 2026: two quick changes to one shop, then Undo, left nothing queued (and the mark
+    // on). Undo of the second change must bring back the first one's waiting entry, exactly as it was.
+    @Test fun undoOfAChangeThatReplacedAWaitingEntryBringsTheEarlierOneBack() {
+        val log = log()
+        val first = log.enqueue(ShareKind.SPEND, "s|cafe", """{"vendor":"cafe","rail":"UPI","category":"food_dining"}""", 0)!!
+        now += 1000
+        val second = log.enqueue(ShareKind.SPEND, "s|cafe", """{"vendor":"cafe","rail":"UPI","category":"shopping"}""", 0)!!
+        assertThat(log.entries().single().id).isEqualTo(second)
+        assertThat(log.cancel(second)).isTrue()
+        val back = log.entries().single()
+        assertThat(back.id).isEqualTo(first)
+        assertThat(back.payload).contains("food_dining")
+        assertThat(back.status).isEqualTo(ShareStatus.WAITING)
+    }
+
+    @Test fun undoBringsNothingBackWhenTheEarlierEntryHadAlreadyGone() {
+        val log = log()
+        val first = log.enqueue(ShareKind.SPEND, "s|cafe", """{"vendor":"cafe","rail":"UPI","category":"food_dining"}""", 0)!!
+        log.markSent(listOf(first))
+        val second = log.enqueue(ShareKind.SPEND, "s|cafe", """{"vendor":"cafe","rail":"UPI","category":"shopping"}""", 0)!!
+        assertThat(log.cancel(second)).isTrue()
+        assertThat(log.entries().map { it.id }).containsExactly(first)
+        assertThat(log.entries().single().status).isEqualTo(ShareStatus.SENT)
+    }
+
+    @Test fun threeQuickChangesUndoneOneByOneUnwindInOrder() {
+        val log = log()
+        val a = log.enqueue(ShareKind.SPEND, "s|cafe", """{"category":"food_dining"}""", 0)!!
+        val b = log.enqueue(ShareKind.SPEND, "s|cafe", """{"category":"shopping"}""", 0)!!
+        val c = log.enqueue(ShareKind.SPEND, "s|cafe", """{"category":"health"}""", 0)!!
+        log.cancel(c)
+        assertThat(log.entries().single().id).isEqualTo(b)
+        log.cancel(b)
+        assertThat(log.entries().single().id).isEqualTo(a)
+        log.cancel(a)
+        assertThat(log.entries()).isEmpty()
+    }
 }
