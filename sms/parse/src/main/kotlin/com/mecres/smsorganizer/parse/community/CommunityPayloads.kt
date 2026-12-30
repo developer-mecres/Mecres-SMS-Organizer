@@ -115,13 +115,21 @@ object CommunityPayloads {
     /** How the community list names a shop in its questions: the Worker's vendorKey, a hash of the name and rail. */
     fun vendorKey(name: String?, rail: String): String? = cleanVendorName(name)?.let { TemplateMasker.hash("$it\n$rail") }
 
-    /** The body of one upload: [field] holds the payloads as they were shown in "What I've shared". */
-    fun batch(field: String, payloads: List<String>, consentVersion: String, device: String?): String = JsonObject(
-        buildMap {
-            put(field, JsonArray(payloads.map { Json.parseToJsonElement(it) }))
-            put("consent", JsonPrimitive(consentVersion))
-            device?.let { put("device", JsonPrimitive(it)) }
-        },
+    /** The payload version of a daily batch ("v"); the Worker answers with the version it speaks. */
+    const val PAYLOAD_VERSION = 1
+
+    /**
+     * The body of one daily batch to /v1/contributions: [votes] and [reports] are the payloads exactly as shown in
+     * "What I've shared", with the payload version, the consent version and the phone's code (never its secret).
+     */
+    fun contribution(votes: List<String>, reports: List<String>, consentVersion: String, device: String): String = JsonObject(
+        mapOf(
+            "v" to JsonPrimitive(PAYLOAD_VERSION),
+            "votes" to JsonArray(votes.map { Json.parseToJsonElement(it) }),
+            "reports" to JsonArray(reports.map { Json.parseToJsonElement(it) }),
+            "consent" to JsonPrimitive(consentVersion),
+            "device" to JsonPrimitive(device),
+        ),
     ).toString()
 }
 

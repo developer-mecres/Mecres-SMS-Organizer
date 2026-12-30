@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours" formatted="true">ನಿಮ್ಮ ಕೊಡುಗೆಗಳನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಸಮುದಾಯದ ಅಪ್‌ಡೇಟ್‌ಗಳು ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತವೆ, ಸುಮಾರು %1$s ಅಂತರದಲ್ಲಿ.</string>
+    <string name="community_sync_note_daily">ನಿಮ್ಮ ಕೊಡುಗೆಗಳನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಸಮುದಾಯದ ಅಪ್‌ಡೇಟ್‌ಗಳು ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತವೆ, ಸುಮಾರು ದಿನಕ್ಕೊಮ್ಮೆ.</string>
+    <string name="community_sync_note_hourly">ನಿಮ್ಮ ಕೊಡುಗೆಗಳನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಸಮುದಾಯದ ಅಪ್‌ಡೇಟ್‌ಗಳು ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತವೆ, ಸುಮಾರು ಗಂಟೆಗೊಮ್ಮೆ.</string>
+</resources>

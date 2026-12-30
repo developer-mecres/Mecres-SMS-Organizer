@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours" formatted="true">提供した内容の送信と、コミュニティの更新のダウンロードは、約%1$sごとに行われます。</string>
+    <string name="community_sync_note_daily">提供した内容の送信と、コミュニティの更新のダウンロードは、1日に1回ほど行われます。</string>
+    <string name="community_sync_note_hourly">提供した内容の送信と、コミュニティの更新のダウンロードは、1時間に1回ほど行われます。</string>
+</resources>

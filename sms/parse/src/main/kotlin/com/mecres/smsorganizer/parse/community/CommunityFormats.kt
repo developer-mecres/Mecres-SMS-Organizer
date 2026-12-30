@@ -29,6 +29,8 @@ class CommunityFormats internal constructor(
     private val items: Map<String, Map<String, Category>>,
     private val questions: Map<String, Map<String, CommunityQuestion>> = emptyMap(),
     private val vendorQuestions: Map<String, CommunityQuestion> = emptyMap(),
+    /** How often to sync, in hours, as the Worker set it (within 1 to 24); null when the list has none. */
+    val syncIntervalHours: Int? = null,
 ) {
     val size: Int get() = items.values.sumOf { it.size }
     val questionCount: Int get() = questions.values.sumOf { it.size }
@@ -85,7 +87,8 @@ class CommunityFormats internal constructor(
                 out.getOrPut(sender) { HashMap() }[hash] = category
                 count++
             }
-            CommunityFormats(version, out, parseQuestions(root["questions"]), parseVendorQuestions(root["vendorQuestions"]))
+            val interval = (root["syncIntervalHours"] as? JsonPrimitive)?.takeUnless(JsonPrimitive::isString)?.content?.toLongOrNull()?.let(SyncInterval::bounded)
+            CommunityFormats(version, out, parseQuestions(root["questions"]), parseVendorQuestions(root["vendorQuestions"]), interval)
         }.getOrNull()
 
         private val countName = Regex("^[a-z_]{2,20}$")

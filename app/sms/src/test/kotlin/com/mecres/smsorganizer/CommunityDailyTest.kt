@@ -10,7 +10,14 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import com.google.common.truth.Truth.assertThat
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.model.AppSettings
+import com.mecres.smsorganizer.parse.community.Posted
+import com.mecres.smsorganizer.parse.community.CommunityFormats
 import com.mecres.smsorganizer.parse.community.DailyWindow
+import com.mecres.smsorganizer.parse.community.SyncInterval
+import java.security.KeyPairGenerator
+import java.security.Signature
+import java.security.spec.ECGenParameterSpec
+import java.util.Base64
 import com.mecres.smsorganizer.parse.community.ShareStatus
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -23,8 +30,9 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /**
- * Once a day (Arif, 29 Dec 2026): contributions wait in the queue and go, with the download of the community's updates,
- * in one run a day at a time of day this phone picked at random. Nothing is sent the moment it is chosen.
+ * One run a period (Arif, 29 Dec 2026; every 4 hours from 30 Dec 2026, set by the Worker): contributions wait in the
+ * queue and go, with the download of the community's updates, in one run at a time this phone picked at random.
+ * Nothing is sent the moment it is chosen.
  * No test talks to the real service: [Community.http], [Community.post] and [Community.fetch] are replaced.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -35,18 +43,21 @@ class CommunityDailyTest {
     private val originalHttp = Community.http
     private val originalPost = Community.post
     private val originalFetch = Community.fetch
+    private val originalKey = Community.publicKey
     private val calls = mutableListOf<String>()
 
     @Before fun setUp() {
         WorkManagerTestInitHelper.initializeTestWorkManager(context, Configuration.Builder().build())
         Community.http = { method, path, _ -> calls += "$method $path"; """{"items":[]}""" }
-        Community.post = { path, _ -> calls += "POST $path"; 200 }
+        Community.post = { path, _ -> calls += "POST $path"; Posted(202, null) }
         Community.fetch = { path -> calls += "GET $path"; null }
         SettingsStore(context).save(on)
     }
 
     @After fun restore() {
-        Community.http = originalHttp; Community.post = originalPost; Community.fetch = originalFetch
+        Community.http = originalHttp; Community.post = originalPost; Community.fetch = originalFetch; Community.publicKey = originalKey
+        context.getSharedPreferences("community_daily", 0).edit().clear().commit()
+        context.getSharedPreferences("community_requests", 0).edit().clear().commit()
         Community.log(context).clear()
         Community.asks(context).clear()
     }
@@ -61,27 +72,62 @@ class CommunityDailyTest {
         assertThat(Community.log(context).entries().single().status).isEqualTo(ShareStatus.WAITING)
     }
 
-    @Test fun oneDailyRunAtThisPhonesTimeOfDayOnAnyNetwork() {
+    @Test fun oneRunEveryFourHoursAtThisPhonesTimeOnAnyNetwork() {
         Community.schedule(context, on)
         val daily = works(Community.DAILY_WORK).single()
+        val period = 4 * 3_600_000L
         assertThat(daily.state).isEqualTo(WorkInfo.State.ENQUEUED)
-        assertThat(daily.periodicityInfo!!.repeatIntervalMillis).isEqualTo(DailyWindow.DAY)
+        assertThat(daily.periodicityInfo!!.repeatIntervalMillis).isEqualTo(period)
         assertThat(daily.constraints.requiredNetworkType).isEqualTo(NetworkType.CONNECTED)
         assertThat(daily.constraints.requiresBatteryNotLow()).isTrue()
         val delay = daily.initialDelayMillis
         assertThat(delay).isGreaterThan(0L)
-        assertThat(delay).isAtMost(DailyWindow.DAY)
+        assertThat(delay).isAtMost(period)
         // Opening the app again keeps the same run instead of moving it.
         val id = daily.id
         Community.schedule(context, on)
         assertThat(works(Community.DAILY_WORK).single().id).isEqualTo(id)
     }
 
+    // Arif, 30 Dec 2026: the Worker says how often; moving to 24 hours later needs no app update.
+    @Test fun aSignedListThatSays24HoursMovesTheRunTo24HoursAndTheLimitTo3(): Unit = runBlocking {
+        val keys = KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1")) }.generateKeyPair()
+        Community.publicKey = { Base64.getEncoder().encodeToString(keys.public.encoded) }
+        fun signed(text: String): Community.Fetched {
+            val der = Signature.getInstance("SHA256withECDSA").apply { initSign(keys.private); update(text.toByteArray()) }.sign()
+            return Community.Fetched(text.toByteArray(), Base64.getEncoder().encodeToString(CommunityFormats.derToRaw(der)))
+        }
+        Community.schedule(context, on)
+        val first = works(Community.DAILY_WORK).single()
+        Community.fetch = { path -> calls += "GET $path"; signed("""{"version":5,"items":[],"syncIntervalHours":24}""") }
+        assertThat(Community.refresh(context, on, force = true)).isTrue()
+        assertThat(Community.syncHours(context)).isEqualTo(24)
+        val moved = works(Community.DAILY_WORK).single { it.state == WorkInfo.State.ENQUEUED }
+        assertThat(moved.periodicityInfo!!.repeatIntervalMillis).isEqualTo(DailyWindow.DAY)
+        assertThat(moved.id).isEqualTo(first.id) // the same run, updated, not a second one
+        // The uploader now keeps to 3 requests a day, as the Worker counts them.
+        repeat(5) { i -> Community.submit(context, on, "Cafe ${"abcde"[i]}", null, "CARD", SpendCategory.FOOD) }
+        Community.post = { path, _ -> calls += "POST $path"; Posted(202, null) }
+        calls.clear()
+        repeat(5) { TestListenableWorkerBuilder<CommunityWorker>(context).build().doWork() }
+        assertThat(calls.count { it == "POST /v1/contributions" }).isAtMost(SyncInterval.dailyRequests(24))
+        // An unsigned or altered list changes nothing.
+        Community.fetch = { Community.Fetched("""{"version":6,"items":[],"syncIntervalHours":1}""".toByteArray(), null) }
+        Community.refresh(context, on, force = true)
+        assertThat(Community.syncHours(context)).isEqualTo(24)
+    }
+
+    @Test fun theNoteSaysHowOftenInTheReadersLanguage() {
+        assertThat(hoursText(4, java.util.Locale.ENGLISH)).isEqualTo("4 hours")
+        assertThat(hoursText(4, java.util.Locale("ru"))).isEqualTo("4 часа")
+        assertThat(hoursText(5, java.util.Locale("ru"))).isEqualTo("5 часов")
+    }
+
     @Test fun theDailyRunSendsTheQueueThenFetchesUpdates(): Unit = runBlocking {
         Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.FOOD)
         val result = TestListenableWorkerBuilder<CommunityWorker>(context).build().doWork()
         assertThat(result).isEqualTo(ListenableWorker.Result.success())
-        assertThat(calls).containsExactly("POST /v1/votes", "GET /v1/categories", "GET /v1/formats").inOrder()
+        assertThat(calls).containsExactly("POST /v1/contributions", "GET /v1/categories", "GET /v1/formats").inOrder()
         assertThat(Community.log(context).entries().single().status).isEqualTo(ShareStatus.SENT)
     }
 
@@ -101,7 +147,7 @@ class CommunityDailyTest {
         assertThat(Community.log(context).entries()).isEmpty()
         assertThat(Community.sharedVendors(context).first()).doesNotContain("cafe noir")
         TestListenableWorkerBuilder<CommunityWorker>(context).build().doWork()
-        assertThat(calls).doesNotContain("POST /v1/votes")
+        assertThat(calls).doesNotContain("POST /v1/contributions")
     }
 
     // Emulator, 30 Dec 2026: two quick changes to one shop and an Undo showed "You shared this" with nothing queued.

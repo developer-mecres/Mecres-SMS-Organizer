@@ -52,10 +52,11 @@ class CommunityPayloadsTest {
         assertThat(CategoryWire.parse("nonsense")).isNull()
     }
 
-    @Test fun batchCarriesConsentVersionAndDeviceHashButNoSecret() {
-        val body = CommunityPayloads.batch("reports", listOf(report()!!.toJson()), consentVersion = "2026-12-29", device = "a".repeat(64))
+    @Test fun theDailyBatchCarriesItsVersionConsentVersionAndDeviceHashButNoSecret() {
+        val body = CommunityPayloads.contribution(votes = emptyList(), reports = listOf(report()!!.toJson()), consentVersion = "2026-12-29", device = "a".repeat(64))
         val json = Json.parseToJsonElement(body).jsonObject
-        assertThat(json.keys).containsExactly("reports", "consent", "device")
+        assertThat(json.keys).containsExactly("v", "votes", "reports", "consent", "device")
+        assertThat(json["v"]!!.jsonPrimitive.content).isEqualTo("1")
         assertThat(json["consent"]!!.jsonPrimitive.content).isEqualTo("2026-12-29")
     }
 

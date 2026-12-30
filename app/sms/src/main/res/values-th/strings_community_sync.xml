@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours" formatted="true">ระบบจะส่งข้อมูลที่คุณร่วมแบ่งปันและดาวน์โหลดอัปเดตจากชุมชนประมาณทุก %1$s</string>
+    <string name="community_sync_note_daily">ระบบจะส่งข้อมูลที่คุณร่วมแบ่งปันและดาวน์โหลดอัปเดตจากชุมชนประมาณวันละครั้ง</string>
+    <string name="community_sync_note_hourly">ระบบจะส่งข้อมูลที่คุณร่วมแบ่งปันและดาวน์โหลดอัปเดตจากชุมชนประมาณชั่วโมงละครั้ง</string>
+</resources>

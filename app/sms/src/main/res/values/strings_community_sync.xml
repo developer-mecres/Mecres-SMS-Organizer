@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How often the community sync runs (Arif, 30 Dec 2026): the Worker sets it (4 hours for now, 24 later).
+     %1$s is the interval worded by Android for the language, such as "4 hours" (2 to 23 hours).
+     Translated by Mecres in all 35 languages. -->
+<resources>
+    <string name="community_sync_note_hours" formatted="true">Your contributions are sent, and community updates downloaded, about every %1$s.</string>
+    <string name="community_sync_note_daily">Your contributions are sent, and community updates downloaded, about once a day.</string>
+    <string name="community_sync_note_hourly">Your contributions are sent, and community updates downloaded, about once an hour.</string>
+</resources>

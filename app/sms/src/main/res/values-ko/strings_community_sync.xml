@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours" formatted="true">기여한 내용은 약 %1$s마다 전송되고, 그때 커뮤니티 업데이트도 다운로드됩니다.</string>
+    <string name="community_sync_note_daily">기여한 내용은 하루에 한 번 정도 전송되고, 그때 커뮤니티 업데이트도 다운로드됩니다.</string>
+    <string name="community_sync_note_hourly">기여한 내용은 한 시간에 한 번 정도 전송되고, 그때 커뮤니티 업데이트도 다운로드됩니다.</string>
+</resources>

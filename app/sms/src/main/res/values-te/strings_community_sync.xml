@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours" formatted="true">మీ సహకారం పంపబడుతుంది, కమ్యూనిటీ అప్‌డేట్‌లు డౌన్‌లోడ్ అవుతాయి, దాదాపు %1$s వ్యవధిలో ఒకసారి.</string>
+    <string name="community_sync_note_daily">మీ సహకారం పంపబడుతుంది, కమ్యూనిటీ అప్‌డేట్‌లు డౌన్‌లోడ్ అవుతాయి, దాదాపు రోజుకు ఒకసారి.</string>
+    <string name="community_sync_note_hourly">మీ సహకారం పంపబడుతుంది, కమ్యూనిటీ అప్‌డేట్‌లు డౌన్‌లోడ్ అవుతాయి, దాదాపు గంటకు ఒకసారి.</string>
+</resources>

@@ -44,6 +44,21 @@ class DailyWindowTest {
         }
     }
 
+    // Arif, 30 Dec 2026: every 4 hours, keeping each phone's random time within each window.
+    @Test fun withAShorterPeriodTheNextRunIsWithinThatPeriodAtThePhonesTimeInIt() {
+        val period = 4 * 3_600_000L
+        val offset = 5 * 3_600_000L + 17 * 60_000L // 05:17 UTC: so 01:17, 05:17, 09:17 ...
+        for (now in listOf(0L, 1L, offset - 1, offset, offset + 1, 1_800_000_000_000L, 1_800_000_000_000L + day - 7)) {
+            val next = DailyWindow.nextRun(now, offset, period)
+            assertThat(next).isGreaterThan(now)
+            assertThat(next).isAtMost(now + period)
+            assertThat(Math.floorMod(next - offset, period)).isEqualTo(0L)
+        }
+        // Phones still spread out within each window.
+        val times = (1..50).map { Math.floorMod(DailyWindow.offsetOf(MemoryKeyValue(), Random(it.toLong())), period) }.toSet()
+        assertThat(times.size).isGreaterThan(45)
+    }
+
     @Test fun manyThreadsAskingAtOnceAgreeOnOneTime() {
         val kv = MemoryKeyValue()
         val seen = ConcurrentHashMap.newKeySet<Long>()

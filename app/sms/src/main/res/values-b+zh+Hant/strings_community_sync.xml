@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours" formatted="true">你分享的內容大約每%1$s傳送一次，社群更新也會同時下載。</string>
+    <string name="community_sync_note_daily">你分享的內容大約每天傳送一次，社群更新也會同時下載。</string>
+    <string name="community_sync_note_hourly">你分享的內容大約每小時傳送一次，社群更新也會同時下載。</string>
+</resources>

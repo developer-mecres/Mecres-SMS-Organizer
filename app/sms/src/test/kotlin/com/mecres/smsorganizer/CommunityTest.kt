@@ -3,6 +3,7 @@ package com.mecres.smsorganizer
 import com.google.common.truth.Truth.assertThat
 import com.mecres.smsorganizer.finance.SpendCategory
 import com.mecres.smsorganizer.model.AppSettings
+import com.mecres.smsorganizer.parse.community.Posted
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Test
@@ -64,7 +65,7 @@ class CommunityTest {
         assertThat(Community.deleteSharedData(context)).isFalse()
         assertThat(Community.log(context).entries()).hasSize(1)
         var body = ""
-        Community.post = { path, b -> body = "$path $b"; 200 }
+        Community.post = { path, b -> body = "$path $b"; Posted(200, null) }
         val secret = Community.contributor(context).secret()
         assertThat(Community.deleteSharedData(context)).isTrue()
         assertThat(body).isEqualTo("/v1/forget {\"secret\":\"$secret\"}")

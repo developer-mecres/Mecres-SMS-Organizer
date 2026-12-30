@@ -66,6 +66,25 @@ class CommunityFormatsTest {
             assertThat(CommunityFormats.rawToDer(CommunityFormats.derToRaw(der))).isEqualTo(der)
         }
     }
+
+    // Arif, 30 Dec 2026: the Worker sets how often phones sync, inside the signed list.
+    @Test fun theSyncIntervalComesFromTheSignedListWithinOneToTwentyFourHours() {
+        fun interval(field: String): Int? {
+            val b = """{"version":1,"items":[]$field}"""
+            return CommunityFormats.verifyAndParse(b.toByteArray(), sign(b), publicKey)!!.syncIntervalHours
+        }
+        assertThat(interval(""","syncIntervalHours":4""")).isEqualTo(4)
+        assertThat(interval(""","syncIntervalHours":24""")).isEqualTo(24)
+        assertThat(interval(""","syncIntervalHours":0""")).isEqualTo(1)
+        assertThat(interval(""","syncIntervalHours":500""")).isEqualTo(24)
+        assertThat(interval("")).isNull() // an older Worker: the app keeps what it has
+        assertThat(interval(""","syncIntervalHours":"4"""")).isNull()
+        assertThat(interval(""","syncIntervalHours":4.5""")).isNull()
+        assertThat(interval(""","syncIntervalHours":null""")).isNull()
+        // Changed on the way, it no longer verifies, so nobody between can slow or speed up phones.
+        val b = """{"version":1,"items":[],"syncIntervalHours":24}"""
+        assertThat(CommunityFormats.verifyAndParse(b.replace("24", "1").toByteArray(), sign(b), publicKey)).isNull()
+    }
 }
 
 class CommunityLookupTest {
@@ -80,4 +99,5 @@ class CommunityLookupTest {
         assertThat(list.lookup(sender, false, "Your parcel is out for delivery today")).isNull()
         assertThat(CommunityFormats.EMPTY.lookup(sender, false, text)).isNull()
     }
+
 }

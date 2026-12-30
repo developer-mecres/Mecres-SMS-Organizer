@@ -4,9 +4,11 @@ import java.security.SecureRandom
 import java.util.Random
 
 /**
- * When the community work runs (Arif, 29 Dec 2026): once every 24 hours, at a time of day each phone picks at random
- * the first time and keeps. Nothing about it is time critical, so the queued contributions go and the community's
- * updates come in one go a day, and phones spread out over the day instead of all calling the server at once.
+ * When the community work runs (Arif, 29 Dec 2026): once a period ([SyncInterval], 4 hours for now, 24 later), at a
+ * time each phone picks at random the first time and keeps. Nothing about it is time critical, so the queued
+ * contributions go and the community's updates come in one go a period, and phones spread out over each period
+ * instead of all calling the server at once. The phone's time of day is kept; within a shorter period it is its
+ * remainder, so a phone at 05:17 UTC runs at 01:17, 05:17, 09:17 ... every 4 hours.
  */
 object DailyWindow {
     const val DAY = 86_400_000L
@@ -19,6 +21,9 @@ object DailyWindow {
             ?: (random.nextLong().let { Math.floorMod(it, DAY) }).also { kv.put(KEY, it.toString()) }
     }
 
-    /** The next time after [now] that falls on this phone's time of day: always within the next 24 hours. */
-    fun nextRun(now: Long, offset: Long): Long = now - Math.floorMod(now - offset, DAY) + DAY
+    /** The next time after [now] that falls on this phone's time in each [period]: always within the next period. */
+    fun nextRun(now: Long, offset: Long, period: Long = DAY): Long {
+        require(period > 0) { "period" }
+        return now - Math.floorMod(now - offset, period) + period
+    }
 }

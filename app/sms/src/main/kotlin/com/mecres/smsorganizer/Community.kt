@@ -17,6 +17,7 @@ import com.mecres.smsorganizer.model.Category
 import com.mecres.smsorganizer.parse.community.AskLimiter
 import com.mecres.smsorganizer.parse.community.CommunityConsent
 import com.mecres.smsorganizer.parse.community.DailyWindow
+import com.mecres.smsorganizer.parse.community.SyncInterval
 import com.mecres.smsorganizer.parse.community.CommunityFormats
 import com.mecres.smsorganizer.parse.community.CommunityJurisdiction
 import com.mecres.smsorganizer.parse.community.CommunityPayloads
@@ -55,12 +56,17 @@ import org.json.JSONObject
  * payload is kept in the [ShareLog] and shown, exactly as sent, in "What I've shared".
  */
 object Community {
-    const val EVERY_MILLIS = DailyWindow.DAY
+    /** Where the phone's random time and the Worker's sync interval are kept. */
+    private const val SYNC_PREFS = "community_daily"
+    private const val SCHEDULED_HOURS = "scheduled_hours"
     /** Time to press Undo before a correction may go. Longer than the snackbar; the daily run is usually much later. */
     const val HOLD_MILLIS = 60_000L
     private const val BASE = "https://sms-categories.mecres.com"
     private const val MAX_DOWNLOAD = 3_000_000
-    /** The one daily run: send what is queued, then download the community's updates (Arif, 29 Dec 2026). */
+    /**
+     * The one periodic run: send what is queued, then download the community's updates (Arif, 29 Dec 2026), every
+     * [SyncInterval] hours as the Worker sets it (Arif, 30 Dec 2026: 4 for now).
+     */
     const val DAILY_WORK = "community_categories"
     /** The instant upload of earlier builds; only ever cancelled now. */
     const val UPLOAD_WORK = "community_upload"
@@ -72,8 +78,10 @@ object Community {
     @Volatile var http: (String, String, String?) -> String? = { method, path, body -> if (TelemetryInit.underTest) null else request(method, path, body)?.let { String(it.body) } }
     /** A signed list. Replaced in tests. */
     @Volatile var fetch: (String) -> Fetched? = { path -> if (TelemetryInit.underTest) null else request("GET", path, null) }
-    /** A POST's status code, or null with no answer. Replaced in tests. */
-    @Volatile var post: (String, String) -> Int? = { path, body -> if (TelemetryInit.underTest) null else status(path, body) }
+    /** A POST's status and answer, or null with no answer. Replaced in tests. */
+    @Volatile var post: (String, String) -> com.mecres.smsorganizer.parse.community.Posted? = { path, body -> if (TelemetryInit.underTest) null else status(path, body) }
+    /** The Worker's public key, built in. Replaced only by tests, which sign their own lists. */
+    @Volatile internal var publicKey: () -> String = { BuildConfig.COMMUNITY_PUBLIC_KEY }
 
     private val shared = MutableStateFlow<Map<String, Long>?>(null)
     private val lock = Mutex()
@@ -111,15 +119,24 @@ object Community {
         if (!isOn(context, settings)) { CommunityState.formats = CommunityFormats.EMPTY; return }
         reporting("Community.5") {
             val body = formatsFile(context).takeIf { it.exists() }?.readBytes() ?: return@reporting
-            val list = CommunityFormats.verifyAndParse(body, formatsSignature(context).takeIf { it.exists() }?.readText(), BuildConfig.COMMUNITY_PUBLIC_KEY)
+            val list = CommunityFormats.verifyAndParse(body, formatsSignature(context).takeIf { it.exists() }?.readText(), publicKey())
             if (list != null) CommunityState.formats = CommunityFormats.newest(CommunityState.formats.takeIf { it.size > 0 }, list)
         }
     }
 
-    /** Downloads both lists when a day has passed, or now with [force]. False when it could not. */
+    /** How often this phone syncs, in hours: the Worker's last word, or [SyncInterval.DEFAULT_HOURS]. */
+    fun syncHours(context: Context): Int = SyncInterval.hoursOf(PrefsKeyValue(context, SYNC_PREFS))
+
+    /**
+     * The time a download stays fresh: a little less than the interval, so a run that WorkManager starts a few minutes
+     * early still downloads.
+     */
+    fun everyMillis(context: Context): Long = SyncInterval.periodMillis(syncHours(context)) * 9 / 10
+
+    /** Downloads both lists when the interval has passed, or now with [force]. False when it could not. */
     suspend fun refresh(context: Context, settings: AppSettings, force: Boolean = false): Boolean = lock.withLock {
         if (!isOn(context, settings)) return@withLock false
-        if (!force && System.currentTimeMillis() - lastRefresh(context) < EVERY_MILLIS) return@withLock true
+        if (!force && System.currentTimeMillis() - lastRefresh(context) < everyMillis(context)) return@withLock true
         withContext(Dispatchers.IO) {
             val spends = reporting("Community.2") {
                 val text = withTimeoutOrNull(20_000) { http("GET", "/v1/categories", null) } ?: return@reporting false
@@ -131,7 +148,9 @@ object Community {
             reporting("Community.6") {
                 val got = withTimeoutOrNull(20_000) { fetch("/v1/formats") } ?: return@reporting
                 // Kept only when it verifies, and only when it is newer than what is in use (no replay of old lists).
-                val list = CommunityFormats.verifyAndParse(got.body, got.signature, BuildConfig.COMMUNITY_PUBLIC_KEY) ?: return@reporting
+                val list = CommunityFormats.verifyAndParse(got.body, got.signature, publicKey()) ?: return@reporting
+                // The interval is followed even when the list itself is not newer: the owner may change only that.
+                list.syncIntervalHours?.let { hours -> if (SyncInterval.remember(PrefsKeyValue(context, SYNC_PREFS), hours)) schedule(context, settings) }
                 if (CommunityState.formats.size > 0 && list.version <= CommunityState.formats.version) return@reporting
                 writeAtomically(formatsSignature(context), got.signature!!.toByteArray())
                 writeAtomically(formatsFile(context), got.body)
@@ -318,11 +337,13 @@ object Community {
     suspend fun deleteSharedData(context: Context): Boolean = withContext(Dispatchers.IO) {
         reporting("Community.10") {
             val id = contributor(context)
-            val status = withTimeoutOrNull(20_000) { post("/v1/forget", CommunityUploader.secretBody(id.secret())) }
+            val status = withTimeoutOrNull(20_000) { post("/v1/forget", CommunityUploader.secretBody(id.secret())) }?.status
             if (status != 200) return@reporting false
             log(context).clear()
             asks(context).clear()
             id.replace()
+            // The new code starts the day afresh on the server too.
+            PrefsKeyValue(context, "community_requests").let { kv -> kv.keys("").forEach { kv.put(it, null) } }
             TelemetryInit.newAnalyticsId()
             // Nothing is marked as shared any more; the user's own choices stay.
             vendors(context).edit().clear().apply()
@@ -361,23 +382,32 @@ object Community {
                 work.cancelUniqueWork(DAILY_WORK)
             } else {
                 val now = System.currentTimeMillis()
-                val offset = DailyWindow.offsetOf(PrefsKeyValue(context, "community_daily"))
-                val request = PeriodicWorkRequestBuilder<CommunityWorker>(DailyWindow.DAY, TimeUnit.MILLISECONDS)
-                    .setInitialDelay(DailyWindow.nextRun(now, offset) - now, TimeUnit.MILLISECONDS)
+                val prefs = PrefsKeyValue(context, SYNC_PREFS)
+                val offset = DailyWindow.offsetOf(prefs)
+                val hours = SyncInterval.hoursOf(prefs)
+                val period = SyncInterval.periodMillis(hours)
+                // A new interval replaces the scheduled run; otherwise the one already scheduled is kept as it is.
+                val changed = prefs.get(SCHEDULED_HOURS) != hours.toString()
+                val request = PeriodicWorkRequestBuilder<CommunityWorker>(period, TimeUnit.MILLISECONDS)
+                    .setInitialDelay(DailyWindow.nextRun(now, offset, period) - now, TimeUnit.MILLISECONDS)
                     .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresBatteryNotLow(true).build())
                     .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.MINUTES)
                     .build()
-                work.enqueueUniquePeriodicWork(DAILY_WORK, ExistingPeriodicWorkPolicy.KEEP, request)
+                work.enqueueUniquePeriodicWork(DAILY_WORK, if (changed) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP, request)
+                prefs.put(SCHEDULED_HOURS, hours.toString())
             }
         }
     }
 
     internal fun upload(context: Context): CommunityUploader.Outcome {
         if (!isOn(context, SettingsStore(context).settings.value)) return CommunityUploader.Outcome.DONE
-        return CommunityUploader(log(context), contributor(context)) { path, body -> post(path, body) }.run()
+        return CommunityUploader(
+            log(context), contributor(context), counter = PrefsKeyValue(context, "community_requests"),
+            dailyRequests = { SyncInterval.dailyRequests(syncHours(context)) },
+        ) { path, body -> post(path, body) }.run()
     }
 
-    private fun status(path: String, body: String): Int? {
+    private fun status(path: String, body: String): com.mecres.smsorganizer.parse.community.Posted? {
         val connection = URL(BASE + path).openConnection() as HttpURLConnection
         return try {
             connection.requestMethod = "POST"
@@ -387,13 +417,23 @@ object Community {
             connection.doOutput = true
             connection.setRequestProperty("content-type", "application/json")
             connection.outputStream.use { it.write(body.toByteArray()) }
-            connection.responseCode
+            val code = connection.responseCode
+            // The answer says which items were refused; a few kilobytes at most, never more.
+            val text = (if (code < 400) connection.inputStream else connection.errorStream)?.use { input ->
+                val buf = ByteArray(ANSWER_MAX)
+                var n = 0
+                while (n < buf.size) { val r = input.read(buf, n, buf.size - n); if (r < 0) break; n += r }
+                String(buf, 0, n)
+            }
+            com.mecres.smsorganizer.parse.community.Posted(code, text)
         } catch (e: java.io.IOException) {
             null // offline or cut off: kept and tried again later, so not a crash to report
         } finally {
             connection.disconnect()
         }
     }
+
+    private const val ANSWER_MAX = 8_192
 
     private fun request(method: String, path: String, body: String?): Fetched? {
         val connection = URL(BASE + path).openConnection() as HttpURLConnection
