@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">ఈ క్యారియర్‌లో చిత్ర సందేశాలు పనిచేయడం లేదు. అయినా ప్రయత్నించవచ్చు, లేదా వేరే విధంగా పంచుకోండి.</string>
-    <string name="mms_group_texts">ఈ క్యారియర్‌లో MMS పనిచేయడం లేదు, కాబట్టి గ్రూప్ సందేశాలు విడివిడి SMSలుగా వెళ్తాయి.</string>
+    <string name="mms_beta">బీటా</string>
+    <string name="mms_beta_note">ఫోటో, వాయిస్, వీడియో సందేశాలు (MMS) ఇంకా బీటాలో ఉన్నాయి, కొన్ని క్యారియర్‌లలో పనిచేయకపోవచ్చు.</string>
+    <string name="group_sent_separately">గ్రూప్ సందేశాలు ఒక్కొక్కరికీ విడిగా SMSగా వెళ్తాయి.</string>
 </resources>

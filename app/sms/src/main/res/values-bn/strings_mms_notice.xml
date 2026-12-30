@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">এই ক্যারিয়ারে ছবি বার্তা কাজ করছে না। তবুও চেষ্টা করতে পারেন, বা অন্যভাবে শেয়ার করুন।</string>
-    <string name="mms_group_texts">এই ক্যারিয়ারে ছবি বার্তা কাজ করছে না, তাই গ্রুপ বার্তা আলাদা আলাদা এসএমএস হিসেবে যায়।</string>
+    <string name="mms_beta">বিটা</string>
+    <string name="mms_beta_note">ছবি, ভয়েস ও ভিডিও বার্তা (MMS) এখনও বিটাতে আছে, কিছু ক্যারিয়ারে কাজ নাও করতে পারে।</string>
+    <string name="group_sent_separately">গ্রুপ বার্তা প্রত্যেকের কাছে আলাদা এসএমএস হিসেবে যায়।</string>
 </resources>
