@@ -3,9 +3,15 @@ package com.mecres.buildlogic
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-/** versionName = build date YYYY.MM.DD. versionCode = a build number that started at 10 and only goes up. */
+/** versionName = build date YYYY.MM.DD. versionCode = a build number that started at 10 and goes up by [AppVersion.STEP]. */
 object AppVersion {
     const val FIRST_CODE = 10
+
+    /**
+     * How far bumpVersion moves the code. Two, so the legacy build (Android 8 and 9) can take the code just below
+     * the modern build's without ever reusing a code Play has seen (Arif, 30 Dec 2026; docs/legacy-android-8-9.md).
+     */
+    const val STEP = 2
 
     /** Google Play's largest versionCode. */
     const val MAX_CODE = 2_100_000_000
@@ -32,11 +38,11 @@ data class VersionState(val date: LocalDate, val code: Int) {
 
     fun next(today: LocalDate): VersionState {
         check(!today.isBefore(date)) { "build date $today is before the last build date $date" }
-        return VersionState(today, code + 1)
+        return VersionState(today, code + AppVersion.STEP)
     }
 
     fun toProperties(): String =
-        "# Last build. versionCode only goes up: ./gradlew bumpVersion adds one before each release build.\n" +
+        "# Last build. versionCode only goes up: ./gradlew bumpVersion adds two before each release build.\n" +
             "date=$date\ncode=$code\n"
 
     companion object {

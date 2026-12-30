@@ -16,7 +16,8 @@ Plan and every difference: `docs/legacy-android-8-9.md`. Branch feat/legacy-andr
 | LG-04 | Default SMS app without RoleManager | Done in code + Needs a phone | Telephony default-SMS package check and the system's "Change SMS app?" dialog below Android 10. |
 | LG-05 | Picture messages on Android 8.0 and 8.1 (no ImageDecoder) | Done in code + Needs a phone | BitmapFactory with the same limits; found by the API scan. |
 | LG-06 | Guards that keep it working | Done | Legacy lint across all modules, a scan for API 27+ classes, emulator job in CI. |
-| LG-07 | Play release of both builds | Open, for Arif | Same package, legacy versionCode one lower. From the second joint release bumpVersion must step by 2 (changes modern numbering). Play's handling of two bundles in one release not verified. |
+| LG-07 | Play release of both builds: build numbers step by 2 (Arif, 30 Dec) | Done | bumpVersion adds 2; legacy takes modern minus 1, so no code is ever shared or reused (tested over 1,000 releases). Play's handling of two bundles in one release not verified. |
+| LG-09 | "Follow phone" stays light on Android 8 and 9 (Arif, 30 Dec) | Done | No change; documented (L-14). |
 | LG-08 | Opus plans, Sonnet codes, Haiku runs tests (Arif) | Not possible here | Model choice per step can't be set from this chat; all of it ran on Opus. |
 
 ## Scheduled send (asked 30 Dec 2026 05:21 UTC; design picks approved 05:34 UTC)
