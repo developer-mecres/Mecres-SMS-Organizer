@@ -10,6 +10,7 @@ import android.graphics.Color
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.RequiresApi
 import java.io.ByteArrayOutputStream
 
 object MmsImages {
@@ -49,6 +50,7 @@ object MmsImages {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) LegacyBitmaps.decode(context.contentResolver, uri, maxSide, MAX_PIXELS)
         else decode(ImageDecoder.createSource(context.contentResolver, uri), maxSide)
 
+    @RequiresApi(Build.VERSION_CODES.P) // only called from decodeUri's Android 9+ branch
     private fun decode(source: ImageDecoder.Source, maxSide: Int): Bitmap? = try {
         ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
             val width = info.size.width
