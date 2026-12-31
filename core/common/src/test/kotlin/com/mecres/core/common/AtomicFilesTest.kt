@@ -2,10 +2,12 @@ package com.mecres.core.common
 
 import com.google.common.truth.Truth.assertThat
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class AtomicFilesTest {
@@ -28,15 +30,36 @@ class AtomicFilesTest {
         assertThat(File(dir, "sub/b.json.tmp").exists()).isFalse()
     }
 
+    @Test fun waitsForAReaderToCloseTheFile() {
+        val target = File(dir, "d.json").apply { writeText("old") }
+        val reader = target.inputStream()
+        val closer = Thread { Thread.sleep(100); reader.close() }.apply { start() }
+        AtomicFiles.write(target, "new".toByteArray())
+        closer.join()
+        assertThat(target.readText()).isEqualTo("new")
+    }
+
+    @Test fun givesUpWhenItCannotReplaceAndRemovesTheTemporaryFile() {
+        val target = File(dir, "e").apply { mkdirs() }
+        File(target, "inside").writeText("x")
+        val tmp = File(dir, "e.tmp").apply { writeText("new") }
+        assertThrows(IOException::class.java) { AtomicFiles.replace(tmp, target) }
+        assertThat(tmp.exists()).isFalse()
+        assertThat(File(target, "inside").readText()).isEqualTo("x")
+    }
+
     @Test fun aReaderAlwaysSeesAWholeFile() {
         val target = File(dir, "c.json")
         AtomicFiles.write(target, "a".repeat(10_000).toByteArray())
         val pool = Executors.newFixedThreadPool(2)
         val done = CountDownLatch(1)
         var torn = 0
-        pool.execute {
-            repeat(200) { i -> synchronized(this) { AtomicFiles.write(target, (if (i % 2 == 0) "b" else "a").repeat(10_000).toByteArray()) } }
-            done.countDown()
+        val writer = pool.submit {
+            try {
+                repeat(200) { i -> AtomicFiles.write(target, (if (i % 2 == 0) "b" else "a").repeat(10_000).toByteArray()) }
+            } finally {
+                done.countDown()
+            }
         }
         pool.execute {
             while (done.count > 0) {
@@ -44,7 +67,7 @@ class AtomicFilesTest {
                 if (t.length != 10_000 || t.toSet().size != 1) torn++
             }
         }
-        assertThat(done.await(30, TimeUnit.SECONDS)).isTrue()
+        writer.get(30, TimeUnit.SECONDS) // rethrows what stopped the writer
         pool.shutdown()
         pool.awaitTermination(5, TimeUnit.SECONDS)
         assertThat(torn).isEqualTo(0)
