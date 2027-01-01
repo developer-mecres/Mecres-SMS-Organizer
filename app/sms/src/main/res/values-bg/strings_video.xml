@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Задръжте, за да запишете видеосъобщение</string>
+    <string name="video_fits">В едно съобщение се побират около %d секунди</string>
+    <string name="video_play">Пускане на видеосъобщението</string>
+    <string name="video_show">Показване на видеото</string>
+    <string name="video_camera_needed">Разрешете достъп до камерата, за да снимате снимки и видеосъобщения</string>
+    <string name="video_to_video">Към видеосъобщение</string>
+    <string name="video_to_voice">Към гласово съобщение</string>
+</resources>

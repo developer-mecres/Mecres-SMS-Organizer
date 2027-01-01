@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Počni ispočetka i vrati rezervnu kopiju</string>
+    <string name="db_restore_body">Podsetnici i podaci iz Finansija koji ne mogu da se otvore brišu se i ponovo prave iz tvojih poruka. Zatim izaberi datoteku rezervne kopije da vratiš svoje podsetnike, oznake „Plaćeno“, budžete i kategorije. Tvoje SMS poruke ostaju netaknute.</string>
+    <string name="backup_keep_data">Deinstaliraš aplikaciju? Ako Android pita, označi „Zadrži podatke aplikacije“ i ponovna instalacija će vratiti podsetnike, podatke iz Finansija i podešavanja. Ne prikazuje svaki telefon ovu opciju, zato sačuvaj i datoteku rezervne kopije.</string>
+    <string name="google_backup_title">Čuvaj moje izbore na Google nalogu</string>
+    <string name="google_backup_body">Ugrađena Android rezervna kopija čuva tvoja podešavanja, izbore kategorija, budžete, podsetnike i zvezdice na tvom Google nalogu, šifrovano zaključavanjem ekrana, tako da ih novi telefon vrati. Tvoje poruke i transakcije nisu u njoj: one se ponovo čitaju iz tvojih SMS poruka. Bez zaključavanja ekrana ništa se ne čuva.</string>
+</resources>

@@ -20,7 +20,10 @@ internal object Sdk {
 
 internal fun Project.configureAndroidCommon(ext: CommonExtension) {
     ext.compileSdk = Sdk.COMPILE
-    ext.defaultConfig.minSdk = Sdk.MIN
+    // -Pmecres.lintDependencies=true is set only for CI's legacy lint (docs/legacy-android-8-9.md): lint checks a
+    // library against the library's own minSdk, so for that one run our libraries say Android 8.0 too. Never set for
+    // builds or tests, which keep minSdk 29 in every library.
+    ext.defaultConfig.minSdk = if (providers.gradleProperty("mecres.lintDependencies").orNull == "true") 26 else Sdk.MIN
     ext.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
     ext.compileOptions.targetCompatibility = JavaVersion.VERSION_17
     ext.testOptions.unitTests.isIncludeAndroidResources = true

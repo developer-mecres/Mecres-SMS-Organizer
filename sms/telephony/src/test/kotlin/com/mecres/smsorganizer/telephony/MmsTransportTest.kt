@@ -167,6 +167,30 @@ class MmsTransportTest {
         assertThat(runCatching { androidx.core.content.FileProvider.getUriForFile(ctx, "${ctx.packageName}.mms", outside) }.isFailure).isTrue()
     }
 
+    @Test fun aPictureToAGroupGoesToEachPersonAsTheirOwnMessageInTheGroupConversation(): Unit = runBlocking {
+        val last = transport.sendToEach(listOf("+15550101", "+15550102", "+15550101"), "look", byteArrayOf(1, 2, 3), 1, threadId = 77)!!
+        val store = MmsStore(ctx)
+        val sent = store.rows("msg_box = ${Mms.OUTBOX}", emptyArray())
+        // One message per person, a repeated number counted once, each to one person only.
+        assertThat(sent).hasSize(2)
+        assertThat(sent.map { store.loadOutgoing(it.id)!!.to }).containsExactly(listOf("+15550101"), listOf("+15550102"))
+        assertThat(sent.map { it.threadId }.toSet()).containsExactly(77L)
+        assertThat(sent.map { it.id }).contains(last)
+        assertThat(sent.all { r -> store.loadOutgoing(r.id)!!.parts.any { it.contentType.startsWith("image/") } }).isTrue()
+        // Each one was handed to the radio.
+        assertThat(directory.listFiles()!!.count { it.extension == "pdu" && !it.name.startsWith("0-") }).isEqualTo(2)
+    }
+
+    @Test fun aGroupPictureWithOneAddressThatCannotBeMessagedSendsNothing(): Unit = runBlocking {
+        assertThat(transport.sendToEach(listOf("+15550101", "Bank"), "look", byteArrayOf(1, 2, 3), 1, threadId = 77)).isNull()
+        assertThat(MmsStore(ctx).rows("msg_box = ${Mms.OUTBOX}", emptyArray())).isEmpty()
+    }
+
+    @Test fun aGroupMessageWithNothingInItSendsNothing(): Unit = runBlocking {
+        assertThat(transport.sendToEach(listOf("+15550101", "+15550102"), " ", null, 1)).isNull()
+        assertThat(transport.sendToEach(emptyList(), "hi", byteArrayOf(1), 1)).isNull()
+    }
+
     @Test fun aVideoMessageIsStoredAndSentAsVideo() = runBlocking {
         val id = transport.send(listOf("+15550101"), "", null, 1, video = byteArrayOf(1, 2, 3))!!
         val request = MmsStore(ctx).loadOutgoing(id)!!

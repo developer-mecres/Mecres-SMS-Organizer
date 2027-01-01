@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Neu anfangen und Sicherung wiederherstellen</string>
+    <string name="db_restore_body">Erinnerungen und Finanzdaten, die sich nicht öffnen lassen, werden gelöscht und aus deinen Nachrichten neu aufgebaut. Wähl danach deine Sicherungsdatei, um deine eigenen Erinnerungen, Bezahlt-Markierungen, Budgets und Kategorien zurückzuholen. Deine SMS bleiben unberührt.</string>
+    <string name="backup_keep_data">Du willst die App deinstallieren? Wenn Android fragt, setz den Haken bei „App-Daten behalten“. Nach einer Neuinstallation sind deine Erinnerungen, Finanzdaten und Einstellungen dann wieder da. Nicht jedes Smartphone bietet diese Option, also behalte auch eine Sicherungsdatei.</string>
+    <string name="google_backup_title">Meine Auswahl bei Google sichern</string>
+    <string name="google_backup_body">Die Android-eigene Sicherung speichert deine Einstellungen, Kategoriewahl, Budgets, Erinnerungen und Markierungen in deinem Google-Konto, verschlüsselt mit deiner Displaysperre, damit ein neues Smartphone sie zurückbekommt. Deine Nachrichten und Buchungen sind nicht dabei: Sie werden wieder aus deinen SMS gelesen. Ohne Displaysperre wird nichts gesichert.</string>
+</resources>

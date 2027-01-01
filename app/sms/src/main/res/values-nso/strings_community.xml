@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Hlopha tšhomišo ya gago ya tšhelete ka boyona, ka thušo ya setšhaba</string>
+    <string name="set_share_categories_sub">Ditefo di hwetša mohuta go swana le Dijo goba Leeto ka boyona, go ya ka seo badiriši ba bangwe ba se kgethilego lebenkeleng le le swanago. Ka go realo, ge o swaya tefo, go abelanwa fela leina la lebenkele goba la yo o mo lefago, ID ya yona ya tefo, mokgwa wa tefo (go swana le UPI) le mohuta. Ga go ke go abelanwa dipalo tša tšhelete ya gago, dintlha tša panka goba tša karata, nomoro ya founu goba melaetša.</string>
+    <string name="community_refresh">Mpshafatša bjale</string>
+    <string name="community_failed">Ga go a kgonega go mpshafatša. Lekola kgokagano ya gago.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMSlaringiz asosida. Haqiqiy summalar farq qilishi mumkin.</string>
+    <string name="fin_transfer_label">Oʻtkazma</string>
+    <string name="fin_transfer_choice_title">Bu qanday pul?</string>
+    <string name="fin_transfer_option">Oʻz hisoblarim orasida oʻtkazma</string>
+    <string name="fin_transfer_option_sub">Masalan, hisoblaringiz orasida pul oʻtkazish yoki karta qarzini toʻlash. Kirim yoki chiqim sifatida hisoblanmaydi.</string>
+    <string name="fin_money_in_option">Kirim</string>
+</resources>

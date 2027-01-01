@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Uyu mwaka</string>
+    <string name="fin_all_time">Igihe cyose</string>
+    <string name="fin_spending_by_category">Ibyakoreshejwe ku cyiciro</string>
+    <string name="sort_automatic">Byikora</string>
+    <string name="choice_stays_note">Ibyo muhitamo biguma kuri iyi telefoni keretse mukoze backup.</string>
+</resources>

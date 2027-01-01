@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">뒤로</string>
     <string name="common_close">닫기</string>
     <string name="common_cancel">취소</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">시작하기</string>
     <string name="common_change_language">언어 변경</string>
     <string name="common_step_of">%2$d단계 중 %1$d단계</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">화면 스타일</string>
     <string name="set_theme">테마</string>
     <string name="set_theme_follow">휴대폰 설정 따르기</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">사용 데이터 공유</string>
     <string name="set_share_data_sub">어떤 기능을 쓰는지, 그리고 오류나 버그. 앱 개선에만 사용합니다.</string>
     <string name="set_privacy_policy_sub">쉬운 설명 또는 법률 문구</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">고객지원 문의, 의견 보내기</string>
     <string name="sup_contact_sub">질문하거나 문제 신고하기</string>
     <string name="sup_feedback_sub">더 나아졌으면 하는 점을 알려 주세요</string>
@@ -78,8 +72,6 @@
     <string name="sup_attach_screenshot">이 화면의 스크린샷 첨부</string>
     <string name="sup_message_sent">메시지를 보냈습니다</string>
     <string name="sup_thanks_feedback">의견 주셔서 감사합니다</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">개인정보처리방침</string>
     <string name="pp_simple_tab">쉽게 설명하기</string>
     <string name="pp_legal_tab">법률 문구</string>
@@ -94,8 +86,6 @@
     <string name="pp_consent_body">사용하는 기능과 발생한 오류를 공유합니다. 개인적인 정보는 없습니다.</string>
     <string name="pp_dont_share">공유 안 함</string>
     <string name="pp_change_later">설정에서 언제든 바꿀 수 있어요.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">메시지</string>
     <string name="nav_reminders">알림</string>
@@ -104,13 +94,9 @@
     <string name="new_message">새 메시지</string>
     <string name="new_message_short">새로 만들기</string>
     <string name="nav_messages_app">메시지 앱</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">모두 읽음으로 표시</string>
     <string name="menu_blocked_senders">차단한 발신자</string>
     <string name="menu_scam_filter">사기 필터</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">전체</string>
     <string name="chip_personal">개인</string>
     <string name="chip_transactions">거래</string>
@@ -151,8 +137,6 @@
     <string name="blocked_as_scam">사기로 차단됨</string>
     <string name="unblock">차단 해제</string>
     <string name="blocked_empty">차단한 발신자가 없습니다. 사기 메시지를 열고 \"발신자 차단\"을 누르세요.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">메시지</string>
     <string name="set_default_filter">기본 필터</string>
     <string name="set_default_filter_sub">앱을 열면 표시됩니다</string>
@@ -195,8 +179,6 @@
     <string name="set_drive_backup">Google Drive 백업</string>
     <string name="set_drive_backup_off">꺼짐 · 휴대폰 밖으로 나가는 정보 없음</string>
     <string name="set_drive_backup_on">%1$s, 암호화됨 · 마지막: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">도움말 문서</string>
     <string name="help_articles_sub">기본 문자 앱, OTP, 백업, 사기 필터</string>
     <string name="contact_topic_otp">OTP가 보이지 않음</string>
@@ -213,8 +195,6 @@
     <string name="fb_cat_design">디자인</string>
     <string name="fb_hint">무엇을 바꾸면 좋을까요?</string>
     <string name="fb_done_body">앱을 만드는 팀에 바로 전달됩니다.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">백업</string>
     <string name="backup_off_body">꺼짐. 백업을 켜기 전까지 메시지는 이 휴대폰에만 저장됩니다.</string>
     <string name="backup_on_body">켜짐. 마지막 백업 %1$s.</string>
@@ -236,8 +216,6 @@
     <string name="backup_just_now">오늘, 방금</string>
     <string name="backup_toast_on">백업을 켰습니다. 매일 암호화해서 실행됩니다.</string>
     <string name="backup_toast_done">백업 완료</string>
-
-    <!-- sms_household -->
     <string name="hh_title">가족</string>
     <string name="hh_link_partner">배우자와 연결</string>
     <string name="hh_scan">배우자 휴대폰으로 스캔하세요</string>
@@ -263,8 +241,6 @@
     <string name="hh_qr">연결용 QR 코드</string>
     <string name="hh_toast_shared">공동 계좌를 배우자와 공유했습니다</string>
     <string name="hh_toast_stopped">공유를 중지했습니다</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">수집하는 정보 (앱 개선에만 사용)</string>
     <string name="pp_sms_features_sub">무엇을 개선할지 알기 위해</string>
     <string name="pp_sms_crashes_sub">고장 난 부분을 고치기 위해</string>
@@ -278,8 +254,6 @@
     <string name="pp_sms_no_ip">IP 주소는 저장하지 않음</string>
     <string name="pp_sms_no_ip_sub">오류 및 사용 보고서는 IP 주소 없이 저장됩니다.</string>
     <string name="pp_policy_version">방침 버전</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">기한 지남</string>
     <string name="rem_today">오늘</string>
     <string name="rem_upcoming">예정</string>
@@ -300,8 +274,6 @@
     <string name="rem_your_reminder">내 알림</string>
     <string name="rem_checkin_opens">웹 체크인 %1$s 시작</string>
     <string name="rem_mark_bill_paid">청구서 납부 완료로 표시</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">요약</string>
     <string name="fin_recent">최근 거래</string>
     <string name="fin_recent_short">거래</string>
@@ -355,8 +327,6 @@
     <string name="acc_savings">저축</string>
     <string name="acc_salary">급여</string>
     <string name="acc_salary_credit">월급이 들어왔어요</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">일회용 코드</string>
     <string name="otp_login_code">로그인 코드 · %1$d분간 유효</string>
     <string name="otp_copy">코드 복사</string>
@@ -385,12 +355,10 @@
     <string name="toast_not_scam">감사합니다. 앱이 이를 학습합니다.</string>
     <string name="toast_describe_first">먼저 문제를 설명해 주세요</string>
     <string name="lang_choose">언어를 선택하세요</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">문자를 깔끔하게, OTP·청구서·지출은 한곳에서.</string>
     <string name="onb_card_noads">이 앱에는 광고가 없고 앞으로도 없습니다.</string>
     <string name="onb_card_phone">휴대폰 안에만</string>
-    <string name="onb_card_phone_body">메시지, 이름, 전화번호, 금융 데이터, OTP는 절대 휴대폰 밖으로 나가지 않습니다.</string>
+    <string name="onb_card_phone_body">메시지, OTP, 이름, 전화번호, 거래 내역은 절대 휴대폰 밖으로 나가지 않습니다. 설정, 예산, 알림은 본인의 암호화된 Google 백업에만 저장됩니다.</string>
     <string name="onb_card_help">함께 더 좋게</string>
     <string name="onb_card_help_body">잘 안 되는 부분이 있으면 도움말 및 지원으로 알려 주세요.</string>
     <string name="onb_off_note">Google Drive 백업과 공동 계좌 공유는 직접 켜기 전까지 꺼져 있습니다.</string>
@@ -434,8 +402,6 @@
     <string name="lock_pin">휴대폰 PIN 사용</string>
     <string name="reopen_body">앱이 닫혔습니다. 설정하려면 다시 여세요.</string>
     <string name="reopen_btn">앱 열기</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">백그라운드에서 제한 없이 실행</string>
     <string name="perm_battery_why">앱을 닫아도 OTP와 알림이 제때 오도록 합니다</string>
     <string name="perm_battery_hint">배터리를 탭한 다음 제한 없음을 선택하세요</string>
@@ -462,4 +428,80 @@
     <string name="voice_discard">삭제</string>
     <string name="react_sends">상대방에게 문자를 보냅니다</string>
     <string name="react_copy">복사</string>
+    <string name="sched_button">예약</string>
+    <string name="sched_send_scheduled">메시지 예약</string>
+    <string name="sched_clear">예약 안 함</string>
+    <string name="sched_goes">%1$s 전송</string>
+    <string name="sched_title">메시지 예약</string>
+    <string name="sched_change_time">시간 변경</string>
+    <string name="sched_pick_custom">날짜 및 시간 선택</string>
+    <string name="sched_next">다음</string>
+    <string name="sched_back">뒤로</string>
+    <string name="sched_set_time">시간 설정</string>
+    <string name="sched_quick_later">오늘 이따가</string>
+    <string name="sched_quick_tonight">오늘 밤</string>
+    <string name="sched_quick_tomorrow_morning">내일 아침</string>
+    <string name="sched_quick_tomorrow_evening">내일 저녁</string>
+    <string name="sched_quick_monday">다음 주 월요일</string>
+    <string name="sched_today_at">오늘 %1$s</string>
+    <string name="sched_tomorrow_at">내일 %1$s</string>
+    <string name="sched_too_soon">지금부터 최소 2분 뒤의 시간을 선택하세요.</string>
+    <string name="sched_too_far">1년 이내의 시간을 선택하세요.</string>
+    <string name="sched_empty">먼저 메시지를 입력하세요.</string>
+    <string name="sched_no_recipients">이 중 일부 번호로는 문자를 보낼 수 없어요.</string>
+    <string name="sched_too_many">예약된 메시지가 너무 많아요. 먼저 몇 개를 보내거나 삭제하세요.</string>
+    <string name="sched_failed">예약하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="sched_done">%1$s에 예약됨</string>
+    <string name="sched_done_several">개별 메시지 %1$d개로 예약됨, %2$s</string>
+    <string name="sched_moved">%1$s(으)로 변경됨</string>
+    <string name="sched_note_inexact">정확한 시간이 꺼져 있어서 메시지가 몇 분 늦게 갈 수 있어요. 설정에서 켤 수 있어요.</string>
+    <string name="sched_may_be_late">몇 분 늦게 갈 수 있음</string>
+    <string name="sched_exact_title">예약 메시지가 제시간에 가도록 하기</string>
+    <string name="sched_exact_body">앱이 정확한 분에 작업하려면 Android에서 허용해야 해요. 허용하지 않으면 휴대전화를 쓰지 않을 때 예약 메시지가 몇 분 늦게 갈 수 있어요.\n\n이제 이 앱의 \'알람 및 리마인더\'가 열려요. 켜고 다시 돌아오세요.</string>
+    <string name="sched_exact_allow">알람 및 리마인더 열기</string>
+    <string name="sched_not_now">나중에</string>
+    <string name="sched_status_pending">예약됨 · %1$s</string>
+    <string name="sched_status_pending_sim">예약됨 · %1$s · %2$s</string>
+    <string name="sched_status_sending">보내는 중…</string>
+    <string name="sched_status_waiting">%1$s에 신호가 없었어요. %2$s까지 다시 시도해요</string>
+    <string name="sched_status_late">늦었어요. 휴대전화가 꺼져 있었어요. 탭해서 보내거나 삭제하세요</string>
+    <string name="sched_status_sim">그 SIM이 휴대전화에 없어요. 탭해서 다른 SIM을 선택하세요</string>
+    <string name="sched_status_failed">보내지 못함. 탭해서 다시 시도</string>
+    <string name="sched_separate">개별 메시지 %1$d개로 전송</string>
+    <string name="sched_photo_beta">사진 메시지(베타)</string>
+    <string name="sched_send_now">지금 보내기</string>
+    <string name="sched_retry">다시 시도</string>
+    <string name="sched_edit">텍스트 수정</string>
+    <string name="sched_change_sim">SIM 변경</string>
+    <string name="sched_delete">삭제</string>
+    <string name="sched_everyone">여기서 바꾸면 %1$d명 모두에게 적용돼요.</string>
+    <string name="sched_deleted">예약 메시지를 삭제했어요</string>
+    <string name="sched_updated">예약 메시지를 수정했어요</string>
+    <string name="sched_list_title">예약 메시지</string>
+    <string name="sched_list_empty">예약 메시지가 없어요. 보내기 옆 시계를 탭하거나 보내기를 길게 누르면 예약할 수 있어요.</string>
+    <string name="sched_card_title">예약 메시지: %1$d</string>
+    <string name="sched_card_next">다음: %1$s</string>
+    <string name="sched_card_needs">확인이 필요한 메시지가 있어요</string>
+    <string name="sched_exact_row">정확한 시간</string>
+    <string name="sched_exact_on">허용됨. 메시지가 정확한 분에 가요.</string>
+    <string name="sched_exact_off">허용 안 됨. 메시지가 몇 분 늦게 갈 수 있어요.</string>
+    <string name="sched_exact_allow_short">허용</string>
+    <string name="sched_late_row">예약 메시지가 늦어지면</string>
+    <string name="sched_late_hour">1시간 미만으로 늦으면 보내고, 아니면 물어보기</string>
+    <string name="sched_late_send">항상 보내기</string>
+    <string name="sched_late_ask">항상 물어보기</string>
+    <string name="sched_notify_row">보내지면 알려 주기</string>
+    <string name="sched_notify_sub">무음 알림이에요. 보내지 못한 메시지는 항상 알려 드려요.</string>
+    <string name="sched_channel">예약 메시지</string>
+    <string name="sched_late_title">%1$s 님에게 보낼 예약 메시지가 늦었어요</string>
+    <string name="sched_late_text">%1$s에 휴대전화가 꺼져 있었어요. 지금 보낼까요?</string>
+    <string name="sched_dont_send">보내지 않기</string>
+    <string name="sched_sim_missing_title">예약 메시지의 SIM이 없어요</string>
+    <string name="sched_sim_missing_text">%1$s 님에게 보낼 메시지가 지금 휴대전화에 없는 SIM으로 가게 되어 있었어요.</string>
+    <string name="sched_send_from_other">SIM %1$d로 보내기</string>
+    <string name="sched_not_sent_title">%1$s 님에게 보낼 예약 메시지를 보내지 못했어요</string>
+    <string name="sched_not_sent_no_signal">%1$s부터 2시간 동안 신호가 없었어요.</string>
+    <string name="sched_not_sent_other">%1$s에 휴대전화가 메시지를 보내지 못했어요.</string>
+    <string name="sched_sent_title">예약 메시지를 보냈어요</string>
+    <string name="sched_sent_late_title">예약 메시지를 늦게 보냈어요</string>
 </resources>

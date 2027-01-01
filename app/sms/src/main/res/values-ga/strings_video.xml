@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Coinnigh síos chun teachtaireacht físe a thaifeadadh</string>
+    <string name="video_fits">Thart ar %d soicind in aon teachtaireacht amháin</string>
+    <string name="video_play">Seinn teachtaireacht físe</string>
+    <string name="video_show">Taispeáin an físeán</string>
+    <string name="video_camera_needed">Ceadaigh an ceamara chun grianghraif agus teachtaireachtaí físe a ghlacadh</string>
+    <string name="video_to_video">Athraigh go teachtaireacht físe</string>
+    <string name="video_to_voice">Athraigh go teachtaireacht ghutha</string>
+</resources>

@@ -15,6 +15,8 @@ for (let offset = 0; ; ) {
   if (!response.ok) throw new Error(`export failed: ${response.status}`);
   const page = await response.json();
   appendFileSync(file, `${JSON.stringify(page)}\n`);
-  offset += page.votes.length;
-  if (page.votes.length === 0) break;
+  // The three tables page together; stop once all of them are done.
+  const longest = Math.max(page.votes.length, page.formatVotes?.length || 0, page.templates?.length || 0, page.folded?.length || 0);
+  offset += 5000;
+  if (longest === 0) break;
 }

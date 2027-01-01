@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Wideo habar ýazmak üçin basyp saklaň</string>
+    <string name="video_fits">Bir habara takmynan %d sekunt sygýar</string>
+    <string name="video_play">Wideo habary görkez</string>
+    <string name="video_show">Wideony görkez</string>
+    <string name="video_camera_needed">Surat we wideo habar düşürmek üçin kamera rugsat beriň</string>
+    <string name="video_to_video">Wideo habara geç</string>
+    <string name="video_to_voice">Sesli habara geç</string>
+</resources>

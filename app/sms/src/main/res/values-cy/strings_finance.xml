@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Eleni</string>
+    <string name="fin_all_time">Erioed</string>
+    <string name="fin_spending_by_category">Gwario fesul categori</string>
+    <string name="sort_automatic">Awtomatig</string>
+    <string name="choice_stays_note">Mae eich dewisiadau\'n aros ar y ffôn hwn oni bai eich bod chi\'n gwneud copi wrth gefn.</string>
+</resources>

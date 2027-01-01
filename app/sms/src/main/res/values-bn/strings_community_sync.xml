@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">আপনার অবদান পাঠানো হয় আর কমিউনিটির আপডেট ডাউনলোড হয়, মোটামুটি প্রতি %1$s পরপর।</string>
+    <string name="community_sync_note_daily">আপনার অবদান পাঠানো হয় আর কমিউনিটির আপডেট ডাউনলোড হয়, মোটামুটি দিনে একবার।</string>
+    <string name="community_sync_note_hourly">আপনার অবদান পাঠানো হয় আর কমিউনিটির আপডেট ডাউনলোড হয়, মোটামুটি প্রতি ঘণ্টায়।</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Aðeins lestur. Gerðu sjálfgefið til að senda skilaboð.</string>
+    <string name="readonly_no_access">Leyfðu aðgang til að sýna skilaboðin þín.</string>
+    <string name="readonly_allow">Leyfa</string>
+</resources>

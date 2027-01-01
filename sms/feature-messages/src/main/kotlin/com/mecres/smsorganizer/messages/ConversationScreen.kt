@@ -42,6 +42,12 @@ import androidx.compose.ui.unit.dp
 import com.mecres.core.designsystem.LocalMecresColors
 import com.mecres.core.ui.str
 import com.mecres.smsorganizer.model.Conversation
+import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.model.CategoryOrigin
+import androidx.compose.material3.AssistChip
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.mecres.smsorganizer.model.Attachment
 import com.mecres.smsorganizer.model.DownloadState
 import androidx.compose.foundation.Image
@@ -99,11 +105,28 @@ fun ConversationScreen(
     /** Null hides the call icon (groups, and senders that are not a phone number). */
     onCall: (() -> Unit)? = null,
     onOpenLink: (url: String, scam: Boolean) -> Unit = { _, _ -> },
+    /** The category the conversation is filed under; shown as a label that can be tapped to change it. */
+    category: Category? = null,
+    /** Where [category] came from, for the handshake mark. */
+    categoryOrigin: CategoryOrigin = CategoryOrigin.NONE,
+    /** Opens "Change category": for one message by id, or for the conversation's deciding message with null. Null hides it. */
+    onChangeCategory: ((messageId: Long?) -> Unit)? = null,
+    /** A community question about this conversation's newest message, or null. */
+    question: CommunityQuestionUi? = null,
+    onAnswerQuestion: (Category) -> Unit = {},
+    onOtherAnswer: () -> Unit = {},
+    onDismissQuestion: () -> Unit = {},
+    /** Scheduled texts for this conversation, shown under the newest message. */
+    scheduled: List<ScheduledUi> = emptyList(),
+    onScheduledTap: (ScheduledUi) -> Unit = {},
+    schedule: ScheduleControls? = null,
 ) {
     var confirmBlock by remember { mutableStateOf(false) }
     val colors = LocalMecresColors.current
     val list = rememberLazyListState()
     var viewing by remember { mutableStateOf<Attachment?>(null) }
+    // Only received text can be moved; a conversation of sent messages or pictures offers no category change.
+    val move = onChangeCategory?.takeIf { state?.messages?.any { it.incoming && it.download == null && it.body.isNotBlank() } == true }
     // A keyed reverse list keeps the old position, which would hide a message just sent.
     val newest = state?.messages?.firstOrNull()
     LaunchedEffect(newest?.id) { if (newest != null && !newest.incoming) list.scrollToItem(0) }
@@ -112,19 +135,36 @@ fun ConversationScreen(
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(state?.title.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             if (onCall != null) IconButton(onClick = onCall, modifier = Modifier.testTag("call")) { Icon(Icons.Filled.Call, contentDescription = str("msg_call")) }
-            if (onBlock != null) Box {
+            if (onBlock != null || move != null) Box {
                 var menu by remember { mutableStateOf(false) }
                 IconButton(onClick = { menu = true }, modifier = Modifier.testTag("conversation_more")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(str("scam_block_sender")) }, onClick = { menu = false; confirmBlock = true }, modifier = Modifier.testTag("block"))
+                    if (move != null) DropdownMenuItem(text = { Text(str("cat_change")) }, onClick = { menu = false; move(null) }, modifier = Modifier.testTag("menu_change_category"))
+                    if (onBlock != null) DropdownMenuItem(text = { Text(str("scam_block_sender")) }, onClick = { menu = false; confirmBlock = true }, modifier = Modifier.testTag("block"))
                 }
             }
         }
+        // The category, visible and tappable, so changing it is easy to find (a long press is hidden by nature).
+        if (category != null && move != null) {
+            val name = str("chip_${category.name.lowercase()}")
+            val mark = communityMarkText(categoryOrigin)
+            val spoken = listOfNotNull(str("cat_label_a11y", name), mark).joinToString(" ")
+            AssistChip(
+                onClick = { move(null) },
+                label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                leadingIcon = if (categoryOrigin != CategoryOrigin.NONE) ({ CommunityMark(categoryOrigin, decorative = true) }) else null,
+                trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },
+                modifier = Modifier.padding(start = 16.dp, bottom = 4.dp).semantics { contentDescription = spoken }.testTag("category_label"),
+            )
+        }
+        if (question != null) CommunityQuestionCard(question, onAnswerQuestion, onOtherAnswer, onDismissQuestion, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         if (state?.messages?.any { it.isScam } == true) {
             Text(str("scam_warning"), Modifier.fillMaxWidth().background(colors.dangerBg).padding(12.dp).testTag("scam_banner"), color = colors.dangerInk)
         }
         Box(Modifier.weight(1f)) {
             LazyColumn(Modifier.fillMaxSize(), state = list, reverseLayout = true, verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom)) {
+                // Reverse layout: these come first, so they sit at the bottom, after the newest message.
+                items(scheduled.asReversed(), key = { "scheduled:" + it.key }) { item -> ScheduledBubble(item) { onScheduledTap(item) } }
                 items(state?.messages.orEmpty(), key = { it.id }) { m ->
                     Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp), contentAlignment = if (m.incoming) Alignment.CenterStart else Alignment.CenterEnd) {
                         var picking by rememberSaveable { mutableStateOf(false) }
@@ -148,6 +188,9 @@ fun ConversationScreen(
                                 if (reactionSends && m.incoming) Text(str("react_sends"), Modifier.padding(horizontal = 16.dp).testTag("react_note"), style = MaterialTheme.typography.labelSmall)
                                 if (m.body.isNotEmpty()) {
                                     DropdownMenuItem(text = { Text(str("react_copy")) }, onClick = { picking = false; clipboard.setText(AnnotatedString(m.body)) }, modifier = Modifier.testTag("copy"))
+                                }
+                                if (onChangeCategory != null && m.incoming && m.body.isNotBlank()) {
+                                    DropdownMenuItem(text = { Text(str("cat_change")) }, onClick = { picking = false; onChangeCategory(m.id) }, modifier = Modifier.testTag("bubble_change_category"))
                                 }
                             }
                             m.sender?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
@@ -199,7 +242,7 @@ fun ConversationScreen(
         }
         }
         if (notice != null) Text(notice, Modifier.padding(horizontal = 16.dp).testTag("notice"), color = colors.dangerInk)
-        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null || voice?.state?.draft != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice, note = notice)
+        if (canReply) Composer(reply, onReply, enabled = reply.isNotBlank() || photo != null || voice?.state?.draft != null, onSend = onSend, photo = photo, onAttach = onAttach, onRemovePhoto = onRemovePhoto, photoSize = photoSize, onCamera = onCamera, voice = voice, note = notice, schedule = schedule)
         else if (state != null) Text(str("msg_cant_reply"), Modifier.fillMaxWidth().padding(16.dp).testTag("cant_reply"))
     }
     if (confirmBlock && onBlock != null) {

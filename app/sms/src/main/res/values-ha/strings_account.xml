@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Duka</string>
+    <string name="account_credit">Shiga</string>
+    <string name="account_debit">Fita</string>
+    <string name="card_spent">An kashe</string>
+    <string name="fin_show_balance">Nuna ragowar kuɗi</string>
+    <string name="fin_show_balance_sub">Ragowar kuɗi daga SMS ɗinku ne; ainihin adadin na iya bambanta</string>
+    <string name="fin_updated">An sabunta kwanan nan</string>
+    <string name="fin_accounts">Asusu</string>
+    <string name="fin_avbl_on">Ragowa a %1$s</string>
+    <string name="fin_privacy_shared">Saƙonninku suna nan a wannan wayar. Don taimakawa wajen jera kashe kuɗi, sunan shago ko na wanda aka biya, ID na biya, irin biya da rukuni kawai ake rabawa. Kuna iya kashe wannan a Saituna.</string>
+    <string name="fin_privacy_local">Saƙonninku suna nan a wannan wayar. Ba a raba komai daga cikinsu.</string>
+</resources>

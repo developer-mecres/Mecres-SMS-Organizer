@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Fiafraigh catagóir do chaiteachas nua</string>
+    <string name="set_ask_category_sub">Taispeáin fuinneog nuair a deir téacs gur caitheadh airgead</string>
+    <string name="spend_title">Chaith tú %1$s</string>
+    <string name="spend_ask">Cén chatagóir í seo?</string>
+    <string name="spend_later">Ní anois</string>
+</resources>

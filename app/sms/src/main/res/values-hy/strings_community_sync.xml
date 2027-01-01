@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Ձեր տվյալներն ուղարկվում են, իսկ համայնքի թարմացումները ներբեռնվում են մոտավորապես %1$s ընդմիջումով։</string>
+    <string name="community_sync_note_daily">Ձեր տվյալներն ուղարկվում են, իսկ համայնքի թարմացումները ներբեռնվում են մոտավորապես օրը մեկ անգամ։</string>
+    <string name="community_sync_note_hourly">Ձեր տվյալներն ուղարկվում են, իսկ համայնքի թարմացումները ներբեռնվում են մոտավորապես ժամը մեկ անգամ։</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">ဖတ်ရန်သာ။ မက်ဆေ့ချ် ပို့ရန် မူလအက်ပ်အဖြစ် သတ်မှတ်ပါ။</string>
+    <string name="readonly_no_access">သင့်မက်ဆေ့ချ်များကို ပြရန် ဝင်ကြည့်ခွင့် ပေးပါ။</string>
+    <string name="readonly_allow">ခွင့်ပြုရန်</string>
+</resources>

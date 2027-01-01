@@ -3,7 +3,6 @@ package com.mecres.smsorganizer.telephony
 import android.content.Context
 import android.provider.Telephony.Sms
 import com.mecres.core.common.reporting
-import com.mecres.smsorganizer.finance.Categorizer
 import com.mecres.smsorganizer.finance.Direction
 import com.mecres.smsorganizer.finance.Txn
 import com.mecres.smsorganizer.parse.RulePackSet
@@ -28,7 +27,4 @@ class SpendDetector(private val context: Context) {
         context.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms.DATE), "${Sms.ADDRESS} = ? AND ${Sms.DATE_SENT} = ?", arrayOf(address, "$sentAt"), null)
             ?.use { c -> if (c.moveToFirst()) c.getLong(0) else null }
     }.getOrNull()
-
-    /** What the user's choice for [txn] is remembered under. */
-    fun choiceKey(txn: Txn): String = Categorizer.merchantKey(txn) ?: Categorizer.paymentKey(txn)
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Weydii qaybta kharashka cusub</string>
+    <string name="set_ask_category_sub">Soo muuqo marka fariin sheegto in lacag la isticmaalay</string>
+    <string name="spend_title">Waxaad isticmaashay %1$s</string>
+    <string name="spend_ask">Tani waa qaybtee?</string>
+    <string name="spend_later">Hadda maya</string>
+</resources>

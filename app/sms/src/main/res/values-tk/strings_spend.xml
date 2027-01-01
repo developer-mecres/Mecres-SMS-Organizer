@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Täze çykdajylar üçin kategoriýa sora</string>
+    <string name="set_ask_category_sub">SMS-de pul harçlanandygy ýazylanda penjire açylsyn</string>
+    <string name="spend_title">Siz %1$s harçladyňyz</string>
+    <string name="spend_ask">Bu haýsy kategoriýa?</string>
+    <string name="spend_later">Häzir däl</string>
+</resources>

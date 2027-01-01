@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">اړیکې وټاکئ</string>
+    <string name="compose_remove">%1$s لرې کړئ</string>
+    <string name="compose_no_contacts">د تلیفون شمېرې سره هېڅ اړیکه نشته</string>
+    <string name="compose_contacts_denied">د خلکو د ټاکلو لپاره اړیکو ته لاسرسی ورکړئ.</string>
+</resources>

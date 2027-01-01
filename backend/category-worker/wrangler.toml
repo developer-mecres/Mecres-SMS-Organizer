@@ -4,20 +4,21 @@ compatibility_date = "2026-12-01"
 workers_dev = false
 preview_urls = false
 routes = [{ pattern = "sms-categories.mecres.com", custom_domain = true }]
+# Daily purge of contributions older than a year (src/cloudflare/index.js scheduled()). 03:17 UTC, a quiet hour.
+[triggers]
+crons = ["17 3 * * *"]
 
-# Per network: 10 contributions and 30 list downloads a minute.
-[[unsafe.bindings]]
-name = "WRITE_LIMITER"
-type = "ratelimit"
-namespace_id = "3001"
-simple = { limit = 10, period = 60 }
+# How often phones send what is queued and download updates, in hours (1 to 24). Arif, 30 Dec 2026: 4 for now, 24 once
+# adoption grows. The app reads it from the signed /v1/formats list, so changing it needs only a Worker deploy, and the
+# per-phone daily limit follows it (24 / hours, rounded up, plus 2 retries: 8 at 4 hours, 3 at 24).
+[vars]
+SYNC_INTERVAL_HOURS = "4"
 
-[[unsafe.bindings]]
-name = "READ_LIMITER"
-type = "ratelimit"
-namespace_id = "3002"
-simple = { limit = 30, period = 60 }
+# Secrets (not here): ADMIN_TOKEN (export), SIGNING_KEY (signs the published lists; see README), SENTRY_DSN (error
+# reports; see README).
 
+# No per-address limit any more (Arif, 30 Dec 2026): each phone may send one batch per sync window plus 2 retries a UTC
+# day (8 at 4 hours) and each network address 1,000, counted in the store.
 # Everyone together: a ceiling on contributions.
 [[unsafe.bindings]]
 name = "GLOBAL_LIMITER"

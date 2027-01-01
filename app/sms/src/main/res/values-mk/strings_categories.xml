@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Приход</string>
+    <string name="fin_cat_housing">Домување (кирија/одржување)</string>
+    <string name="fin_cat_loans_emi">Кредити и рати</string>
+    <string name="fin_cat_insurance">Осигурување</string>
+    <string name="fin_cat_education">Образование</string>
+    <string name="fin_cat_children">Деца</string>
+    <string name="fin_cat_gifts_donations">Подароци и донации</string>
+    <string name="fin_cat_taxes_fees">Даноци и банкарски провизии</string>
+    <string name="fin_cat_cash_atm">Готовина и банкомат</string>
+    <string name="fin_cat_personal_care">Лична нега</string>
+    <string name="fin_cat_fitness">Фитнес</string>
+    <string name="fin_cat_pets">Миленици</string>
+    <string name="fin_cat_business">Бизнис</string>
+    <string name="fin_cat_investment">Инвестиции</string>
+    <string name="fin_cat_ignore">Игнорирај</string>
+    <string name="fin_ignored_label">Игнорирано</string>
+    <string name="fin_ignore_sub">Не се смета никаде</string>
+    <string name="fb_top_new_category">Предложи нова категорија</string>
+</resources>

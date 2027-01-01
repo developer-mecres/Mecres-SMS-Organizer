@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">حسب رسائلك النصية. قد تختلف المبالغ الفعلية.</string>
+    <string name="fin_transfer_label">تحويل</string>
+    <string name="fin_transfer_choice_title">ما هذا المبلغ؟</string>
+    <string name="fin_transfer_option">تحويل بين حساباتي</string>
+    <string name="fin_transfer_option_sub">مثل نقل المال بين حساباتك أو سداد فاتورة بطاقتك الائتمانية. لا يُحسب واردًا ولا صادرًا.</string>
+    <string name="fin_money_in_option">وارد</string>
+</resources>

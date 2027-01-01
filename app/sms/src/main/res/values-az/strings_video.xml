@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Video mesaj yazmaq üçün basıb saxlayın</string>
+    <string name="video_fits">Bir mesaja təxminən %d saniyə sığır</string>
+    <string name="video_play">Video mesajı oxut</string>
+    <string name="video_show">Videonu göstər</string>
+    <string name="video_camera_needed">Foto və video mesajlar çəkmək üçün kameraya icazə verin</string>
+    <string name="video_to_video">Video mesaja keç</string>
+    <string name="video_to_voice">Səsli mesaja keç</string>
+</resources>

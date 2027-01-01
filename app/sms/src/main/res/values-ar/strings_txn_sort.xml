@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">الترتيب حسب</string>
+    <string name="sort_date_newest">التاريخ: الأحدث أولًا</string>
+    <string name="sort_date_oldest">التاريخ: الأقدم أولًا</string>
+    <string name="sort_amount_low_high">المبلغ: من الأقل للأعلى</string>
+    <string name="sort_amount_high_low">المبلغ: من الأعلى للأقل</string>
+</resources>

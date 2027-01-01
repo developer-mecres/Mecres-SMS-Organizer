@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Jo bydragen wurde sa om de %1$s ferstjoerd, en de updates fan de mienskip downloade.</string>
+    <string name="community_sync_note_daily">Jo bydragen wurde sa ien kear deis ferstjoerd, en de updates fan de mienskip downloade.</string>
+    <string name="community_sync_note_hourly">Jo bydragen wurde sa ien kear yn \'e oere ferstjoerd, en de updates fan de mienskip downloade.</string>
+</resources>

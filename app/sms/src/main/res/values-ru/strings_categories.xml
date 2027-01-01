@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Доходы</string>
+    <string name="fin_cat_housing">Жильё (аренда/квартплата)</string>
+    <string name="fin_cat_loans_emi">Кредиты и рассрочка</string>
+    <string name="fin_cat_insurance">Страхование</string>
+    <string name="fin_cat_education">Образование</string>
+    <string name="fin_cat_children">Дети</string>
+    <string name="fin_cat_gifts_donations">Подарки и пожертвования</string>
+    <string name="fin_cat_taxes_fees">Налоги и комиссии банка</string>
+    <string name="fin_cat_cash_atm">Наличные и банкомат</string>
+    <string name="fin_cat_personal_care">Уход за собой</string>
+    <string name="fin_cat_fitness">Спорт</string>
+    <string name="fin_cat_pets">Питомцы</string>
+    <string name="fin_cat_business">Бизнес</string>
+    <string name="fin_cat_investment">Инвестиции</string>
+    <string name="fin_cat_ignore">Не учитывать</string>
+    <string name="fin_ignored_label">Не учитывается</string>
+    <string name="fin_ignore_sub">Нигде не учитывается</string>
+    <string name="fb_top_new_category">Предложить категорию</string>
+</resources>

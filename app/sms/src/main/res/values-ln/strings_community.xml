@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Kabola ba dépense na yo yango moko, na lisalisi ya communauté</string>
+    <string name="set_share_categories_sub">Ba paiement ezwaka catégorie lokola Bilei to Mobembo yango moko, na kolanda oyo basaleli mosusu baponaki mpo na magazini yango moko. Na esika na yango, ntango otii étiquette na moko, kaka nkombo ya magazini to ya moto ofuti, ID ya paiement na yango, lolenge ya paiement (lokola UPI) mpe catégorie nde ekabolamaka. Ata mokolo moko te ba motuya na yo, ba détails ya banque to ya carte, nimero ya téléphone to ba message na yo.</string>
+    <string name="community_refresh">Sala mise à jour sikoyo</string>
+    <string name="community_failed">Ekoki ko-mettre à jour te. Tala connexion na yo.</string>
+</resources>

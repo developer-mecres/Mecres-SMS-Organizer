@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Saralash</string>
+    <string name="sort_date_newest">Sana: avval yangilari</string>
+    <string name="sort_date_oldest">Sana: avval eskilari</string>
+    <string name="sort_amount_low_high">Summa: kichigidan kattasiga</string>
+    <string name="sort_amount_high_low">Summa: kattasidan kichigiga</string>
+</resources>

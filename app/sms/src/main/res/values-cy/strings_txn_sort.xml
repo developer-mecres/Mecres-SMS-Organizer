@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Trefnu yn ôl</string>
+    <string name="sort_date_newest">Dyddiad: y mwyaf newydd gyntaf</string>
+    <string name="sort_date_oldest">Dyddiad: yr hynaf gyntaf</string>
+    <string name="sort_amount_low_high">Swm: isel i uchel</string>
+    <string name="sort_amount_high_low">Swm: uchel i isel</string>
+</resources>

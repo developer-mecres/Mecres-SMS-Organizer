@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">D\'après vos textos. Les montants réels peuvent varier.</string>
+    <string name="fin_transfer_label">Virement</string>
+    <string name="fin_transfer_choice_title">C\'est quoi, cet argent?</string>
+    <string name="fin_transfer_option">Virement entre mes comptes</string>
+    <string name="fin_transfer_option_sub">Par exemple, déplacer de l\'argent entre vos comptes ou payer votre carte de crédit. Pas compté comme une entrée ni une sortie d\'argent.</string>
+    <string name="fin_money_in_option">Entrée d\'argent</string>
+</resources>

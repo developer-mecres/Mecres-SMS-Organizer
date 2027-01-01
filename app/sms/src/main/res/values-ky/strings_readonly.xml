@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Окуу үчүн гана. Билдирүү жөнөтүү үчүн демейки колдонмо кылып коюңуз.</string>
+    <string name="readonly_no_access">Билдирүүлөрүңүздү көрсөтүү үчүн уруксат бериңиз.</string>
+    <string name="readonly_allow">Уруксат берүү</string>
+</resources>

@@ -72,4 +72,29 @@ class FeedbackFormTest {
         assertThat(sent[1]).contains("more please")
         assertThat(result).isTrue()
     }
+
+    // An app can show its own topics and open the form with one chosen (SMS Organizer's "Suggest one", 29 Dec 2026).
+    @Test fun aChosenTopicIsSentByItsOwnName() {
+        compose.setContent {
+            FeedbackForm(
+                SurveyProduct.SmsOrganizer, "1.0",
+                FeedbackTexts("Mecres Product", "How?", "About?", listOf("Broken", "New topic", "Other"), "Your feedback", "", null, "Send",
+                    sentCategories = listOf("Something isn't working", FeedbackSurvey.NEW_CATEGORY, "Other")),
+                onResult = { result = it }, os = "Android 15", post = { sent.add(it) }, io = Dispatchers.Unconfined, background = { it() },
+                initialCategory = 1,
+            )
+        }
+        compose.onNodeWithTag("feedback_text").performScrollTo().performTextInput("a category for rent")
+        compose.onNodeWithTag("feedback_send").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertThat(sent.single()).contains("\"${FeedbackSurvey.NEW_CATEGORY}\"")
+    }
+
+    @Test fun withoutAChosenTopicNoneIsSelected() {
+        show()
+        compose.onNodeWithTag("feedback_text").performScrollTo().performTextInput("hello")
+        compose.onNodeWithTag("feedback_send").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertThat(sent.single()).doesNotContain("survey_response_${FeedbackSurvey.Q_CATEGORY}")
+    }
 }

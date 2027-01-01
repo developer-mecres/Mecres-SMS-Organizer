@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Start forfra, og gendan en backup</string>
+    <string name="db_restore_body">Data i Påmindelser og Økonomi, der ikke kan åbnes, ryddes og bygges op igen ud fra dine beskeder. Vælg derefter din backupfil for at få dine egne påmindelser, Betalt-markeringer, budgetter og kategorier tilbage. Dine sms\'er bliver ikke rørt.</string>
+    <string name="backup_keep_data">Vil du afinstallere? Hvis Android spørger, så sæt flueben ved \"Behold appdata\", så får du dine påmindelser, økonomidata og indstillinger tilbage, når du installerer igen. Ikke alle telefoner viser dette valg, så gem også en backupfil.</string>
+    <string name="google_backup_title">Tag backup af mine valg hos Google</string>
+    <string name="google_backup_body">Androids egen backup gemmer dine indstillinger, kategorivalg, budgetter, påmindelser og stjerner på din Google-konto, krypteret med din skærmlås, så en ny telefon får dem tilbage. Dine beskeder og transaktioner er ikke med: De læses igen fra dine sms\'er. Uden skærmlås tages der ingen backup.</string>
+</resources>

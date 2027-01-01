@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">ສິ່ງທີ່ທ່ານຮ່ວມແບ່ງປັນຈະຖືກສົ່ງ ແລະ ການອັບເດດຈາກຊຸມຊົນຈະຖືກດາວໂຫຼດ ປະມານທຸກໆ %1$s.</string>
+    <string name="community_sync_note_daily">ສິ່ງທີ່ທ່ານຮ່ວມແບ່ງປັນຈະຖືກສົ່ງ ແລະ ການອັບເດດຈາກຊຸມຊົນຈະຖືກດາວໂຫຼດ ປະມານມື້ລະຄັ້ງ.</string>
+    <string name="community_sync_note_hourly">ສິ່ງທີ່ທ່ານຮ່ວມແບ່ງປັນຈະຖືກສົ່ງ ແລະ ການອັບເດດຈາກຊຸມຊົນຈະຖືກດາວໂຫຼດ ປະມານຊົ່ວໂມງລະຄັ້ງ.</string>
+</resources>

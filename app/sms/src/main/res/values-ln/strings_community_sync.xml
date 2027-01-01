@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Makabo na yo etindamaka, mpe ba mise à jour ya communauté ekitisamaka, pene na mbala moko na %1$s.</string>
+    <string name="community_sync_note_daily">Makabo na yo etindamaka, mpe ba mise à jour ya communauté ekitisamaka, pene na mbala moko na mokolo.</string>
+    <string name="community_sync_note_hourly">Makabo na yo etindamaka, mpe ba mise à jour ya communauté ekitisamaka, pene na mbala moko na ngonga.</string>
+</resources>

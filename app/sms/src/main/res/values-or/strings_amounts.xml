@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ଆପଣଙ୍କ SMS ଉପରେ ଆଧାରିତ। ପ୍ରକୃତ ରାଶି ଅଲଗା ହୋଇପାରେ।</string>
+    <string name="fin_transfer_label">ଟ୍ରାନ୍ସଫର୍</string>
+    <string name="fin_transfer_choice_title">ଏହା କି ଟଙ୍କା?</string>
+    <string name="fin_transfer_option">ମୋ ଆକାଉଣ୍ଟ୍ ମଧ୍ୟରେ ଟ୍ରାନ୍ସଫର୍</string>
+    <string name="fin_transfer_option_sub">ଯେମିତି ନିଜ ଆକାଉଣ୍ଟ୍ ମଧ୍ୟରେ ଟଙ୍କା ପଠାଇବା ବା କାର୍ଡ ବିଲ୍ ଦେବା। ଆସିଥିବା ବା ଯାଇଥିବା ଟଙ୍କାରେ ଗଣାଯାଏ ନାହିଁ।</string>
+    <string name="fin_money_in_option">ଆସିଥିବା ଟଙ୍କା</string>
+</resources>

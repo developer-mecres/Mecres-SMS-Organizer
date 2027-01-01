@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Byrja upp á nýtt og endurheimta afrit</string>
+    <string name="db_restore_body">Áminningar og fjármálagögn sem ekki er hægt að opna eru hreinsuð og byggð upp aftur úr skilaboðunum þínum. Veldu svo afritsskrána þína til að fá aftur þínar eigin áminningar, Greitt-merkingar, fjárhagsáætlanir og flokka. SMS-unum þínum er ekki breytt.</string>
+    <string name="backup_keep_data">Ætlarðu að fjarlægja appið? Ef Android spyr skaltu haka við „Halda forritsgögnum“, þá færðu aftur áminningar, fjármálagögn og stillingar þegar þú setur það upp aftur. Ekki sýna allir símar þennan valkost, svo geymdu líka afritsskrá.</string>
+    <string name="google_backup_title">Taka afrit af vali mínu hjá Google</string>
+    <string name="google_backup_body">Eigin öryggisafritun Android geymir stillingar, val á flokkum, fjárhagsáætlanir, áminningar og stjörnur í Google-reikningnum þínum, dulkóðað með skjálásnum þínum, svo nýr sími fái þetta aftur. Skilaboð og færslur eru ekki með: þau eru lesin aftur úr SMS-unum þínum. Án skjáláss er ekkert afritað.</string>
+</resources>

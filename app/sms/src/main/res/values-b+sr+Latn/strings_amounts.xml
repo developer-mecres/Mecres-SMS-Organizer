@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Na osnovu tvojih SMS poruka. Stvarni iznosi mogu da se razlikuju.</string>
+    <string name="fin_transfer_label">Prenos</string>
+    <string name="fin_transfer_choice_title">Kakav je ovo iznos?</string>
+    <string name="fin_transfer_option">Prenos između mojih računa</string>
+    <string name="fin_transfer_option_sub">Na primer, prebacivanje novca između tvojih računa ili otplata kreditne kartice. Ne računa se kao priliv ni odliv.</string>
+    <string name="fin_money_in_option">Priliv</string>
+</resources>

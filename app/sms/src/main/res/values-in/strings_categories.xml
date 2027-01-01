@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Pemasukan</string>
+    <string name="fin_cat_housing">Rumah (sewa/IPL)</string>
+    <string name="fin_cat_loans_emi">Pinjaman dan cicilan</string>
+    <string name="fin_cat_insurance">Asuransi</string>
+    <string name="fin_cat_education">Pendidikan</string>
+    <string name="fin_cat_children">Anak</string>
+    <string name="fin_cat_gifts_donations">Hadiah dan donasi</string>
+    <string name="fin_cat_taxes_fees">Pajak dan biaya bank</string>
+    <string name="fin_cat_cash_atm">Tunai dan ATM</string>
+    <string name="fin_cat_personal_care">Perawatan diri</string>
+    <string name="fin_cat_fitness">Kebugaran</string>
+    <string name="fin_cat_pets">Hewan peliharaan</string>
+    <string name="fin_cat_business">Bisnis</string>
+    <string name="fin_cat_investment">Investasi</string>
+    <string name="fin_cat_ignore">Abaikan</string>
+    <string name="fin_ignored_label">Diabaikan</string>
+    <string name="fin_ignore_sub">Tidak dihitung di mana pun</string>
+    <string name="fb_top_new_category">Usulkan kategori baru</string>
+</resources>

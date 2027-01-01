@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">အားလုံး</string>
+    <string name="account_credit">ငွေဝင်</string>
+    <string name="account_debit">ငွေထွက်</string>
+    <string name="card_spent">သုံးပြီး</string>
+    <string name="fin_show_balance">လက်ကျန်ငွေ ပြရန်</string>
+    <string name="fin_show_balance_sub">လက်ကျန်ငွေကို သင့် SMS မှ ယူထားခြင်း ဖြစ်ပြီး အမှန်တကယ် ပမာဏနှင့် ကွာနိုင်ပါသည်</string>
+    <string name="fin_updated">မကြာသေးမီက အပ်ဒိတ်လုပ်ထားသည်</string>
+    <string name="fin_accounts">အကောင့်များ</string>
+    <string name="fin_avbl_on">%1$s တွင် သုံးနိုင်သော လက်ကျန်</string>
+    <string name="fin_privacy_shared">သင့်မက်ဆေ့ချ်များသည် ဤဖုန်းပေါ်တွင်သာ ရှိနေပါသည်။ အသုံးစရိတ်များကို ခွဲရာတွင် ကူညီရန် ဆိုင် သို့မဟုတ် ငွေလက်ခံသူ အမည်၊ ပေးချေမှု ID၊ ပေးချေနည်းနှင့် အမျိုးအစားကိုသာ မျှဝေပါသည်။ ဆက်တင်များတွင် ပိတ်နိုင်ပါသည်။</string>
+    <string name="fin_privacy_local">သင့်မက်ဆေ့ချ်များသည် ဤဖုန်းပေါ်တွင်သာ ရှိနေပါသည်။ ၎င်းတို့ထဲမှ ဘာမှ မမျှဝေပါ။</string>
+</resources>

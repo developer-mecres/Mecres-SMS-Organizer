@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">An bhliain seo</string>
+    <string name="fin_all_time">Gach am</string>
+    <string name="fin_spending_by_category">Caiteachas de réir catagóire</string>
+    <string name="sort_automatic">Uathoibríoch</string>
+    <string name="choice_stays_note">Fanann do roghanna ar an bhfón seo mura ndéanann tú cúltaca de.</string>
+</resources>

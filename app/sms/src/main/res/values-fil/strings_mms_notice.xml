@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">Hindi gumagana ang picture message sa carrier na ito. Puwede pa ring subukan, o ibahagi sa ibang paraan.</string>
-    <string name="mms_group_texts">Hindi gumagana ang MMS sa carrier na ito, kaya hiwa-hiwalay na text ang mga mensahe sa grupo.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Beta pa ang mga mensaheng may larawan, voice o video (MMS) at baka hindi gumana sa ilang carrier.</string>
+    <string name="group_sent_separately">Hiwalay na text ang matatanggap ng bawat isa sa mga mensahe sa grupo.</string>
 </resources>

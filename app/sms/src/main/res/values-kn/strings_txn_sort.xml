@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ವಿಂಗಡಿಸಿ</string>
+    <string name="sort_date_newest">ದಿನಾಂಕ: ಹೊಸದು ಮೊದಲು</string>
+    <string name="sort_date_oldest">ದಿನಾಂಕ: ಹಳೆಯದು ಮೊದಲು</string>
+    <string name="sort_amount_low_high">ಮೊತ್ತ: ಕಡಿಮೆಯಿಂದ ಹೆಚ್ಚು</string>
+    <string name="sort_amount_high_low">ಮೊತ್ತ: ಹೆಚ್ಚಿನಿಂದ ಕಡಿಮೆ</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Ricomincia da zero e ripristina un backup</string>
+    <string name="db_restore_body">I promemoria e i dati di Finanze che non si aprono vengono cancellati e ricreati dai tuoi messaggi. Poi scegli il file di backup per recuperare i tuoi promemoria, i segni di Pagato, i budget e le categorie. I tuoi SMS restano come sono.</string>
+    <string name="backup_keep_data">Stai disinstallando? Se Android te lo chiede, spunta «Mantieni i dati dell\'app»: reinstallando ritroverai promemoria, dati di Finanze e impostazioni. Non tutti i telefoni mostrano questa scelta, quindi tieni anche un file di backup.</string>
+    <string name="google_backup_title">Salva le mie scelte con Google</string>
+    <string name="google_backup_body">Il backup di Android salva impostazioni, scelte delle categorie, budget, promemoria e messaggi speciali nel tuo account Google, criptati con il blocco schermo, così un nuovo telefono li recupera. Messaggi e transazioni non sono inclusi: vengono riletti dai tuoi SMS. Senza blocco schermo non viene salvato nulla.</string>
+</resources>

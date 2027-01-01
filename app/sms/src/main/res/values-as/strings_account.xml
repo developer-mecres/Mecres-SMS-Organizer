@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">সকলো</string>
+    <string name="account_credit">জমা</string>
+    <string name="account_debit">খৰচ</string>
+    <string name="card_spent">খৰচ</string>
+    <string name="fin_show_balance">বেলেঞ্চ দেখুৱাওক</string>
+    <string name="fin_show_balance_sub">বেলেঞ্চ আপোনাৰ SMSৰ পৰা লোৱা হয়; প্ৰকৃত পৰিমাণ বেলেগ হ\'ব পাৰে</string>
+    <string name="fin_updated">শেহতীয়াকৈ আপডেট হৈছে</string>
+    <string name="fin_accounts">একাউণ্ট</string>
+    <string name="fin_avbl_on">%1$s তাৰিখত উপলব্ধ বেলেঞ্চ</string>
+    <string name="fin_privacy_shared">আপোনাৰ মেছেজ এই ফ\'নতেই থাকে। খৰচবোৰ ভাগ কৰাত সহায় কৰিবলৈ কেৱল দোকান বা পোৱাজনৰ নাম, পেমেণ্ট ID, পেমেণ্টৰ ধৰণ আৰু কেটেগৰী শ্বেয়াৰ কৰা হয়। ছেটিঙত আপুনি ইয়াক অফ কৰিব পাৰে।</string>
+    <string name="fin_privacy_local">আপোনাৰ মেছেজ এই ফ\'নতেই থাকে। সেইবোৰৰ পৰা একো শ্বেয়াৰ কৰা নহয়।</string>
+</resources>

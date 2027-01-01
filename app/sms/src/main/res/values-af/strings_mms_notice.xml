@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Fotoboodskappe werk nie met hierdie netwerk nie. Jy kan nog probeer, of dit op \'n ander manier deel.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Foto-, stem- en videoboodskappe (MMS) is in beta en werk dalk nie met sommige netwerke nie.</string>
+    <string name="group_sent_separately">Groepboodskappe gaan na elke persoon as \'n aparte SMS.</string>
+</resources>

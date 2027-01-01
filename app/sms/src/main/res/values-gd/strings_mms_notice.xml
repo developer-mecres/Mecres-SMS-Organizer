@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Chan eil teachdaireachdan dhealbh ag obair leis a\' chompanaidh fòn seo. \'S urrainn dhut feuchainn fhathast, no a cho-roinneadh dòigh eile.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Tha teachdaireachdan dhealbh, gutha is video (MMS) ann am beta agus dh\'fhaodadh nach obraich iad le cuid a chompanaidhean fòn.</string>
+    <string name="group_sent_separately">Thèid teachdaireachdan buidhinn gu gach neach mar theacsa fa leth.</string>
+</resources>

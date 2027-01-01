@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">درآمد</string>
+    <string name="fin_cat_housing">مسکن (اجاره/شارژ)</string>
+    <string name="fin_cat_loans_emi">وام و اقساط</string>
+    <string name="fin_cat_insurance">بیمه</string>
+    <string name="fin_cat_education">آموزش</string>
+    <string name="fin_cat_children">فرزندان</string>
+    <string name="fin_cat_gifts_donations">هدیه و کمک</string>
+    <string name="fin_cat_taxes_fees">مالیات و کارمزد بانک</string>
+    <string name="fin_cat_cash_atm">نقد و خودپرداز</string>
+    <string name="fin_cat_personal_care">مراقبت شخصی</string>
+    <string name="fin_cat_fitness">ورزش</string>
+    <string name="fin_cat_pets">حیوانات خانگی</string>
+    <string name="fin_cat_business">کسب‌وکار</string>
+    <string name="fin_cat_investment">سرمایه‌گذاری</string>
+    <string name="fin_cat_ignore">نادیده بگیر</string>
+    <string name="fin_ignored_label">نادیده گرفته شد</string>
+    <string name="fin_ignore_sub">هیچ‌جا حساب نمی‌شود</string>
+    <string name="fb_top_new_category">پیشنهاد دسته‌بندی جدید</string>
+</resources>

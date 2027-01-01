@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ყველა</string>
+    <string name="account_credit">ჩარიცხვა</string>
+    <string name="account_debit">ჩამოჭრა</string>
+    <string name="card_spent">დახარჯული</string>
+    <string name="fin_show_balance">ნაშთის ჩვენება</string>
+    <string name="fin_show_balance_sub">ნაშთი თქვენი SMS-ებიდანაა აღებული, რეალური თანხა შეიძლება განსხვავდებოდეს</string>
+    <string name="fin_updated">ახლახან განახლებული</string>
+    <string name="fin_accounts">ანგარიშები</string>
+    <string name="fin_avbl_on">ხელმისაწვდომი ნაშთი %1$s-ისთვის</string>
+    <string name="fin_privacy_shared">თქვენი შეტყობინებები ამ ტელეფონზე რჩება. ხარჯების დასალაგებლად ზიარდება მხოლოდ მაღაზიის ან მიმღების სახელი, გადახდის ID, გადახდის ტიპი და კატეგორია. ამის გამორთვა პარამეტრებში შეგიძლიათ.</string>
+    <string name="fin_privacy_local">თქვენი შეტყობინებები ამ ტელეფონზე რჩება. მათგან არაფერი ზიარდება.</string>
+</resources>

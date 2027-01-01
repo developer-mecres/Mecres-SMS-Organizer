@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Auto-sort your spends, with community help</string>
+    <string name="set_share_categories_sub">Payments get a category like Food or Travel automatically, based on what other users picked for the same shop. In return, when you tag one, only the shop or payee name, its payment ID, the payment type (such as UPI) and the category are shared. Never your amounts, bank or card details, phone number or messages.</string>
+    <string name="community_refresh">Refresh now</string>
+    <string name="community_failed">Could not update. Check your connection.</string>
+</resources>

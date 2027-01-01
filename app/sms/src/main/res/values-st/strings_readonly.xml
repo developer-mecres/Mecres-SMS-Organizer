@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Ho bala feela. Beha e le ya tlwaelo ho romela melaetsa.</string>
+    <string name="readonly_no_access">Dumella phihlello ho bontsha melaetsa ya hao.</string>
+    <string name="readonly_allow">Dumella</string>
+</resources>

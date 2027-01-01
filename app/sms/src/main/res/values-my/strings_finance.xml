@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ဤနှစ်</string>
+    <string name="fin_all_time">စကတည်းက</string>
+    <string name="fin_spending_by_category">အမျိုးအစားအလိုက် အသုံးစရိတ်</string>
+    <string name="sort_automatic">အလိုအလျောက်</string>
+    <string name="choice_stays_note">အရန်မသိမ်းထားလျှင် သင့်ရွေးချယ်မှုများသည် ဤဖုန်းပေါ်တွင်သာ ရှိနေပါမည်။</string>
+</resources>

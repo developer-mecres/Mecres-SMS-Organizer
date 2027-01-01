@@ -53,4 +53,10 @@ class FeedbackSurveyTest {
             "Something isn't working", "Speed or battery", "Feature request", "Design or ease of use", "General comment", "Other",
         ).inOrder()
     }
+
+    @Test fun `a topic can be sent by name`() {
+        val b = FeedbackSurvey.submitNamed(p, -1, FeedbackSurvey.NEW_CATEGORY, "rent", "1.0", "Android 15", "fb-2").single()
+        assertThat(b).contains("\"\$survey_response_${FeedbackSurvey.Q_CATEGORY}\":\"Suggest a new category\"")
+        assertThat(FeedbackSurvey.submitNamed(p, -1, null, "rent", "1.0", "Android 15", "fb-3").single()).doesNotContain("\$survey_response_${FeedbackSurvey.Q_CATEGORY}")
+    }
 }

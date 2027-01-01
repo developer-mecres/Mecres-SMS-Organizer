@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">E thehilwe ho di-SMS tsa hao. Ditjhelete tsa nnete di ka fapana.</string>
+    <string name="fin_transfer_label">Phetisetso</string>
+    <string name="fin_transfer_choice_title">Tjhelete ee ke ya eng?</string>
+    <string name="fin_transfer_option">Phetisetso dipakeng tsa diakhaonte tsa ka</string>
+    <string name="fin_transfer_option_sub">Jwalo ka ho tsamaisa tjhelete dipakeng tsa diakhaonte tsa hao kapa ho lefa bili ya karete ya hao. Ha e balwe e le tjhelete e kenang kapa e tswang.</string>
+    <string name="fin_money_in_option">Tjhelete e kenang</string>
+</resources>

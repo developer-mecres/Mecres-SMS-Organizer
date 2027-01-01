@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Basiert auf deinen SMS. Die tatsächlichen Beträge können abweichen.</string>
+    <string name="fin_transfer_label">Umbuchung</string>
+    <string name="fin_transfer_choice_title">Was ist das für Geld?</string>
+    <string name="fin_transfer_option">Umbuchung zwischen meinen Konten</string>
+    <string name="fin_transfer_option_sub">Zum Beispiel Geld zwischen deinen Konten verschieben oder die Kreditkartenrechnung bezahlen. Zählt weder als Eingang noch als Ausgang.</string>
+    <string name="fin_money_in_option">Geldeingang</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">ለአዲስ ወጪዎች ምድብ ጠይቅ</string>
+    <string name="set_ask_category_sub">ገንዘብ እንደወጣ የሚገልጽ ኤስኤምኤስ ሲመጣ ይጠይቃል</string>
+    <string name="spend_title">%1$s አውጥተዋል</string>
+    <string name="spend_ask">ይህ የየትኛው ምድብ ነው?</string>
+    <string name="spend_later">አሁን አይደለም</string>
+</resources>

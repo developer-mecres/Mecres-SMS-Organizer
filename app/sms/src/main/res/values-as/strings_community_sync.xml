@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">আপোনাৰ অৱদান পঠোৱা আৰু কমিউনিটিৰ আপডেট ডাউনলোড কৰা হয় প্ৰায় প্ৰতি %1$s পিছে পিছে।</string>
+    <string name="community_sync_note_daily">আপোনাৰ অৱদান পঠোৱা আৰু কমিউনিটিৰ আপডেট ডাউনলোড কৰা হয় প্ৰায় দিনে এবাৰ।</string>
+    <string name="community_sync_note_hourly">আপোনাৰ অৱদান পঠোৱা আৰু কমিউনিটিৰ আপডেট ডাউনলোড কৰা হয় প্ৰায় ঘণ্টাই এবাৰ।</string>
+</resources>

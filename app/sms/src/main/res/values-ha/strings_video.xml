@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Riƙe don naɗar saƙon bidiyo</string>
+    <string name="video_fits">Kusan daƙiƙa %d ne ke shiga saƙo ɗaya</string>
+    <string name="video_play">Kunna saƙon bidiyo</string>
+    <string name="video_show">Nuna bidiyo</string>
+    <string name="video_camera_needed">Ku ba kyamara izini don ɗaukar hotuna da saƙonnin bidiyo</string>
+    <string name="video_to_video">Koma saƙon bidiyo</string>
+    <string name="video_to_voice">Koma saƙon murya</string>
+</resources>

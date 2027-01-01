@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">По данным из ваших СМС. Реальные суммы могут отличаться.</string>
+    <string name="fin_transfer_label">Перевод</string>
+    <string name="fin_transfer_choice_title">Что это за деньги?</string>
+    <string name="fin_transfer_option">Перевод между своими счетами</string>
+    <string name="fin_transfer_option_sub">Например, перевод денег между вашими счетами или оплата кредитной карты. Не считается ни доходом, ни расходом.</string>
+    <string name="fin_money_in_option">Пришло</string>
+</resources>

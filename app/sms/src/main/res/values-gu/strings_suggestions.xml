@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">શું આ તમારા પોતાના ખાતાં વચ્ચે ટ્રાન્સફર છે?</string>
+    <string name="fin_sugg_card_title">શું ક્રેડિટ કાર્ડનું બિલ ભર્યું?</string>
+    <string name="fin_sugg_sender_transfer_title">શું આ મોકલનાર તરફથી આવતા પૈસા ટ્રાન્સફર છે?</string>
+    <string name="fin_sugg_sender_income_title">શું આ મોકલનાર તરફથી આવતા પૈસા આવક છે?</string>
+    <string name="fin_sugg_pair_body">%1$s %2$s માંથી ગયા અને %3$s માં આવ્યા.</string>
+    <string name="fin_sugg_out_body">%2$s માંથી ગયેલા %1$s કાર્ડ બિલની ચુકવણી જેવા લાગે છે.</string>
+    <string name="fin_sugg_in_body">%1$s %2$s માં આવ્યા.</string>
+    <string name="fin_sugg_sender_one">%1$s સાથે 1 વ્યવહાર. પહેલાં તમે આના માટે આ જ પસંદ કર્યું હતું.</string>
+    <string name="fin_sugg_sender_many">%2$s સાથે %1$d વ્યવહાર. પહેલાં તમે આના માટે આ જ પસંદ કર્યું હતું.</string>
+    <string name="fin_sugg_yes_transfer">ટ્રાન્સફર તરીકે ગણો</string>
+    <string name="fin_sugg_yes_income">આવક તરીકે ગણો</string>
+    <string name="fin_sugg_no">ના</string>
+    <string name="fin_suggest_category">તમારી કેટેગરી નથી દેખાતી? સૂચવો</string>
+</resources>

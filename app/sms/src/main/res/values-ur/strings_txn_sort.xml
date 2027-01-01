@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ترتیب دیں</string>
+    <string name="sort_date_newest">تاریخ: نئے پہلے</string>
+    <string name="sort_date_oldest">تاریخ: پرانے پہلے</string>
+    <string name="sort_amount_low_high">رقم: کم سے زیادہ</string>
+    <string name="sort_amount_high_low">رقم: زیادہ سے کم</string>
+</resources>

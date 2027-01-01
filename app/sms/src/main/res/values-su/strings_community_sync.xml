@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Sumbangan anjeun dikirim, jeung apdet komunitas diundeur, kira-kira unggal %1$s.</string>
+    <string name="community_sync_note_daily">Sumbangan anjeun dikirim, jeung apdet komunitas diundeur, kira-kira sakali sapoé.</string>
+    <string name="community_sync_note_hourly">Sumbangan anjeun dikirim, jeung apdet komunitas diundeur, kira-kira sakali sajam.</string>
+</resources>

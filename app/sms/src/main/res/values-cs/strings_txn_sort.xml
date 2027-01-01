@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Řadit podle</string>
+    <string name="sort_date_newest">Datum: od nejnovějších</string>
+    <string name="sort_date_oldest">Datum: od nejstarších</string>
+    <string name="sort_amount_low_high">Částka: od nejnižší</string>
+    <string name="sort_amount_high_low">Částka: od nejvyšší</string>
+</resources>

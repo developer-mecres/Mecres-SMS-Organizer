@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Allt</string>
+    <string name="account_credit">Kredit</string>
+    <string name="account_debit">Debet</string>
+    <string name="card_spent">Eytt</string>
+    <string name="fin_show_balance">Sýna stöðu</string>
+    <string name="fin_show_balance_sub">Staðan kemur úr SMS-unum þínum; raunveruleg upphæð getur verið önnur</string>
+    <string name="fin_updated">Nýlega uppfært</string>
+    <string name="fin_accounts">Reikningar</string>
+    <string name="fin_avbl_on">Laus staða %1$s</string>
+    <string name="fin_privacy_shared">Skilaboðin þín verða áfram í þessum síma. Til að hjálpa við að flokka útgjöld er aðeins deilt nafni verslunar eða viðtakanda, greiðsluauðkenni, greiðslutegund og flokki. Þú getur slökkt á þessu í Stillingum.</string>
+    <string name="fin_privacy_local">Skilaboðin þín verða áfram í þessum síma. Engu úr þeim er deilt.</string>
+</resources>

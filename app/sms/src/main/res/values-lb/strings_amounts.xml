@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Baséiert op denge SMSen. Déi richteg Beträg kënnen ofwäichen.</string>
+    <string name="fin_transfer_label">Iwwerweisung</string>
+    <string name="fin_transfer_choice_title">Wat sinn dës Suen?</string>
+    <string name="fin_transfer_option">Iwwerweisung tëscht menge Konten</string>
+    <string name="fin_transfer_option_sub">Wéi wann s du Suen tëscht denge Konte verschiebs oder deng Kaarterechnung bezils. Gëtt net als Akommes oder Ausgab gezielt.</string>
+    <string name="fin_money_in_option">Erakomm</string>
+</resources>

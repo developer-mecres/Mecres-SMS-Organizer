@@ -39,7 +39,50 @@ class SpendPromptTest {
     fun onASmallScreenWithLargeTextNotNowStaysAndEveryTileIsReachable() {
         compose.setContent { SpendQuestion(txn, onPick = {}, onLater = {}, shares = true) }
         compose.onNodeWithTag("spend_later").assertIsDisplayed()
-        for (category in SpendCategory.entries) compose.onNodeWithTag("spend_${category.key}").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(76.dp)
+        // Every money-out choice (Income is for money in, so it is not asked here).
+        for (category in SpendCategory.debitChoices) compose.onNodeWithTag("spend_${category.key}").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(76.dp)
+    }
+
+    // ---- Community questions about a shop (Arif, 29 Dec 2026) ----
+
+    private val open = "v:a" to com.mecres.smsorganizer.parse.community.CommunityQuestion(false, emptyList())
+    private val disputed = "v:b" to com.mecres.smsorganizer.parse.community.CommunityQuestion(true, listOf("groceries" to 4, "shopping" to 1))
+
+    @Test fun whenToAskAboutAPayment() {
+        val yes: (String) -> Boolean = { true }
+        val full: (String) -> Boolean = { false }
+        assertThat(SpendAsk.decide(known = false, question = null, tryAsk = yes)).isEqualTo(SpendAsk.Decision.ASK)
+        assertThat(SpendAsk.decide(known = true, question = null, tryAsk = yes)).isEqualTo(SpendAsk.Decision.SKIP)
+        assertThat(SpendAsk.decide(known = false, question = open, tryAsk = yes)).isEqualTo(SpendAsk.Decision.ASK)
+        assertThat(SpendAsk.decide(known = true, question = disputed, tryAsk = yes)).isEqualTo(SpendAsk.Decision.DISPUTE)
+        // Today's questions used up, or asked before: as if there were no dispute.
+        assertThat(SpendAsk.decide(known = true, question = disputed, tryAsk = full)).isEqualTo(SpendAsk.Decision.SKIP)
+        assertThat(SpendAsk.decide(known = false, question = disputed, tryAsk = full)).isEqualTo(SpendAsk.Decision.ASK)
+    }
+
+    @Test fun anOpenQuestionDoesNotUseUpTodaysQuestions() {
+        var used = 0
+        SpendAsk.decide(known = false, question = open, tryAsk = { used++; true })
+        assertThat(used).isEqualTo(0)
+    }
+
+    @Test fun aDisputePutsTheContestedChoicesFirstWithTheirCounts() {
+        compose.setContent {
+            SpendQuestion(txn, onPick = {}, onLater = {}, shares = true, dispute = listOf(SpendCategory.GROCERIES to 4, SpendCategory.SHOPPING to 1))
+        }
+        compose.onNodeWithTag("spend_question").assertIsDisplayed()
+        compose.onNodeWithTag("spend_votes_${SpendCategory.GROCERIES.key}", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("spend_votes_${SpendCategory.SHOPPING.key}", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("spend_votes_${SpendCategory.FOOD.key}", useUnmergedTree = true).assertDoesNotExist()
+        val groceries = compose.onNodeWithTag("spend_${SpendCategory.GROCERIES.key}").fetchSemanticsNode().boundsInRoot
+        val food = compose.onNodeWithTag("spend_${SpendCategory.FOOD.key}").fetchSemanticsNode().boundsInRoot
+        assertThat(groceries.top).isLessThan(food.top)
+        compose.onNodeWithTag("spend_later").assertIsDisplayed()
+    }
+
+    @Test fun withoutADisputeNoCountIsShown() {
+        compose.setContent { SpendQuestion(txn, onPick = {}, onLater = {}) }
+        compose.onNodeWithTag("spend_votes_${SpendCategory.GROCERIES.key}", useUnmergedTree = true).assertDoesNotExist()
     }
 
     /** A made-up bank text. Money received or ordinary talk must not raise the question. */

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Пурсидани категория барои хароҷоти нав</string>
+    <string name="set_ask_category_sub">Вақте SMS дар бораи харҷи пул меояд, равзана мебарояд</string>
+    <string name="spend_title">Шумо %1$s харҷ кардед</string>
+    <string name="spend_ask">Ин кадом категория аст?</string>
+    <string name="spend_later">Ҳоло не</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">ਕੀ ਇਹ ਤੁਹਾਡੇ ਆਪਣੇ ਖਾਤਿਆਂ ਵਿਚਕਾਰ ਟ੍ਰਾਂਸਫ਼ਰ ਹੈ?</string>
+    <string name="fin_sugg_card_title">ਕੀ ਕ੍ਰੈਡਿਟ ਕਾਰਡ ਦਾ ਬਿੱਲ ਭਰਿਆ?</string>
+    <string name="fin_sugg_sender_transfer_title">ਕੀ ਇਸ ਭੇਜਣ ਵਾਲੇ ਤੋਂ ਆਏ ਪੈਸੇ ਟ੍ਰਾਂਸਫ਼ਰ ਹਨ?</string>
+    <string name="fin_sugg_sender_income_title">ਕੀ ਇਸ ਭੇਜਣ ਵਾਲੇ ਤੋਂ ਆਏ ਪੈਸੇ ਆਮਦਨ ਹਨ?</string>
+    <string name="fin_sugg_pair_body">%1$s, %2$s ਵਿੱਚੋਂ ਗਏ ਅਤੇ %3$s ਵਿੱਚ ਆਏ।</string>
+    <string name="fin_sugg_out_body">%2$s ਵਿੱਚੋਂ ਗਏ %1$s ਕਾਰਡ ਬਿੱਲ ਦੀ ਅਦਾਇਗੀ ਲੱਗਦੇ ਹਨ।</string>
+    <string name="fin_sugg_in_body">%1$s, %2$s ਵਿੱਚ ਆਏ।</string>
+    <string name="fin_sugg_sender_one">%1$s ਨਾਲ 1 ਲੈਣ-ਦੇਣ। ਪਹਿਲਾਂ ਤੁਸੀਂ ਇਸ ਲਈ ਇਹੀ ਚੁਣਿਆ ਸੀ।</string>
+    <string name="fin_sugg_sender_many">%2$s ਨਾਲ %1$d ਲੈਣ-ਦੇਣ। ਪਹਿਲਾਂ ਤੁਸੀਂ ਇਸ ਲਈ ਇਹੀ ਚੁਣਿਆ ਸੀ।</string>
+    <string name="fin_sugg_yes_transfer">ਟ੍ਰਾਂਸਫ਼ਰ ਮੰਨੋ</string>
+    <string name="fin_sugg_yes_income">ਆਮਦਨ ਮੰਨੋ</string>
+    <string name="fin_sugg_no">ਨਹੀਂ</string>
+    <string name="fin_suggest_category">ਤੁਹਾਡੀ ਸ਼੍ਰੇਣੀ ਨਹੀਂ ਦਿਸਦੀ? ਸੁਝਾਓ</string>
+</resources>

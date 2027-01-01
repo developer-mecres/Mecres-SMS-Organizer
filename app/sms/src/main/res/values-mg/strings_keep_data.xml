@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Manomboka indray ary mamerina sauvegarde</string>
+    <string name="db_restore_body">Fafana ary averina amboarina avy amin\'ny hafatrao ny fampahatsiahivana sy ny angona Vola tsy azo sokafana. Avy eo safidio ny rakitra sauvegarde-nao mba hamerenana ny fampahatsiahivanao, ny marika Voaloa, ny tetibola ary ny sokajy. Tsy kitihina ny SMS-nao.</string>
+    <string name="backup_keep_data">Hamafa ny application ve ianao? Raha manontany ny Android, mariho ny \"Conserver les données de l\'appli\" dia hiverina ny fampahatsiahivanao, ny angona Vola ary ny Paramètres rehefa apetraka indray ny application. Tsy ny finday rehetra no mampiseho io safidy io, koa tehirizo koa ny rakitra sauvegarde.</string>
+    <string name="google_backup_title">Tehirizo amin\'ny Google ny safidiko</string>
+    <string name="google_backup_body">Ny sauvegarde an\'ny Android mihitsy dia mitahiry ny Paramètres-nao, ny safidy sokajy, ny tetibola, ny fampahatsiahivana ary ny kintana ao amin\'ny kaonty Google-nao, voahidy miafina amin\'ny hidin\'ny efijerinao, ka hahazo azy indray ny finday vaovao. Tsy ao anatiny ny hafatrao sy ny transaction: vakiana indray avy amin\'ny SMS-nao ireo. Raha tsy misy hidin\'ny efijery, dia tsy misy voatahiry.</string>
+</resources>

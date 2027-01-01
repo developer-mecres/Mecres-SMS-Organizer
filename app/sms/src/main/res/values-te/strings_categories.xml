@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">ఆదాయం</string>
+    <string name="fin_cat_housing">ఇల్లు (అద్దె/మెయింటెనెన్స్)</string>
+    <string name="fin_cat_loans_emi">లోన్లు మరియు EMI</string>
+    <string name="fin_cat_insurance">బీమా</string>
+    <string name="fin_cat_education">చదువు</string>
+    <string name="fin_cat_children">పిల్లలు</string>
+    <string name="fin_cat_gifts_donations">బహుమతులు మరియు దానాలు</string>
+    <string name="fin_cat_taxes_fees">పన్నులు మరియు బ్యాంక్ ఛార్జీలు</string>
+    <string name="fin_cat_cash_atm">నగదు మరియు ATM</string>
+    <string name="fin_cat_personal_care">వ్యక్తిగత సంరక్షణ</string>
+    <string name="fin_cat_fitness">ఫిట్‌నెస్</string>
+    <string name="fin_cat_pets">పెంపుడు జంతువులు</string>
+    <string name="fin_cat_business">వ్యాపారం</string>
+    <string name="fin_cat_investment">పెట్టుబడి</string>
+    <string name="fin_cat_ignore">పట్టించుకోవద్దు</string>
+    <string name="fin_ignored_label">పట్టించుకోలేదు</string>
+    <string name="fin_ignore_sub">ఎక్కడా లెక్కలోకి రాదు</string>
+    <string name="fb_top_new_category">కొత్త కేటగిరీ సూచించండి</string>
+</resources>

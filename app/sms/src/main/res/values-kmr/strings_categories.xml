@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Dahat</string>
+    <string name="fin_cat_housing">Xanî (Kirê/lênêrîn)</string>
+    <string name="fin_cat_loans_emi">Deyn û qist</string>
+    <string name="fin_cat_insurance">Sîgorte</string>
+    <string name="fin_cat_education">Perwerde</string>
+    <string name="fin_cat_children">Zarok</string>
+    <string name="fin_cat_gifts_donations">Diyarî û bexşîş</string>
+    <string name="fin_cat_taxes_fees">Bac û xercên bankê</string>
+    <string name="fin_cat_cash_atm">Pereyê kaş û ATM</string>
+    <string name="fin_cat_personal_care">Lênêrîna kesane</string>
+    <string name="fin_cat_fitness">Werziş</string>
+    <string name="fin_cat_pets">Heywanên malê</string>
+    <string name="fin_cat_business">Bazirganî</string>
+    <string name="fin_cat_investment">Veberhênan</string>
+    <string name="fin_cat_ignore">Paşguh bike</string>
+    <string name="fin_ignored_label">Paşguhkirî</string>
+    <string name="fin_ignore_sub">Li tu derê nayê hesibandin</string>
+    <string name="fb_top_new_category">Kategoriyeke nû pêşniyar bike</string>
+</resources>

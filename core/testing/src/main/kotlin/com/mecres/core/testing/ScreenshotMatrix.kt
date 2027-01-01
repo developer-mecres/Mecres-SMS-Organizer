@@ -20,7 +20,7 @@ data class ScreenshotConfig(val locale: String, val size: DeviceSize, val fontSc
     override fun toString() = "$locale ${size.widthDp}x${size.heightDp} font$fontScale ${if (dark) "dark" else "light"}"
 }
 
-/** Handoff S6.1: every screen and dialog, 35 languages + en-XA + ar-XB, phone and tablet, font 1.0 and 2.0, dark and light. */
+/** Handoff S6.1: every screen and dialog, all app languages (120) + en-XA + ar-XB, phone and tablet, font 1.0 and 2.0, dark and light. */
 object ScreenshotMatrix {
     val sizes = listOf(DeviceSize(360, 800), DeviceSize(412, 915), DeviceSize(840, 1280), DeviceSize(1280, 800))
     val fontScales = listOf(1.0f, 2.0f)

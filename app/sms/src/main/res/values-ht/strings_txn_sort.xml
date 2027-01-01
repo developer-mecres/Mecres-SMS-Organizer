@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Klase pa</string>
+    <string name="sort_date_newest">Dat: pi resan an premye</string>
+    <string name="sort_date_oldest">Dat: pi ansyen an premye</string>
+    <string name="sort_amount_low_high">Montan: piti rive gwo</string>
+    <string name="sort_amount_high_low">Montan: gwo rive piti</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Hammasi</string>
+    <string name="account_credit">Kredit</string>
+    <string name="account_debit">Debet</string>
+    <string name="card_spent">Sarflandi</string>
+    <string name="fin_show_balance">Balansni koʻrsatish</string>
+    <string name="fin_show_balance_sub">Balans SMSlaringizdan olinadi; haqiqiy summa farq qilishi mumkin</string>
+    <string name="fin_updated">Yaqinda yangilangan</string>
+    <string name="fin_accounts">Hisoblar</string>
+    <string name="fin_avbl_on">Mavjud balans, %1$s</string>
+    <string name="fin_privacy_shared">Xabarlaringiz shu telefonda qoladi. Xarajatlarni saralashga yordam berish uchun faqat doʻkon yoki qabul qiluvchi nomi, toʻlov ID, toʻlov turi va kategoriya ulashiladi. Buni Sozlamalarda oʻchirib qoʻyishingiz mumkin.</string>
+    <string name="fin_privacy_local">Xabarlaringiz shu telefonda qoladi. Ulardan hech narsa ulashilmaydi.</string>
+</resources>

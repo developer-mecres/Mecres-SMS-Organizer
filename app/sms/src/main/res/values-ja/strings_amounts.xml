@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS をもとにしています。実際の金額とは異なる場合があります。</string>
+    <string name="fin_transfer_label">振替</string>
+    <string name="fin_transfer_choice_title">このお金は何ですか？</string>
+    <string name="fin_transfer_option">自分の口座間の振替</string>
+    <string name="fin_transfer_option_sub">自分の口座間でお金を移したり、カードの支払いをしたりした場合など。入金にも出金にも数えません。</string>
+    <string name="fin_money_in_option">入金</string>
+</resources>

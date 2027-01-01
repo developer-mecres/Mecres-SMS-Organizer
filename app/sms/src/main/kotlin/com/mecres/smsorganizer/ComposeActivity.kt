@@ -16,6 +16,7 @@ import androidx.activity.compose.BackHandler
 import android.view.WindowManager
 import androidx.compose.runtime.SideEffect
 import javax.inject.Inject
+import androidx.lifecycle.lifecycleScope
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
@@ -53,6 +54,13 @@ import dagger.hilt.android.AndroidEntryPoint
 class ComposeActivity : AppCompatActivity() {
     private val model: ComposeViewModel by viewModels()
     @Inject lateinit var lock: LockController
+    @Inject lateinit var scheduled: com.mecres.smsorganizer.schedule.ScheduledSends
+    @Inject lateinit var contactNames: com.mecres.smsorganizer.telephony.ContactNames
+    private val schedule by lazy {
+        com.mecres.smsorganizer.schedule.ScheduleController(this, scheduled, contactNames, lifecycleScope) {
+            com.mecres.smsorganizer.schedule.ScheduleAlarm.permissionIntent(this)?.let(::startActivity)
+        }
+    }
     private val roleLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { model.onResume() }
 
     /** Asked the first time the microphone button is held; the next hold records. */
@@ -155,10 +163,17 @@ class ComposeActivity : AppCompatActivity() {
                         val draft by model.photo.preview.collectAsStateWithLifecycle(null)
                         val photoFailed by model.photoFailed.collectAsStateWithLifecycle()
                         val picker by model.picker.collectAsStateWithLifecycle()
+                        val picks by com.mecres.smsorganizer.schedule.ScheduleController.picks.collectAsStateWithLifecycle()
                         BackHandler(enabled = picker != null) { model.closePicker() }
                         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                             ComposeScreen(
-                                state.copy(to = to, body = body), onBack = ::finish, onTo = model::onTo, onPick = model::onPick, onBody = model::onBody, onSend = model::send,
+                                state.copy(to = to, body = body), onBack = ::finish, onTo = model::onTo, onPick = model::onPick, onBody = model::onBody,
+                                onSend = {
+                                    val key = com.mecres.smsorganizer.schedule.ScheduleController.draftKey(null)
+                                    if (picks[key] != null) schedule.schedule(key, recipientsOf(to), body, model.photo.file, null, model.sims) { model.onBody(""); model.photo.clear(); finish() }
+                                    else model.send()
+                                },
+                                schedule = schedule.controls(com.mecres.smsorganizer.schedule.ScheduleController.draftKey(null), picks),
                                 onMakeDefault = { DefaultSmsRole.requestIntent(this@ComposeActivity)?.let(roleLauncher::launch) },
                                 photo = draft?.image, photoSize = draft?.let { megabytes(it.bytes) }, onRemovePhoto = model::removePhoto,
                     voice = voice,
@@ -175,6 +190,7 @@ class ComposeActivity : AppCompatActivity() {
                         sims?.let { list ->
                             SimDialog(list.map { it.subId to "${strings.get("set_sim_n", it.slot + 1)} · ${it.name}" }, onPick = model.sims::pick, onDismiss = model.sims::dismiss)
                         }
+                        com.mecres.smsorganizer.schedule.ScheduleOverlays(schedule)
                     }
                 }
             }

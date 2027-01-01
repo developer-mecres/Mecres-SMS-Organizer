@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Эрэмбэлэх</string>
+    <string name="sort_date_newest">Огноо: шинэ нь эхэндээ</string>
+    <string name="sort_date_oldest">Огноо: хуучин нь эхэндээ</string>
+    <string name="sort_amount_low_high">Дүн: багаас их рүү</string>
+    <string name="sort_amount_high_low">Дүн: ихээс бага руу</string>
+</resources>

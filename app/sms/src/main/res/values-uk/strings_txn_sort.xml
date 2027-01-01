@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Сортування</string>
+    <string name="sort_date_newest">Дата: спершу нові</string>
+    <string name="sort_date_oldest">Дата: спершу старі</string>
+    <string name="sort_amount_low_high">Сума: за зростанням</string>
+    <string name="sort_amount_high_low">Сума: за спаданням</string>
+</resources>

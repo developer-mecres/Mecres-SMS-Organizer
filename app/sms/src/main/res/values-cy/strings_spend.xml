@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Gofyn am gategori i wario newydd</string>
+    <string name="set_ask_category_sub">Neidio i fyny pan fydd neges destun yn dweud bod arian wedi\'i wario</string>
+    <string name="spend_title">Gwarioch chi %1$s</string>
+    <string name="spend_ask">Pa gategori yw hwn?</string>
+    <string name="spend_later">Dim nawr</string>
+</resources>

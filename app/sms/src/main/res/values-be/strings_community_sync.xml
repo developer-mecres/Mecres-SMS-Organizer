@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Вашы даныя адпраўляюцца, а абнаўленні супольнасці загружаюцца прыкладна кожныя %1$s.</string>
+    <string name="community_sync_note_daily">Вашы даныя адпраўляюцца, а абнаўленні супольнасці загружаюцца прыкладна раз на суткі.</string>
+    <string name="community_sync_note_hourly">Вашы даныя адпраўляюцца, а абнаўленні супольнасці загружаюцца прыкладна раз на гадзіну.</string>
+</resources>

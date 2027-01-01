@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Imisanzu yanyu yoherezwa, n\'ibishya by\'umuryango bigakururwa, hafi buri %1$s.</string>
+    <string name="community_sync_note_daily">Imisanzu yanyu yoherezwa, n\'ibishya by\'umuryango bigakururwa, hafi rimwe ku munsi.</string>
+    <string name="community_sync_note_hourly">Imisanzu yanyu yoherezwa, n\'ibishya by\'umuryango bigakururwa, hafi rimwe mu isaha.</string>
+</resources>

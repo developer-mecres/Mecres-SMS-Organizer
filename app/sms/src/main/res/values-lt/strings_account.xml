@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Visos</string>
+    <string name="account_credit">Kredito</string>
+    <string name="account_debit">Debeto</string>
+    <string name="card_spent">Išleista</string>
+    <string name="fin_show_balance">Rodyti likutį</string>
+    <string name="fin_show_balance_sub">Likutis paimtas iš jūsų SMS žinučių; tikroji suma gali skirtis</string>
+    <string name="fin_updated">Neseniai atnaujinta</string>
+    <string name="fin_accounts">Sąskaitos</string>
+    <string name="fin_avbl_on">Likutis %1$s</string>
+    <string name="fin_privacy_shared">Jūsų žinutės lieka šiame telefone. Kad būtų lengviau rūšiuoti išlaidas, bendrinamas tik parduotuvės ar gavėjo pavadinimas, mokėjimo ID, mokėjimo tipas ir kategorija. Tai galite išjungti nustatymuose.</string>
+    <string name="fin_privacy_local">Jūsų žinutės lieka šiame telefone. Iš jų niekas nebendrinama.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Tsindrio ela raha handrakitra hafatra horonantsary</string>
+    <string name="video_fits">Segondra %d eo ho eo no omby hafatra iray</string>
+    <string name="video_play">Jereo ny hafatra horonantsary</string>
+    <string name="video_show">Asehoy ny horonantsary</string>
+    <string name="video_camera_needed">Avelao ny fakan-tsary haka sary sy hafatra horonantsary</string>
+    <string name="video_to_video">Hiova ho hafatra horonantsary</string>
+    <string name="video_to_voice">Hiova ho hafatra feo</string>
+</resources>

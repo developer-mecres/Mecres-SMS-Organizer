@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">根据你的短信统计，实际金额可能不同。</string>
+    <string name="fin_transfer_label">转账</string>
+    <string name="fin_transfer_choice_title">这笔钱是什么？</string>
+    <string name="fin_transfer_option">我自己账户之间的转账</string>
+    <string name="fin_transfer_option_sub">比如在你自己的账户之间转钱，或还信用卡。不计入收入或支出。</string>
+    <string name="fin_money_in_option">收入</string>
+</resources>

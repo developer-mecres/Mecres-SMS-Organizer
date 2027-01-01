@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Þetta ár</string>
+    <string name="fin_all_time">Frá upphafi</string>
+    <string name="fin_spending_by_category">Útgjöld eftir flokkum</string>
+    <string name="sort_automatic">Sjálfvirkt</string>
+    <string name="choice_stays_note">Val þitt verður áfram í þessum síma nema þú takir afrit af honum.</string>
+</resources>

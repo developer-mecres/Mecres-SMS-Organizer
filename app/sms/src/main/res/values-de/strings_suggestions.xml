@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Umbuchung zwischen deinen Konten?</string>
+    <string name="fin_sugg_card_title">Kreditkartenrechnung bezahlt?</string>
+    <string name="fin_sugg_sender_transfer_title">Umbuchungen von diesem Absender?</string>
+    <string name="fin_sugg_sender_income_title">Einnahmen von diesem Absender?</string>
+    <string name="fin_sugg_pair_body">%1$s ging von %2$s ab und auf %3$s ein.</string>
+    <string name="fin_sugg_out_body">%1$s von %2$s sieht nach einer Kreditkartenzahlung aus.</string>
+    <string name="fin_sugg_in_body">%1$s ist auf %2$s eingegangen.</string>
+    <string name="fin_sugg_sender_one">1 Zahlung von %1$s. Du hast das vorher dafür gewählt.</string>
+    <string name="fin_sugg_sender_many">%1$d Zahlungen von %2$s. Du hast das vorher dafür gewählt.</string>
+    <string name="fin_sugg_yes_transfer">Als Umbuchung markieren</string>
+    <string name="fin_sugg_yes_income">Als Einnahme markieren</string>
+    <string name="fin_sugg_no">Nein</string>
+    <string name="fin_suggest_category">Deine Kategorie fehlt? Schlag eine vor</string>
+</resources>

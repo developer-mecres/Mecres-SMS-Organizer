@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">നിങ്ങളുടെ SMS അടിസ്ഥാനമാക്കി. യഥാർത്ഥ തുകകൾ വ്യത്യാസപ്പെട്ടേക്കാം.</string>
+    <string name="fin_transfer_label">ട്രാൻസ്ഫർ</string>
+    <string name="fin_transfer_choice_title">ഇത് എന്ത് പണമാണ്?</string>
+    <string name="fin_transfer_option">എന്റെ അക്കൗണ്ടുകൾക്കിടയിലെ ട്രാൻസ്ഫർ</string>
+    <string name="fin_transfer_option_sub">നിങ്ങളുടെ അക്കൗണ്ടുകൾക്കിടയിൽ പണം മാറ്റുന്നതോ കാർഡ് ബിൽ അടയ്ക്കുന്നതോ പോലെ. വന്ന പണമായോ പോയ പണമായോ കണക്കാക്കില്ല.</string>
+    <string name="fin_money_in_option">വന്ന പണം</string>
+</resources>

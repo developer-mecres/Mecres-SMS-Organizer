@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">ဝင်ငွေ</string>
+    <string name="fin_cat_housing">အိမ်ယာ (အိမ်ငှားခ/ထိန်းသိမ်းစရိတ်)</string>
+    <string name="fin_cat_loans_emi">ချေးငွေနှင့် အရစ်ကျ</string>
+    <string name="fin_cat_insurance">အာမခံ</string>
+    <string name="fin_cat_education">ပညာရေး</string>
+    <string name="fin_cat_children">ကလေးများ</string>
+    <string name="fin_cat_gifts_donations">လက်ဆောင်နှင့် အလှူ</string>
+    <string name="fin_cat_taxes_fees">အခွန်နှင့် ဘဏ်ဝန်ဆောင်ခ</string>
+    <string name="fin_cat_cash_atm">ငွေသားနှင့် ATM</string>
+    <string name="fin_cat_personal_care">ကိုယ်ရေးကိုယ်တာ စောင့်ရှောက်မှု</string>
+    <string name="fin_cat_fitness">ကြံ့ခိုင်ရေး</string>
+    <string name="fin_cat_pets">အိမ်မွေးတိရစ္ဆာန်</string>
+    <string name="fin_cat_business">စီးပွားရေး</string>
+    <string name="fin_cat_investment">ရင်းနှီးမြှုပ်နှံမှု</string>
+    <string name="fin_cat_ignore">လျစ်လျူရှုရန်</string>
+    <string name="fin_ignored_label">လျစ်လျူရှုထားသည်</string>
+    <string name="fin_ignore_sub">ဘယ်မှာမှ မတွက်ပါ</string>
+    <string name="fb_top_new_category">အမျိုးအစားအသစ် အကြံပြုရန်</string>
+</resources>

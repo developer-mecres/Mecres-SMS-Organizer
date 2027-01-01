@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">ចុចឱ្យជាប់ ដើម្បីថតសារជាវីដេអូ</string>
+    <string name="video_fits">សារមួយដាក់បានប្រហែល %d វិនាទី</string>
+    <string name="video_play">ចាក់សារជាវីដេអូ</string>
+    <string name="video_show">បង្ហាញវីដេអូ</string>
+    <string name="video_camera_needed">អនុញ្ញាតកាមេរ៉ា ដើម្បីថតរូប និងសារជាវីដេអូ</string>
+    <string name="video_to_video">ប្ដូរទៅសារជាវីដេអូ</string>
+    <string name="video_to_voice">ប្ដូរទៅសារជាសំឡេង</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Lekti sèlman. Mete l pa defo pou voye mesaj.</string>
+    <string name="readonly_no_access">Bay aksè pou montre mesaj ou yo.</string>
+    <string name="readonly_allow">Pèmèt</string>
+</resources>

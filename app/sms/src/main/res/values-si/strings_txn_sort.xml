@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">පිළිවෙළ</string>
+    <string name="sort_date_newest">දිනය: අලුත්ම මුලින්</string>
+    <string name="sort_date_oldest">දිනය: පරණම මුලින්</string>
+    <string name="sort_amount_low_high">මුදල: අඩු සිට වැඩි</string>
+    <string name="sort_amount_high_low">මුදල: වැඩි සිට අඩු</string>
+</resources>

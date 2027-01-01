@@ -13,9 +13,11 @@ class AppVersionTest {
         assertThat(AppVersion.versionName(LocalDate.of(2027, 1, 5))).isEqualTo("2027.01.05")
     }
 
-    @Test fun codeGoesUpByOne_onTheSameDayAndLater() {
-        assertThat(VersionState(day, 10).next(day)).isEqualTo(VersionState(day, 11))
-        assertThat(VersionState(day, 11).next(day.plusDays(3))).isEqualTo(VersionState(day.plusDays(3), 12))
+    // Two since 30 Dec 2026 (Arif), so the legacy build's code (one lower) is never a code already used.
+    @Test fun codeGoesUpByTwo_onTheSameDayAndLater() {
+        assertThat(VersionState(day, 10).next(day)).isEqualTo(VersionState(day, 12))
+        assertThat(VersionState(day, 12).next(day.plusDays(3))).isEqualTo(VersionState(day.plusDays(3), 14))
+        assertThat(VersionState(day, 11).next(day)).isEqualTo(VersionState(day, 13)) // an odd code still moves by two
     }
 
     @Test fun codeOutsidePlayLimits_isRefused() {

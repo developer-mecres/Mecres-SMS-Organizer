@@ -12,7 +12,8 @@ test("numbers that could identify someone are refused", () => {
 
 test("only the known fields are kept", () => {
   const votes = parseVotes({ votes: [{ vendor: "Cafe", sellerId: "cafe@bank", rail: "UPI", category: "food_dining", amount: 250, account: "1234" }] });
-  assert.deepEqual(votes, [{ name: "cafe", rail: "UPI", category: "food_dining" }, { name: "cafe@bank", rail: "UPI", category: "food_dining" }]);
+  // [entry] ties both names to the one vote the app sent (one contribution for the daily limit).
+  assert.deepEqual(votes, [{ name: "cafe", rail: "UPI", category: "food_dining", entry: 0 }, { name: "cafe@bank", rail: "UPI", category: "food_dining", entry: 0 }]);
 });
 
 test("bad requests are refused", () => {
@@ -32,6 +33,18 @@ test("published only with three voters and a majority", () => {
 test("one subscriber counts as one network", () => {
   assert.equal(networksOf("203.0.113.7").wide, networksOf("203.0.113.200").wide);
   assert.equal(networksOf("2001:db8:1:2::9").narrow, networksOf("2001:0db8:0001:0002:ffff:0:0:1").narrow);
-  assert.equal(networksOf("2001:db8:1:2::9").wide, networksOf("2001:db8:1:ffff::1").wide);
+  // IPv6: a /64 is one home or one phone, so it is the network that is counted (Arif, 29 Dec 2026).
+  assert.equal(networksOf("2001:db8:1:2::9").wide, networksOf("2001:db8:1:2:ffff::1").wide);
+  assert.notEqual(networksOf("2001:db8:1:2::9").wide, networksOf("2001:db8:1:ffff::1").wide);
   assert.notEqual(networksOf("2001:db8:1::1").wide, networksOf("2001:db8:2::1").wide);
+});
+
+test("the new spending categories are accepted; income, transfer and ignore never are", () => {
+  for (const category of ["housing", "loans_emi", "insurance", "education", "children", "gifts_donations", "taxes_fees",
+    "cash_atm", "personal_care", "fitness", "pets", "business", "investment", "travel"]) {
+    assert.ok(parseVotes({ votes: [{ vendor: "Some Shop", rail: "UPI", category }] }), category);
+  }
+  for (const category of ["income", "transfer", "ignore"]) {
+    assert.equal(parseVotes({ votes: [{ vendor: "Some Shop", rail: "UPI", category }] }), null, category);
+  }
 });

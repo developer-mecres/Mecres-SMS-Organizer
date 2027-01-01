@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">සම්බන්ධතා තෝරන්න</string>
+    <string name="compose_remove">%1$s ඉවත් කරන්න</string>
+    <string name="compose_no_contacts">දුරකථන අංකයක් ඇති සම්බන්ධතා නැත</string>
+    <string name="compose_contacts_denied">අය තෝරා ගැනීමට සම්බන්ධතාවලට ප්‍රවේශය දෙන්න.</string>
+</resources>

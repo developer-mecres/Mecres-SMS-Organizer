@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Ynkommen</string>
+    <string name="fin_cat_housing">Wenjen (hier/ûnderhâld)</string>
+    <string name="fin_cat_loans_emi">Lieningen en ôflossingen</string>
+    <string name="fin_cat_insurance">Fersekering</string>
+    <string name="fin_cat_education">Ûnderwiis</string>
+    <string name="fin_cat_children">Bern</string>
+    <string name="fin_cat_gifts_donations">Kado\'s en donaasjes</string>
+    <string name="fin_cat_taxes_fees">Belesting en bankkosten</string>
+    <string name="fin_cat_cash_atm">Kontant en pinautomaat</string>
+    <string name="fin_cat_personal_care">Persoanlike fersoarging</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Húsdieren</string>
+    <string name="fin_cat_business">Saaklik</string>
+    <string name="fin_cat_investment">Ynvestearingen</string>
+    <string name="fin_cat_ignore">Negearje</string>
+    <string name="fin_ignored_label">Negearre</string>
+    <string name="fin_ignore_sub">Wurdt nearne meiteld</string>
+    <string name="fb_top_new_category">In nije kategory foarstelle</string>
+</resources>

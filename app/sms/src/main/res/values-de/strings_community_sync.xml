@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Deine Beiträge werden etwa alle %1$s gesendet, und die Community-Updates werden dabei heruntergeladen.</string>
+    <string name="community_sync_note_daily">Deine Beiträge werden etwa einmal am Tag gesendet, und die Community-Updates werden dabei heruntergeladen.</string>
+    <string name="community_sync_note_hourly">Deine Beiträge werden etwa einmal pro Stunde gesendet, und die Community-Updates werden dabei heruntergeladen.</string>
+</resources>

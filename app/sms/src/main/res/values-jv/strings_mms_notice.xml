@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Pesen gambar ora bisa nganggo operator iki. Panjenengan tetep bisa njajal, utawa bagekake nganggo cara liya.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Pesen foto, swara lan video (MMS) isih beta lan bisa wae ora mlaku ing sawetara operator.</string>
+    <string name="group_sent_separately">Pesen grup dikirim menyang saben wong minangka SMS dhewe-dhewe.</string>
+</resources>

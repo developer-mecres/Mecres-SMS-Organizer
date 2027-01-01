@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ამ წელს</string>
+    <string name="fin_all_time">მთელი პერიოდი</string>
+    <string name="fin_spending_by_category">ხარჯები კატეგორიების მიხედვით</string>
+    <string name="sort_automatic">ავტომატური</string>
+    <string name="choice_stays_note">თქვენი არჩევანი ამ ტელეფონზე რჩება, თუ სარეზერვო ასლს არ შექმნით.</string>
+</resources>

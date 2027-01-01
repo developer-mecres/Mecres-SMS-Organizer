@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Sıfırdan başla ve yedeği geri yükle</string>
+    <string name="db_restore_body">Açılamayan Hatırlatıcılar ve Finans verileri temizlenip mesajlarından yeniden oluşturulur. Sonra kendi hatırlatıcılarını, Ödendi işaretlerini, bütçelerini ve kategorilerini geri getirmek için yedek dosyanı seç. SMS\'lerine dokunulmaz.</string>
+    <string name="backup_keep_data">Kaldırıyor musun? Android sorarsa \"Uygulama verilerini sakla\" kutusunu işaretle; yeniden yüklediğinde hatırlatıcıların, Finans verilerin ve ayarların geri gelir. Her telefon bu seçeneği göstermez, bu yüzden bir yedek dosyası da tut.</string>
+    <string name="google_backup_title">Seçimlerimi Google\'a yedekle</string>
+    <string name="google_backup_body">Android\'in kendi yedeklemesi ayarlarını, kategori seçimlerini, bütçelerini, hatırlatıcılarını ve yıldızlarını Google hesabında, ekran kilidinle şifreli olarak saklar; böylece yeni telefona geri gelir. Mesajların ve işlemlerin bunun içinde değildir: SMS\'lerinden yeniden okunur. Ekran kilidi yoksa hiçbir şey yedeklenmez.</string>
+</resources>

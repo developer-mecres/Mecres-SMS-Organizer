@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Այս տարի</string>
+    <string name="fin_all_time">Ամբողջ ժամանակ</string>
+    <string name="fin_spending_by_category">Ծախսերն ըստ կատեգորիաների</string>
+    <string name="sort_automatic">Ավտոմատ</string>
+    <string name="choice_stays_note">Ձեր ընտրությունները մնում են այս հեռախոսում, եթե այն չեք պահուստավորում։</string>
+</resources>

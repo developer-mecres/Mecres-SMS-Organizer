@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Všetky</string>
+    <string name="account_credit">Kreditné</string>
+    <string name="account_debit">Debetné</string>
+    <string name="card_spent">Minuté</string>
+    <string name="fin_show_balance">Zobraziť zostatok</string>
+    <string name="fin_show_balance_sub">Zostatok pochádza z tvojich SMS, skutočná suma sa môže líšiť</string>
+    <string name="fin_updated">Nedávno aktualizované</string>
+    <string name="fin_accounts">Účty</string>
+    <string name="fin_avbl_on">Disponibilný zostatok k %1$s</string>
+    <string name="fin_privacy_shared">Tvoje správy zostávajú v tomto telefóne. Aby sa dali výdavky lepšie triediť, zdieľa sa len názov obchodu alebo príjemcu, ID platby, typ platby a kategória. Vypnúť to môžeš v Nastaveniach.</string>
+    <string name="fin_privacy_local">Tvoje správy zostávajú v tomto telefóne. Nič z nich sa nezdieľa.</string>
+</resources>

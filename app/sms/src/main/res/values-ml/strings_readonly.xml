@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">വായിക്കാൻ മാത്രം. മെസേജ് അയയ്ക്കാൻ ഡിഫോൾട്ട് ആക്കുക.</string>
+    <string name="readonly_no_access">നിങ്ങളുടെ മെസേജുകൾ കാണിക്കാൻ ആക്സസ് അനുവദിക്കുക.</string>
+    <string name="readonly_allow">അനുവദിക്കുക</string>
+</resources>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">彩信在此运营商下无法正常使用。您仍可尝试，或改用其他方式分享。</string>
-    <string name="mms_group_texts">彩信在此运营商下无法正常使用，因此群发消息将作为单独的短信发送。</string>
+    <string name="mms_beta">测试版</string>
+    <string name="mms_beta_note">图片、语音和视频消息（彩信）目前为测试版，部分运营商可能无法使用。</string>
+    <string name="group_sent_separately">群组消息会以单独短信分别发给每个人。</string>
 </resources>

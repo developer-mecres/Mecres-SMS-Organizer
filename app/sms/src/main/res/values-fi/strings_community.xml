@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Lajittele kulut automaattisesti yhteisön avulla</string>
+    <string name="set_share_categories_sub">Maksut saavat automaattisesti luokan, kuten Ruoka tai Matkat, sen perusteella, mitä muut käyttäjät valitsivat samalle kaupalle. Vastineeksi, kun merkitset maksun itse, jaetaan vain kaupan tai maksunsaajan nimi, sen maksutunnus, maksutapa (kuten UPI) ja luokka. Ei koskaan summiasi, pankki- tai korttitietojasi, puhelinnumeroasi tai viestejäsi.</string>
+    <string name="community_refresh">Päivitä nyt</string>
+    <string name="community_failed">Päivitys ei onnistunut. Tarkista yhteys.</string>
+</resources>

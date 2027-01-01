@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Hou in om \'n videoboodskap op te neem</string>
+    <string name="video_fits">Omtrent %d sekondes pas in een boodskap</string>
+    <string name="video_play">Speel videoboodskap</string>
+    <string name="video_show">Wys video</string>
+    <string name="video_camera_needed">Laat die kamera toe om foto\'s en videoboodskappe te neem</string>
+    <string name="video_to_video">Skakel oor na videoboodskap</string>
+    <string name="video_to_voice">Skakel oor na stemboodskap</string>
+</resources>

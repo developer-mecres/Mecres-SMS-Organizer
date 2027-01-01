@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Табыс</string>
+    <string name="fin_cat_housing">Тұрғын үй (жалдау/күтіп ұстау)</string>
+    <string name="fin_cat_loans_emi">Несие және ай сайынғы төлем</string>
+    <string name="fin_cat_insurance">Сақтандыру</string>
+    <string name="fin_cat_education">Білім</string>
+    <string name="fin_cat_children">Балалар</string>
+    <string name="fin_cat_gifts_donations">Сыйлықтар мен қайырымдылық</string>
+    <string name="fin_cat_taxes_fees">Салықтар мен банк комиссиялары</string>
+    <string name="fin_cat_cash_atm">Қолма-қол ақша және банкомат</string>
+    <string name="fin_cat_personal_care">Сұлулық және күтім</string>
+    <string name="fin_cat_fitness">Фитнес</string>
+    <string name="fin_cat_pets">Үй жануарлары</string>
+    <string name="fin_cat_business">Бизнес</string>
+    <string name="fin_cat_investment">Инвестиция</string>
+    <string name="fin_cat_ignore">Елемеу</string>
+    <string name="fin_ignored_label">Еленбейді</string>
+    <string name="fin_ignore_sub">Еш жерде есептелмейді</string>
+    <string name="fb_top_new_category">Жаңа санат ұсыну</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Барысы</string>
+    <string name="account_credit">Кредит</string>
+    <string name="account_debit">Дебет</string>
+    <string name="card_spent">Тотылган</string>
+    <string name="fin_show_balance">Балансны күрсәтү</string>
+    <string name="fin_show_balance_sub">Баланс SMS-тан алына; чын сумма аермалы булырга мөмкин</string>
+    <string name="fin_updated">Күптән түгел яңартылды</string>
+    <string name="fin_accounts">Счетлар</string>
+    <string name="fin_avbl_on">%1$s көнгә калдык</string>
+    <string name="fin_privacy_shared">Хәбәрләрегез бу телефонда кала. Чыгымнарны бүлергә булышу өчен кибет яки алучы исеме, түләү ID-сы, түләү төре һәм категория генә бүлешелә. Моны Көйләүләрдә сүндерә аласыз.</string>
+    <string name="fin_privacy_local">Хәбәрләрегез бу телефонда кала. Алардан бернәрсә дә бүлешелми.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Alles</string>
+    <string name="account_credit">Krediet</string>
+    <string name="account_debit">Debiet</string>
+    <string name="card_spent">Spandeer</string>
+    <string name="fin_show_balance">Wys saldo</string>
+    <string name="fin_show_balance_sub">Die saldo kom uit jou SMS\'e; die werklike bedrag kan verskil</string>
+    <string name="fin_updated">Onlangs bygewerk</string>
+    <string name="fin_accounts">Rekeninge</string>
+    <string name="fin_avbl_on">Beskikb. saldo op %1$s</string>
+    <string name="fin_privacy_shared">Jou boodskappe bly op hierdie foon. Om uitgawes te help sorteer, word net die winkel- of begunstigdenaam, betaal-ID, betaalsoort en kategorie gedeel. Jy kan dit in Instellings afskakel.</string>
+    <string name="fin_privacy_local">Jou boodskappe bly op hierdie foon. Niks daaruit word gedeel nie.</string>
+</resources>

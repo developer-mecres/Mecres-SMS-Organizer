@@ -56,6 +56,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -182,10 +183,127 @@ class InboxViewModel @Inject constructor(
 
     fun toggleStar(id: Long) = Stars(context).toggle(id)
 
+    /** A message being moved to another category: what the picker shows and what the change acts on. */
+    private val picking = MutableStateFlow<com.mecres.smsorganizer.telephony.CategoryTarget?>(null)
+    val categoryPicker: StateFlow<com.mecres.smsorganizer.telephony.CategoryTarget?> = picking
+
+    /** Opens the picker for [messageId] in [threadId], or for the message that decides the conversation's category. */
+    fun pickCategory(threadId: Long, messageId: Long? = null) {
+        viewModelScope.launch {
+            val target = repo.categoryTarget(threadId, messageId)
+            if (target == null) Toast.makeText(context, ResourceStrings(context).get("cat_no_text"), Toast.LENGTH_SHORT).show()
+            picking.value = target
+        }
+    }
+
+    fun dismissCategoryPicker() { picking.value = null }
+
+    /** A community question about a conversation's newest message: the message, and the choices to show. */
+    class MessageQuestion internal constructor(val threadId: Long, val target: com.mecres.smsorganizer.telephony.CategoryTarget, val ui: com.mecres.smsorganizer.messages.CommunityQuestionUi)
+    private val asking = MutableStateFlow<MessageQuestion?>(null)
+    val communityQuestion: StateFlow<MessageQuestion?> = asking
+
+    /**
+     * Looks for a community question about [threadId] when it is opened (Arif, 29 Dec 2026): only for contributors,
+     * only when the community still needs answers for that format, never for a one-time code, a personal message or
+     * a contact, never once the user chose a category for it, at most 3 a day and never the same one twice.
+     */
+    fun checkQuestion(threadId: Long) {
+        if (asking.value?.threadId != threadId) asking.value = null
+        viewModelScope.launch {
+            val now = settings.settings.value
+            if (!Community.isOn(context, now)) return@launch
+            val target = repo.categoryTarget(threadId, null) ?: return@launch
+            val store = com.mecres.smsorganizer.telephony.MessageCategories.store(context)
+            val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                val chose = store.lookupChoice(target.correction.address, target.correction.senderKey, target.correction.body) != null
+                val q = Community.messageQuestion(context, now, target)
+                val key = Community.messageQuestionKey(target)
+                if (key == null || !com.mecres.smsorganizer.parse.community.CommunityAsk.mayAskAboutMessage(q, target.current, target.isContact, chose, true)) null
+                else if (!Community.asks(context).tryAsk(key, System.currentTimeMillis())) null
+                else q
+            } ?: return@launch
+            val options = if (found.disputed) found.messageCounts().map { (c, n) -> c to n }
+                else listOf(Category.TRANSACTIONS, Category.PROMOTIONS, Category.SERVICES, Category.GOVERNMENT).map { it to null }
+            if (found.disputed && options.isEmpty()) return@launch
+            asking.value = MessageQuestion(threadId, target, com.mecres.smsorganizer.messages.CommunityQuestionUi(found.disputed, options))
+        }
+    }
+
+    /** The answer is the user's own choice on this phone, and their vote: a yes to a suggested category counts too. */
+    fun answerQuestion(category: Category) {
+        val q = asking.value ?: return
+        asking.value = null
+        changeCategory(q.target, category, allFromSender = false)
+    }
+
+    /** "Something else": the full picker for the same message. */
+    fun answerQuestionWithPicker() {
+        val q = asking.value ?: return
+        asking.value = null
+        picking.value = q.target
+    }
+
+    fun dismissQuestion() { asking.value = null }
+
+    /** What the last change did, for the Undo on the snackbar. */
+    class CategoryChange internal constructor(
+        val to: Category, internal val undo: com.mecres.smsorganizer.parse.community.CategoryCorrections.Undo,
+        internal val senderBefore: Category?, internal val allFromSender: Boolean, internal val address: String,
+        @Volatile internal var shareId: String? = null,
+    ) {
+        /** Orders the queuing of the report and an Undo, so an Undo pressed while the report is being queued still takes it back. */
+        internal val lock = kotlinx.coroutines.sync.Mutex()
+        internal var undone = false
+    }
+    private val changes = MutableStateFlow<CategoryChange?>(null)
+    /** The change the snackbar offers to undo; null once it is gone. */
+    val lastCategoryChange: StateFlow<CategoryChange?> = changes
+
+    /**
+     * Files the picked message under [category] at once (the list moves it straight away) and, when the user
+     * contributes, queues the masked report, which waits long enough for Undo. With [allFromSender] the whole sender
+     * is filed there too, as the older sender choice did.
+     */
+    fun changeCategory(target: com.mecres.smsorganizer.telephony.CategoryTarget, category: Category, allFromSender: Boolean) {
+        picking.value = null
+        val address = target.correction.address
+        val store = com.mecres.smsorganizer.telephony.MessageCategories.store(context)
+        val undo = store.set(target.correction, category)
+        val senderBefore = senderCategories.of(address)
+        if (allFromSender) senderCategories.set(address, category) else com.mecres.smsorganizer.telephony.MessageCategories.changed()
+        val change = CategoryChange(category, undo, senderBefore, allFromSender, address)
+        changes.value = change
+        viewModelScope.launch {
+            change.lock.withLock {
+                if (change.undone) return@withLock
+                val id = Community.reportMessage(context, settings.settings.value, target, target.current, category) ?: return@withLock
+                change.shareId = id
+                // Teal handshake: this choice went (or is about to go) to the community.
+                store.markShared(target.correction)
+                com.mecres.smsorganizer.telephony.MessageCategories.changed()
+            }
+        }
+    }
+
+    /** Puts back what [change] did, unless a newer choice was made since; the queued report is taken back too. */
+    fun undoCategoryChange(change: CategoryChange) {
+        if (changes.value === change) changes.value = null
+        val store = com.mecres.smsorganizer.telephony.MessageCategories.store(context)
+        store.undo(change.undo)
+        if (change.allFromSender && senderCategories.of(change.address) == change.to) senderCategories.set(change.address, change.senderBefore)
+        com.mecres.smsorganizer.telephony.MessageCategories.changed()
+        viewModelScope.launch {
+            change.lock.withLock {
+                change.undone = true
+                change.shareId?.let { Community.cancel(context, it) }
+            }
+        }
+    }
+
+    fun categoryChangeShown(change: CategoryChange) { if (changes.value === change) changes.value = null }
+
     private val senderCategories = SenderCategories(context)
-    fun senderCategory(address: String): Category? = senderCategories.of(address)
-    /** A null [category] goes back to the automatic sorting. */
-    fun setSenderCategory(address: String, category: Category?) = senderCategories.set(address, category)
 
     /**
      * Whether reacting also texts the other side. Never to short codes (a text to one can be charged at a premium),

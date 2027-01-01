@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ሁሉም</string>
+    <string name="account_credit">ገቢ</string>
+    <string name="account_debit">ወጪ</string>
+    <string name="card_spent">የወጣ</string>
+    <string name="fin_show_balance">ቀሪ ሂሳብ አሳይ</string>
+    <string name="fin_show_balance_sub">ቀሪ ሂሳቡ ከኤስኤምኤስዎ የተወሰደ ነው፤ ትክክለኛው መጠን ሊለያይ ይችላል</string>
+    <string name="fin_updated">በቅርቡ የተዘመኑ</string>
+    <string name="fin_accounts">አካውንቶች</string>
+    <string name="fin_avbl_on">ቀሪ ሂሳብ በ%1$s</string>
+    <string name="fin_privacy_shared">መልእክቶችዎ በዚህ ስልክ ላይ ይቆያሉ። ወጪዎችን ለመደርደር እንዲረዳ የሚጋሩት የሱቁ ወይም የተከፋዩ ስም፣ የክፍያ ID፣ የክፍያ ዓይነት እና ምድብ ብቻ ናቸው። ይህን በቅንብሮች ውስጥ ማጥፋት ይችላሉ።</string>
+    <string name="fin_privacy_local">መልእክቶችዎ በዚህ ስልክ ላይ ይቆያሉ። ከእነሱ ምንም ነገር አይጋራም።</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ક્રમ ગોઠવો</string>
+    <string name="sort_date_newest">તારીખ: નવા પહેલાં</string>
+    <string name="sort_date_oldest">તારીખ: જૂના પહેલાં</string>
+    <string name="sort_amount_low_high">રકમ: ઓછીથી વધુ</string>
+    <string name="sort_amount_high_low">રકમ: વધુથી ઓછી</string>
+</resources>

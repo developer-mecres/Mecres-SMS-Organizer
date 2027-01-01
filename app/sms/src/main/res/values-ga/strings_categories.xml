@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Ioncam</string>
+    <string name="fin_cat_housing">Tithíocht (Cíos/cothabháil)</string>
+    <string name="fin_cat_loans_emi">Iasachtaí agus aisíocaíochtaí</string>
+    <string name="fin_cat_insurance">Árachas</string>
+    <string name="fin_cat_education">Oideachas</string>
+    <string name="fin_cat_children">Páistí</string>
+    <string name="fin_cat_gifts_donations">Bronntanais agus síntiúis</string>
+    <string name="fin_cat_taxes_fees">Cánacha agus táillí bainc</string>
+    <string name="fin_cat_cash_atm">Airgead tirim agus ATM</string>
+    <string name="fin_cat_personal_care">Cúram pearsanta</string>
+    <string name="fin_cat_fitness">Aclaíocht</string>
+    <string name="fin_cat_pets">Peataí</string>
+    <string name="fin_cat_business">Gnó</string>
+    <string name="fin_cat_investment">Infheistíocht</string>
+    <string name="fin_cat_ignore">Déan neamhaird de</string>
+    <string name="fin_ignored_label">Neamhairde</string>
+    <string name="fin_ignore_sub">Ní áirítear é áit ar bith</string>
+    <string name="fb_top_new_category">Mol catagóir nua</string>
+</resources>

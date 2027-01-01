@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Goşantlaryňyz takmynan her %1$s iberilýär we jemgyýetiň täzelenmeleri ýüklenýär.</string>
+    <string name="community_sync_note_daily">Goşantlaryňyz takmynan günde bir gezek iberilýär we jemgyýetiň täzelenmeleri ýüklenýär.</string>
+    <string name="community_sync_note_hourly">Goşantlaryňyz takmynan sagatda bir gezek iberilýär we jemgyýetiň täzelenmeleri ýüklenýär.</string>
+</resources>

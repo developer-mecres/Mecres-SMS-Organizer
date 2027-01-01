@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Sissetulek</string>
+    <string name="fin_cat_housing">Eluase (üür/haldustasu)</string>
+    <string name="fin_cat_loans_emi">Laenud ja järelmaksud</string>
+    <string name="fin_cat_insurance">Kindlustus</string>
+    <string name="fin_cat_education">Haridus</string>
+    <string name="fin_cat_children">Lapsed</string>
+    <string name="fin_cat_gifts_donations">Kingitused ja annetused</string>
+    <string name="fin_cat_taxes_fees">Maksud ja pangatasud</string>
+    <string name="fin_cat_cash_atm">Sularaha ja automaadid</string>
+    <string name="fin_cat_personal_care">Ilu ja hoolitsus</string>
+    <string name="fin_cat_fitness">Sport ja treening</string>
+    <string name="fin_cat_pets">Lemmikloomad</string>
+    <string name="fin_cat_business">Äri</string>
+    <string name="fin_cat_investment">Investeeringud</string>
+    <string name="fin_cat_ignore">Ignoreeri</string>
+    <string name="fin_ignored_label">Ignoreeritud</string>
+    <string name="fin_ignore_sub">Ei arvestata kuskil</string>
+    <string name="fb_top_new_category">Soovita uut kategooriat</string>
+</resources>

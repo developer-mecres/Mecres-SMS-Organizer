@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">پەقەت ئوقۇشقىلا بولىدۇ. ئۇچۇر يوللاش ئۈچۈن كۆڭۈلدىكى ئەپ قىلىڭ.</string>
+    <string name="readonly_no_access">ئۇچۇرلىرىڭىزنى كۆرسىتىش ئۈچۈن زىيارەت قىلىشقا رۇخسەت قىلىڭ.</string>
+    <string name="readonly_allow">رۇخسەت قىلىش</string>
+</resources>

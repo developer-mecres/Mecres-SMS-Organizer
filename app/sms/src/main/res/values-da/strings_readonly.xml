@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Kun læsning. Angiv som standard for at sende beskeder.</string>
+    <string name="readonly_no_access">Giv adgang for at vise dine beskeder.</string>
+    <string name="readonly_allow">Tillad</string>
+</resources>

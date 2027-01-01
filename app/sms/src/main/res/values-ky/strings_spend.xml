@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Жаңы чыгымдардын категориясын суроо</string>
+    <string name="set_ask_category_sub">SMS\'те акча короткону жазылса, терезе чыгат</string>
+    <string name="spend_title">Сиз %1$s короттуңуз</string>
+    <string name="spend_ask">Бул кайсы категория?</string>
+    <string name="spend_later">Азыр эмес</string>
+</resources>

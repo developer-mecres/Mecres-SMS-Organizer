@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Kembali</string>
     <string name="common_close">Tutup</string>
     <string name="common_cancel">Batal</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Mula</string>
     <string name="common_change_language">Tukar bahasa</string>
     <string name="common_step_of">Langkah %1$d daripada %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Paparan</string>
     <string name="set_theme">Tema</string>
     <string name="set_theme_follow">Ikut telefon</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Kongsi data penggunaan</string>
     <string name="set_share_data_sub">Ciri yang digunakan, serta ranap atau pepijat. Hanya untuk menambah baik aplikasi.</string>
     <string name="set_privacy_policy_sub">Bahasa mudah atau bahasa undang-undang</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Hubungi sokongan, hantar maklum balas</string>
     <string name="sup_contact_sub">Tanya soalan atau laporkan masalah</string>
     <string name="sup_feedback_sub">Beritahu kami apa yang boleh diperbaiki</string>
@@ -78,8 +72,6 @@
     <string name="sup_attach_screenshot">Lampirkan tangkapan skrin ini</string>
     <string name="sup_message_sent">Mesej dihantar</string>
     <string name="sup_thanks_feedback">Terima kasih atas maklum balas anda</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Dasar privasi</string>
     <string name="pp_simple_tab">Terangkan dengan mudah</string>
     <string name="pp_legal_tab">Bahasa undang-undang</string>
@@ -94,8 +86,6 @@
     <string name="pp_consent_body">Kongsi ciri yang anda gunakan dan sebarang ranap. Tiada maklumat peribadi.</string>
     <string name="pp_dont_share">Jangan kongsi</string>
     <string name="pp_change_later">Anda boleh menukarnya bila-bila masa dalam Tetapan.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Mesej</string>
     <string name="nav_reminders">Peringatan</string>
@@ -104,13 +94,9 @@
     <string name="new_message">Mesej baharu</string>
     <string name="new_message_short">Baharu</string>
     <string name="nav_messages_app">Aplikasi mesej</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Tanda semua sudah dibaca</string>
     <string name="menu_blocked_senders">Penghantar disekat</string>
     <string name="menu_scam_filter">Penapis penipuan</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Semua</string>
     <string name="chip_personal">Peribadi</string>
     <string name="chip_transactions">Transaksi</string>
@@ -151,8 +137,6 @@
     <string name="blocked_as_scam">Disekat sebagai penipuan</string>
     <string name="unblock">Nyahsekat</string>
     <string name="blocked_empty">Belum ada yang disekat. Buka mesej penipuan dan ketik \"Sekat penghantar\".</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Mesej</string>
     <string name="set_default_filter">Penapis lalai</string>
     <string name="set_default_filter_sub">Dipaparkan apabila aplikasi dibuka</string>
@@ -195,8 +179,6 @@
     <string name="set_drive_backup">Sandaran Google Drive</string>
     <string name="set_drive_backup_off">Mati · tiada apa-apa keluar dari telefon</string>
     <string name="set_drive_backup_on">%1$s, disulitkan · terakhir: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Artikel bantuan</string>
     <string name="help_articles_sub">Aplikasi SMS lalai, OTP, sandaran, penapis penipuan</string>
     <string name="contact_topic_otp">OTP tidak muncul</string>
@@ -213,8 +195,6 @@
     <string name="fb_cat_design">Reka bentuk</string>
     <string name="fb_hint">Apa yang patut kami ubah?</string>
     <string name="fb_done_body">Ini terus dihantar kepada pasukan yang membina aplikasi ini.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Sandaran</string>
     <string name="backup_off_body">Mati. Mesej anda hanya disimpan dalam telefon ini sehingga anda menghidupkan sandaran.</string>
     <string name="backup_on_body">Hidup. Sandaran terakhir %1$s.</string>
@@ -236,8 +216,6 @@
     <string name="backup_just_now">Hari ini, tadi</string>
     <string name="backup_toast_on">Sandaran hidup. Berjalan setiap hari, disulitkan.</string>
     <string name="backup_toast_done">Sandaran selesai</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Isi rumah</string>
     <string name="hh_link_partner">Sambung dengan pasangan</string>
     <string name="hh_scan">Imbas dengan telefon pasangan</string>
@@ -263,8 +241,6 @@
     <string name="hh_qr">Kod QR untuk bersambung</string>
     <string name="hh_toast_shared">Akaun bersama dikongsi dengan pasangan</string>
     <string name="hh_toast_stopped">Perkongsian dihentikan</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Apa yang kami kumpul, hanya untuk menambah baik aplikasi</string>
     <string name="pp_sms_features_sub">Supaya kami tahu apa yang perlu diperbaiki</string>
     <string name="pp_sms_crashes_sub">Supaya kami boleh membaiki yang rosak</string>
@@ -278,8 +254,6 @@
     <string name="pp_sms_no_ip">Alamat IP tidak disimpan</string>
     <string name="pp_sms_no_ip_sub">Laporan ranap dan penggunaan disimpan tanpa alamat IP anda.</string>
     <string name="pp_policy_version">Versi dasar</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Tertunggak</string>
     <string name="rem_today">Hari ini</string>
     <string name="rem_upcoming">Akan datang</string>
@@ -300,8 +274,6 @@
     <string name="rem_your_reminder">Peringatan anda</string>
     <string name="rem_checkin_opens">Daftar masuk web dibuka %1$s</string>
     <string name="rem_mark_bill_paid">Tanda bil sudah dibayar</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Ringkasan</string>
     <string name="fin_recent">Transaksi terkini</string>
     <string name="fin_recent_short">Transaksi</string>
@@ -355,8 +327,6 @@
     <string name="acc_savings">Simpanan</string>
     <string name="acc_salary">Gaji</string>
     <string name="acc_salary_credit">Gaji masuk</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Kod sekali guna</string>
     <string name="otp_login_code">Kod log masuk · sah %1$d minit</string>
     <string name="otp_copy">Salin kod</string>
@@ -385,12 +355,10 @@
     <string name="toast_not_scam">Terima kasih. Aplikasi belajar daripada ini.</string>
     <string name="toast_describe_first">Terangkan masalahnya dahulu</string>
     <string name="lang_choose">Pilih bahasa anda</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">SMS anda tersusun, OTP, bil dan perbelanjaan di satu tempat.</string>
     <string name="onb_card_noads">Aplikasi ini bebas iklan dan akan sentiasa begitu.</string>
     <string name="onb_card_phone">Kekal dalam telefon</string>
-    <string name="onb_card_phone_body">Mesej, nama, nombor telefon, data kewangan dan OTP anda tidak pernah keluar dari telefon.</string>
+    <string name="onb_card_phone_body">Mesej, OTP, nama, nombor dan transaksi anda tidak pernah keluar dari telefon. Tetapan, bajet dan peringatan hanya disimpan dalam sandaran Google anda sendiri yang disulitkan.</string>
     <string name="onb_card_help">Bantu kami jadi lebih baik</string>
     <string name="onb_card_help_body">Beritahu kami melalui Bantuan &amp; sokongan apabila ada yang tidak berfungsi.</string>
     <string name="onb_off_note">Sandaran Google Drive dan perkongsian akaun bersama kekal mati sehingga anda sendiri menghidupkannya.</string>
@@ -434,8 +402,6 @@
     <string name="lock_pin">Guna PIN telefon</string>
     <string name="reopen_body">Aplikasi ditutup. Buka semula untuk menyediakan.</string>
     <string name="reopen_btn">Buka aplikasi</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Berjalan di latar belakang tanpa had</string>
     <string name="perm_battery_why">Supaya OTP dan peringatan tiba tepat pada masanya walaupun aplikasi ditutup</string>
     <string name="perm_battery_hint">Ketik Bateri, kemudian Tanpa had</string>
@@ -462,4 +428,80 @@
     <string name="voice_discard">Padam</string>
     <string name="react_sends">Menghantar teks kepada mereka</string>
     <string name="react_copy">Salin</string>
+    <string name="sched_button">Jadualkan</string>
+    <string name="sched_send_scheduled">Jadualkan mesej</string>
+    <string name="sched_clear">Jangan jadualkan</string>
+    <string name="sched_goes">Dihantar %1$s</string>
+    <string name="sched_title">Jadualkan mesej</string>
+    <string name="sched_change_time">Tukar masa</string>
+    <string name="sched_pick_custom">Pilih tarikh dan masa</string>
+    <string name="sched_next">Seterusnya</string>
+    <string name="sched_back">Kembali</string>
+    <string name="sched_set_time">Tetapkan masa</string>
+    <string name="sched_quick_later">Nanti hari ini</string>
+    <string name="sched_quick_tonight">Malam ini</string>
+    <string name="sched_quick_tomorrow_morning">Esok pagi</string>
+    <string name="sched_quick_tomorrow_evening">Esok petang</string>
+    <string name="sched_quick_monday">Isnin depan</string>
+    <string name="sched_today_at">Hari ini, %1$s</string>
+    <string name="sched_tomorrow_at">Esok, %1$s</string>
+    <string name="sched_too_soon">Pilih masa sekurang-kurangnya 2 minit dari sekarang.</string>
+    <string name="sched_too_far">Pilih masa dalam tempoh setahun.</string>
+    <string name="sched_empty">Tulis mesej dulu.</string>
+    <string name="sched_no_recipients">Sesetengah nombor ini tidak boleh menerima SMS.</string>
+    <string name="sched_too_many">Terlalu banyak mesej dijadualkan. Hantar atau padam sebahagian dulu.</string>
+    <string name="sched_failed">Tidak dapat dijadualkan. Sila cuba lagi.</string>
+    <string name="sched_done">Dijadualkan pada %1$s</string>
+    <string name="sched_done_several">Dijadualkan sebagai %1$d mesej berasingan, %2$s</string>
+    <string name="sched_moved">Dialihkan ke %1$s</string>
+    <string name="sched_note_inexact">Masa tepat dimatikan, jadi mesej mungkin dihantar lewat beberapa minit. Anda boleh menghidupkannya dalam Tetapan.</string>
+    <string name="sched_may_be_late">mungkin lewat beberapa minit</string>
+    <string name="sched_exact_title">Biar mesej berjadual dihantar tepat pada masanya</string>
+    <string name="sched_exact_body">Android perlukan kebenaran anda supaya apl boleh melakukan sesuatu tepat pada minitnya. Tanpanya, mesej berjadual mungkin dihantar lewat beberapa minit apabila telefon tidak digunakan.\n\nSekarang \"Penggera &amp; peringatan\" untuk apl ini akan dibuka. Hidupkannya, kemudian kembali.</string>
+    <string name="sched_exact_allow">Buka Penggera &amp; peringatan</string>
+    <string name="sched_not_now">Bukan sekarang</string>
+    <string name="sched_status_pending">Dijadualkan · %1$s</string>
+    <string name="sched_status_pending_sim">Dijadualkan · %1$s · %2$s</string>
+    <string name="sched_status_sending">Menghantar…</string>
+    <string name="sched_status_waiting">Tiada isyarat pada %1$s. Mencuba hingga %2$s</string>
+    <string name="sched_status_late">Lewat, telefon tadi dimatikan. Ketik untuk hantar atau padam</string>
+    <string name="sched_status_sim">SIM itu tiada dalam telefon. Ketik untuk pilih yang lain</string>
+    <string name="sched_status_failed">Tidak dihantar. Ketik untuk cuba lagi</string>
+    <string name="sched_separate">Dihantar sebagai %1$d mesej berasingan</string>
+    <string name="sched_photo_beta">Mesej bergambar (Beta)</string>
+    <string name="sched_send_now">Hantar sekarang</string>
+    <string name="sched_retry">Cuba lagi</string>
+    <string name="sched_edit">Edit teks</string>
+    <string name="sched_change_sim">Tukar SIM</string>
+    <string name="sched_delete">Padam</string>
+    <string name="sched_everyone">Perubahan di sini terpakai kepada kesemua %1$d orang.</string>
+    <string name="sched_deleted">Mesej berjadual dipadam</string>
+    <string name="sched_updated">Mesej berjadual dikemas kini</string>
+    <string name="sched_list_title">Mesej berjadual</string>
+    <string name="sched_list_empty">Tiada mesej berjadual. Ketik jam di sebelah Hantar, atau tekan lama Hantar, untuk menjadualkan.</string>
+    <string name="sched_card_title">Mesej berjadual: %1$d</string>
+    <string name="sched_card_next">Seterusnya: %1$s</string>
+    <string name="sched_card_needs">Ada yang perlukan anda</string>
+    <string name="sched_exact_row">Masa tepat</string>
+    <string name="sched_exact_on">Dibenarkan. Mesej dihantar tepat pada minitnya.</string>
+    <string name="sched_exact_off">Tidak dibenarkan. Mesej mungkin dihantar lewat beberapa minit.</string>
+    <string name="sched_exact_allow_short">Benarkan</string>
+    <string name="sched_late_row">Jika mesej berjadual lewat</string>
+    <string name="sched_late_hour">Hantar jika lewat kurang 1 jam, jika tidak tanya dulu</string>
+    <string name="sched_late_send">Sentiasa hantar</string>
+    <string name="sched_late_ask">Sentiasa tanya saya</string>
+    <string name="sched_notify_row">Beritahu apabila dihantar</string>
+    <string name="sched_notify_sub">Pemberitahuan senyap. Jika ada yang tidak dihantar, anda sentiasa tahu.</string>
+    <string name="sched_channel">Mesej berjadual</string>
+    <string name="sched_late_title">Mesej berjadual kepada %1$s lewat</string>
+    <string name="sched_late_text">Telefon dimatikan pada %1$s. Hantar sekarang?</string>
+    <string name="sched_dont_send">Jangan hantar</string>
+    <string name="sched_sim_missing_title">SIM untuk mesej berjadual tiada</string>
+    <string name="sched_sim_missing_text">Mesej kepada %1$s sepatutnya dihantar dari SIM yang kini tiada dalam telefon.</string>
+    <string name="sched_send_from_other">Hantar dari SIM %1$d</string>
+    <string name="sched_not_sent_title">Mesej berjadual kepada %1$s tidak dihantar</string>
+    <string name="sched_not_sent_no_signal">Tiada isyarat dari %1$s selama 2 jam.</string>
+    <string name="sched_not_sent_other">Telefon tidak dapat menghantarnya pada %1$s.</string>
+    <string name="sched_sent_title">Mesej berjadual dihantar</string>
+    <string name="sched_sent_late_title">Mesej berjadual dihantar lewat</string>
 </resources>

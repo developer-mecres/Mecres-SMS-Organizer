@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Anontanio ny sokajy ho an\'ny fandaniana vaovao</string>
+    <string name="set_ask_category_sub">Miseho rehefa misy SMS milaza fa nisy vola lany</string>
+    <string name="spend_title">Nandany %1$s ianao</string>
+    <string name="spend_ask">Sokajy inona ity?</string>
+    <string name="spend_later">Tsy izao</string>
+</resources>

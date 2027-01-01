@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Se o se abelanang se romelwa, mme dintšhafatso tsa setšhaba di tsenngwa, ka nako e ka nna %1$s nngwe le nngwe.</string>
+    <string name="community_sync_note_daily">Se o se abelanang se romelwa, mme dintšhafatso tsa setšhaba di tsenngwa, ka nako e ka nna gangwe ka letsatsi.</string>
+    <string name="community_sync_note_hourly">Se o se abelanang se romelwa, mme dintšhafatso tsa setšhaba di tsenngwa, ka nako e ka nna gangwe ka ura.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ኩሉ</string>
+    <string name="account_credit">ኣታዊ</string>
+    <string name="account_debit">ወጻኢ</string>
+    <string name="card_spent">ዝወጽአ</string>
+    <string name="fin_show_balance">ተረፍ ኣርኢ</string>
+    <string name="fin_show_balance_sub">ተረፍ ካብ ኤስኤምኤስኩም ዝተወስደ እዩ፣ እቲ ሓቀኛ መጠን ክፈላለ ይኽእል</string>
+    <string name="fin_updated">ብቐረባ ዝተሓደሱ</string>
+    <string name="fin_accounts">ሕሳባት</string>
+    <string name="fin_avbl_on">ተረፍ ኣብ %1$s</string>
+    <string name="fin_privacy_shared">መልእኽትታትኩም ኣብዚ ተሌፎን ይጸንሑ። ወጻኢታት ንምስራዕ ንኽሕግዝ፣ ዝካፈል ስም ድኳን ወይ ተቐባሊ ክፍሊት፣ ID ክፍሊት፣ ዓይነት ክፍሊትን ምድብን ጥራይ እዩ። ነዚ ኣብ ቅጥዕታት ክትዓጽውዎ ትኽእሉ ኢኹም።</string>
+    <string name="fin_privacy_local">መልእኽትታትኩም ኣብዚ ተሌፎን ይጸንሑ። ካብኦም ዋላ ሓደ ነገር ኣይካፈልን።</string>
+</resources>

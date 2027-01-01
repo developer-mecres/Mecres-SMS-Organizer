@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">वीडियो मैसेज रिकॉर्ड करबाक लेल दबा क\' राखू</string>
+    <string name="video_fits">एक मैसेज मे लगभग %d सेकंड आबि सकैत अछि</string>
+    <string name="video_play">वीडियो मैसेज चलाउ</string>
+    <string name="video_show">वीडियो देखाउ</string>
+    <string name="video_camera_needed">फोटो आ वीडियो मैसेज लेबाक लेल कैमराक अनुमति दियौ</string>
+    <string name="video_to_video">वीडियो मैसेज पर जाउ</string>
+    <string name="video_to_voice">वॉयस मैसेज पर जाउ</string>
+</resources>

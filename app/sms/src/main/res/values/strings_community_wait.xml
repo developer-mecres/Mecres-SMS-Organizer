@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Waiting for translation (see WEBLATE.md). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="set_contribute_wait">New votes can take up to 3 days to count.</string>
+</resources>

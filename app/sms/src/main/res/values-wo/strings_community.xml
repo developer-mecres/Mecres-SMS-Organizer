@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Xàjjale say dépenses ci boppam, ak ndimbalu mbooloo mi</string>
+    <string name="set_share_categories_sub">Fey yi dinañu am xeet ni Lekk walla Tukki ci boppam, jukkee ci li yeneen jëfandikukat tànn ngir benn bitik bi. Ci weccit, bu nga tag benn, tur bitik bi walla ki ñu fey, ID fey bi, type fey bi (ni UPI) ak xeet bi rekk lañuy séddoo. Duñu séddoo mukk limu sa xaalis, xibaaru sa bank walla sa carte, sa nimero telefon walla sa message yi.</string>
+    <string name="community_refresh">Yeesal léegi</string>
+    <string name="community_failed">Mënunu ko yeesal. Seetal sa connexion.</string>
+</resources>

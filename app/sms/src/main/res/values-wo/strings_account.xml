@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Yépp</string>
+    <string name="account_credit">Crédit</string>
+    <string name="account_debit">Débit</string>
+    <string name="card_spent">Dépensé</string>
+    <string name="fin_show_balance">Wone solde</string>
+    <string name="fin_show_balance_sub">Solde bi ci sa SMS la jóge; xaalis bi nekk dëgg mën na wuute</string>
+    <string name="fin_updated">Yeesal nañu ko léegi</string>
+    <string name="fin_accounts">Compte yi</string>
+    <string name="fin_avbl_on">Solde bi am ci %1$s</string>
+    <string name="fin_privacy_shared">Sa message yi dinañu des ci telefon bii. Ngir dimbali xàjjale say dépenses, tur bitik bi walla ki ñu fey, ID fey bi, type fey bi ak xeet bi rekk lañuy séddoo. Mën nga ko fey ci Paramètres.</string>
+    <string name="fin_privacy_local">Sa message yi dinañu des ci telefon bii. Dara ci ñoom duñu ko séddoo.</string>
+</resources>

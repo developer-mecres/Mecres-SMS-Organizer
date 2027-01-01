@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Ukufunda kuphela. Setha njengezenzakalelayo ukuze uthumele imilayezo.</string>
+    <string name="readonly_no_access">Vumela ukufinyelela ukuze kuboniswe imilayezo yakho.</string>
+    <string name="readonly_allow">Vumela</string>
+</resources>

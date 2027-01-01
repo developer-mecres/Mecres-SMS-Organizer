@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sortér dit forbrug automatisk, med hjælp fra fællesskabet</string>
+    <string name="set_share_categories_sub">Betalinger får automatisk en kategori, fx Mad eller Rejser, ud fra hvad andre brugere har valgt for den samme butik. Til gengæld deles kun butikkens eller modtagerens navn, dens betalings-id, betalingstypen (fx UPI) og kategorien, når du tagger en betaling. Aldrig dine beløb, bank- eller kortoplysninger, dit telefonnummer eller dine beskeder.</string>
+    <string name="community_refresh">Opdater nu</string>
+    <string name="community_failed">Kunne ikke opdatere. Tjek din forbindelse.</string>
+</resources>

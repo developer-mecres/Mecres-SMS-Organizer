@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Dhammaan</string>
+    <string name="account_credit">Soo gal</string>
+    <string name="account_debit">Ka bax</string>
+    <string name="card_spent">La isticmaalay</string>
+    <string name="fin_show_balance">Tus haraaga</string>
+    <string name="fin_show_balance_sub">Haraagu wuxuu ka yimaadaa SMS-kaaga; qadarka dhabta ahi wuu kala duwanaan karaa</string>
+    <string name="fin_updated">Dhawaan la cusboonaysiiyay</string>
+    <string name="fin_accounts">Akoonnada</string>
+    <string name="fin_avbl_on">Haraaga jira %1$s</string>
+    <string name="fin_privacy_shared">Fariimahaagu waxay ku jiraan taleefankan. Si loo caawiyo kala soocidda kharashka, waxaa la wadaagaa kaliya magaca dukaanka ama qofka lacagta la siiyay, aqoonsiga lacag bixinta, nooca lacag bixinta iyo qaybta. Waxaad tan ka dami kartaa Dejinta.</string>
+    <string name="fin_privacy_local">Fariimahaagu waxay ku jiraan taleefankan. Waxba kuwooda lama wadaago.</string>
+</resources>

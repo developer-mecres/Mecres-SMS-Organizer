@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Xərcləri icmanın köməyi ilə avtomatik çeşidlə</string>
+    <string name="set_share_categories_sub">Ödənişlər eyni mağaza üçün digər istifadəçilərin seçdiyinə əsasən avtomatik olaraq Yemək və ya Səyahət kimi kateqoriya alır. Əvəzində, siz bir ödənişə etiket qoyanda yalnız mağaza və ya alıcının adı, onun ödəniş ID-si, ödəniş növü (məsələn, UPI) və kateqoriya paylaşılır. Məbləğləriniz, bank və ya kart məlumatlarınız, telefon nömrəniz və mesajlarınız heç vaxt paylaşılmır.</string>
+    <string name="community_refresh">İndi yenilə</string>
+    <string name="community_failed">Yeniləmək alınmadı. İnternet bağlantınızı yoxlayın.</string>
+</resources>

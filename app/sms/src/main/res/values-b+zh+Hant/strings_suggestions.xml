@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">是你自己帳戶之間的轉帳嗎？</string>
+    <string name="fin_sugg_card_title">是繳信用卡帳單嗎？</string>
+    <string name="fin_sugg_sender_transfer_title">這位付款方的款項是轉帳嗎？</string>
+    <string name="fin_sugg_sender_income_title">這位付款方的款項是收入嗎？</string>
+    <string name="fin_sugg_pair_body">%1$s 從 %2$s 轉出，轉入了 %3$s。</string>
+    <string name="fin_sugg_out_body">從 %2$s 轉出的 %1$s 看起來是繳信用卡帳單。</string>
+    <string name="fin_sugg_in_body">%1$s 轉入了 %2$s。</string>
+    <string name="fin_sugg_sender_one">與 %1$s 的 1 筆交易。你之前為它選過這個。</string>
+    <string name="fin_sugg_sender_many">與 %2$s 的 %1$d 筆交易。你之前為它選過這個。</string>
+    <string name="fin_sugg_yes_transfer">標為轉帳</string>
+    <string name="fin_sugg_yes_income">標為收入</string>
+    <string name="fin_sugg_no">不是</string>
+    <string name="fin_suggest_category">沒有你要的類別？建議一個</string>
+</resources>

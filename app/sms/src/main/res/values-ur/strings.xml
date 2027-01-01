@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">واپس</string>
     <string name="common_close">بند کریں</string>
     <string name="common_cancel">منسوخ کریں</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">شروع کریں</string>
     <string name="common_change_language">زبان بدلیں</string>
     <string name="common_step_of">مرحلہ %1$d از %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">ظاہری شکل</string>
     <string name="set_theme">تھیم</string>
     <string name="set_theme_follow">فون جیسا</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">استعمال کا ڈیٹا شیئر کریں</string>
     <string name="set_share_data_sub">کون سے فیچر استعمال ہوتے ہیں، اور کریش یا خرابیاں۔ صرف ایپ بہتر بنانے کے لیے۔</string>
     <string name="set_privacy_policy_sub">آسان ورژن یا قانونی زبان</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">سپورٹ سے رابطہ، فیڈبیک بھیجیں</string>
     <string name="sup_contact_sub">سوال پوچھیں یا مسئلہ بتائیں</string>
     <string name="sup_feedback_sub">بتائیں کیا بہتر کریں</string>
@@ -79,8 +73,6 @@
     <string name="sup_attach_screenshot">اس اسکرین کا اسکرین شاٹ لگائیں</string>
     <string name="sup_message_sent">پیغام بھیج دیا گیا</string>
     <string name="sup_thanks_feedback">فیڈبیک کا شکریہ</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">پرائیویسی پالیسی</string>
     <string name="pp_simple_tab">آسان الفاظ میں</string>
     <string name="pp_legal_tab">قانونی زبان</string>
@@ -95,8 +87,6 @@
     <string name="pp_consent_body">بتائیں آپ کون سے فیچر استعمال کرتے ہیں اور کوئی کریش ہو تو۔ کچھ بھی ذاتی نہیں۔</string>
     <string name="pp_dont_share">شیئر نہ کریں</string>
     <string name="pp_change_later">آپ اسے کبھی بھی سیٹنگز میں بدل سکتے ہیں۔</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">میسجز</string>
     <string name="nav_reminders">یاد دہانیاں</string>
@@ -105,13 +95,9 @@
     <string name="new_message">نیا میسج</string>
     <string name="new_message_short">نیا</string>
     <string name="nav_messages_app">میسجنگ ایپ</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">سب کو پڑھا ہوا کریں</string>
     <string name="menu_blocked_senders">بلاک کیے گئے بھیجنے والے</string>
     <string name="menu_scam_filter">فراڈ فلٹر</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">سب</string>
     <string name="chip_personal">ذاتی</string>
     <string name="chip_transactions">لین دین</string>
@@ -152,8 +138,6 @@
     <string name="blocked_as_scam">فراڈ کے طور پر بلاک</string>
     <string name="unblock">ان بلاک کریں</string>
     <string name="blocked_empty">کوئی بلاک نہیں۔ فراڈ میسج کھولیں اور \"بھیجنے والے کو بلاک کریں\" دبائیں۔</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">میسجز</string>
     <string name="set_default_filter">ڈیفالٹ فلٹر</string>
     <string name="set_default_filter_sub">ایپ کھلنے پر نظر آتا ہے</string>
@@ -196,8 +180,6 @@
     <string name="set_drive_backup">Google Drive بیک اپ</string>
     <string name="set_drive_backup_off">آف · فون سے کچھ باہر نہیں جاتا</string>
     <string name="set_drive_backup_on">%1$s، انکرپٹڈ · آخری: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">مدد کے مضامین</string>
     <string name="help_articles_sub">ڈیفالٹ SMS ایپ، OTP، بیک اپ، فراڈ فلٹر</string>
     <string name="contact_topic_otp">OTP نظر نہیں آ رہا</string>
@@ -214,8 +196,6 @@
     <string name="fb_cat_design">ڈیزائن</string>
     <string name="fb_hint">ہمیں کیا بدلنا چاہیے؟</string>
     <string name="fb_done_body">یہ سیدھا ایپ بنانے والی ٹیم کو جاتا ہے۔</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">بیک اپ</string>
     <string name="backup_off_body">آف۔ جب تک آپ بیک اپ آن نہ کریں، آپ کے میسجز صرف اسی فون پر رہتے ہیں۔</string>
     <string name="backup_on_body">آن۔ آخری بیک اپ %1$s۔</string>
@@ -237,8 +217,6 @@
     <string name="backup_just_now">آج، ابھی ابھی</string>
     <string name="backup_toast_on">بیک اپ آن ہے۔ روزانہ چلتا ہے، انکرپٹڈ۔</string>
     <string name="backup_toast_done">بیک اپ مکمل</string>
-
-    <!-- sms_household -->
     <string name="hh_title">گھرانہ</string>
     <string name="hh_link_partner">اپنے شریکِ حیات سے لنک کریں</string>
     <string name="hh_scan">شریکِ حیات کے فون سے اسکین کریں</string>
@@ -264,8 +242,6 @@
     <string name="hh_qr">لنک کرنے کا QR کوڈ</string>
     <string name="hh_toast_shared">جوائنٹ اکاؤنٹ آپ کے شریکِ حیات کے ساتھ شیئر ہو گیا</string>
     <string name="hh_toast_stopped">شیئرنگ بند ہو گئی</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">ہم کیا جمع کرتے ہیں، صرف ایپ بہتر بنانے کے لیے</string>
     <string name="pp_sms_features_sub">تاکہ پتا چلے کیا بہتر کرنا ہے</string>
     <string name="pp_sms_crashes_sub">تاکہ جو خراب ہو اسے ٹھیک کریں</string>
@@ -279,8 +255,6 @@
     <string name="pp_sms_no_ip">IP ایڈریس محفوظ نہیں ہوتا</string>
     <string name="pp_sms_no_ip_sub">کریش اور استعمال کی رپورٹس آپ کے IP ایڈریس کے بغیر رکھی جاتی ہیں۔</string>
     <string name="pp_policy_version">پالیسی کا ورژن</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">تاخیر شدہ</string>
     <string name="rem_today">آج</string>
     <string name="rem_upcoming">آنے والے</string>
@@ -301,8 +275,6 @@
     <string name="rem_your_reminder">آپ کی یاد دہانی</string>
     <string name="rem_checkin_opens">ویب چیک اِن %1$s سے کھلے گا</string>
     <string name="rem_mark_bill_paid">بل کو ادا شدہ کریں</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">خلاصہ</string>
     <string name="fin_recent">حالیہ لین دین</string>
     <string name="fin_recent_short">لین دین</string>
@@ -356,8 +328,6 @@
     <string name="acc_savings">بچت</string>
     <string name="acc_salary">تنخواہ</string>
     <string name="acc_salary_credit">تنخواہ آئی</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">ون ٹائم کوڈ</string>
     <string name="otp_login_code">لاگ اِن کوڈ · %1$d منٹ کے لیے</string>
     <string name="otp_copy">کوڈ کاپی کریں</string>
@@ -386,12 +356,10 @@
     <string name="toast_not_scam">شکریہ۔ ایپ اس سے سیکھتی ہے۔</string>
     <string name="toast_describe_first">پہلے مسئلہ بتائیں</string>
     <string name="lang_choose">اپنی زبان چنیں</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">آپ کے SMS ترتیب سے، OTP، بل اور خرچ سب ایک جگہ۔</string>
     <string name="onb_card_noads">اس ایپ میں کوئی اشتہار نہیں اور نہ ہوگا۔</string>
     <string name="onb_card_phone">فون پر ہی رہتا ہے</string>
-    <string name="onb_card_phone_body">آپ کے میسجز، نام، فون نمبر، مالی ڈیٹا اور OTP کبھی آپ کے فون سے باہر نہیں جاتے۔</string>
+    <string name="onb_card_phone_body">آپ کے میسجز، OTP، نام، نمبر اور لین دین کبھی آپ کے فون سے باہر نہیں جاتے۔ سیٹنگز، بجٹ اور یاد دہانیاں صرف آپ کے اپنے انکرپٹڈ Google بیک اپ میں جاتی ہیں۔</string>
     <string name="onb_card_help">بہتری میں ہماری مدد کریں</string>
     <string name="onb_card_help_body">جب کچھ کام نہ کرے تو مدد اور سپورٹ سے ہمیں بتائیں۔</string>
     <string name="onb_off_note">Google Drive بیک اپ اور جوائنٹ اکاؤنٹ شیئرنگ آف رہتی ہیں جب تک آپ خود آن نہ کریں۔</string>
@@ -435,8 +403,6 @@
     <string name="lock_pin">فون کا PIN استعمال کریں</string>
     <string name="reopen_body">ایپ بند ہو گئی۔ سیٹ اپ کے لیے دوبارہ کھولیں۔</string>
     <string name="reopen_btn">ایپ کھولیں</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">بیک گراؤنڈ میں بغیر پابندی کے چلائیں</string>
     <string name="perm_battery_why">تاکہ ایپ بند ہونے پر بھی OTP اور یاد دہانیاں وقت پر آئیں</string>
     <string name="perm_battery_hint">بیٹری پر ٹیپ کریں، پھر Unrestricted پر</string>
@@ -463,4 +429,80 @@
     <string name="voice_discard">حذف کریں</string>
     <string name="react_sends">انہیں ایک ٹیکسٹ بھیجا جائے گا</string>
     <string name="react_copy">کاپی کریں</string>
+    <string name="sched_button">شیڈول کریں</string>
+    <string name="sched_send_scheduled">پیغام شیڈول کریں</string>
+    <string name="sched_clear">شیڈول نہ کریں</string>
+    <string name="sched_goes">%1$s جائے گا</string>
+    <string name="sched_title">پیغام شیڈول کریں</string>
+    <string name="sched_change_time">وقت بدلیں</string>
+    <string name="sched_pick_custom">تاریخ اور وقت چنیں</string>
+    <string name="sched_next">آگے</string>
+    <string name="sched_back">واپس</string>
+    <string name="sched_set_time">وقت مقرر کریں</string>
+    <string name="sched_quick_later">آج بعد میں</string>
+    <string name="sched_quick_tonight">آج رات</string>
+    <string name="sched_quick_tomorrow_morning">کل صبح</string>
+    <string name="sched_quick_tomorrow_evening">کل شام</string>
+    <string name="sched_quick_monday">اگلے پیر</string>
+    <string name="sched_today_at">آج، %1$s</string>
+    <string name="sched_tomorrow_at">کل، %1$s</string>
+    <string name="sched_too_soon">ابھی سے کم از کم 2 منٹ بعد کا وقت چنیں۔</string>
+    <string name="sched_too_far">ایک سال کے اندر کا وقت چنیں۔</string>
+    <string name="sched_empty">پہلے پیغام لکھیں۔</string>
+    <string name="sched_no_recipients">ان میں سے کچھ نمبروں پر SMS نہیں جا سکتا۔</string>
+    <string name="sched_too_many">بہت زیادہ پیغام شیڈول ہیں۔ پہلے کچھ بھیج دیں یا مٹا دیں۔</string>
+    <string name="sched_failed">شیڈول نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="sched_done">%1$s کے لیے شیڈول ہو گیا</string>
+    <string name="sched_done_several">الگ الگ پیغاموں (%1$d) کے طور پر شیڈول ہو گیا، %2$s</string>
+    <string name="sched_moved">%1$s پر منتقل کر دیا</string>
+    <string name="sched_note_inexact">درست وقت بند ہے، اس لیے پیغام کچھ منٹ دیر سے جا سکتے ہیں۔ آپ اسے ترتیبات میں آن کر سکتے ہیں۔</string>
+    <string name="sched_may_be_late">کچھ منٹ دیر سے جا سکتا ہے</string>
+    <string name="sched_exact_title">شیڈول پیغام وقت پر جائیں</string>
+    <string name="sched_exact_body">کسی ایپ کو ٹھیک منٹ پر کچھ کرنے کے لیے Android کو آپ کی اجازت چاہیے۔ اس کے بغیر، فون فارغ ہو تو شیڈول پیغام کچھ منٹ دیر سے جا سکتے ہیں۔\n\nاب اس ایپ کے لیے «الارم اور یاد دہانیاں» کھلے گا۔ اسے آن کریں، پھر واپس آئیں۔</string>
+    <string name="sched_exact_allow">الارم اور یاد دہانیاں کھولیں</string>
+    <string name="sched_not_now">ابھی نہیں</string>
+    <string name="sched_status_pending">شیڈول · %1$s</string>
+    <string name="sched_status_pending_sim">شیڈول · %1$s · %2$s</string>
+    <string name="sched_status_sending">بھیجا جا رہا ہے…</string>
+    <string name="sched_status_waiting">%1$s پر سگنل نہیں تھا۔ %2$s تک کوشش جاری ہے</string>
+    <string name="sched_status_late">دیر ہو گئی، فون بند تھا۔ بھیجنے یا مٹانے کے لیے ٹیپ کریں</string>
+    <string name="sched_status_sim">یہ SIM فون میں نہیں ہے۔ دوسری چننے کے لیے ٹیپ کریں</string>
+    <string name="sched_status_failed">نہیں گیا۔ دوبارہ کوشش کے لیے ٹیپ کریں</string>
+    <string name="sched_separate">الگ الگ پیغاموں میں جائے گا: %1$d</string>
+    <string name="sched_photo_beta">تصویری پیغام (بیٹا)</string>
+    <string name="sched_send_now">ابھی بھیجیں</string>
+    <string name="sched_retry">دوبارہ کوشش کریں</string>
+    <string name="sched_edit">متن میں ترمیم کریں</string>
+    <string name="sched_change_sim">SIM بدلیں</string>
+    <string name="sched_delete">مٹائیں</string>
+    <string name="sched_everyone">یہاں کی تبدیلیاں سب لوگوں (%1$d) پر لاگو ہوں گی۔</string>
+    <string name="sched_deleted">شیڈول پیغام مٹا دیا گیا</string>
+    <string name="sched_updated">شیڈول پیغام اپ ڈیٹ ہو گیا</string>
+    <string name="sched_list_title">شیڈول پیغامات</string>
+    <string name="sched_list_empty">کوئی شیڈول پیغام نہیں۔ شیڈول کرنے کے لیے «بھیجیں» کے ساتھ والی گھڑی پر ٹیپ کریں یا «بھیجیں» کو دبائے رکھیں۔</string>
+    <string name="sched_card_title">شیڈول پیغامات: %1$d</string>
+    <string name="sched_card_next">اگلا: %1$s</string>
+    <string name="sched_card_needs">کچھ آپ کے منتظر ہیں</string>
+    <string name="sched_exact_row">درست وقت</string>
+    <string name="sched_exact_on">اجازت ہے۔ پیغام ٹھیک منٹ پر جاتے ہیں۔</string>
+    <string name="sched_exact_off">اجازت نہیں۔ پیغام کچھ منٹ دیر سے جا سکتے ہیں۔</string>
+    <string name="sched_exact_allow_short">اجازت دیں</string>
+    <string name="sched_late_row">اگر شیڈول پیغام دیر سے ہو</string>
+    <string name="sched_late_hour">1 گھنٹے سے کم دیر ہو تو بھیج دیں، ورنہ پوچھیں</string>
+    <string name="sched_late_send">ہمیشہ بھیجیں</string>
+    <string name="sched_late_ask">ہمیشہ مجھ سے پوچھیں</string>
+    <string name="sched_notify_row">پیغام جانے پر بتائیں</string>
+    <string name="sched_notify_sub">ایک خاموش اطلاع۔ کوئی پیغام نہ جائے تو آپ کو ہمیشہ پتا چلے گا۔</string>
+    <string name="sched_channel">شیڈول پیغامات</string>
+    <string name="sched_late_title">%1$s کو شیڈول پیغام میں دیر ہو گئی</string>
+    <string name="sched_late_text">%1$s پر فون بند تھا۔ ابھی بھیجیں؟</string>
+    <string name="sched_dont_send">نہ بھیجیں</string>
+    <string name="sched_sim_missing_title">شیڈول پیغام کی SIM موجود نہیں</string>
+    <string name="sched_sim_missing_text">%1$s کو ایک پیغام ایسی SIM سے جانا تھا جو اب فون میں نہیں ہے۔</string>
+    <string name="sched_send_from_other">SIM %1$d سے بھیجیں</string>
+    <string name="sched_not_sent_title">%1$s کو شیڈول پیغام نہیں گیا</string>
+    <string name="sched_not_sent_no_signal">%1$s سے 2 گھنٹے تک سگنل نہیں تھا۔</string>
+    <string name="sched_not_sent_other">فون اسے %1$s پر نہیں بھیج سکا۔</string>
+    <string name="sched_sent_title">شیڈول پیغام چلا گیا</string>
+    <string name="sched_sent_late_title">شیڈول پیغام دیر سے گیا</string>
 </resources>

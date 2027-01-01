@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Basert på SMS-ene dine. Faktiske beløp kan variere.</string>
+    <string name="fin_transfer_label">Overføring</string>
+    <string name="fin_transfer_choice_title">Hva er disse pengene?</string>
+    <string name="fin_transfer_option">Overføring mellom egne kontoer</string>
+    <string name="fin_transfer_option_sub">For eksempel når du flytter penger mellom kontoene dine eller betaler kredittkortregningen. Telles ikke som penger inn eller ut.</string>
+    <string name="fin_money_in_option">Penger inn</string>
+</resources>

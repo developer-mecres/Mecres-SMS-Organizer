@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Recomeçar e restaurar uma cópia de segurança</string>
+    <string name="db_restore_body">Os dados de Lembretes e Finanças que não podem ser abertos são apagados e refeitos a partir das suas mensagens. Depois, escolha o seu ficheiro de cópia de segurança para recuperar os seus lembretes, marcas de Pago, orçamentos e categorias. As suas mensagens de texto não são alteradas.</string>
+    <string name="backup_keep_data">Vai desinstalar? Se o Android perguntar, marque «Manter dados da app» e, ao reinstalar, voltam os seus lembretes, dados de Finanças e definições. Nem todos os telemóveis mostram esta opção, por isso guarde também um ficheiro de cópia de segurança.</string>
+    <string name="google_backup_title">Fazer cópia das minhas escolhas com a Google</string>
+    <string name="google_backup_body">A cópia de segurança do próprio Android guarda as suas definições, escolhas de categorias, orçamentos, lembretes e estrelas na sua Conta Google, encriptados com o bloqueio de ecrã, para que um telemóvel novo os recupere. As suas mensagens e movimentos não estão incluídos: são lidos de novo a partir dos seus SMS. Sem bloqueio de ecrã, não é feita nenhuma cópia.</string>
+</resources>

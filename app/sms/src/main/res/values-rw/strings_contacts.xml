@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Hitamo abantu</string>
+    <string name="compose_remove">Kuraho %1$s</string>
+    <string name="compose_no_contacts">Nta muntu mubitse ufite nimero ya telefoni</string>
+    <string name="compose_contacts_denied">Emera kugera ku bo mubitse muri telefoni kugira ngo muhitemo abantu.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS-niykikunamanta. Chiqaq qullqiqa hukniray kanman.</string>
+    <string name="fin_transfer_label">Transferencia</string>
+    <string name="fin_transfer_choice_title">¿Ima qullqitaq kay?</string>
+    <string name="fin_transfer_option">Cuentaykunapura transferencia</string>
+    <string name="fin_transfer_option_sub">Cuentaykikunapura qullqita kuyuchiy hina, utaq tarjetaykiq recibonta pagay hina. Manan yaykuq utaq lluqsiq qullqi hina yupakunchu.</string>
+    <string name="fin_money_in_option">Yaykuq qullqi</string>
+</resources>

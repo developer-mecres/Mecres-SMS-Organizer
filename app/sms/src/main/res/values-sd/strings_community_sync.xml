@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">توهان جو حصو موڪليو وڃي ٿو، ۽ ڪميونٽي جون اپڊيٽون ڊائونلوڊ ٿين ٿيون، لڳ ڀڳ هر %1$s.</string>
+    <string name="community_sync_note_daily">توهان جو حصو موڪليو وڃي ٿو، ۽ ڪميونٽي جون اپڊيٽون ڊائونلوڊ ٿين ٿيون، لڳ ڀڳ ڏينهن ۾ هڪ ڀيرو.</string>
+    <string name="community_sync_note_hourly">توهان جو حصو موڪليو وڃي ٿو، ۽ ڪميونٽي جون اپڊيٽون ڊائونلوڊ ٿين ٿيون، لڳ ڀڳ ڪلاڪ ۾ هڪ ڀيرو.</string>
+</resources>

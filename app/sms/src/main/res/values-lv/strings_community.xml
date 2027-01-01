@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Automātiski kārtot tēriņus ar kopienas palīdzību</string>
+    <string name="set_share_categories_sub">Maksājumi automātiski saņem kategoriju, piemēram, Ēdiens vai Ceļojumi, pēc tā, ko citi lietotāji izvēlējušies tam pašam veikalam. Pretī, kad tu kādam maksājumam pieliec birku, tiek kopīgots tikai veikala vai saņēmēja nosaukums, tā maksājuma ID, maksājuma veids (piemēram, UPI) un kategorija. Nekad tavas summas, bankas vai kartes dati, tālruņa numurs vai ziņas.</string>
+    <string name="community_refresh">Atsvaidzināt tagad</string>
+    <string name="community_failed">Neizdevās atjaunināt. Pārbaudi savienojumu.</string>
+</resources>

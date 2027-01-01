@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Mifototra amin\'ny SMS-nao. Mety hiova ny vola tena izy.</string>
+    <string name="fin_transfer_label">Famindram-bola</string>
+    <string name="fin_transfer_choice_title">Inona ity vola ity?</string>
+    <string name="fin_transfer_option">Famindrana eo amin\'ny kaontiko</string>
+    <string name="fin_transfer_option_sub">Toy ny famindrana vola eo amin\'ny kaontinao na fandoavana ny faktioran\'ny carte-nao. Tsy isaina ho vola miditra na mivoaka.</string>
+    <string name="fin_money_in_option">Vola miditra</string>
+</resources>

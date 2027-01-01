@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">برگشت</string>
     <string name="common_close">بستن</string>
     <string name="common_cancel">لغو</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">شروع کنیم</string>
     <string name="common_change_language">تغییر زبان</string>
     <string name="common_step_of">مرحله %1$d از %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">ظاهر</string>
     <string name="set_theme">زمینه</string>
     <string name="set_theme_follow">مثل گوشی</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">اشتراک داده‌های استفاده</string>
     <string name="set_share_data_sub">کدام قابلیت‌ها استفاده می‌شوند، و خرابی‌ها یا اشکال‌ها. فقط برای بهتر کردن برنامه.</string>
     <string name="set_privacy_policy_sub">نسخه ساده یا متن حقوقی</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">تماس با پشتیبانی، ارسال بازخورد</string>
     <string name="sup_contact_sub">سؤال بپرسید یا مشکلی را گزارش کنید</string>
     <string name="sup_feedback_sub">بگویید چه چیزی را بهتر کنیم</string>
@@ -79,8 +73,6 @@
     <string name="sup_attach_screenshot">پیوست کردن تصویر این صفحه</string>
     <string name="sup_message_sent">پیام ارسال شد</string>
     <string name="sup_thanks_feedback">ممنون از بازخوردتان</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">سیاست حریم خصوصی</string>
     <string name="pp_simple_tab">ساده بگو</string>
     <string name="pp_legal_tab">متن حقوقی</string>
@@ -95,8 +87,6 @@
     <string name="pp_consent_body">بگذارید بدانیم از کدام قابلیت‌ها استفاده می‌کنید و چه خرابی‌هایی پیش می‌آید. هیچ چیز شخصی‌ای نیست.</string>
     <string name="pp_dont_share">اشتراک نگذار</string>
     <string name="pp_change_later">هر وقت خواستید می‌توانید این را در تنظیمات تغییر دهید.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">پیام‌ها</string>
     <string name="nav_reminders">یادآورها</string>
@@ -105,13 +95,9 @@
     <string name="new_message">پیام جدید</string>
     <string name="new_message_short">جدید</string>
     <string name="nav_messages_app">برنامه پیام‌رسان</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">علامت‌گذاری همه به‌عنوان خوانده‌شده</string>
     <string name="menu_blocked_senders">فرستنده‌های مسدود</string>
     <string name="menu_scam_filter">فیلتر کلاه‌برداری</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">همه</string>
     <string name="chip_personal">شخصی</string>
     <string name="chip_transactions">تراکنش‌ها</string>
@@ -152,8 +138,6 @@
     <string name="blocked_as_scam">به‌عنوان کلاه‌بردار مسدود شد</string>
     <string name="unblock">رفع مسدودیت</string>
     <string name="blocked_empty">فرستنده مسدودی ندارید. یک پیام کلاه‌برداری را باز کنید و روی مسدود کردن فرستنده بزنید.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">پیام‌ها</string>
     <string name="set_default_filter">فیلتر پیش‌فرض</string>
     <string name="set_default_filter_sub">وقتی برنامه باز می‌شود نشان داده می‌شود</string>
@@ -196,8 +180,6 @@
     <string name="set_drive_backup">پشتیبان در Google Drive</string>
     <string name="set_drive_backup_off">خاموش · هیچ چیز از گوشی خارج نمی‌شود</string>
     <string name="set_drive_backup_on">%1$s، رمزگذاری‌شده · آخرین: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">مقاله‌های راهنما</string>
     <string name="help_articles_sub">برنامه پیامک پیش‌فرض، کدها، پشتیبان، فیلتر کلاه‌برداری</string>
     <string name="contact_topic_otp">کد نمایش داده نمی‌شود</string>
@@ -214,8 +196,6 @@
     <string name="fb_cat_design">طراحی</string>
     <string name="fb_hint">چه چیزی را عوض کنیم؟</string>
     <string name="fb_done_body">مستقیم به تیمی می‌رسد که برنامه را می‌سازد.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">پشتیبان‌گیری</string>
     <string name="backup_off_body">خاموش. پیام‌هایتان فقط روی همین گوشی می‌مانند تا وقتی پشتیبان را روشن کنید.</string>
     <string name="backup_on_body">روشن. آخرین پشتیبان: %1$s.</string>
@@ -237,8 +217,6 @@
     <string name="backup_just_now">امروز، همین الان</string>
     <string name="backup_toast_on">پشتیبان روشن شد. هر روز و رمزگذاری‌شده انجام می‌شود.</string>
     <string name="backup_toast_done">پشتیبان‌گیری تمام شد</string>
-
-    <!-- sms_household -->
     <string name="hh_title">خانواده</string>
     <string name="hh_link_partner">اتصال به همسرتان</string>
     <string name="hh_scan">با گوشی همسرتان اسکن کنید</string>
@@ -264,8 +242,6 @@
     <string name="hh_qr">کد QR برای اتصال</string>
     <string name="hh_toast_shared">حساب مشترک با همسرتان به اشتراک گذاشته شد</string>
     <string name="hh_toast_stopped">اشتراک متوقف شد</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">آنچه جمع می‌کنیم، فقط برای بهتر کردن برنامه</string>
     <string name="pp_sms_features_sub">تا بدانیم چه چیزی را بهتر کنیم</string>
     <string name="pp_sms_crashes_sub">تا چیزهایی را که خراب می‌شوند درست کنیم</string>
@@ -279,8 +255,6 @@
     <string name="pp_sms_no_ip">نشانی IP ذخیره نمی‌شود</string>
     <string name="pp_sms_no_ip_sub">گزارش‌های خرابی و استفاده بدون نشانی IP شما نگه داشته می‌شوند.</string>
     <string name="pp_policy_version">نسخه سیاست</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">عقب‌افتاده</string>
     <string name="rem_today">امروز</string>
     <string name="rem_upcoming">پیش رو</string>
@@ -301,8 +275,6 @@
     <string name="rem_your_reminder">یادآور شما</string>
     <string name="rem_checkin_opens">پذیرش آنلاین از %1$s باز می‌شود</string>
     <string name="rem_mark_bill_paid">علامت پرداخت قبض</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">نمای کلی</string>
     <string name="fin_recent">تراکنش‌های اخیر</string>
     <string name="fin_recent_short">تراکنش‌ها</string>
@@ -356,8 +328,6 @@
     <string name="acc_savings">پس‌انداز</string>
     <string name="acc_salary">حقوق</string>
     <string name="acc_salary_credit">واریز حقوق</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">رمز یک‌بارمصرف</string>
     <string name="otp_login_code">کد ورود · %1$d دقیقه اعتبار</string>
     <string name="otp_copy">کپی کد</string>
@@ -386,12 +356,10 @@
     <string name="toast_not_scam">ممنون. برنامه از این یاد می‌گیرد.</string>
     <string name="toast_describe_first">اول مشکل را توضیح دهید</string>
     <string name="lang_choose">زبانتان را انتخاب کنید</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">پیامک‌هایتان مرتب، با کدها، قبض‌ها و هزینه‌ها در یک جا.</string>
     <string name="onb_card_noads">این برنامه تبلیغ ندارد و نخواهد داشت.</string>
     <string name="onb_card_phone">روی گوشی شما می‌ماند</string>
-    <string name="onb_card_phone_body">پیام‌ها، نام، شماره، اطلاعات مالی و کدهای شما هرگز از گوشی خارج نمی‌شوند.</string>
+    <string name="onb_card_phone_body">پیام‌ها، کدها، نام، شماره و تراکنش‌های شما هرگز از گوشی خارج نمی‌شوند. تنظیمات، بودجه‌ها و یادآورها فقط به پشتیبان رمزگذاری‌شدهٔ Google خودتان می‌روند.</string>
     <string name="onb_card_help">کمک کنید بهتر شویم</string>
     <string name="onb_card_help_body">هر وقت چیزی کار نکرد، از راهنما و پشتیبانی خبرمان کنید.</string>
     <string name="onb_off_note">پشتیبان در Google Drive و اشتراک حساب مشترک خاموش می‌مانند تا وقتی خودتان روشنشان کنید.</string>
@@ -435,8 +403,6 @@
     <string name="lock_pin">استفاده از پین گوشی</string>
     <string name="reopen_body">برنامه بسته شد. برای راه‌اندازی دوباره بازش کنید.</string>
     <string name="reopen_btn">باز کردن برنامه</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">اجرا در پس‌زمینه بدون محدودیت</string>
     <string name="perm_battery_why">تا کدها و یادآورها حتی وقتی برنامه بسته است به‌موقع برسند</string>
     <string name="perm_battery_hint">روی باتری بزنید، بعد روی بدون محدودیت</string>
@@ -463,4 +429,80 @@
     <string name="voice_discard">حذف</string>
     <string name="react_sends">یک پیامک برایشان ارسال می‌شود</string>
     <string name="react_copy">کپی</string>
+    <string name="sched_button">زمان‌بندی</string>
+    <string name="sched_send_scheduled">زمان‌بندی پیام</string>
+    <string name="sched_clear">زمان‌بندی نکن</string>
+    <string name="sched_goes">%1$s ارسال می‌شود</string>
+    <string name="sched_title">زمان‌بندی پیام</string>
+    <string name="sched_change_time">تغییر زمان</string>
+    <string name="sched_pick_custom">انتخاب تاریخ و ساعت</string>
+    <string name="sched_next">بعدی</string>
+    <string name="sched_back">برگشت</string>
+    <string name="sched_set_time">تنظیم ساعت</string>
+    <string name="sched_quick_later">امروز، بعداً</string>
+    <string name="sched_quick_tonight">امشب</string>
+    <string name="sched_quick_tomorrow_morning">فردا صبح</string>
+    <string name="sched_quick_tomorrow_evening">فردا عصر</string>
+    <string name="sched_quick_monday">دوشنبهٔ آینده</string>
+    <string name="sched_today_at">امروز، %1$s</string>
+    <string name="sched_tomorrow_at">فردا، %1$s</string>
+    <string name="sched_too_soon">زمانی را انتخاب کنید که دست‌کم ۲ دقیقه بعد باشد.</string>
+    <string name="sched_too_far">زمانی را تا یک سال آینده انتخاب کنید.</string>
+    <string name="sched_empty">اول یک پیام بنویسید.</string>
+    <string name="sched_no_recipients">به بعضی از این شماره‌ها نمی‌شود پیامک فرستاد.</string>
+    <string name="sched_too_many">پیام‌های زمان‌بندی‌شده زیاد است. اول چندتا را بفرستید یا پاک کنید.</string>
+    <string name="sched_failed">زمان‌بندی نشد. دوباره امتحان کنید.</string>
+    <string name="sched_done">زمان‌بندی‌شده برای %1$s</string>
+    <string name="sched_done_several">به‌صورت پیام‌های جدا (%1$d) زمان‌بندی شد، %2$s</string>
+    <string name="sched_moved">به %1$s منتقل شد</string>
+    <string name="sched_note_inexact">زمان‌بندی دقیق خاموش است، پس پیام‌ها ممکن است چند دقیقه دیرتر بروند. می‌توانید آن را در تنظیمات روشن کنید.</string>
+    <string name="sched_may_be_late">ممکن است چند دقیقه دیرتر برود</string>
+    <string name="sched_exact_title">پیام‌های زمان‌بندی‌شده سر وقت بروند</string>
+    <string name="sched_exact_body">Android برای اینکه برنامه‌ای کاری را دقیقاً سر یک دقیقهٔ مشخص انجام دهد، به اجازهٔ شما نیاز دارد. بدون آن، وقتی گوشی بیکار است پیام‌های زمان‌بندی‌شده ممکن است چند دقیقه دیرتر بروند.\n\nالان «زنگ‌ها و یادآورها» برای این برنامه باز می‌شود. روشنش کنید و برگردید.</string>
+    <string name="sched_exact_allow">باز کردن زنگ‌ها و یادآورها</string>
+    <string name="sched_not_now">الان نه</string>
+    <string name="sched_status_pending">زمان‌بندی‌شده · %1$s</string>
+    <string name="sched_status_pending_sim">زمان‌بندی‌شده · %1$s · %2$s</string>
+    <string name="sched_status_sending">در حال ارسال…</string>
+    <string name="sched_status_waiting">ساعت %1$s آنتن نبود. تا %2$s دوباره تلاش می‌کنیم</string>
+    <string name="sched_status_late">دیر شد، گوشی خاموش بود. برای ارسال یا حذف بزنید</string>
+    <string name="sched_status_sim">این سیم‌کارت در گوشی نیست. برای انتخاب سیم‌کارت دیگر بزنید</string>
+    <string name="sched_status_failed">ارسال نشد. برای تلاش دوباره بزنید</string>
+    <string name="sched_separate">به‌صورت پیام‌های جدا می‌رود: %1$d</string>
+    <string name="sched_photo_beta">پیام تصویری (آزمایشی)</string>
+    <string name="sched_send_now">الان بفرست</string>
+    <string name="sched_retry">تلاش دوباره</string>
+    <string name="sched_edit">ویرایش متن</string>
+    <string name="sched_change_sim">تغییر سیم‌کارت</string>
+    <string name="sched_delete">حذف</string>
+    <string name="sched_everyone">تغییرات اینجا برای همهٔ افراد (%1$d) اعمال می‌شود.</string>
+    <string name="sched_deleted">پیام زمان‌بندی‌شده حذف شد</string>
+    <string name="sched_updated">پیام زمان‌بندی‌شده به‌روز شد</string>
+    <string name="sched_list_title">پیام‌های زمان‌بندی‌شده</string>
+    <string name="sched_list_empty">پیام زمان‌بندی‌شده‌ای نیست. برای زمان‌بندی، ساعت کنار «ارسال» را بزنید یا «ارسال» را نگه دارید.</string>
+    <string name="sched_card_title">پیام‌های زمان‌بندی‌شده: %1$d</string>
+    <string name="sched_card_next">بعدی: %1$s</string>
+    <string name="sched_card_needs">بعضی منتظر شما هستند</string>
+    <string name="sched_exact_row">زمان‌بندی دقیق</string>
+    <string name="sched_exact_on">مجاز است. پیام‌ها دقیقاً سر دقیقه می‌روند.</string>
+    <string name="sched_exact_off">مجاز نیست. پیام‌ها ممکن است چند دقیقه دیرتر بروند.</string>
+    <string name="sched_exact_allow_short">اجازه بده</string>
+    <string name="sched_late_row">اگر پیام زمان‌بندی‌شده دیر شد</string>
+    <string name="sched_late_hour">اگر کمتر از ۱ ساعت دیر شده بفرست، وگرنه بپرس</string>
+    <string name="sched_late_send">همیشه بفرست</string>
+    <string name="sched_late_ask">همیشه از من بپرس</string>
+    <string name="sched_notify_row">وقتی پیامی رفت خبرم کن</string>
+    <string name="sched_notify_sub">یک اعلان بی‌صدا. اگر پیامی نرود، همیشه باخبر می‌شوید.</string>
+    <string name="sched_channel">پیام‌های زمان‌بندی‌شده</string>
+    <string name="sched_late_title">پیام زمان‌بندی‌شده به %1$s دیر شده</string>
+    <string name="sched_late_text">گوشی ساعت %1$s خاموش بود. الان بفرستیم؟</string>
+    <string name="sched_dont_send">نفرست</string>
+    <string name="sched_sim_missing_title">سیم‌کارت یک پیام زمان‌بندی‌شده نیست</string>
+    <string name="sched_sim_missing_text">قرار بود پیامی به %1$s از سیم‌کارتی برود که الان در گوشی نیست.</string>
+    <string name="sched_send_from_other">ارسال با سیم‌کارت %1$d</string>
+    <string name="sched_not_sent_title">پیام زمان‌بندی‌شده به %1$s ارسال نشد</string>
+    <string name="sched_not_sent_no_signal">از ساعت %1$s تا ۲ ساعت آنتن نبود.</string>
+    <string name="sched_not_sent_other">گوشی نتوانست آن را ساعت %1$s بفرستد.</string>
+    <string name="sched_sent_title">پیام زمان‌بندی‌شده ارسال شد</string>
+    <string name="sched_sent_late_title">پیام زمان‌بندی‌شده با تأخیر ارسال شد</string>
 </resources>

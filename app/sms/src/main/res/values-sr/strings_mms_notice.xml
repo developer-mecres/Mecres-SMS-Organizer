@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Поруке са сликом не раде код овог оператера. Можеш ипак да покушаш или да је пошаљеш на други начин.</string>
+    <string name="mms_beta">Бета</string>
+    <string name="mms_beta_note">Поруке са сликом, гласом и видеом (MMS) су у бета фази и можда неће радити код неких оператера.</string>
+    <string name="group_sent_separately">Групне поруке иду свакој особи као засебна порука.</string>
+</resources>

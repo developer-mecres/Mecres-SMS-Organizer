@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">ଏହି କ୍ୟାରିଅର୍‌ରେ ଫଟୋ ମେସେଜ୍ କାମ କରୁନାହିଁ। ଆପଣ ତଥାପି ଚେଷ୍ଟା କରିପାରିବେ, କିମ୍ବା ଅନ୍ୟ ଉପାୟରେ ସେୟାର୍ କରନ୍ତୁ।</string>
+    <string name="mms_beta">ବିଟା</string>
+    <string name="mms_beta_note">ଫଟୋ, ଭଏସ୍ ଓ ଭିଡିଓ ମେସେଜ୍ (MMS) ବିଟାରେ ଅଛି ଏବଂ କିଛି କ୍ୟାରିଅର୍‌ରେ କାମ ନ କରିପାରେ।</string>
+    <string name="group_sent_separately">ଗ୍ରୁପ୍ ମେସେଜ୍ ପ୍ରତ୍ୟେକ ବ୍ୟକ୍ତିଙ୍କୁ ଅଲଗା ମେସେଜ୍ ଭାବେ ଯାଏ।</string>
+</resources>

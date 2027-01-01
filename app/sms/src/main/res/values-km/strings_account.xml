@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ទាំងអស់</string>
+    <string name="account_credit">លុយចូល</string>
+    <string name="account_debit">លុយចេញ</string>
+    <string name="card_spent">បានចាយ</string>
+    <string name="fin_show_balance">បង្ហាញសមតុល្យ</string>
+    <string name="fin_show_balance_sub">សមតុល្យបានមកពីសារ SMS របស់អ្នក ចំនួនពិតប្រាកដអាចខុសគ្នា</string>
+    <string name="fin_updated">ទើបធ្វើបច្ចុប្បន្នភាព</string>
+    <string name="fin_accounts">គណនី</string>
+    <string name="fin_avbl_on">សមតុល្យអាចប្រើបាន %1$s</string>
+    <string name="fin_privacy_shared">សាររបស់អ្នកនៅលើទូរសព្ទនេះ។ ដើម្បីជួយចាត់ប្រភេទការចំណាយ មានតែឈ្មោះហាង ឬអ្នកទទួលប្រាក់ លេខសម្គាល់ការបង់ប្រាក់ ប្រភេទការបង់ប្រាក់ និងប្រភេទចំណាយប៉ុណ្ណោះ ដែលត្រូវបានចែករំលែក។ អ្នកអាចបិទការនេះនៅក្នុងការកំណត់។</string>
+    <string name="fin_privacy_local">សាររបស់អ្នកនៅលើទូរសព្ទនេះ។ គ្មានអ្វីពីសារទាំងនោះត្រូវបានចែករំលែកទេ។</string>
+</resources>

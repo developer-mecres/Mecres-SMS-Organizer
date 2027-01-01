@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Энэ операторт зурагтай мессеж ажиллахгүй байна. Та оролдож үзэх эсвэл өөр аргаар хуваалцаж болно.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Зураг, дуу, видео мессеж (MMS) туршилтын шатанд байгаа тул зарим операторт ажиллахгүй байж болно.</string>
+    <string name="group_sent_separately">Бүлгийн мессеж хүн бүрт тусдаа мессеж болж очно.</string>
+</resources>

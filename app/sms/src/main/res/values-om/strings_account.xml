@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Hunda</string>
+    <string name="account_credit">Kan seene</string>
+    <string name="account_debit">Kan bahe</string>
+    <string name="card_spent">Baasii</string>
+    <string name="fin_show_balance">Haftee agarsiisi</string>
+    <string name="fin_show_balance_sub">Hafteen SMS kee irraa dhufa; hanga dhugaan adda ta\'uu danda\'a</string>
+    <string name="fin_updated">Dhiyoo haaromfame</string>
+    <string name="fin_accounts">Herregoota</string>
+    <string name="fin_avbl_on">Haftee %1$s irratti</string>
+    <string name="fin_privacy_shared">Ergaawwan kee bilbila kana irra turu. Baasii qoqqooduuf gargaaruuf, maqaa suuqii ykn nama kaffaltii fudhatu, ID kaffaltii, gosa kaffaltii fi ramaddii qofatu qoodama. Kana Qindaa\'ina keessatti cufuu dandeessa.</string>
+    <string name="fin_privacy_local">Ergaawwan kee bilbila kana irra turu. Isaan irraa wanti tokkollee hin qoodamu.</string>
+</resources>

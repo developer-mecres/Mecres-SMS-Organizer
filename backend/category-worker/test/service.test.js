@@ -1,19 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { VoteStore } from "../src/core/store.js";
+import { DEVICE_DAILY } from "../src/core/rules.js";
 import { sqlite } from "../src/node/db.js";
 import { createApp } from "../src/node/server.js";
 
 const TOKEN = "t".repeat(40);
-const vote = { votes: [{ vendor: "Cafe Noir", rail: "UPI", category: "food_dining" }] };
+import { createHash } from "node:crypto";
+
+const phone = (ip) => createHash("sha256").update(`phone ${ip}`).digest("hex");
+/** One phone's batch, as the app sends it: payload version 1, the phone's code. */
+const vote = (ip = "x") => ({ v: 1, votes: [{ vendor: "Cafe Noir", rail: "UPI", category: "food_dining" }], device: phone(ip) });
 
 async function service(options, run) {
   const db = sqlite(":memory:");
   const server = createApp({ db, adminToken: TOKEN, trustProxy: true, ...options });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const post = (ip, body = vote, type = "application/json") =>
-    fetch(`${base}/v1/votes`, { method: "POST", headers: { "content-type": type, "x-forwarded-for": ip }, body: typeof body === "string" ? body : JSON.stringify(body) });
+  const post = (ip, body = vote(ip), type = "application/json") =>
+    fetch(`${base}/v1/contributions`, { method: "POST", headers: { "content-type": type, "x-forwarded-for": ip }, body: typeof body === "string" ? body : JSON.stringify(body) });
   try {
     await run({ base, post, db });
   } finally {
@@ -48,14 +53,15 @@ test("one network cannot make an entry alone", () =>
 test("abuse is refused", () =>
   service({}, async ({ base, post }) => {
     assert.equal((await post("10.0.0.1", "not json")).status, 400);
-    assert.equal((await post("10.0.0.1", vote, "text/plain")).status, 415);
-    assert.equal((await post("10.0.0.1", "x".repeat(9000))).status, 413);
-    assert.equal((await fetch(`${base}/v1/votes`, { method: "DELETE" })).status, 405);
+    assert.equal((await post("10.0.0.1", vote(), "text/plain")).status, 415);
+    assert.equal((await post("10.0.0.1", "x".repeat(70_000))).status, 413);
+    assert.equal((await fetch(`${base}/v1/contributions`, { method: "DELETE" })).status, 405);
     assert.equal((await fetch(`${base}/v1/admin/export`)).status, 404);
     assert.equal((await fetch(`${base}/v1/admin/export`, { headers: { authorization: "Bearer wrong" } })).status, 404);
     assert.equal((await fetch(`${base}/__proto__`)).status, 404);
+    // One phone: its batch over the day's limit is refused (Arif, 30 Dec 2026: a limit per phone, not per network).
     let last;
-    for (let i = 0; i < 12; i++) last = (await post("10.9.9.9")).status;
+    for (let i = 0; i <= DEVICE_DAILY; i++) last = (await post("10.9.9.9", vote("same phone"))).status;
     assert.equal(last, 429);
   }));
 

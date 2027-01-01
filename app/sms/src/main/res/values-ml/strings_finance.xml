@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">ഈ വർഷം</string>
+    <string name="fin_all_time">ഇതുവരെ ആകെ</string>
+    <string name="fin_spending_by_category">കാറ്റഗറി തിരിച്ചുള്ള ചെലവ്</string>
+    <string name="sort_automatic">ഓട്ടോമാറ്റിക്</string>
+    <string name="choice_stays_note">ബാക്കപ്പ് ചെയ്യുന്നില്ലെങ്കിൽ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പുകൾ ഈ ഫോണിൽ മാത്രമായിരിക്കും.</string>
+</resources>

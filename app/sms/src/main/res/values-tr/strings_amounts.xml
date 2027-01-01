@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS\'lerine göre. Gerçek tutarlar farklı olabilir.</string>
+    <string name="fin_transfer_label">Transfer</string>
+    <string name="fin_transfer_choice_title">Bu para ne?</string>
+    <string name="fin_transfer_option">Kendi hesaplarım arasında transfer</string>
+    <string name="fin_transfer_option_sub">Örneğin kendi hesapların arasında para aktarmak ya da kredi kartı borcunu ödemek. Gelen ya da giden para sayılmaz.</string>
+    <string name="fin_money_in_option">Gelen para</string>
+</resources>

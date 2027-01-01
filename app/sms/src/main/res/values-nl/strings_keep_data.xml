@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Opnieuw beginnen en een back-up herstellen</string>
+    <string name="db_restore_body">Herinneringen en Financiën-gegevens die niet te openen zijn, worden gewist en opnieuw opgebouwd uit je berichten. Kies daarna je back-upbestand om je eigen herinneringen, Betaald-markeringen, budgetten en categorieën terug te zetten. Je sms\'jes blijven onaangeroerd.</string>
+    <string name="backup_keep_data">Ga je de app verwijderen? Als Android het vraagt, vink dan \'App-gegevens behouden\' aan. Na opnieuw installeren zijn je herinneringen, Financiën-gegevens en instellingen terug. Niet elke telefoon toont deze keuze, dus bewaar ook een back-upbestand.</string>
+    <string name="google_backup_title">Mijn keuzes back-uppen bij Google</string>
+    <string name="google_backup_body">De eigen back-up van Android bewaart je instellingen, categoriekeuzes, budgetten, herinneringen en sterren in je Google-account, versleuteld met je schermvergrendeling, zodat een nieuwe telefoon ze terugkrijgt. Je berichten en transacties zitten er niet in: die worden opnieuw uit je sms\'jes gelezen. Zonder schermvergrendeling wordt er niets geback-upt.</string>
+</resources>

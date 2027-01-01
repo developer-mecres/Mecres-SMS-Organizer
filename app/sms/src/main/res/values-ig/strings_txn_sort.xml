@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Hazie site na</string>
+    <string name="sort_date_newest">Ụbọchị: nke ọhụrụ na mbụ</string>
+    <string name="sort_date_oldest">Ụbọchị: nke ochie na mbụ</string>
+    <string name="sort_amount_low_high">Ego: site na nta ruo na nnukwu</string>
+    <string name="sort_amount_high_low">Ego: site na nnukwu ruo na nta</string>
+</resources>

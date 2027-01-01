@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Видеохәбәр яздыру өчен басып торыгыз</string>
+    <string name="video_fits">Бер хәбәргә якынча %d секунд сыя</string>
+    <string name="video_play">Видеохәбәрне уйнату</string>
+    <string name="video_show">Видеоны күрсәтү</string>
+    <string name="video_camera_needed">Фото һәм видеохәбәрләр төшерү өчен камерага рөхсәт бирегез</string>
+    <string name="video_to_video">Видеохәбәргә күчү</string>
+    <string name="video_to_voice">Тавышлы хәбәргә күчү</string>
+</resources>

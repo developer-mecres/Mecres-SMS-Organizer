@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Rêz bike li gorî</string>
+    <string name="sort_date_newest">Dîrok: ya herî nû pêşî</string>
+    <string name="sort_date_oldest">Dîrok: ya herî kevn pêşî</string>
+    <string name="sort_amount_low_high">Mîqdar: ji kêm ber bi zêde</string>
+    <string name="sort_amount_high_low">Mîqdar: ji zêde ber bi kêm</string>
+</resources>

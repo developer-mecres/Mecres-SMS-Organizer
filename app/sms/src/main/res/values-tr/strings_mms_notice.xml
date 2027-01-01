@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">Resimli mesajlar bu operatörde çalışmıyor. Yine de deneyebilir veya başka yolla paylaşabilirsiniz.</string>
-    <string name="mms_group_texts">MMS bu operatörde çalışmıyor, bu yüzden grup mesajları ayrı SMS olarak gider.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Fotoğraf, ses ve video mesajları (MMS) henüz beta aşamasında, bazı operatörlerde çalışmayabilir.</string>
+    <string name="group_sent_separately">Grup mesajları herkese ayrı bir SMS olarak gider.</string>
 </resources>

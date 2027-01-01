@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Deng Bäiträg ginn ongeféier all %1$s geschéckt an d\'Updates vun der Communautéit erofgelueden.</string>
+    <string name="community_sync_note_daily">Deng Bäiträg ginn ongeféier eemol am Dag geschéckt an d\'Updates vun der Communautéit erofgelueden.</string>
+    <string name="community_sync_note_hourly">Deng Bäiträg ginn ongeféier eemol an der Stonn geschéckt an d\'Updates vun der Communautéit erofgelueden.</string>
+</resources>

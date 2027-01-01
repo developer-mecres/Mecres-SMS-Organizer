@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Renkañ ho tispignoù ent emgefreek, gant sikour ar gumuniezh</string>
+    <string name="set_share_categories_sub">Ar paeamantoù a resev ur rummad evel Boued pe Beajoù ent emgefreek, hervez ar pezh o deus dibabet implijerien all evit ar memes stal. E-keñver se, pa dikedennit unan, n\'eus nemet anv ar stal pe an degemerer, ID ar paeamant, doare ar paeamant (evel UPI) hag ar rummad a vez rannet. Morse ho sammadoù, munudoù ho pank pe ho kartenn, hoc\'h niverenn bellgomz pe ho kemennadennoù.</string>
+    <string name="community_refresh">Freskaat bremañ</string>
+    <string name="community_failed">N\'eus ket bet gallet hizivaat. Gwiriit ho kevreadenn.</string>
+</resources>

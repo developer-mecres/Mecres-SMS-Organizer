@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Ienākumi</string>
+    <string name="fin_cat_housing">Mājoklis (īre/apsaimniekošana)</string>
+    <string name="fin_cat_loans_emi">Kredīti un līzings</string>
+    <string name="fin_cat_insurance">Apdrošināšana</string>
+    <string name="fin_cat_education">Izglītība</string>
+    <string name="fin_cat_children">Bērni</string>
+    <string name="fin_cat_gifts_donations">Dāvanas un ziedojumi</string>
+    <string name="fin_cat_taxes_fees">Nodokļi un bankas komisijas</string>
+    <string name="fin_cat_cash_atm">Skaidra nauda un bankomāti</string>
+    <string name="fin_cat_personal_care">Skaistums un kopšana</string>
+    <string name="fin_cat_fitness">Sports</string>
+    <string name="fin_cat_pets">Mājdzīvnieki</string>
+    <string name="fin_cat_business">Bizness</string>
+    <string name="fin_cat_investment">Ieguldījumi</string>
+    <string name="fin_cat_ignore">Ignorēt</string>
+    <string name="fin_ignored_label">Ignorēts</string>
+    <string name="fin_ignore_sub">Netiek nekur skaitīts</string>
+    <string name="fb_top_new_category">Ieteikt jaunu kategoriju</string>
+</resources>

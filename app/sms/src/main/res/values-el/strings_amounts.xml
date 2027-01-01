@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Με βάση τα SMS σας. Τα πραγματικά ποσά μπορεί να διαφέρουν.</string>
+    <string name="fin_transfer_label">Μεταφορά</string>
+    <string name="fin_transfer_choice_title">Τι είναι αυτά τα χρήματα;</string>
+    <string name="fin_transfer_option">Μεταφορά μεταξύ λογαριασμών μου</string>
+    <string name="fin_transfer_option_sub">Π.χ. μεταφορά χρημάτων ανάμεσα στους λογαριασμούς σας ή πληρωμή της πιστωτικής σας. Δεν μετράει ούτε ως έσοδο ούτε ως έξοδο.</string>
+    <string name="fin_money_in_option">Έσοδο</string>
+</resources>

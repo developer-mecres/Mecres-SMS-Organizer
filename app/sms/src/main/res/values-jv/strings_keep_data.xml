@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Miwiti anyar lan pulihake backup</string>
+    <string name="db_restore_body">Data Pangeling lan Keuangan sing ora bisa dibukak bakal dibusak lan digawe maneh saka pesen panjenengan. Banjur pilih file backup panjenengan kanggo mbalekake pangeling, tandha Lunas, anggaran lan kategori panjenengan dhewe. SMS panjenengan ora diowahi babar pisan.</string>
+    <string name="backup_keep_data">Arep nguninstal? Yen Android takon, centhang \"Simpan data aplikasi\" lan nalika dipasang maneh, pangeling, data Keuangan lan setelan panjenengan bakal bali. Ora kabeh HP nuduhake pilihan iki, mula simpen uga file backup.</string>
+    <string name="google_backup_title">Backup pilihanku nganggo Google</string>
+    <string name="google_backup_body">Backup gawan Android nyimpen setelan, pilihan kategori, anggaran, pangeling lan lintang panjenengan ing akun Google, dienkripsi nganggo kunci layar panjenengan, supaya HP anyar bisa oleh maneh. Pesen lan transaksi panjenengan ora melu: kuwi diwaca maneh saka SMS panjenengan. Yen ora ana kunci layar, ora ana sing di-backup.</string>
+</resources>

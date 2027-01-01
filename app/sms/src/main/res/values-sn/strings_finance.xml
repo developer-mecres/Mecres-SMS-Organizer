@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Gore rino</string>
+    <string name="fin_all_time">Nguva dzose</string>
+    <string name="fin_spending_by_category">Mari yashandiswa pachikamu</string>
+    <string name="sort_automatic">Zvoga</string>
+    <string name="choice_stays_note">Sarudzo dzenyu dzinogara pafoni ino kunze kwekunge maita bhakapu.</string>
+</resources>

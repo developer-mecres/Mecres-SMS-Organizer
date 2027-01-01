@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">ኮንታክትታት ምረጹ</string>
+    <string name="compose_remove">%1$s ኣልግስ</string>
+    <string name="compose_no_contacts">ቁጽሪ ተሌፎን ዘለዎ ኮንታክት የለን</string>
+    <string name="compose_contacts_denied">ሰባት ንምምራጽ ናብ ኮንታክትታት ምብጻሕ ፍቐዱ።</string>
+</resources>

@@ -20,6 +20,10 @@ import com.mecres.smsorganizer.model.SendState
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
 import com.mecres.smsorganizer.model.Attachment
 import org.junit.Rule
 import org.junit.Test
@@ -101,6 +105,27 @@ class ConversationScreenTest {
         compose.onNodeWithTag("attach_gallery").performClick()
         compose.waitForIdle()
         assertThat(camera to gallery).isEqualTo(1 to 1)
+    }
+
+    @Test fun theAttachSheetMarksPictureMessagesAsBetaAboveTheButtons() {
+        compose.setContent { ConversationScreen(conversation(scam = false)) }
+        compose.onNodeWithTag("attach").performClick()
+        compose.onNodeWithTag("mms_beta_badge").assertIsDisplayed()
+        compose.onNodeWithTag("mms_beta").assertIsDisplayed()
+        // The buttons stay reachable below the note.
+        compose.onNodeWithTag("attach_camera").assertIsDisplayed()
+        compose.onNodeWithTag("attach_gallery").assertIsDisplayed()
+    }
+
+    @Test fun theBetaNoteStaysOnScreenOnASmallPhoneWithLargeText() {
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) {
+                Box(Modifier.requiredSize(320.dp, 480.dp)) { ConversationScreen(conversation(scam = false)) }
+            }
+        }
+        compose.onNodeWithTag("attach").performClick()
+        compose.onNodeWithTag("mms_beta").assertIsDisplayed()
+        compose.onNodeWithTag("attach_camera").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun aChosenPhotoShowsItsSizeAndSendStaysVisible() {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Tòisich às ùr is aisig lethbhreac-glèidhidh</string>
+    <string name="db_restore_body">Thèid dàta nan Cuimhneachan is Ionmhais nach gabh fhosgladh fhalamhachadh agus a thogail às ùr o na teachdaireachdan agad. An uairsin tagh am faidhle-glèidhidh agad gus na cuimhneachain, comharran Pàighte, buidseatan is roinnean-seòrsa agad fhèin a thoirt air ais. Cha bhean seo ris na teachdaireachdan teacsa agad.</string>
+    <string name="backup_keep_data">A\' dì-stàladh? Ma dh\'fhaighnicheas Android, cuir cromag ri \"Keep app data\" agus bheir ath-stàladh na cuimhneachain, dàta Ionmhais is roghainnean agad air ais. Cha sheall gach fòn an roghainn seo, mar sin cùm faidhle-glèidhidh cuideachd.</string>
+    <string name="google_backup_title">Dèan lethbhreac-glèidhidh dhe na roghainnean agam le Google</string>
+    <string name="google_backup_body">Cumaidh lethbhreac-glèidhidh Android fhèin na roghainnean, taghaidhean roinn-seòrsa, buidseatan, cuimhneachain is rionnagan agad sa chunntas Google agad, crioptaichte le glas na sgrìn agad, airson \'s gum faigh fòn ùr air ais iad. Chan eil na teachdaireachdan no na gnothaichean agad ann: thèid an leughadh a-rithist o na teacsaichean agad. Gun ghlas sgrìn, cha tèid lethbhreac-glèidhidh a dhèanamh de dad.</string>
+</resources>

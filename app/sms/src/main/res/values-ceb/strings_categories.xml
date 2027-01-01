@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Kita</string>
+    <string name="fin_cat_housing">Balay (Abang/maintenance)</string>
+    <string name="fin_cat_loans_emi">Loan ug hulugan (EMI)</string>
+    <string name="fin_cat_insurance">Insurance</string>
+    <string name="fin_cat_education">Edukasyon</string>
+    <string name="fin_cat_children">Mga bata</string>
+    <string name="fin_cat_gifts_donations">Regalo ug donasyon</string>
+    <string name="fin_cat_taxes_fees">Buhis ug bank fees</string>
+    <string name="fin_cat_cash_atm">Cash ug ATM</string>
+    <string name="fin_cat_personal_care">Personal care</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Mga binuhi</string>
+    <string name="fin_cat_business">Negosyo</string>
+    <string name="fin_cat_investment">Investment</string>
+    <string name="fin_cat_ignore">I-ignore</string>
+    <string name="fin_ignored_label">Gi-ignore</string>
+    <string name="fin_ignore_sub">Dili ihapon bisan asa</string>
+    <string name="fb_top_new_category">Sugyot og bag-ong category</string>
+</resources>

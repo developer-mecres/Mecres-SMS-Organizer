@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Basa ra. I-set isip default aron maka-send og message.</string>
+    <string name="readonly_no_access">Tugoti ang access aron mapakita ang imong mga message.</string>
+    <string name="readonly_allow">Tugoti</string>
+</resources>

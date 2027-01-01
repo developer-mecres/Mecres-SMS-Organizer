@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Sorteer jou uitgawes outomaties, met die gemeenskap se hulp</string>
+    <string name="set_share_categories_sub">Betalings kry outomaties \'n kategorie soos Kos of Reis, gebaseer op wat ander gebruikers vir dieselfde winkel gekies het. In ruil daarvoor, wanneer jy een etiketteer, word net die winkel- of begunstigdenaam, sy betaal-ID, die betaalsoort (soos UPI) en die kategorie gedeel. Nooit jou bedrae, bank- of kaartbesonderhede, foonnommer of boodskappe nie.</string>
+    <string name="community_refresh">Verfris nou</string>
+    <string name="community_failed">Kon nie bywerk nie. Gaan jou verbinding na.</string>
+</resources>

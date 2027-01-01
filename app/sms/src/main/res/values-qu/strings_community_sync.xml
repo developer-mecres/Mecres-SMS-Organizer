@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Yanapasqaykikunaqa apachikun, ayllup musuqchasqankunapas uraykachikun, yaqa sapa %1$s.</string>
+    <string name="community_sync_note_daily">Yanapasqaykikunaqa apachikun, ayllup musuqchasqankunapas uraykachikun, yaqa p\'unchawpi huk kuti.</string>
+    <string name="community_sync_note_hourly">Yanapasqaykikunaqa apachikun, ayllup musuqchasqankunapas uraykachikun, yaqa horapi huk kuti.</string>
+</resources>

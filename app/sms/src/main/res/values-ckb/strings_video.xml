@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">دایگرە بۆ تۆمارکردنی نامەی ڤیدیۆیی</string>
+    <string name="video_fits">نزیکەی %d چرکە لە یەک نامەدا جێی دەبێتەوە</string>
+    <string name="video_play">لێدانی نامەی ڤیدیۆیی</string>
+    <string name="video_show">پیشاندانی ڤیدیۆ</string>
+    <string name="video_camera_needed">ڕێگە بە کامێرا بدە بۆ گرتنی وێنە و نامەی ڤیدیۆیی</string>
+    <string name="video_to_video">گۆڕین بۆ نامەی ڤیدیۆیی</string>
+    <string name="video_to_voice">گۆڕین بۆ نامەی دەنگی</string>
+</resources>

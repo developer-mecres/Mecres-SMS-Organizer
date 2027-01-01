@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Opavave</string>
+    <string name="account_credit">Crédito</string>
+    <string name="account_debit">Débito</string>
+    <string name="card_spent">Gasto</string>
+    <string name="fin_show_balance">Ehechauka saldo</string>
+    <string name="fin_show_balance_sub">Saldo ou nde SMS-gui; monto añetegua ikatu ambue</string>
+    <string name="fin_updated">Oñemoambue ramo</string>
+    <string name="fin_accounts">Cuenta</string>
+    <string name="fin_avbl_on">Saldo disponible %1$s-pe</string>
+    <string name="fin_privacy_shared">Nde mensaje opyta ko celular-pe. Ñamohenda hag̃ua gasto, ojekomparti añoite tenda térã ohupytýva réra, pago ID, pago tipo ha categoría. Ikatu embogue ko Configuración-pe.</string>
+    <string name="fin_privacy_local">Nde mensaje opyta ko celular-pe. Mba\'eve ndojekompartíri chuguikuéra.</string>
+</resources>

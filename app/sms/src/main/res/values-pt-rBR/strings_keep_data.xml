@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Começar do zero e restaurar um backup</string>
+    <string name="db_restore_body">Os lembretes e os dados de Finanças que não abrem são apagados e refeitos a partir das suas mensagens. Depois, escolha seu arquivo de backup para trazer de volta seus próprios lembretes, marcações de Pago, orçamentos e categorias. Suas mensagens de texto não são alteradas.</string>
+    <string name="backup_keep_data">Vai desinstalar? Se o Android perguntar, marque \"Manter dados do app\" e, ao reinstalar, seus lembretes, dados de Finanças e configurações voltam. Nem todo celular mostra essa opção, então guarde também um arquivo de backup.</string>
+    <string name="google_backup_title">Fazer backup das minhas escolhas no Google</string>
+    <string name="google_backup_body">O backup do próprio Android guarda suas configurações, escolhas de categoria, orçamentos, lembretes e favoritas na sua Conta do Google, criptografados com o bloqueio de tela, para que um celular novo receba tudo de volta. Suas mensagens e transações não entram nele: elas são lidas de novo dos seus SMS. Sem bloqueio de tela, nada é salvo no backup.</string>
+</resources>

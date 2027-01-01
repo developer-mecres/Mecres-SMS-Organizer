@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">Lo nyaka</string>
+    <string name="fin_all_time">Sonke isikhathi</string>
+    <string name="fin_spending_by_category">Ukusebenzisa imali ngesigaba</string>
+    <string name="sort_automatic">Okuzenzakalelayo</string>
+    <string name="choice_stays_note">Ukukhetha kwakho kuhlala kule foni ngaphandle uma ukwenzela isipele.</string>
+</resources>

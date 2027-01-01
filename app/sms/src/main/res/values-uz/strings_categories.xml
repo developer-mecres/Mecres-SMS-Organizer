@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Daromad</string>
+    <string name="fin_cat_housing">Uy-joy (ijara/xizmat haqi)</string>
+    <string name="fin_cat_loans_emi">Kreditlar va oylik toʻlovlar</string>
+    <string name="fin_cat_insurance">Sugʻurta</string>
+    <string name="fin_cat_education">Taʼlim</string>
+    <string name="fin_cat_children">Bolalar</string>
+    <string name="fin_cat_gifts_donations">Sovgʻalar va xayriya</string>
+    <string name="fin_cat_taxes_fees">Soliqlar va bank komissiyalari</string>
+    <string name="fin_cat_cash_atm">Naqd pul va bankomat</string>
+    <string name="fin_cat_personal_care">Goʻzallik va parvarish</string>
+    <string name="fin_cat_fitness">Fitnes</string>
+    <string name="fin_cat_pets">Uy hayvonlari</string>
+    <string name="fin_cat_business">Biznes</string>
+    <string name="fin_cat_investment">Investitsiyalar</string>
+    <string name="fin_cat_ignore">Hisobga olmaslik</string>
+    <string name="fin_ignored_label">Hisobga olinmaydi</string>
+    <string name="fin_ignore_sub">Hech qayerda hisoblanmaydi</string>
+    <string name="fb_top_new_category">Yangi kategoriya taklif qilish</string>
+</resources>

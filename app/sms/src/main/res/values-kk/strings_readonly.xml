@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Тек оқу. Хабар жіберу үшін әдепкі қолданба етіп орнатыңыз.</string>
+    <string name="readonly_no_access">Хабарларыңызды көрсету үшін рұқсат беріңіз.</string>
+    <string name="readonly_allow">Рұқсат ету</string>
+</resources>

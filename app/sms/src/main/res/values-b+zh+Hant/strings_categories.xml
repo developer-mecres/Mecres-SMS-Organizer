@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">收入</string>
+    <string name="fin_cat_housing">住房（房租/管理費）</string>
+    <string name="fin_cat_loans_emi">貸款和分期</string>
+    <string name="fin_cat_insurance">保險</string>
+    <string name="fin_cat_education">教育</string>
+    <string name="fin_cat_children">孩子</string>
+    <string name="fin_cat_gifts_donations">禮物和捐款</string>
+    <string name="fin_cat_taxes_fees">稅費和銀行手續費</string>
+    <string name="fin_cat_cash_atm">現金和提款</string>
+    <string name="fin_cat_personal_care">個人護理</string>
+    <string name="fin_cat_fitness">健身</string>
+    <string name="fin_cat_pets">寵物</string>
+    <string name="fin_cat_business">生意</string>
+    <string name="fin_cat_investment">投資</string>
+    <string name="fin_cat_ignore">忽略</string>
+    <string name="fin_ignored_label">已忽略</string>
+    <string name="fin_ignore_sub">不計入任何統計</string>
+    <string name="fb_top_new_category">建議新類別</string>
+</resources>

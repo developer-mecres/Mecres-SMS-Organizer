@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Tik skaitymas. Nustatykite numatytąja, kad galėtumėte siųsti žinutes.</string>
+    <string name="readonly_no_access">Suteikite prieigą, kad būtų rodomos jūsų žinutės.</string>
+    <string name="readonly_allow">Leisti</string>
+</resources>

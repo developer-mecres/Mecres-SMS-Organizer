@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Byggt á SMS-unum þínum. Raunverulegar upphæðir geta verið aðrar.</string>
+    <string name="fin_transfer_label">Millifærsla</string>
+    <string name="fin_transfer_choice_title">Hvað eru þessir peningar?</string>
+    <string name="fin_transfer_option">Millifærsla milli minna reikninga</string>
+    <string name="fin_transfer_option_sub">Til dæmis þegar þú færir peninga á milli reikninganna þinna eða borgar kreditkortareikninginn. Telst hvorki sem peningar inn né út.</string>
+    <string name="fin_money_in_option">Peningar inn</string>
+</resources>

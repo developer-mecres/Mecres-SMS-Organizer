@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">返回</string>
     <string name="common_close">关闭</string>
     <string name="common_cancel">取消</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">开始</string>
     <string name="common_change_language">更改语言</string>
     <string name="common_step_of">第 %1$d 步，共 %2$d 步</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">外观</string>
     <string name="set_theme">主题</string>
     <string name="set_theme_follow">跟随手机</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">分享使用数据</string>
     <string name="set_share_data_sub">使用了哪些功能，以及崩溃或 bug。仅用于改进应用。</string>
     <string name="set_privacy_policy_sub">通俗说明或法律条文</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">联系客服、发送反馈</string>
     <string name="sup_contact_sub">提问或报告问题</string>
     <string name="sup_feedback_sub">告诉我们哪里可以做得更好</string>
@@ -78,8 +72,6 @@
     <string name="sup_attach_screenshot">附上此屏幕的截图</string>
     <string name="sup_message_sent">消息已发送</string>
     <string name="sup_thanks_feedback">感谢你的反馈</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">隐私政策</string>
     <string name="pp_simple_tab">通俗说明</string>
     <string name="pp_legal_tab">法律条文</string>
@@ -94,8 +86,6 @@
     <string name="pp_consent_body">分享你使用的功能和发生的崩溃。不含任何个人信息。</string>
     <string name="pp_dont_share">不分享</string>
     <string name="pp_change_later">你可以随时在“设置”中更改。</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">短信</string>
     <string name="nav_reminders">提醒</string>
@@ -104,13 +94,9 @@
     <string name="new_message">新短信</string>
     <string name="new_message_short">新建</string>
     <string name="nav_messages_app">短信应用</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">全部标为已读</string>
     <string name="menu_blocked_senders">已屏蔽的发件人</string>
     <string name="menu_scam_filter">诈骗过滤</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">全部</string>
     <string name="chip_personal">个人</string>
     <string name="chip_transactions">交易</string>
@@ -151,8 +137,6 @@
     <string name="blocked_as_scam">已作为诈骗屏蔽</string>
     <string name="unblock">取消屏蔽</string>
     <string name="blocked_empty">还没有屏蔽任何人。打开一条诈骗短信，点按“屏蔽发件人”即可。</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">短信</string>
     <string name="set_default_filter">默认筛选</string>
     <string name="set_default_filter_sub">打开应用时显示</string>
@@ -195,8 +179,6 @@
     <string name="set_drive_backup">Google 云端硬盘备份</string>
     <string name="set_drive_backup_off">已关闭 · 不会有任何数据离开手机</string>
     <string name="set_drive_backup_on">%1$s，已加密 · 上次：%2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">帮助文章</string>
     <string name="help_articles_sub">默认短信应用、验证码、备份、诈骗过滤</string>
     <string name="contact_topic_otp">看不到验证码</string>
@@ -213,8 +195,6 @@
     <string name="fb_cat_design">设计</string>
     <string name="fb_hint">你希望我们改进什么？</string>
     <string name="fb_done_body">反馈会直接发送给开发团队。</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">备份</string>
     <string name="backup_off_body">已关闭。在你开启备份之前，短信只保存在这部手机上。</string>
     <string name="backup_on_body">已开启。上次备份 %1$s。</string>
@@ -236,8 +216,6 @@
     <string name="backup_just_now">今天，刚刚</string>
     <string name="backup_toast_on">备份已开启。每天自动运行，已加密。</string>
     <string name="backup_toast_done">备份完成</string>
-
-    <!-- sms_household -->
     <string name="hh_title">家庭</string>
     <string name="hh_link_partner">与配偶关联</string>
     <string name="hh_scan">用配偶的手机扫一扫</string>
@@ -263,8 +241,6 @@
     <string name="hh_qr">用于关联的二维码</string>
     <string name="hh_toast_shared">已与配偶共享共同账户</string>
     <string name="hh_toast_stopped">已停止共享</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">我们收集的内容，仅用于改进应用</string>
     <string name="pp_sms_features_sub">好知道该改进哪里</string>
     <string name="pp_sms_crashes_sub">好修复出问题的地方</string>
@@ -278,8 +254,6 @@
     <string name="pp_sms_no_ip">不保存 IP 地址</string>
     <string name="pp_sms_no_ip_sub">崩溃和使用报告在保存时不含你的 IP 地址。</string>
     <string name="pp_policy_version">政策版本</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">已逾期</string>
     <string name="rem_today">今天</string>
     <string name="rem_upcoming">即将到期</string>
@@ -300,8 +274,6 @@
     <string name="rem_your_reminder">你的提醒</string>
     <string name="rem_checkin_opens">网上值机 %1$s 开放</string>
     <string name="rem_mark_bill_paid">将账单标为已支付</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">概览</string>
     <string name="fin_recent">最近交易</string>
     <string name="fin_recent_short">交易</string>
@@ -355,8 +327,6 @@
     <string name="acc_savings">储蓄</string>
     <string name="acc_salary">工资</string>
     <string name="acc_salary_credit">工资到账</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">一次性验证码</string>
     <string name="otp_login_code">登录验证码 · %1$d 分钟内有效</string>
     <string name="otp_copy">复制验证码</string>
@@ -385,12 +355,10 @@
     <string name="toast_not_scam">谢谢，应用会从中学习。</string>
     <string name="toast_describe_first">请先描述一下问题</string>
     <string name="lang_choose">选择语言</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">短信井井有条，验证码、账单和支出一目了然。</string>
     <string name="onb_card_noads">这款应用没有广告，以后也不会有。</string>
     <string name="onb_card_phone">留在手机上</string>
-    <string name="onb_card_phone_body">你的短信、姓名、电话号码、财务数据和验证码绝不会离开你的手机。</string>
+    <string name="onb_card_phone_body">你的短信、验证码、姓名、号码和交易记录绝不会离开你的手机。设置、预算和提醒只会存到你自己的加密 Google 备份中。</string>
     <string name="onb_card_help">帮我们做得更好</string>
     <string name="onb_card_help_body">遇到问题时，请通过“帮助与支持”告诉我们。</string>
     <string name="onb_off_note">Google 云端硬盘备份和共同账户共享会保持关闭，直到你自己开启。</string>
@@ -434,8 +402,6 @@
     <string name="lock_pin">使用手机 PIN 码</string>
     <string name="reopen_body">应用已关闭。重新打开即可完成设置。</string>
     <string name="reopen_btn">打开应用</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">在后台不受限制地运行</string>
     <string name="perm_battery_why">即使应用已关闭，验证码和提醒也能准时到达</string>
     <string name="perm_battery_hint">点按“电池”，再选择“无限制”</string>
@@ -462,4 +428,80 @@
     <string name="voice_discard">删除</string>
     <string name="react_sends">会给对方发送一条短信</string>
     <string name="react_copy">复制</string>
+    <string name="sched_button">定时</string>
+    <string name="sched_send_scheduled">定时发送</string>
+    <string name="sched_clear">不定时</string>
+    <string name="sched_goes">%1$s 发出</string>
+    <string name="sched_title">定时发送</string>
+    <string name="sched_change_time">更改时间</string>
+    <string name="sched_pick_custom">选择日期和时间</string>
+    <string name="sched_next">下一步</string>
+    <string name="sched_back">返回</string>
+    <string name="sched_set_time">设定时间</string>
+    <string name="sched_quick_later">今天稍晚</string>
+    <string name="sched_quick_tonight">今晚</string>
+    <string name="sched_quick_tomorrow_morning">明天早上</string>
+    <string name="sched_quick_tomorrow_evening">明天傍晚</string>
+    <string name="sched_quick_monday">下周一</string>
+    <string name="sched_today_at">今天 %1$s</string>
+    <string name="sched_tomorrow_at">明天 %1$s</string>
+    <string name="sched_too_soon">请选择至少 2 分钟之后的时间。</string>
+    <string name="sched_too_far">请选择一年以内的时间。</string>
+    <string name="sched_empty">请先输入信息。</string>
+    <string name="sched_no_recipients">其中有些号码收不到短信。</string>
+    <string name="sched_too_many">定时信息太多了。请先发送或删除一些。</string>
+    <string name="sched_failed">没能定时，请再试一次。</string>
+    <string name="sched_done">已定时：%1$s</string>
+    <string name="sched_done_several">已定时为 %1$d 条单独的短信，%2$s</string>
+    <string name="sched_moved">已改到 %1$s</string>
+    <string name="sched_note_inexact">精确定时已关闭，所以信息可能会晚几分钟发出。可以在设置里打开。</string>
+    <string name="sched_may_be_late">可能会晚几分钟发出</string>
+    <string name="sched_exact_title">让定时信息准时发出</string>
+    <string name="sched_exact_body">应用要在准确的那一分钟做事，需要你在 Android 里同意。不同意的话，手机闲置时定时信息可能会晚几分钟发出。\n\n接下来会打开本应用的“闹钟和提醒”。打开后再回来。</string>
+    <string name="sched_exact_allow">打开“闹钟和提醒”</string>
+    <string name="sched_not_now">以后再说</string>
+    <string name="sched_status_pending">已定时 · %1$s</string>
+    <string name="sched_status_pending_sim">已定时 · %1$s · %2$s</string>
+    <string name="sched_status_sending">正在发送…</string>
+    <string name="sched_status_waiting">%1$s 时没有信号。会一直尝试到 %2$s</string>
+    <string name="sched_status_late">晚了，手机当时关机。点按可发送或删除</string>
+    <string name="sched_status_sim">这张 SIM 卡不在手机里。点按选择另一张</string>
+    <string name="sched_status_failed">未发送。点按重试</string>
+    <string name="sched_separate">会作为 %1$d 条单独的短信发出</string>
+    <string name="sched_photo_beta">图片信息（测试版）</string>
+    <string name="sched_send_now">立即发送</string>
+    <string name="sched_retry">重试</string>
+    <string name="sched_edit">编辑文字</string>
+    <string name="sched_change_sim">更换 SIM 卡</string>
+    <string name="sched_delete">删除</string>
+    <string name="sched_everyone">此处的更改对全部 %1$d 人生效。</string>
+    <string name="sched_deleted">已删除定时信息</string>
+    <string name="sched_updated">已更新定时信息</string>
+    <string name="sched_list_title">定时信息</string>
+    <string name="sched_list_empty">没有定时信息。点按“发送”旁边的时钟，或长按“发送”，就能定时一条。</string>
+    <string name="sched_card_title">定时信息：%1$d</string>
+    <string name="sched_card_next">下一条：%1$s</string>
+    <string name="sched_card_needs">有些需要你处理</string>
+    <string name="sched_exact_row">精确定时</string>
+    <string name="sched_exact_on">已允许。信息会在准确的那一分钟发出。</string>
+    <string name="sched_exact_off">未允许。信息可能会晚几分钟发出。</string>
+    <string name="sched_exact_allow_short">允许</string>
+    <string name="sched_late_row">定时信息晚了时</string>
+    <string name="sched_late_hour">晚了不到 1 小时就发送，否则先问我</string>
+    <string name="sched_late_send">总是发送</string>
+    <string name="sched_late_ask">总是问我</string>
+    <string name="sched_notify_row">发出时告诉我</string>
+    <string name="sched_notify_sub">一条静音通知。如果有信息没发出，你总会知道。</string>
+    <string name="sched_channel">定时信息</string>
+    <string name="sched_late_title">发给 %1$s 的定时信息晚了</string>
+    <string name="sched_late_text">%1$s 时手机关机了。现在发送吗？</string>
+    <string name="sched_dont_send">不发送</string>
+    <string name="sched_sim_missing_title">定时信息的 SIM 卡不在</string>
+    <string name="sched_sim_missing_text">发给 %1$s 的一条信息原定用一张现在不在手机里的 SIM 卡发送。</string>
+    <string name="sched_send_from_other">用 SIM %1$d 发送</string>
+    <string name="sched_not_sent_title">发给 %1$s 的定时信息没有发出</string>
+    <string name="sched_not_sent_no_signal">从 %1$s 起 2 小时都没有信号。</string>
+    <string name="sched_not_sent_other">手机在 %1$s 时没能发出。</string>
+    <string name="sched_sent_title">定时信息已发出</string>
+    <string name="sched_sent_late_title">定时信息已延迟发出</string>
 </resources>

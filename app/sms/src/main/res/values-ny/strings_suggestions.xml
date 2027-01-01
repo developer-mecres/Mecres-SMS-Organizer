@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Kusamutsa pakati pa maakaunti anu?</string>
+    <string name="fin_sugg_card_title">Bilu ya credit card yalipiridwa?</string>
+    <string name="fin_sugg_sender_transfer_title">Ndalama zosamutsidwa kuchokera kwa wotumiza uyu?</string>
+    <string name="fin_sugg_sender_income_title">Zopeza kuchokera kwa wotumiza uyu?</string>
+    <string name="fin_sugg_pair_body">%1$s yatuluka mu %2$s ndi kulowa mu %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s kuchokera mu %2$s ikuoneka ngati malipiro a bilu ya khadi.</string>
+    <string name="fin_sugg_in_body">%1$s yalowa mu %2$s.</string>
+    <string name="fin_sugg_sender_one">Malipiro 1 ochokera kwa %1$s. Munasankha izi kale.</string>
+    <string name="fin_sugg_sender_many">Malipiro %1$d ochokera kwa %2$s. Munasankha izi kale.</string>
+    <string name="fin_sugg_yes_transfer">Ikani ngati Kusamutsa</string>
+    <string name="fin_sugg_yes_income">Ikani ngati Zopeza</string>
+    <string name="fin_sugg_no">Ayi</string>
+    <string name="fin_suggest_category">Simukuona mtundu wanu? Perekani lingaliro</string>
+</resources>

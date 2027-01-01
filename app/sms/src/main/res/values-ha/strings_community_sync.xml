@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Ana aika gudummawarku, kuma ana sauke sabuntawar al\'umma, kusan kowane %1$s.</string>
+    <string name="community_sync_note_daily">Ana aika gudummawarku, kuma ana sauke sabuntawar al\'umma, kusan sau ɗaya a rana.</string>
+    <string name="community_sync_note_hourly">Ana aika gudummawarku, kuma ana sauke sabuntawar al\'umma, kusan sau ɗaya a awa.</string>
+</resources>

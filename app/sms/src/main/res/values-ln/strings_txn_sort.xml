@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Tya na molongo na</string>
+    <string name="sort_date_newest">Mokolo: ya sika liboso</string>
+    <string name="sort_date_oldest">Mokolo: ya kala liboso</string>
+    <string name="sort_amount_low_high">Motuya: moke kino monene</string>
+    <string name="sort_amount_high_low">Motuya: monene kino moke</string>
+</resources>

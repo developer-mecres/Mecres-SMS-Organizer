@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">फकत वाचपाक. मेसेज धाडपाक डिफॉल्ट म्हूण सेट करात.</string>
+    <string name="readonly_no_access">तुमचे मेसेज दाखोवंक ॲक्सेस दियात.</string>
+    <string name="readonly_allow">परवानगी दियात</string>
+</resources>

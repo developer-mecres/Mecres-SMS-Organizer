@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Rendezés</string>
+    <string name="sort_date_newest">Dátum: legújabb elöl</string>
+    <string name="sort_date_oldest">Dátum: legrégebbi elöl</string>
+    <string name="sort_amount_low_high">Összeg: növekvő</string>
+    <string name="sort_amount_high_low">Összeg: csökkenő</string>
+</resources>

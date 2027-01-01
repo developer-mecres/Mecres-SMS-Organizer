@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Khetha abantu oqhagamshelana nabo</string>
+    <string name="compose_remove">Susa u-%1$s</string>
+    <string name="compose_no_contacts">Akukho bantu oqhagamshelana nabo abanenombolo yefowuni</string>
+    <string name="compose_contacts_denied">Vumela ukufikelela kubantu oqhagamshelana nabo ukuze ukhethe abantu.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Tanan</string>
+    <string name="account_credit">Credit</string>
+    <string name="account_debit">Debit</string>
+    <string name="card_spent">Nagasto</string>
+    <string name="fin_show_balance">Ipakita ang balanse</string>
+    <string name="fin_show_balance_sub">Ang balanse gikan sa imong SMS; mahimong lahi ang tinuod nga kantidad</string>
+    <string name="fin_updated">Bag-o lang na-update</string>
+    <string name="fin_accounts">Mga account</string>
+    <string name="fin_avbl_on">Available nga balanse sa %1$s</string>
+    <string name="fin_privacy_shared">Ang imong mga message magpabilin ani nga phone. Aron makatabang sa pag-sort sa mga gasto, ang pangalan ra sa tindahan o payee, payment ID, klase sa bayad ug category ang i-share. Pwede nimo ni i-off sa Settings.</string>
+    <string name="fin_privacy_local">Ang imong mga message magpabilin ani nga phone. Walay i-share gikan niini.</string>
+</resources>

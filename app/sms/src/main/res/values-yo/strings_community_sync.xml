@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">A máa ń fi àfikún yín ránṣẹ́, a sì máa ń ṣe ìgbàsílẹ̀ àtúnṣe àwùjọ, ní nǹkan bí gbogbo %1$s.</string>
+    <string name="community_sync_note_daily">A máa ń fi àfikún yín ránṣẹ́, a sì máa ń ṣe ìgbàsílẹ̀ àtúnṣe àwùjọ, ní nǹkan bí ẹ̀ẹ̀kan lójúmọ́.</string>
+    <string name="community_sync_note_hourly">A máa ń fi àfikún yín ránṣẹ́, a sì máa ń ṣe ìgbàsílẹ̀ àtúnṣe àwùjọ, ní nǹkan bí ẹ̀ẹ̀kan ní wákàtí.</string>
+</resources>

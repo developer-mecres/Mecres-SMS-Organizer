@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">በኤስኤምኤስዎ ላይ የተመሠረተ ነው። ትክክለኛው መጠን ሊለያይ ይችላል።</string>
+    <string name="fin_transfer_label">ዝውውር</string>
+    <string name="fin_transfer_choice_title">ይህ ገንዘብ ምንድነው?</string>
+    <string name="fin_transfer_option">በራሴ አካውንቶች መካከል የተደረገ ዝውውር</string>
+    <string name="fin_transfer_option_sub">ለምሳሌ በአካውንቶችዎ መካከል ገንዘብ ማዛወር ወይም የካርድ ሂሳብዎን መክፈል። እንደ ገቢ ወይም ወጪ አይቆጠርም።</string>
+    <string name="fin_money_in_option">የገባ ገንዘብ</string>
+</resources>

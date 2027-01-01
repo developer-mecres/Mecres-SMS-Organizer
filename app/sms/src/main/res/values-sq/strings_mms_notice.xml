@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Mesazhet me foto nuk funksionojnë me këtë operator. Mund të provosh gjithsesi ose ta ndash në një mënyrë tjetër.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Mesazhet me foto, zë dhe video (MMS) janë në version beta dhe mund të mos funksionojnë me disa operatorë.</string>
+    <string name="group_sent_separately">Mesazhet në grup i shkojnë çdo personi si SMS më vete.</string>
+</resources>

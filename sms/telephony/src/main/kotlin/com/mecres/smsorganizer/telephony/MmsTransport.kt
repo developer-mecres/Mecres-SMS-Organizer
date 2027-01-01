@@ -161,6 +161,21 @@ class MmsTransport @Inject constructor(@ApplicationContext private val context: 
         id
     }
 
+    /**
+     * A photo, voice or video message to a group goes to each person as their own picture message, all kept in the
+     * group's conversation (owner decision, 30 Dec 2026: group messages go one by one). Nothing is sent when any address
+     * cannot be messaged. Returns the last stored row id, null when nothing was stored.
+     */
+    suspend fun sendToEach(to: List<String>, text: String, image: ByteArray?, subId: Int?, threadId: Long? = null, voice: ByteArray? = null, video: ByteArray? = null): Long? = withContext(NonCancellable + Dispatchers.IO) {
+        val home = homeCountry(context)
+        val numbers = to.map { Recipients.sendable(it, home) ?: return@withContext null }.distinct()
+        if (numbers.isEmpty() || (text.isBlank() && image == null && voice == null && video == null) || !DefaultSmsRole.isHeld(context)) return@withContext null
+        val thread = threadId?.takeIf { it > 0 } ?: store.threadId(numbers.toSet()).takeIf { it > 0 }
+        numbers.mapNotNull { number ->
+            store.insertOutgoing(listOf(number), text, image, subId, thread, voice, video)?.also { id -> store.row(id)?.let { transmit(it.copy(subId = subId), 1) } }
+        }.lastOrNull()
+    }
+
     suspend fun retry(id: Long, subId: Int?): Boolean = withContext(NonCancellable + Dispatchers.IO) {
         if (!DefaultSmsRole.isHeld(context)) return@withContext false
         // Only one of two racing calls moves the row out of "failed".

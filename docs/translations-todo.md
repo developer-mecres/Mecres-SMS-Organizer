@@ -1,14 +1,36 @@
 # Translations: status
 
-Supplied by the translation task on 2026-12-19: 35 languages, 415 strings + 1 plural, including the 16 strings for
-the battery and Xiaomi rows. Copied unchanged into `app/sms/src/main/res/` (`values*/strings.xml`,
-`values/strings_legal.xml`, `values/arrays_languages.xml`). Claude Code does not translate or reword these.
+**30 Dec 2026: 120 languages, ready for Weblate.** The list and its order are the same as Mecres Resource Monitor's
+(`scripts/i18n/languages.json`, `core/l10n/AppLanguages.kt`): the 35 languages of 19 Dec 2026 plus 85 more. All 752
+translatable strings (751 strings and 1 plural) are in every language, in natural everyday regional wording, not
+literal. Translated by Claude in the cloud; native-speaker review is still needed (see below). How volunteers and
+reviewers take over: `WEBLATE.md`. Rules for translators: `docs/TRANSLATING.md`.
 
-- The legal tab stays English until a lawyer approves the policy; then a professional legal translator translates it.
-- `locales_config.xml` is generated from `core/l10n/AppLanguages` and checked by `AppLanguagesTest`.
-- New strings go back to the translator (source and rebuild scripts are with the translation files), never machine-translated.
-- Native-speaker review is advised before launch (see the translation README for the screens to check).
+- Each `values-<language>/` folder has the same files as `values/` (one Weblate component per file). The strings that
+  used to wait in English in `strings_pending_translation.xml` (now `strings_more.xml`), `strings_keep_data.xml`,
+  `strings_amounts.xml` and `strings_txn_sort.xml` are translated into every language, the 34 older ones included.
+  Older translations were moved into the matching files unchanged (the nine `fin_cat_*` names moved from
+  `strings_categories.xml` to `strings_more.xml`, where their English is).
+- The legal tab (`strings_legal.xml`) stays English until a lawyer approves the policy; then a professional legal
+  translator translates it.
+- New English strings: see "For developers" in `WEBLATE.md`.
 
-## Sending and picture messages (English only, strings_pending_translation.xml)
+## Native review: where it matters most
 
-`msg_sending`, `msg_sent`, `msg_delivered`, `msg_not_sent`, `mms_attach`, `mms_remove_photo`, `mms_show_photo`, `mms_photo_failed`, `mms_saved`, `mms_save_failed`, `mms_tap_download`, `mms_downloading`, `mms_download_failed`, `mms_expired`, `mms_not_downloaded`, `mms_too_large`, `mms_group_to`, `msg_star`, `msg_unstar`, `rem_empty`, `rem_train`, `rem_flight`, `common_undo`, `fin_empty`, `fin_as_of`, `db_error`, `db_retry`, `db_rebuild`, `db_rebuild_confirm`, `backup_file_body`, `backup_pass`, `backup_pass_again`, `backup_pass_hint`, `backup_working`, `backup_saved`, `backup_restored`, `backup_wrong_pass`, `backup_damaged`, `backup_failed`, `lock_unlock`, `lock_need_screen_lock`, `fin_cat_groceries`, `fin_cat_shopping`, `fin_cat_transport`, `fin_cat_bills`, `fin_cat_entertainment`, `fin_cat_health`, `fin_cat_travel`, `fin_cat_other`, `fin_cat_transfer`, `budget_overall`, `budget_remove`, `budget_category`, `consent_allow`, `consent_deny`
+Every language needs a native check before launch. Most urgent, because the first draft is least certain or the
+written standard varies most: Quechua, Guarani, Wolof, Lingala, Malagasy, Chichewa, Shona, Kinyarwanda, Setswana,
+Northern Sotho, Southern Sotho, Xhosa, Zulu, Igbo, Yoruba, Hausa, Oromo, Somali, Tigrinya, Māori, Cebuano,
+Javanese, Sundanese, Konkani, Maithili, Sindhi, Pashto, Uyghur, Central Kurdish, Kurmanji, Tatar, Turkmen, Breton,
+Scottish Gaelic, Frisian, Luxembourgish, Maltese. Then the 9 named in the Dec 19 notes (Kannada, Telugu, Tamil,
+Marathi, Gujarati, Punjabi, Bengali, Swahili, Filipino).
+
+Points that came up in many languages:
+- **Phone setting names** (Battery > Unrestricted, Display over other apps, Alarms and reminders, Keep app data, Xiaomi
+  Autostart and "Create desktop shortcuts") were written from memory. Where Android or MIUI has no such language
+  (for example Irish, Gaelic, Maltese, Luxembourgish, Frisian, Tatar, Kinyarwanda, Shona, Setswana), the English,
+  French, Spanish, Russian or Indonesian label the phone really shows was kept, sometimes with a gloss.
+- **OTP**: kept as "OTP" where people say it; elsewhere the everyday "code" word (most of Europe, Central Asia,
+  Caucasus). In Hungarian and Croatian "OTP" reads as a bank's name, so "kód"/"kod" is used.
+- **Support "ticket"**, **passphrase** (often the plain word for password), **partner** (gendered or "spouse" in some
+  languages), **account_credit / account_debit** (read as card types; reword if they mean money in/out).
+- India-only terms (EMI, KYC, PNR, maintenance) were put in local terms where they mean nothing locally.

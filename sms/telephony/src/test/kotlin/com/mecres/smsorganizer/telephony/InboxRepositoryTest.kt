@@ -85,6 +85,25 @@ class InboxRepositoryTest {
         assertThat(repo.inbox().first().items.map { it.category }).containsExactly(Category.PERSONAL, Category.SERVICES).inOrder()
     }
 
+    @Test fun aPictureWithoutTextDoesNotHideTheTextToMove() = runBlocking {
+        holdRole()
+        Robolectric.buildContentProvider(FakeMmsProvider::class.java).create("mms")
+        add(1, 7, "123456 is your OTP for login. Do not share it.")
+        ctx.contentResolver.insert(Uri.parse("content://mms"), ContentValues().apply {
+            put("thread_id", 7); put("msg_box", 1); put("m_type", 132); put("date", 50); put("read", 1)
+        })
+        assertThat(repo.conversation(7).first()!!.messages.first().id).isLessThan(0)
+        assertThat(repo.categoryTarget(7, null)!!.messageId).isEqualTo(1)
+        // The list files the conversation by the same text, so moving it moves the conversation.
+        assertThat(repo.inbox(quickFirst = false).first().items.single().category).isEqualTo(Category.OTP)
+    }
+
+    @Test fun nothingToMoveWhenWeOnlyWroteToTheThread() = runBlocking {
+        holdRole()
+        add(1, 7, "see you at five", type = 2)
+        assertThat(repo.categoryTarget(7, null)).isNull()
+    }
+
     @Test fun nullAddressAndBodyDoNotFail() = runBlocking {
         holdRole()
         add(1, 7, null, address = null)

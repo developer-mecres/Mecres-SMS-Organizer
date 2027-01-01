@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Diru-sarrerak</string>
+    <string name="fin_cat_housing">Etxebizitza (alokairua/mantentzea)</string>
+    <string name="fin_cat_loans_emi">Maileguak eta kuotak</string>
+    <string name="fin_cat_insurance">Aseguruak</string>
+    <string name="fin_cat_education">Hezkuntza</string>
+    <string name="fin_cat_children">Seme-alabak</string>
+    <string name="fin_cat_gifts_donations">Opariak eta dohaintzak</string>
+    <string name="fin_cat_taxes_fees">Zergak eta banku-komisioak</string>
+    <string name="fin_cat_cash_atm">Eskudirua eta kutxazainak</string>
+    <string name="fin_cat_personal_care">Zaintza pertsonala</string>
+    <string name="fin_cat_fitness">Kirola</string>
+    <string name="fin_cat_pets">Maskotak</string>
+    <string name="fin_cat_business">Negozioa</string>
+    <string name="fin_cat_investment">Inbertsioak</string>
+    <string name="fin_cat_ignore">Baztertu</string>
+    <string name="fin_ignored_label">Baztertua</string>
+    <string name="fin_ignore_sub">Ez da inon zenbatzen</string>
+    <string name="fb_top_new_category">Proposatu kategoria berri bat</string>
+</resources>

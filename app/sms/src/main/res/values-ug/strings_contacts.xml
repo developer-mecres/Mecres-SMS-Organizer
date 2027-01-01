@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">ئالاقىداش تاللاش</string>
+    <string name="compose_remove">%1$s نى چىقىرىۋېتىش</string>
+    <string name="compose_no_contacts">تېلېفون نومۇرى بار ئالاقىداش يوق</string>
+    <string name="compose_contacts_denied">كىشى تاللاش ئۈچۈن ئالاقىداشلارنى زىيارەت قىلىشقا رۇخسەت قىلىڭ.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Jūsų indėlis siunčiamas, o bendruomenės atnaujinimai atsisiunčiami maždaug kas %1$s.</string>
+    <string name="community_sync_note_daily">Jūsų indėlis siunčiamas, o bendruomenės atnaujinimai atsisiunčiami maždaug kartą per dieną.</string>
+    <string name="community_sync_note_hourly">Jūsų indėlis siunčiamas, o bendruomenės atnaujinimai atsisiunčiami maždaug kartą per valandą.</string>
+</resources>

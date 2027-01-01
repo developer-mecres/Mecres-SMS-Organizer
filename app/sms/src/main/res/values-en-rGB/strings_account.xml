@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">All</string>
+    <string name="account_credit">Credit</string>
+    <string name="account_debit">Debit</string>
+    <string name="card_spent">Spent</string>
+    <string name="fin_show_balance">Show balance</string>
+    <string name="fin_show_balance_sub">Balance comes from your SMS; the actual amount may differ</string>
+    <string name="fin_updated">Recently updated</string>
+    <string name="fin_accounts">Accounts</string>
+    <string name="fin_avbl_on">Avbl bal on %1$s</string>
+    <string name="fin_privacy_shared">Your messages stay on this phone. To help sort spends, only shop or payee name, payment ID, payment type and category are shared. You can turn this off in Settings.</string>
+    <string name="fin_privacy_local">Your messages stay on this phone. Nothing from them is shared.</string>
+</resources>

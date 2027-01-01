@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ക്രമീകരിക്കുക</string>
+    <string name="sort_date_newest">തീയതി: പുതിയത് ആദ്യം</string>
+    <string name="sort_date_oldest">തീയതി: പഴയത് ആദ്യം</string>
+    <string name="sort_amount_low_high">തുക: കുറഞ്ഞതിൽ നിന്ന് കൂടിയതിലേക്ക്</string>
+    <string name="sort_amount_high_low">തുക: കൂടിയതിൽ നിന്ന് കുറഞ്ഞതിലേക്ക്</string>
+</resources>

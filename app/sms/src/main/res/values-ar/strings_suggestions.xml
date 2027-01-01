@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">تحويل بين حساباتك؟</string>
+    <string name="fin_sugg_card_title">سداد فاتورة بطاقة الائتمان؟</string>
+    <string name="fin_sugg_sender_transfer_title">تحويلات من هذا المرسل؟</string>
+    <string name="fin_sugg_sender_income_title">دخل من هذا المرسل؟</string>
+    <string name="fin_sugg_pair_body">خرج %1$s من %2$s ودخل إلى %3$s.</string>
+    <string name="fin_sugg_out_body">يبدو أن %1$s من %2$s سداد لفاتورة البطاقة.</string>
+    <string name="fin_sugg_in_body">دخل %1$s إلى %2$s.</string>
+    <string name="fin_sugg_sender_one">دفعة واحدة من %1$s. سبق أن اخترت هذا لها.</string>
+    <string name="fin_sugg_sender_many">عدد الدفعات من %2$s: %1$d. سبق أن اخترت هذا لها.</string>
+    <string name="fin_sugg_yes_transfer">اعتباره تحويلًا</string>
+    <string name="fin_sugg_yes_income">اعتباره دخلًا</string>
+    <string name="fin_sugg_no">لا</string>
+    <string name="fin_suggest_category">لا تجد الفئة التي تريدها؟ اقترح واحدة</string>
+</resources>

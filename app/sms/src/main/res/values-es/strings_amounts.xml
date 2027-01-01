@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Según tus SMS. Los importes reales pueden variar.</string>
+    <string name="fin_transfer_label">Transferencia</string>
+    <string name="fin_transfer_choice_title">¿Qué es este dinero?</string>
+    <string name="fin_transfer_option">Transferencia entre mis cuentas</string>
+    <string name="fin_transfer_option_sub">Como pasar dinero entre tus cuentas o pagar la tarjeta. No cuenta como entrada ni salida.</string>
+    <string name="fin_money_in_option">Entrada de dinero</string>
+</resources>

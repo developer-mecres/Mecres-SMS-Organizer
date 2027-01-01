@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Inkomste</string>
+    <string name="fin_cat_housing">Behuising (huur/onderhoud)</string>
+    <string name="fin_cat_loans_emi">Lenings en paaiemente</string>
+    <string name="fin_cat_insurance">Versekering</string>
+    <string name="fin_cat_education">Onderwys</string>
+    <string name="fin_cat_children">Kinders</string>
+    <string name="fin_cat_gifts_donations">Geskenke en skenkings</string>
+    <string name="fin_cat_taxes_fees">Belasting en bankfooie</string>
+    <string name="fin_cat_cash_atm">Kontant en OTM</string>
+    <string name="fin_cat_personal_care">Persoonlike sorg</string>
+    <string name="fin_cat_fitness">Fiksheid</string>
+    <string name="fin_cat_pets">Troeteldiere</string>
+    <string name="fin_cat_business">Besigheid</string>
+    <string name="fin_cat_investment">Beleggings</string>
+    <string name="fin_cat_ignore">Ignoreer</string>
+    <string name="fin_ignored_label">Geïgnoreer</string>
+    <string name="fin_ignore_sub">Word nêrens getel nie</string>
+    <string name="fb_top_new_category">Stel \'n nuwe kategorie voor</string>
+</resources>

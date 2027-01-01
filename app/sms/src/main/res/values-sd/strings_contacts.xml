@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">رابطا چونڊيو</string>
+    <string name="compose_remove">%1$s هٽايو</string>
+    <string name="compose_no_contacts">فون نمبر وارو ڪو رابطو ناهي</string>
+    <string name="compose_contacts_denied">ماڻهو چونڊڻ لاءِ رابطن تائين رسائي ڏيو.</string>
+</resources>

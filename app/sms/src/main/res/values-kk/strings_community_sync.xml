@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Сіздің үлесіңіз жіберіліп, қауымдастық жаңартулары шамамен әр %1$s сайын жүктеледі.</string>
+    <string name="community_sync_note_daily">Сіздің үлесіңіз жіберіліп, қауымдастық жаңартулары шамамен күніне бір рет жүктеледі.</string>
+    <string name="community_sync_note_hourly">Сіздің үлесіңіз жіберіліп, қауымдастық жаңартулары шамамен сағатына бір рет жүктеледі.</string>
+</resources>

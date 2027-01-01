@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">இந்த நிறுவனத்தில் படச் செய்திகள் வேலை செய்யவில்லை. முயன்று பார்க்கலாம், அல்லது வேறு வழியில் பகிரவும்.</string>
-    <string name="mms_group_texts">இந்த நிறுவனத்தில் MMS வேலை செய்யவில்லை, எனவே குழுச் செய்திகள் தனித்தனி SMS ஆகச் செல்லும்.</string>
+    <string name="mms_beta">பீட்டா</string>
+    <string name="mms_beta_note">படம், குரல், வீடியோ செய்திகள் (MMS) இன்னும் பீட்டாவில் உள்ளன, சில நிறுவனங்களில் வேலை செய்யாமல் போகலாம்.</string>
+    <string name="group_sent_separately">குழுச் செய்திகள் ஒவ்வொருவருக்கும் தனித்தனி SMS ஆகச் செல்லும்.</string>
 </resources>

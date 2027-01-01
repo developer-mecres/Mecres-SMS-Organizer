@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Толькі прагляд. Каб адпраўляць паведамленні, зрабіце праграму асноўнай.</string>
+    <string name="readonly_no_access">Дазвольце доступ, каб убачыць свае паведамленні.</string>
+    <string name="readonly_allow">Дазволіць</string>
+</resources>

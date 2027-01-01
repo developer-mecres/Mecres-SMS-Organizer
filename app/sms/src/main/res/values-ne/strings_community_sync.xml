@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">तपाईंको योगदान पठाउने र कम्युनिटीका अपडेट डाउनलोड गर्ने काम लगभग हरेक %1$s मा हुन्छ।</string>
+    <string name="community_sync_note_daily">तपाईंको योगदान पठाउने र कम्युनिटीका अपडेट डाउनलोड गर्ने काम लगभग दिनको एक पटक हुन्छ।</string>
+    <string name="community_sync_note_hourly">तपाईंको योगदान पठाउने र कम्युनिटीका अपडेट डाउनलोड गर्ने काम लगभग घण्टाको एक पटक हुन्छ।</string>
+</resources>

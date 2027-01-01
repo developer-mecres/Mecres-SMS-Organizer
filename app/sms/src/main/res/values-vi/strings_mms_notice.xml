@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">Tin nhắn hình ảnh không hoạt động với nhà mạng này. Bạn vẫn có thể thử, hoặc chia sẻ cách khác.</string>
-    <string name="mms_group_texts">MMS không hoạt động với nhà mạng này, nên tin nhắn nhóm được gửi thành từng SMS riêng.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Tin nhắn ảnh, thoại và video (MMS) đang ở bản beta, có thể không dùng được với một số nhà mạng.</string>
+    <string name="group_sent_separately">Tin nhắn nhóm được gửi đến từng người dưới dạng SMS riêng.</string>
 </resources>

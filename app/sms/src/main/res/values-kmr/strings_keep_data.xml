@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Ji nû ve dest pê bike û paşkeftekê vegerîne</string>
+    <string name="db_restore_body">Daneyên Bîrxistin û Darayî yên ku venabin tên paqijkirin û ji peyamên te ji nû ve tên çêkirin. Paşê pelê xwe yê paşkeftê hilbijêre da ku bîrxistinên xwe, nîşanên Hatiye dayîn, budçe û kategoriyan vegerînî. Destê nayê dayîn peyamên te yên nivîskî.</string>
+    <string name="backup_keep_data">Tu sepanê radikî? Eger Android bipirse, \"Daneyên sepanê bihêle\" nîşan bike û sazkirina ji nû ve dê bîrxistin, daneyên Darayî û mîhengên te vegerîne. Her telefon vê vebijarkê nîşan nade, ji ber vê yekê pelekî paşkeftê jî bihêle.</string>
+    <string name="google_backup_title">Hilbijartinên min bi Google re paşkeft bike</string>
+    <string name="google_backup_body">Paşkefta Android bi xwe mîheng, hilbijartinên kategoriyê, budçe, bîrxistin û stêrkên te di hesabê te yê Google de dihêle, bi kilîta ekrana te şîfrekirî, ji ber vê yekê telefoneke nû wan vedigerîne. Peyam û danûstendinên te ne tê de ne: ew ji peyamên te dîsa tên xwendin. Bêyî kilîta ekranê, tiştek nayê paşkeftkirin.</string>
+</resources>

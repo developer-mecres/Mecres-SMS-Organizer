@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS-lərinizə əsaslanır. Real məbləğlər fərqli ola bilər.</string>
+    <string name="fin_transfer_label">Köçürmə</string>
+    <string name="fin_transfer_choice_title">Bu hansı puldur?</string>
+    <string name="fin_transfer_option">Öz hesablarım arasında köçürmə</string>
+    <string name="fin_transfer_option_sub">Məsələn, pulu öz hesablarınız arasında keçirmək və ya kart borcunu ödəmək. Gələn və ya çıxan pul kimi hesablanmır.</string>
+    <string name="fin_money_in_option">Gələn pul</string>
+</resources>

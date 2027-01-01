@@ -32,7 +32,7 @@ import com.mecres.smsorganizer.model.ThemeMode
 /** Things a row can open (pickers, sub-screens, system settings). */
 enum class SettingsTarget {
     THEME, DENSITY, LANGUAGE, DEFAULT_FILTER, DEFAULT_SIM, VOICE_SPEED, BLOCKED, OTP_AUTO_DELETE, LOCK_SCREEN, HOUSEHOLD, BACKUP,
-    HELP_AND_SUPPORT, PRIVACY_POLICY, PERMISSION_BATTERY, PERMISSION_XIAOMI_AUTOSTART, PERMISSION_XIAOMI_SHORTCUTS,
+    HELP_AND_SUPPORT, PRIVACY_POLICY, PERMISSION_BATTERY, PERMISSION_XIAOMI_AUTOSTART, PERMISSION_XIAOMI_SHORTCUTS, SHARED_DATA,
 }
 
 /**
@@ -54,6 +54,10 @@ fun SettingsScreen(
     shareCategories: Boolean = settings.shareCategories == true,
     /** Shown under the sharing switch while it is on. */
     community: @Composable () -> Unit = {},
+    /** The "you shared" handshake, shown on the What I've shared row (the app supplies it). */
+    sharedMark: (@Composable () -> Unit)? = null,
+    /** The Scheduled messages rows (the app supplies them), under Messages. */
+    scheduled: (@Composable () -> Unit)? = null,
 ) {
     // A plain scrolling Column (not lazy) so every row exists for tests and accessibility scanners.
     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 30.dp)) {
@@ -73,6 +77,11 @@ fun SettingsScreen(
             if ("default_sim" !in hidden) rowText("default_sim", "set_sim_sending", if (slot != null) str("set_sim_n", slot + 1) else str("set_sim_ask")) { onOpen(SettingsTarget.DEFAULT_SIM) }
             if ("voice_speed" !in hidden) rowText("voice_speed", "set_voice_speed", settings.voiceSpeed.label) { onOpen(SettingsTarget.VOICE_SPEED) }
             if ("blocked" !in hidden) row("blocked", "set_blocked", null) { onOpen(SettingsTarget.BLOCKED) }
+        }
+
+        if (scheduled != null) {
+            section("sched_list_title")
+            Group { scheduled() }
         }
 
         section("set_otp")
@@ -99,10 +108,28 @@ fun SettingsScreen(
         section("set_finance")
         Group {
             if ("ask_spend" !in hidden) toggle("ask_spend", "set_ask_category", "set_ask_category_sub", settings.askSpendCategory) { onChange(settings.copy(askSpendCategory = it)) }
+        }
+
+        // One switch for both kinds of contribution (spending and message categories) and for the community's updates.
+        section("set_community")
+        Group {
             if ("share_categories" !in hidden) {
-                toggle("share_categories", "set_share_categories", "set_share_categories_sub", shareCategories) { onChange(settings.copy(shareCategories = it)) }
-                if (shareCategories) community()
+                toggle("share_categories", "set_contribute", "set_contribute_sub", shareCategories) { onChange(settings.copy(shareCategories = it)) }
+                if (shareCategories) {
+                    // A new phone's picks on mobile data wait 3 days on the server (CODE_RAMP in the Worker's rules.js).
+                    Text(str("set_contribute_wait"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp).testTag("settings_share_wait"))
+                    community()
+                }
             }
+            // Always there, so what was shared can be seen, exported and deleted after the switch is off too.
+            if ("shared_data" !in hidden) ListItem(
+                leadingContent = sharedMark,
+                headlineContent = { Text(str("set_shared_data")) },
+                supportingContent = { Text(str("set_shared_data_sub"), modifier = Modifier.testTag("settings_shared_data_value")) },
+                trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                modifier = Modifier.testTag("settings_shared_data").clickable { onOpen(SettingsTarget.SHARED_DATA) },
+            )
         }
         if ("household" !in hidden) Group {
             row("household", "set_household", if (settings.householdSyncEnabled) null else "set_household_off") { onOpen(SettingsTarget.HOUSEHOLD) }

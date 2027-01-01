@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Allinnich lêze. Stel yn as standert om berjochten te stjoeren.</string>
+    <string name="readonly_no_access">Jou tagong om jo berjochten sjen te litten.</string>
+    <string name="readonly_allow">Tastean</string>
+</resources>

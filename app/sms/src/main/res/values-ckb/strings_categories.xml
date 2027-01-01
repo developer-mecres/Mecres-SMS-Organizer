@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">داهات</string>
+    <string name="fin_cat_housing">خانوو (کرێ/چاککردنەوە)</string>
+    <string name="fin_cat_loans_emi">قەرز و قیست</string>
+    <string name="fin_cat_insurance">بیمە</string>
+    <string name="fin_cat_education">خوێندن</string>
+    <string name="fin_cat_children">منداڵان</string>
+    <string name="fin_cat_gifts_donations">دیاری و بەخشین</string>
+    <string name="fin_cat_taxes_fees">باج و کرێی بانک</string>
+    <string name="fin_cat_cash_atm">پارەی نەقد و ATM</string>
+    <string name="fin_cat_personal_care">خۆ ڕازاندنەوە</string>
+    <string name="fin_cat_fitness">وەرزش</string>
+    <string name="fin_cat_pets">ئاژەڵی ماڵی</string>
+    <string name="fin_cat_business">بازرگانی</string>
+    <string name="fin_cat_investment">وەبەرهێنان</string>
+    <string name="fin_cat_ignore">پشتگوێ بخە</string>
+    <string name="fin_ignored_label">پشتگوێخراو</string>
+    <string name="fin_ignore_sub">لە هیچ شوێنێک حیساب ناکرێت</string>
+    <string name="fb_top_new_category">پێشنیاری پۆلێکی نوێ بکە</string>
+</resources>

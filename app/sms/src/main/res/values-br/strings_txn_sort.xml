@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Renkañ dre</string>
+    <string name="sort_date_newest">Deiziad: an nevesañ da gentañ</string>
+    <string name="sort_date_oldest">Deiziad: ar c\'hoshañ da gentañ</string>
+    <string name="sort_amount_low_high">Sammad: eus an izelañ d\'an uhelañ</string>
+    <string name="sort_amount_high_low">Sammad: eus an uhelañ d\'an izelañ</string>
+</resources>

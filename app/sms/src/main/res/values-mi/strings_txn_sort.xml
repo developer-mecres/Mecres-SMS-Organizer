@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Raupapa mā</string>
+    <string name="sort_date_newest">Rā: te hou rawa i mua</string>
+    <string name="sort_date_oldest">Rā: te tawhito rawa i mua</string>
+    <string name="sort_amount_low_high">Moni: iti ki te nui</string>
+    <string name="sort_amount_high_low">Moni: nui ki te iti</string>
+</resources>

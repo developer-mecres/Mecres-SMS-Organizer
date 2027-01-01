@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">كىرىم</string>
+    <string name="fin_cat_housing">ئۆي (ئىجارە/ئاسراش)</string>
+    <string name="fin_cat_loans_emi">قەرز ۋە بۆلۈپ تۆلەش</string>
+    <string name="fin_cat_insurance">سۇغۇرتا</string>
+    <string name="fin_cat_education">مائارىپ</string>
+    <string name="fin_cat_children">بالىلار</string>
+    <string name="fin_cat_gifts_donations">سوۋغات ۋە ئىئانە</string>
+    <string name="fin_cat_taxes_fees">باج ۋە بانكا ھەققى</string>
+    <string name="fin_cat_cash_atm">نەق پۇل ۋە ATM</string>
+    <string name="fin_cat_personal_care">شەخسىي پەرۋىش</string>
+    <string name="fin_cat_fitness">چېنىقىش</string>
+    <string name="fin_cat_pets">ئەرمەك ھايۋانلار</string>
+    <string name="fin_cat_business">تىجارەت</string>
+    <string name="fin_cat_investment">مەبلەغ سېلىش</string>
+    <string name="fin_cat_ignore">ئەتىبارسىز قالدۇرۇش</string>
+    <string name="fin_ignored_label">ئەتىبارسىز</string>
+    <string name="fin_ignore_sub">ھېچيەرگە ھېسابلانمايدۇ</string>
+    <string name="fb_top_new_category">يېڭى تۈر تەۋسىيە قىلىش</string>
+</resources>

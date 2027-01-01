@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Ó dá lórí SMS yín. Iye gidi lè yàtọ̀.</string>
+    <string name="fin_transfer_label">Gbígbé owó</string>
+    <string name="fin_transfer_choice_title">Owó wo nìyí?</string>
+    <string name="fin_transfer_option">Gbígbé owó láàrin àkáǹtì mi</string>
+    <string name="fin_transfer_option_sub">Bí gbígbé owó láàrin àkáǹtì yín tàbí sísan bíìlì káàdì yín. A kò kà á sí owó tó wọlé tàbí tó jáde.</string>
+    <string name="fin_money_in_option">Owó tó wọlé</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Op basis fan jo sms\'en. Echte bedraggen kinne ôfwike.</string>
+    <string name="fin_transfer_label">Oerdracht</string>
+    <string name="fin_transfer_choice_title">Wat foar jild is dit?</string>
+    <string name="fin_transfer_option">Oerdracht tusken myn rekkens</string>
+    <string name="fin_transfer_option_sub">Lykas jild ferpleatse tusken jo rekkens of jo kaartrekken betelje. Telt net as jild yn of út.</string>
+    <string name="fin_money_in_option">Jild yn</string>
+</resources>

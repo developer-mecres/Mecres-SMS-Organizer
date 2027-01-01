@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Zachokera ku SMS yanu. Ndalama zenizeni zingasiyane.</string>
+    <string name="fin_transfer_label">Kusamutsa</string>
+    <string name="fin_transfer_choice_title">Ndalama izi ndi za chiyani?</string>
+    <string name="fin_transfer_option">Kusamutsa pakati pa maakaunti anga</string>
+    <string name="fin_transfer_option_sub">Monga kusamutsa ndalama pakati pa maakaunti anu kapena kulipira bilu ya khadi lanu. Siziwerengedwa ngati ndalama zolowa kapena zotuluka.</string>
+    <string name="fin_money_in_option">Ndalama zolowa</string>
+</resources>

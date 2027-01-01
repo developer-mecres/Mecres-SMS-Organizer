@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Contribuțiile tale sunt trimise, iar actualizările comunității descărcate, cam o dată la %1$s.</string>
+    <string name="community_sync_note_daily">Contribuțiile tale sunt trimise, iar actualizările comunității descărcate, cam o dată pe zi.</string>
+    <string name="community_sync_note_hourly">Contribuțiile tale sunt trimise, iar actualizările comunității descărcate, cam o dată pe oră.</string>
+</resources>

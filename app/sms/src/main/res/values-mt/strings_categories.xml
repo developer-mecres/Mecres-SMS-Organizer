@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Dħul</string>
+    <string name="fin_cat_housing">Dar (Kera/manutenzjoni)</string>
+    <string name="fin_cat_loans_emi">Self u rati</string>
+    <string name="fin_cat_insurance">Assigurazzjoni</string>
+    <string name="fin_cat_education">Edukazzjoni</string>
+    <string name="fin_cat_children">Tfal</string>
+    <string name="fin_cat_gifts_donations">Rigali u donazzjonijiet</string>
+    <string name="fin_cat_taxes_fees">Taxxi u ħlasijiet tal-bank</string>
+    <string name="fin_cat_cash_atm">Kontanti u ATM</string>
+    <string name="fin_cat_personal_care">Kura personali</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Annimali tad-dar</string>
+    <string name="fin_cat_business">Negozju</string>
+    <string name="fin_cat_investment">Investiment</string>
+    <string name="fin_cat_ignore">Injora</string>
+    <string name="fin_ignored_label">Injorat</string>
+    <string name="fin_ignore_sub">Ma jingħadd imkien</string>
+    <string name="fb_top_new_category">Issuġġerixxi kategorija ġdida</string>
+</resources>

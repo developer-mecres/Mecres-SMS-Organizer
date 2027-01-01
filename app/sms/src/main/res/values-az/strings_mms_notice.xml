@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Şəkilli mesajlar bu operatorla işləmir. Yenə də cəhd edə və ya başqa yolla paylaşa bilərsiniz.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Foto, səsli və video mesajlar (MMS) beta mərhələsindədir və bəzi operatorlarda işləməyə bilər.</string>
+    <string name="group_sent_separately">Qrup mesajları hər kəsə ayrıca SMS kimi gedir.</string>
+</resources>

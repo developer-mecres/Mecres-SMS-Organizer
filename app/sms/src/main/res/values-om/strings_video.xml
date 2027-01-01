@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Ergaa viidiyoo waraabuuf qabadhu</string>
+    <string name="video_fits">Gara sekondii %d ergaa tokko keessa ni ga\'a</string>
+    <string name="video_play">Ergaa viidiyoo taphachiisi</string>
+    <string name="video_show">Viidiyoo agarsiisi</string>
+    <string name="video_camera_needed">Suuraa fi ergaa viidiyoo kaasuuf kaameraa hayyami</string>
+    <string name="video_to_video">Gara ergaa viidiyootti jijjiiri</string>
+    <string name="video_to_voice">Gara ergaa sagaleetti jijjiiri</string>
+</resources>

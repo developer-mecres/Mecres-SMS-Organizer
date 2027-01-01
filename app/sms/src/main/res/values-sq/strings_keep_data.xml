@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Fillo nga e para dhe rikthe një kopje rezervë</string>
+    <string name="db_restore_body">Të dhënat e Kujtesave dhe të Financave që nuk mund të hapen fshihen dhe rindërtohen nga mesazhet e tua. Pastaj zgjidh skedarin e kopjes rezervë për të rikthyer kujtesat e tua, shënimet Paguar, buxhetet dhe kategoritë. Mesazhet e tua SMS nuk preken.</string>
+    <string name="backup_keep_data">Po e çinstalon? Nëse Android të pyet, shëno \"Mbaj të dhënat e aplikacionit\" dhe një riinstalim të rikthen kujtesat, të dhënat e Financave dhe cilësimet. Jo çdo telefon e tregon këtë zgjedhje, ndaj mbaj edhe një skedar kopjeje rezervë.</string>
+    <string name="google_backup_title">Ruaj zgjedhjet e mia me Google</string>
+    <string name="google_backup_body">Kopja rezervë e vetë Android-it i ruan cilësimet, zgjedhjet e kategorive, buxhetet, kujtesat dhe yjet e tua në llogarinë tënde Google, të enkriptuara me kyçjen e ekranit, që një telefon i ri t\'i marrë sërish. Mesazhet dhe transaksionet nuk janë aty: ato lexohen sërish nga SMS-të e tua. Pa kyçje ekrani, nuk ruhet asgjë.</string>
+</resources>

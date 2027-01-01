@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">リセットしてバックアップから復元</string>
+    <string name="db_restore_body">開けないリマインダーと家計のデータを消去し、メッセージから作り直します。そのあとバックアップ ファイルを選ぶと、自分で追加したリマインダー、支払い済みの印、予算、カテゴリが戻ります。SMS のメッセージには一切手を加えません。</string>
+    <string name="backup_keep_data">アンインストールしますか？Android に聞かれたら「アプリのデータを保持」にチェックを入れてください。再インストールすると、リマインダー、家計のデータ、設定が戻ります。この選択肢が出ない端末もあるので、バックアップ ファイルも残しておきましょう。</string>
+    <string name="google_backup_title">選んだ設定を Google にバックアップ</string>
+    <string name="google_backup_body">Android のバックアップ機能で、設定、カテゴリの選択、予算、リマインダー、スターを Google アカウントに保存します。画面ロックで暗号化され、新しい端末に引き継げます。メッセージと取引は含まれず、SMS からもう一度読み取ります。画面ロックを設定していない場合は、何もバックアップされません。</string>
+</resources>

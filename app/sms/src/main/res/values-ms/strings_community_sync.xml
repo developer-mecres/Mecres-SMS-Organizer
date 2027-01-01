@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Sumbangan anda dihantar dan kemas kini komuniti dimuat turun lebih kurang setiap %1$s.</string>
+    <string name="community_sync_note_daily">Sumbangan anda dihantar dan kemas kini komuniti dimuat turun lebih kurang sekali sehari.</string>
+    <string name="community_sync_note_hourly">Sumbangan anda dihantar dan kemas kini komuniti dimuat turun lebih kurang sejam sekali.</string>
+</resources>

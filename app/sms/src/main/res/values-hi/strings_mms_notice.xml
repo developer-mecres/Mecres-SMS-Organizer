@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">इस कैरियर पर तस्वीर वाले संदेश काम नहीं कर रहे हैं। फिर भी कोशिश कर सकते हैं, या किसी और तरीके से भेजें।</string>
-    <string name="mms_group_texts">इस कैरियर पर MMS काम नहीं कर रहा, इसलिए समूह संदेश अलग-अलग SMS के रूप में जाते हैं।</string>
+    <string name="mms_beta">बीटा</string>
+    <string name="mms_beta_note">फ़ोटो, वॉइस और वीडियो संदेश (MMS) अभी बीटा में हैं, कुछ कैरियर पर शायद काम न करें।</string>
+    <string name="group_sent_separately">ग्रुप संदेश हर व्यक्ति को अलग SMS के रूप में जाते हैं।</string>
 </resources>

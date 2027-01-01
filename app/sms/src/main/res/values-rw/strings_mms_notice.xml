@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Ubutumwa bw\'amafoto ntibukora kuri iyi sosiyete y\'itumanaho. Mushobora kugerageza n\'ubundi, cyangwa mukabusangiza mu bundi buryo.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Ubutumwa bw\'amafoto, ijwi na videwo (MMS) buracyari muri beta kandi bushobora kudakora ku masosiyete y\'itumanaho amwe.</string>
+    <string name="group_sent_separately">Ubutumwa bw\'itsinda bugera kuri buri muntu nk\'ubutumwa bwihariye.</string>
+</resources>

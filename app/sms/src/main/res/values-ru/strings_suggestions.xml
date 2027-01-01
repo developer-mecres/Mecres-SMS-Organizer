@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Перевод между своими счетами?</string>
+    <string name="fin_sugg_card_title">Оплата кредитной карты?</string>
+    <string name="fin_sugg_sender_transfer_title">Переводы от этого отправителя?</string>
+    <string name="fin_sugg_sender_income_title">Доход от этого отправителя?</string>
+    <string name="fin_sugg_pair_body">%1$s ушло со счёта %2$s и пришло на %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s со счёта %2$s похоже на оплату кредитной карты.</string>
+    <string name="fin_sugg_in_body">%1$s пришло на %2$s.</string>
+    <string name="fin_sugg_sender_one">1 платёж от %1$s. Раньше вы выбрали для него это.</string>
+    <string name="fin_sugg_sender_many">Платежей от %2$s: %1$d. Раньше вы выбрали для него это.</string>
+    <string name="fin_sugg_yes_transfer">Отметить как перевод</string>
+    <string name="fin_sugg_yes_income">Отметить как доход</string>
+    <string name="fin_sugg_no">Нет</string>
+    <string name="fin_suggest_category">Нет нужной категории? Предложите свою</string>
+</resources>

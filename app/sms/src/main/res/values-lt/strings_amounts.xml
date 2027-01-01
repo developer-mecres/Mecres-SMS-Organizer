@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Pagal jūsų SMS žinutes. Tikrosios sumos gali skirtis.</string>
+    <string name="fin_transfer_label">Pervedimas</string>
+    <string name="fin_transfer_choice_title">Kas tai per pinigai?</string>
+    <string name="fin_transfer_option">Pervedimas tarp mano sąskaitų</string>
+    <string name="fin_transfer_option_sub">Pavyzdžiui, pinigų pervedimas tarp jūsų sąskaitų ar kredito kortelės sąskaitos apmokėjimas. Neskaičiuojama nei kaip gauti, nei kaip išleisti pinigai.</string>
+    <string name="fin_money_in_option">Gauti pinigai</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Dili mogana ang picture message ani nga network. Pwede gihapon nimo sulayan, o i-share kini sa laing paagi.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Ang photo, voice ug video message (MMS) naa pa sa beta ug basin dili mogana sa ubang network.</string>
+    <string name="group_sent_separately">Ang group message moadto sa matag tawo isip lahi nga text.</string>
+</resources>

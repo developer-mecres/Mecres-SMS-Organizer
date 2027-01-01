@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Go bala fela. E dire ya tlwaelo go romela melaetša.</string>
+    <string name="readonly_no_access">Dumelela go tsena gore melaetša ya gago e bonagale.</string>
+    <string name="readonly_allow">Dumelela</string>
+</resources>

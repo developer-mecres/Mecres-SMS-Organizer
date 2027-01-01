@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Ji bo tomarkirina peyama vîdyoyî bigire</string>
+    <string name="video_fits">Nêzîkî %d saniye di peyamekê de cih digire</string>
+    <string name="video_play">Peyama vîdyoyî lêxe</string>
+    <string name="video_show">Vîdyoyê nîşan bide</string>
+    <string name="video_camera_needed">Ji bo kişandina wêne û peyamên vîdyoyî destûrê bide kamerayê</string>
+    <string name="video_to_video">Derbasî peyama vîdyoyî bibe</string>
+    <string name="video_to_voice">Derbasî peyama dengî bibe</string>
+</resources>

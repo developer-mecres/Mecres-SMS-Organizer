@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS дээр үндэслэсэн. Бодит дүн өөр байж болно.</string>
+    <string name="fin_transfer_label">Шилжүүлэг</string>
+    <string name="fin_transfer_choice_title">Энэ ямар мөнгө вэ?</string>
+    <string name="fin_transfer_option">Өөрийн данс хоорондын шилжүүлэг</string>
+    <string name="fin_transfer_option_sub">Жишээ нь, өөрийн данс хооронд мөнгө шилжүүлэх эсвэл картынхаа төлбөрийг төлөх. Орлого, зарлагад тооцогдохгүй.</string>
+    <string name="fin_money_in_option">Орлого</string>
+</resources>

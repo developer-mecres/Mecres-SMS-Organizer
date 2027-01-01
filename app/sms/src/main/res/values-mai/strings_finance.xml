@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">एहि साल</string>
+    <string name="fin_all_time">शुरू सँ एखन धरि</string>
+    <string name="fin_spending_by_category">कैटेगरीक हिसाब सँ खर्चा</string>
+    <string name="sort_automatic">अपने-आप</string>
+    <string name="choice_stays_note">जा धरि अहाँ बैकअप नहि लैत छी, अहाँक पसंद एही फोन पर रहत।</string>
+</resources>

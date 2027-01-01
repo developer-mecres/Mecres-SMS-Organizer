@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">क्रम</string>
+    <string name="sort_date_newest">तारीख: नवें पयलीं</string>
+    <string name="sort_date_oldest">तारीख: पोरनें पयलीं</string>
+    <string name="sort_amount_low_high">रक्कम: उणी ते चड</string>
+    <string name="sort_amount_high_low">रक्कम: चड ते उणी</string>
+</resources>

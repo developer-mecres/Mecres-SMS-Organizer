@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Kita</string>
+    <string name="fin_cat_housing">Bahay (upa/maintenance)</string>
+    <string name="fin_cat_loans_emi">Utang at hulugan</string>
+    <string name="fin_cat_insurance">Insurance</string>
+    <string name="fin_cat_education">Edukasyon</string>
+    <string name="fin_cat_children">Mga anak</string>
+    <string name="fin_cat_gifts_donations">Regalo at donasyon</string>
+    <string name="fin_cat_taxes_fees">Buwis at bank fees</string>
+    <string name="fin_cat_cash_atm">Cash at ATM</string>
+    <string name="fin_cat_personal_care">Personal care</string>
+    <string name="fin_cat_fitness">Fitness</string>
+    <string name="fin_cat_pets">Alagang hayop</string>
+    <string name="fin_cat_business">Negosyo</string>
+    <string name="fin_cat_investment">Investment</string>
+    <string name="fin_cat_ignore">I-ignore</string>
+    <string name="fin_ignored_label">Na-ignore</string>
+    <string name="fin_ignore_sub">Hindi binibilang kahit saan</string>
+    <string name="fb_top_new_category">Magmungkahi ng bagong kategorya</string>
+</resources>

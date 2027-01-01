@@ -36,7 +36,8 @@ object RecentTransactions {
     fun summarize(txns: List<Txn>, range: TimeRange, currency: String): TxnSummary {
         val inRange = txns.filter { it.postedAtMillis in range }.sortedByDescending { it.postedAtMillis }
         val same = inRange.filter { it.money.currency == currency }
-        fun sum(d: Direction) = same.filter { it.direction == d }.fold(Money.zero(currency)) { a, t -> a + t.money }
+        // Transfers and ignored items stay in the list but are neither money in nor money out.
+        fun sum(d: Direction) = same.filter { it.direction == d && !it.isTransfer && !it.isIgnored }.fold(Money.zero(currency)) { a, t -> a + t.money }
         return TxnSummary(same.size, sum(Direction.IN), sum(Direction.OUT), same, inRange.size - same.size)
     }
 }

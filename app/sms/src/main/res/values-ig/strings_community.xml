@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Hazie mmefu ego gị n\'onwe ya, site n\'enyemaka obodo</string>
+    <string name="set_share_categories_sub">Ịkwụ ụgwọ na-enweta ụdị dị ka Nri ma ọ bụ Njem n\'onwe ya, dabere n\'ihe ndị ọzọ na-eji app họọrọ maka otu ụlọ ahịa ahụ. N\'aka nke ọzọ, mgbe ị tinyere akara n\'otu, naanị aha ụlọ ahịa ma ọ bụ onye a kwụrụ ụgwọ, ID ịkwụ ụgwọ ya, ụdị ịkwụ ụgwọ (dị ka UPI) na ụdị mmefu ka a na-ekesa. Ọ bụghị ego ole i mefuru, nkọwa banki ma ọ bụ kaadị gị, nọmba ekwentị gị ma ọ bụ ozi gị, mgbe ọ bụla.</string>
+    <string name="community_refresh">Mee ka ọ dị ọhụrụ ugbu a</string>
+    <string name="community_failed">Enweghị ike imelite. Lelee njikọ ịntanetị gị.</string>
+</resources>

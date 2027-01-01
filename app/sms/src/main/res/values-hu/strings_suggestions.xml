@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Átvezetés a saját számláid között?</string>
+    <string name="fin_sugg_card_title">Befizetted a hitelkártyát?</string>
+    <string name="fin_sugg_sender_transfer_title">Átvezetések ettől a feladótól?</string>
+    <string name="fin_sugg_sender_income_title">Bevétel ettől a feladótól?</string>
+    <string name="fin_sugg_pair_body">%1$s ment ki innen: %2$s, és érkezett ide: %3$s.</string>
+    <string name="fin_sugg_out_body">A(z) %2$s számláról kiment %1$s hitelkártya-befizetésnek tűnik.</string>
+    <string name="fin_sugg_in_body">%1$s érkezett ide: %2$s.</string>
+    <string name="fin_sugg_sender_one">1 fizetés tőle: %1$s. Korábban ezt választottad hozzá.</string>
+    <string name="fin_sugg_sender_many">%1$d fizetés tőle: %2$s. Korábban ezt választottad hozzá.</string>
+    <string name="fin_sugg_yes_transfer">Átvezetésnek jelölöm</string>
+    <string name="fin_sugg_yes_income">Bevételnek jelölöm</string>
+    <string name="fin_sugg_no">Nem</string>
+    <string name="fin_suggest_category">Nem találod a kategóriádat? Javasolj egyet</string>
+</resources>

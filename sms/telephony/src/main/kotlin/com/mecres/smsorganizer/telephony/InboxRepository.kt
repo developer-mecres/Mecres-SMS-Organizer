@@ -11,9 +11,16 @@ import android.os.SystemClock
 import android.provider.Telephony.Sms
 import android.util.Log
 import com.mecres.smsorganizer.parse.MachineText
+import com.mecres.smsorganizer.parse.NormalizedSender
+import com.mecres.smsorganizer.parse.SenderNormalizer
+import com.mecres.smsorganizer.parse.community.CategoryCorrections
+import com.mecres.smsorganizer.parse.community.CommunityFormats
+import com.mecres.smsorganizer.parse.community.CommunityState
+import com.mecres.smsorganizer.parse.community.CorrectionTarget
 import com.mecres.smsorganizer.model.Attachment
 import com.mecres.smsorganizer.model.DownloadState
 import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.model.CategoryOrigin
 import com.mecres.smsorganizer.model.Conversation
 import com.mecres.smsorganizer.model.SendState
 import com.mecres.smsorganizer.model.ConversationMessage
@@ -41,6 +48,13 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+
+/** A message the user is moving to another category, with what the change and its report need. */
+class CategoryTarget(
+    val correction: CorrectionTarget, val sender: NormalizedSender, val isContact: Boolean, val current: Category,
+    val title: String, val messageId: Long,
+    val origin: CategoryOrigin = CategoryOrigin.NONE,
+)
 
 /** [complete] is false while only the newest conversations have been read. */
 data class Inbox(val items: List<MessageSummary> = emptyList(), val senderNames: Map<String, String> = emptyMap(), val complete: Boolean = false)
@@ -185,8 +199,13 @@ class InboxRepository @Inject constructor(
     private fun mmsSender(id: Long): String =
         reporting("InboxRepository.6") { MmsStore(context).addresses(-id).firstOrNull { it.second == Mms.FROM || it.second == Mms.TO }?.first }.getOrNull().orEmpty()
 
-    /** One conversation: its [newest] message is shown, and its newest [incoming] one decides the category. */
-    private class ThreadRows(val id: Long, val messages: List<Row>, val newest: Row, val incoming: Row?)
+    /**
+     * One conversation: its [newest] message is shown, and its newest [incoming] one decides the category. When that
+     * one is a picture or voice message without text, the newest received SMS ([earlierText]) decides instead.
+     */
+    private class ThreadRows(val id: Long, val messages: List<Row>, val newest: Row, val incoming: Row?) {
+        val earlierText: Row? = if (incoming != null && incoming.id < 0) messages.firstOrNull { it.incoming && it.id > 0 } else null
+    }
 
     /**
      * The different sources are read side by side. In a full reading only two messages of each conversation need their
@@ -206,7 +225,7 @@ class InboxRepository @Inject constructor(
         val rows = (texts + pictures).sortedByDescending { it.date }.take(limit)
         val complete = !quick || texts.size + pictures.size < limit
         val threads = rows.groupBy { it.threadId }.map { (id, messages) -> ThreadRows(id, messages, messages.first(), messages.firstOrNull { it.incoming && it.download == null }) }
-        val needed = threads.flatMap { listOfNotNull(it.newest, it.incoming) }.distinct()
+        val needed = threads.flatMap { listOfNotNull(it.newest, it.incoming, it.earlierText) }.distinct()
         val readingBodies = async { if (quick) emptyMap<Long, String>() else smsBodies(needed.filter { it.id > 0 }.map { it.id }) }
         val pictureParts = withParts(needed.filter { it.id < 0 }).associateBy { it.id }
         val bodies = readingBodies.await()
@@ -218,6 +237,9 @@ class InboxRepository @Inject constructor(
         val names = HashMap<String, String>()
         val stars = Stars(context).all()
         val chosen = SenderCategories(context)
+        val corrected = MessageCategories.store(context)
+        val community = CommunityState.formats
+        val home = homeCountry(context)
         var finished = false
         val items = try {
             threads.map { thread ->
@@ -234,12 +256,15 @@ class InboxRepository @Inject constructor(
                 }
                 // Category, scam and OTP come from the newest incoming message; a thread we only wrote to is personal,
                 // unless an app wrote it (device checks sent to a bank).
-                val sorted = thread.incoming?.let { row -> textOf(row)?.let { sorter.sort(row.id, address, it, name != null) } }
+                val deciding = thread.earlierText?.takeIf { textOf(thread.incoming!!).isNullOrBlank() } ?: thread.incoming
+                val decidingText = deciding?.let { textOf(it) }
+                val sorted = deciding?.let { row -> decidingText?.let { sorter.sort(row.id, address, it, name != null) } }
                 val unanswered = if (name == null && MachineText.matches(textOf(newest).orEmpty())) Category.SERVICES else Category.PERSONAL
+                val category = decide(corrected, community, address, decidingText, name != null, sorted, chosen.of(address), unanswered, home)
                 val attachments = pictureParts[newest.id]?.attachments.orEmpty()
                 MessageSummary(
-                    MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, chosen.of(address) ?: sorted?.category ?: unanswered,
-                    isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = sorted?.isOtp == true,
+                    MessageId(if (newest.id < 0) MessageKind.MMS else MessageKind.SMS, abs(newest.id)), thread.id, address, category.category,
+                    isStarred = thread.messages.any { it.id in stars }, participantCount = members?.size ?: 1, isScam = sorted?.isScam == true, senderBlocked = members == null && address in blocked, isOtp = category.isOtp, categoryOrigin = category.origin,
                     dateMillis = newest.date, snippet = textOf(newest).orEmpty().ifEmpty { if (attachments.any { it.isAudio }) VOICE else if (attachments.any { it.isVideo }) "\uD83C\uDFA5" else if (attachments.isNotEmpty() || newest.download != null) PICTURE else "" }.take(SNIPPET),
                     unread = thread.messages.any { it.unread },
                 )
@@ -251,6 +276,53 @@ class InboxRepository @Inject constructor(
         // Counts and times only, for measuring on a phone: adb logcat -s InboxLoad
         Log.i("InboxLoad", "${if (quick) "first" else "full"}: ${rows.size} messages, ${items.size} conversations, read ${read - started} ms, sorted ${SystemClock.elapsedRealtime() - read} ms")
         Inbox(latestPerThread(items), names, complete)
+    }
+
+    /** The category a conversation is shown under, and whether it counts as a code. */
+    private class Decided(val category: Category, val isOtp: Boolean, val origin: CategoryOrigin = CategoryOrigin.NONE)
+
+    /**
+     * Who decides, most specific first: the user's choice for this message or its format, their choice for the
+     * sender, the community's agreement on the format (never over a detected code), then the rules.
+     */
+    private fun decide(
+        corrected: CategoryCorrections, community: CommunityFormats, address: String, text: String?, isContact: Boolean,
+        sorted: Sorted?, senderChoice: Category?, unanswered: Category, home: String,
+    ): Decided {
+        if (text != null) {
+            val senderKey = SenderNormalizer.normalize(address, home).addressNorm
+            corrected.lookupChoice(address, senderKey, text)?.let {
+                return Decided(it.category, it.category == Category.OTP, if (it.shared) CategoryOrigin.SHARED else CategoryOrigin.NONE)
+            }
+        }
+        senderChoice?.let { return Decided(it, sorted?.isOtp == true) }
+        if (text != null && sorted?.isOtp != true) {
+            community.lookup(SenderNormalizer.normalize(address, home), isContact, text)?.let { return Decided(it, it == Category.OTP, CategoryOrigin.COMMUNITY) }
+        }
+        return Decided(sorted?.category ?: unanswered, sorted?.isOtp == true)
+    }
+
+    /**
+     * What the user is re-filing: [messageId] in [threadId], or when null the message that decides the conversation's
+     * category (its newest received one, or the newest received SMS when that one is a picture or voice message without
+     * text). Null when there is no such text (a thread we only wrote to, photos only).
+     */
+    suspend fun categoryTarget(threadId: Long, messageId: Long?): CategoryTarget? = withContext(Dispatchers.IO) {
+        reporting("InboxRepository.12") {
+            val c = loadConversation(threadId)
+            // Newest first.
+            val received = c.messages.filter { it.incoming && it.download == null }
+            val deciding = received.firstOrNull()?.takeIf { it.body.isNotBlank() } ?: received.firstOrNull { it.id > 0 && it.body.isNotBlank() }
+            val m = (if (messageId != null) c.messages.firstOrNull { it.id == messageId } else deciding)
+                ?.takeIf { it.incoming && it.body.isNotBlank() } ?: return@reporting null
+            val home = homeCountry(context)
+            val isContact = contacts.nameFor(c.address) != null
+            val sender = SenderNormalizer.normalize(c.address, home)
+            val sorted = sorter.sort(m.id, c.address, m.body, isContact)
+            val unanswered = if (!isContact && MachineText.matches(m.body)) Category.SERVICES else Category.PERSONAL
+            val current = decide(MessageCategories.store(context), CommunityState.formats, c.address, m.body, isContact, sorted, SenderCategories(context).of(c.address), unanswered, home)
+            CategoryTarget(CorrectionTarget.of(c.address, sender.addressNorm, m.body), sender, isContact, current.category, c.title, m.id, current.origin)
+        }.getOrNull()
     }
 
     /** Texts and picture-message texts containing [query], or from an address or contact containing it. Newest first. */

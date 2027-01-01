@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Таны хувь нэмэр ойролцоогоор %1$s тутамд илгээгдэж, олон нийтийн шинэчлэл татагдана.</string>
+    <string name="community_sync_note_daily">Таны хувь нэмэр ойролцоогоор өдөрт нэг удаа илгээгдэж, олон нийтийн шинэчлэл татагдана.</string>
+    <string name="community_sync_note_hourly">Таны хувь нэмэр ойролцоогоор цагт нэг удаа илгээгдэж, олон нийтийн шинэчлэл татагдана.</string>
+</resources>

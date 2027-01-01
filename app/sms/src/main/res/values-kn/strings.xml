@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">ಹಿಂದೆ</string>
     <string name="common_close">ಮುಚ್ಚಿ</string>
     <string name="common_cancel">ರದ್ದುಮಾಡಿ</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="common_change_language">ಭಾಷೆ ಬದಲಿಸಿ</string>
     <string name="common_step_of">ಹಂತ %1$d / %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">ನೋಟ</string>
     <string name="set_theme">ಥೀಮ್</string>
     <string name="set_theme_follow">ಫೋನ್‌ನಂತೆ</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">ಬಳಕೆ ಡೇಟಾ ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="set_share_data_sub">ಯಾವ ಫೀಚರ್‌ಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಕ್ರ್ಯಾಶ್ ಅಥವಾ ದೋಷಗಳು. ಆ್ಯಪ್ ಸುಧಾರಿಸಲು ಮಾತ್ರ.</string>
     <string name="set_privacy_policy_sub">ಸರಳ ಭಾಷೆ ಅಥವಾ ಕಾನೂನು ಭಾಷೆ</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ, ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
     <string name="sup_contact_sub">ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ಸಮಸ್ಯೆ ತಿಳಿಸಿ</string>
     <string name="sup_feedback_sub">ಏನು ಸುಧಾರಿಸಬಹುದು ಎಂದು ಹೇಳಿ</string>
@@ -79,8 +73,6 @@
     <string name="sup_attach_screenshot">ಈ ಸ್ಕ್ರೀನ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಸೇರಿಸಿ</string>
     <string name="sup_message_sent">ಮೆಸೇಜ್ ಕಳುಹಿಸಲಾಗಿದೆ</string>
     <string name="sup_thanks_feedback">ಪ್ರತಿಕ್ರಿಯೆಗೆ ಧನ್ಯವಾದ</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">ಗೌಪ್ಯತಾ ನೀತಿ</string>
     <string name="pp_simple_tab">ಸರಳವಾಗಿ ಹೇಳಿ</string>
     <string name="pp_legal_tab">ಕಾನೂನು ಭಾಷೆ</string>
@@ -95,8 +87,6 @@
     <string name="pp_consent_body">ನೀವು ಯಾವ ಫೀಚರ್‌ಗಳನ್ನು ಬಳಸುತ್ತೀರಿ ಮತ್ತು ಏನಾದರೂ ಕ್ರ್ಯಾಶ್ ಆದರೆ ಅದನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ವೈಯಕ್ತಿಕವಾದದ್ದು ಏನೂ ಇಲ್ಲ.</string>
     <string name="pp_dont_share">ಹಂಚಿಕೊಳ್ಳಬೇಡಿ</string>
     <string name="pp_change_later">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಬಹುದು.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">ಮೆಸೇಜ್‌ಗಳು</string>
     <string name="nav_reminders">ರಿಮೈಂಡರ್‌ಗಳು</string>
@@ -105,13 +95,9 @@
     <string name="new_message">ಹೊಸ ಮೆಸೇಜ್</string>
     <string name="new_message_short">ಹೊಸದು</string>
     <string name="nav_messages_app">ಮೆಸೇಜಿಂಗ್ ಆ್ಯಪ್</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">ಎಲ್ಲವನ್ನೂ ಓದಿದ್ದೆಂದು ಗುರುತಿಸಿ</string>
     <string name="menu_blocked_senders">ಬ್ಲಾಕ್ ಮಾಡಿದ ಕಳುಹಿಸುವವರು</string>
     <string name="menu_scam_filter">ವಂಚನೆ ಫಿಲ್ಟರ್</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">ಎಲ್ಲವೂ</string>
     <string name="chip_personal">ವೈಯಕ್ತಿಕ</string>
     <string name="chip_transactions">ವಹಿವಾಟುಗಳು</string>
@@ -152,8 +138,6 @@
     <string name="blocked_as_scam">ವಂಚನೆ ಎಂದು ಬ್ಲಾಕ್ ಮಾಡಿದವು</string>
     <string name="unblock">ಅನ್‌ಬ್ಲಾಕ್ ಮಾಡಿ</string>
     <string name="blocked_empty">ಯಾರನ್ನೂ ಬ್ಲಾಕ್ ಮಾಡಿಲ್ಲ. ವಂಚನೆ ಮೆಸೇಜ್ ತೆರೆದು \"ಕಳುಹಿಸಿದವರನ್ನು ಬ್ಲಾಕ್ ಮಾಡಿ\" ಒತ್ತಿ.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">ಮೆಸೇಜ್‌ಗಳು</string>
     <string name="set_default_filter">ಡೀಫಾಲ್ಟ್ ಫಿಲ್ಟರ್</string>
     <string name="set_default_filter_sub">ಆ್ಯಪ್ ತೆರೆದಾಗ ಕಾಣಿಸುತ್ತದೆ</string>
@@ -196,8 +180,6 @@
     <string name="set_drive_backup">Google Drive ಬ್ಯಾಕಪ್</string>
     <string name="set_drive_backup_off">ಆಫ್ · ಫೋನ್‌ನಿಂದ ಏನೂ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ</string>
     <string name="set_drive_backup_on">%1$s, ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಿದೆ · ಕೊನೆಯದು: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">ಸಹಾಯ ಲೇಖನಗಳು</string>
     <string name="help_articles_sub">ಡೀಫಾಲ್ಟ್ SMS ಆ್ಯಪ್, OTP, ಬ್ಯಾಕಪ್, ವಂಚನೆ ಫಿಲ್ಟರ್</string>
     <string name="contact_topic_otp">OTP ಗಳು ಕಾಣಿಸುತ್ತಿಲ್ಲ</string>
@@ -214,8 +196,6 @@
     <string name="fb_cat_design">ವಿನ್ಯಾಸ</string>
     <string name="fb_hint">ನಾವು ಏನನ್ನು ಬದಲಿಸಬೇಕು?</string>
     <string name="fb_done_body">ಇದು ನೇರವಾಗಿ ಆ್ಯಪ್ ತಯಾರಿಸುವ ತಂಡಕ್ಕೆ ಹೋಗುತ್ತದೆ.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">ಬ್ಯಾಕಪ್</string>
     <string name="backup_off_body">ಆಫ್. ಬ್ಯಾಕಪ್ ಆನ್ ಮಾಡುವವರೆಗೆ ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.</string>
     <string name="backup_on_body">ಆನ್. ಕೊನೆಯ ಬ್ಯಾಕಪ್ %1$s.</string>
@@ -237,8 +217,6 @@
     <string name="backup_just_now">ಇಂದು, ಈಗಷ್ಟೇ</string>
     <string name="backup_toast_on">ಬ್ಯಾಕಪ್ ಆನ್. ಪ್ರತಿದಿನ ನಡೆಯುತ್ತದೆ, ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಿದೆ.</string>
     <string name="backup_toast_done">ಬ್ಯಾಕಪ್ ಮುಗಿಯಿತು</string>
-
-    <!-- sms_household -->
     <string name="hh_title">ಕುಟುಂಬ</string>
     <string name="hh_link_partner">ಸಂಗಾತಿಯೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ</string>
     <string name="hh_scan">ಸಂಗಾತಿಯ ಫೋನ್‌ನಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
@@ -264,8 +242,6 @@
     <string name="hh_qr">ಸಂಪರ್ಕಿಸಲು QR ಕೋಡ್</string>
     <string name="hh_toast_shared">ಜಾಯಿಂಟ್ ಅಕೌಂಟ್ ಸಂಗಾತಿಯೊಂದಿಗೆ ಹಂಚಿಕೆಯಾಯಿತು</string>
     <string name="hh_toast_stopped">ಹಂಚಿಕೆ ನಿಂತಿತು</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">ನಾವು ಸಂಗ್ರಹಿಸುವುದು, ಆ್ಯಪ್ ಸುಧಾರಿಸಲು ಮಾತ್ರ</string>
     <string name="pp_sms_features_sub">ಏನನ್ನು ಸುಧಾರಿಸಬೇಕೆಂದು ತಿಳಿಯಲು</string>
     <string name="pp_sms_crashes_sub">ಕೆಟ್ಟದ್ದನ್ನು ಸರಿಪಡಿಸಲು</string>
@@ -279,8 +255,6 @@
     <string name="pp_sms_no_ip">IP ವಿಳಾಸ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ</string>
     <string name="pp_sms_no_ip_sub">ಕ್ರ್ಯಾಶ್ ಮತ್ತು ಬಳಕೆ ವರದಿಗಳು ನಿಮ್ಮ IP ವಿಳಾಸವಿಲ್ಲದೆ ಸಂಗ್ರಹವಾಗುತ್ತವೆ.</string>
     <string name="pp_policy_version">ನೀತಿಯ ಆವೃತ್ತಿ</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">ಬಾಕಿ ಉಳಿದವು</string>
     <string name="rem_today">ಇಂದು</string>
     <string name="rem_upcoming">ಮುಂಬರುವವು</string>
@@ -301,8 +275,6 @@
     <string name="rem_your_reminder">ನಿಮ್ಮ ರಿಮೈಂಡರ್‌ಗಳು</string>
     <string name="rem_checkin_opens">ವೆಬ್ ಚೆಕ್-ಇನ್ %1$s ರಂದು ತೆರೆಯುತ್ತದೆ</string>
     <string name="rem_mark_bill_paid">ಬಿಲ್ ಕಟ್ಟಿದೆ ಎಂದು ಗುರುತಿಸಿ</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">ಅವಲೋಕನ</string>
     <string name="fin_recent">ಇತ್ತೀಚಿನ ವಹಿವಾಟುಗಳು</string>
     <string name="fin_recent_short">ವಹಿವಾಟುಗಳು</string>
@@ -356,8 +328,6 @@
     <string name="acc_savings">ಉಳಿತಾಯ</string>
     <string name="acc_salary">ಸಂಬಳ</string>
     <string name="acc_salary_credit">ಸಂಬಳ ಜಮೆ ಆಯಿತು</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">ಒನ್-ಟೈಮ್ ಕೋಡ್</string>
     <string name="otp_login_code">ಲಾಗಿನ್ ಕೋಡ್ · %1$d ನಿಮಿಷ ಮಾನ್ಯ</string>
     <string name="otp_copy">ಕೋಡ್ ಕಾಪಿ ಮಾಡಿ</string>
@@ -386,12 +356,10 @@
     <string name="toast_not_scam">ಧನ್ಯವಾದ. ಆ್ಯಪ್ ಇದರಿಂದ ಕಲಿಯುತ್ತದೆ.</string>
     <string name="toast_describe_first">ಮೊದಲು ಸಮಸ್ಯೆಯನ್ನು ವಿವರಿಸಿ</string>
     <string name="lang_choose">ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">ನಿಮ್ಮ SMS ಗಳು ವ್ಯವಸ್ಥಿತವಾಗಿ, OTP, ಬಿಲ್‌ಗಳು ಮತ್ತು ಖರ್ಚು ಒಂದೇ ಕಡೆ.</string>
     <string name="onb_card_noads">ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಜಾಹೀರಾತುಗಳಿಲ್ಲ, ಇರುವುದೂ ಇಲ್ಲ.</string>
     <string name="onb_card_phone">ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ</string>
-    <string name="onb_card_phone_body">ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳು, ಹೆಸರು, ಫೋನ್ ನಂಬರ್, ಹಣಕಾಸಿನ ಡೇಟಾ ಮತ್ತು OTP ಗಳು ಎಂದಿಗೂ ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</string>
+    <string name="onb_card_phone_body">ನಿಮ್ಮ ಮೆಸೇಜ್‌ಗಳು, OTP, ಹೆಸರು, ನಂಬರ್ ಮತ್ತು ವಹಿವಾಟುಗಳು ಎಂದಿಗೂ ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಬಜೆಟ್ ಮತ್ತು ರಿಮೈಂಡರ್‌ಗಳು ನಿಮ್ಮದೇ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ Google ಬ್ಯಾಕಪ್‌ಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ.</string>
     <string name="onb_card_help">ಉತ್ತಮಗೊಳಿಸಲು ಸಹಾಯ ಮಾಡಿ</string>
     <string name="onb_card_help_body">ಏನಾದರೂ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲದ ಮೂಲಕ ನಮಗೆ ತಿಳಿಸಿ.</string>
     <string name="onb_off_note">Google Drive ಬ್ಯಾಕಪ್ ಮತ್ತು ಜಾಯಿಂಟ್ ಅಕೌಂಟ್ ಹಂಚಿಕೆ ನೀವೇ ಆನ್ ಮಾಡುವವರೆಗೆ ಆಫ್ ಆಗಿರುತ್ತವೆ.</string>
@@ -435,8 +403,6 @@
     <string name="lock_pin">ಫೋನ್ PIN ಬಳಸಿ</string>
     <string name="reopen_body">ಆ್ಯಪ್ ಮುಚ್ಚಲಾಯಿತು. ಸೆಟಪ್ ಮಾಡಲು ಮತ್ತೆ ತೆರೆಯಿರಿ.</string>
     <string name="reopen_btn">ಆ್ಯಪ್ ತೆರೆಯಿರಿ</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಮಿತಿಯಿಲ್ಲದೆ ಓಡಲು ಬಿಡಿ</string>
     <string name="perm_battery_why">ಆ್ಯಪ್ ಮುಚ್ಚಿದ್ದರೂ OTP ಮತ್ತು ರಿಮೈಂಡರ್‌ಗಳು ಸಮಯಕ್ಕೆ ಬರಲು</string>
     <string name="perm_battery_hint">ಬ್ಯಾಟರಿ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ Unrestricted ಮೇಲೆ</string>
@@ -463,4 +429,80 @@
     <string name="voice_discard">ಅಳಿಸಿ</string>
     <string name="react_sends">ಅವರಿಗೆ ಪಠ್ಯ ಸಂದೇಶ ಕಳುಹಿಸುತ್ತದೆ</string>
     <string name="react_copy">ನಕಲಿಸಿ</string>
+    <string name="sched_button">ಶೆಡ್ಯೂಲ್ ಮಾಡಿ</string>
+    <string name="sched_send_scheduled">ಮೆಸೇಜ್ ಶೆಡ್ಯೂಲ್ ಮಾಡಿ</string>
+    <string name="sched_clear">ಶೆಡ್ಯೂಲ್ ಬೇಡ</string>
+    <string name="sched_goes">%1$s ಹೋಗುತ್ತದೆ</string>
+    <string name="sched_title">ಮೆಸೇಜ್ ಶೆಡ್ಯೂಲ್ ಮಾಡಿ</string>
+    <string name="sched_change_time">ಸಮಯ ಬದಲಿಸಿ</string>
+    <string name="sched_pick_custom">ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಆರಿಸಿ</string>
+    <string name="sched_next">ಮುಂದೆ</string>
+    <string name="sched_back">ಹಿಂದೆ</string>
+    <string name="sched_set_time">ಸಮಯ ಹೊಂದಿಸಿ</string>
+    <string name="sched_quick_later">ಇಂದು ನಂತರ</string>
+    <string name="sched_quick_tonight">ಇಂದು ರಾತ್ರಿ</string>
+    <string name="sched_quick_tomorrow_morning">ನಾಳೆ ಬೆಳಿಗ್ಗೆ</string>
+    <string name="sched_quick_tomorrow_evening">ನಾಳೆ ಸಂಜೆ</string>
+    <string name="sched_quick_monday">ಮುಂದಿನ ಸೋಮವಾರ</string>
+    <string name="sched_today_at">ಇಂದು, %1$s</string>
+    <string name="sched_tomorrow_at">ನಾಳೆ, %1$s</string>
+    <string name="sched_too_soon">ಈಗಿನಿಂದ ಕನಿಷ್ಠ 2 ನಿಮಿಷದ ನಂತರದ ಸಮಯ ಆರಿಸಿ.</string>
+    <string name="sched_too_far">ಒಂದು ವರ್ಷದೊಳಗಿನ ಸಮಯ ಆರಿಸಿ.</string>
+    <string name="sched_empty">ಮೊದಲು ಮೆಸೇಜ್ ಬರೆಯಿರಿ.</string>
+    <string name="sched_no_recipients">ಇವುಗಳಲ್ಲಿ ಕೆಲವು ನಂಬರ್‌ಗಳಿಗೆ SMS ಹೋಗುವುದಿಲ್ಲ.</string>
+    <string name="sched_too_many">ತುಂಬಾ ಮೆಸೇಜ್‌ಗಳು ಶೆಡ್ಯೂಲ್ ಆಗಿವೆ. ಮೊದಲು ಕೆಲವನ್ನು ಕಳುಹಿಸಿ ಅಥವಾ ಅಳಿಸಿ.</string>
+    <string name="sched_failed">ಶೆಡ್ಯೂಲ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="sched_done">%1$s ಕ್ಕೆ ಶೆಡ್ಯೂಲ್ ಆಗಿದೆ</string>
+    <string name="sched_done_several">ಬೇರೆ ಬೇರೆ %1$d ಮೆಸೇಜ್‌ಗಳಾಗಿ ಶೆಡ್ಯೂಲ್ ಆಗಿದೆ, %2$s</string>
+    <string name="sched_moved">%1$s ಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ</string>
+    <string name="sched_note_inexact">ನಿಖರ ಸಮಯ ಆಫ್ ಆಗಿದೆ, ಹಾಗಾಗಿ ಮೆಸೇಜ್‌ಗಳು ಕೆಲವು ನಿಮಿಷ ತಡವಾಗಿ ಹೋಗಬಹುದು. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಇದನ್ನು ಆನ್ ಮಾಡಬಹುದು.</string>
+    <string name="sched_may_be_late">ಕೆಲವು ನಿಮಿಷ ತಡವಾಗಿ ಹೋಗಬಹುದು</string>
+    <string name="sched_exact_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್‌ಗಳು ಸಮಯಕ್ಕೆ ಹೋಗಲಿ</string>
+    <string name="sched_exact_body">ಆ್ಯಪ್ ಒಂದು ನಿಖರ ನಿಮಿಷದಲ್ಲಿ ಏನಾದರೂ ಮಾಡಲು Android ಗೆ ನಿಮ್ಮ ಒಪ್ಪಿಗೆ ಬೇಕು. ಅದಿಲ್ಲದೆ, ಫೋನ್ ಸುಮ್ಮನಿರುವಾಗ ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್‌ಗಳು ಕೆಲವು ನಿಮಿಷ ತಡವಾಗಿ ಹೋಗಬಹುದು.\n\nಈಗ ಈ ಆ್ಯಪ್‌ಗಾಗಿ \"ಅಲಾರಂಗಳು ಮತ್ತು ರಿಮೈಂಡರ್‌ಗಳು\" ತೆರೆಯುತ್ತದೆ. ಅದನ್ನು ಆನ್ ಮಾಡಿ, ನಂತರ ಹಿಂದೆ ಬನ್ನಿ.</string>
+    <string name="sched_exact_allow">ಅಲಾರಂಗಳು ಮತ್ತು ರಿಮೈಂಡರ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="sched_not_now">ಈಗ ಬೇಡ</string>
+    <string name="sched_status_pending">ಶೆಡ್ಯೂಲ್ · %1$s</string>
+    <string name="sched_status_pending_sim">ಶೆಡ್ಯೂಲ್ · %1$s · %2$s</string>
+    <string name="sched_status_sending">ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="sched_status_waiting">%1$s ಕ್ಕೆ ಸಿಗ್ನಲ್ ಇರಲಿಲ್ಲ. %2$s ವರೆಗೆ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದೇವೆ</string>
+    <string name="sched_status_late">ತಡವಾಗಿದೆ, ಫೋನ್ ಆಫ್ ಆಗಿತ್ತು. ಕಳುಹಿಸಲು ಅಥವಾ ಅಳಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="sched_status_sim">ಆ SIM ಫೋನ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಬೇರೆಯದನ್ನು ಆರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="sched_status_failed">ಹೋಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="sched_separate">ಬೇರೆ ಬೇರೆ %1$d ಮೆಸೇಜ್‌ಗಳಾಗಿ ಹೋಗುತ್ತದೆ</string>
+    <string name="sched_photo_beta">ಫೋಟೋ ಮೆಸೇಜ್ (ಬೀಟಾ)</string>
+    <string name="sched_send_now">ಈಗಲೇ ಕಳುಹಿಸಿ</string>
+    <string name="sched_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="sched_edit">ಪಠ್ಯ ಬದಲಿಸಿ</string>
+    <string name="sched_change_sim">SIM ಬದಲಿಸಿ</string>
+    <string name="sched_delete">ಅಳಿಸಿ</string>
+    <string name="sched_everyone">ಇಲ್ಲಿನ ಬದಲಾವಣೆಗಳು ಎಲ್ಲಾ %1$d ಜನರಿಗೂ ಅನ್ವಯಿಸುತ್ತವೆ.</string>
+    <string name="sched_deleted">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ಅಳಿಸಲಾಗಿದೆ</string>
+    <string name="sched_updated">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ</string>
+    <string name="sched_list_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್‌ಗಳು</string>
+    <string name="sched_list_empty">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ಇಲ್ಲ. ಶೆಡ್ಯೂಲ್ ಮಾಡಲು \"ಕಳುಹಿಸಿ\" ಪಕ್ಕದ ಗಡಿಯಾರ ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ \"ಕಳುಹಿಸಿ\" ಒತ್ತಿ ಹಿಡಿಯಿರಿ.</string>
+    <string name="sched_card_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್‌ಗಳು: %1$d</string>
+    <string name="sched_card_next">ಮುಂದಿನದು: %1$s</string>
+    <string name="sched_card_needs">ಕೆಲವಕ್ಕೆ ನಿಮ್ಮ ಉತ್ತರ ಬೇಕು</string>
+    <string name="sched_exact_row">ನಿಖರ ಸಮಯ</string>
+    <string name="sched_exact_on">ಅನುಮತಿ ಇದೆ. ಮೆಸೇಜ್‌ಗಳು ನಿಖರ ನಿಮಿಷಕ್ಕೆ ಹೋಗುತ್ತವೆ.</string>
+    <string name="sched_exact_off">ಅನುಮತಿ ಇಲ್ಲ. ಮೆಸೇಜ್‌ಗಳು ಕೆಲವು ನಿಮಿಷ ತಡವಾಗಿ ಹೋಗಬಹುದು.</string>
+    <string name="sched_exact_allow_short">ಅನುಮತಿಸಿ</string>
+    <string name="sched_late_row">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ತಡವಾದರೆ</string>
+    <string name="sched_late_hour">1 ಗಂಟೆಗಿಂತ ಕಡಿಮೆ ತಡವಾದರೆ ಕಳುಹಿಸಿ, ಇಲ್ಲದಿದ್ದರೆ ಕೇಳಿ</string>
+    <string name="sched_late_send">ಯಾವಾಗಲೂ ಕಳುಹಿಸಿ</string>
+    <string name="sched_late_ask">ಯಾವಾಗಲೂ ನನ್ನನ್ನು ಕೇಳಿ</string>
+    <string name="sched_notify_row">ಮೆಸೇಜ್ ಹೋದಾಗ ತಿಳಿಸಿ</string>
+    <string name="sched_notify_sub">ಸದ್ದಿಲ್ಲದ ಒಂದು ನೋಟಿಫಿಕೇಶನ್. ಯಾವುದೇ ಮೆಸೇಜ್ ಹೋಗದಿದ್ದರೆ ನಿಮಗೆ ಯಾವಾಗಲೂ ತಿಳಿಯುತ್ತದೆ.</string>
+    <string name="sched_channel">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್‌ಗಳು</string>
+    <string name="sched_late_title">%1$s ಗೆ ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ತಡವಾಗಿದೆ</string>
+    <string name="sched_late_text">%1$s ಕ್ಕೆ ಫೋನ್ ಆಫ್ ಆಗಿತ್ತು. ಈಗ ಕಳುಹಿಸಬೇಕೇ?</string>
+    <string name="sched_dont_send">ಕಳುಹಿಸಬೇಡಿ</string>
+    <string name="sched_sim_missing_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್‌ನ SIM ಇಲ್ಲ</string>
+    <string name="sched_sim_missing_text">%1$s ಗೆ ಒಂದು ಮೆಸೇಜ್, ಈಗ ಫೋನ್‌ನಲ್ಲಿ ಇಲ್ಲದ SIM ನಿಂದ ಹೋಗಬೇಕಿತ್ತು.</string>
+    <string name="sched_send_from_other">SIM %1$d ನಿಂದ ಕಳುಹಿಸಿ</string>
+    <string name="sched_not_sent_title">%1$s ಗೆ ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ಹೋಗಲಿಲ್ಲ</string>
+    <string name="sched_not_sent_no_signal">%1$s ರಿಂದ 2 ಗಂಟೆ ಸಿಗ್ನಲ್ ಇರಲಿಲ್ಲ.</string>
+    <string name="sched_not_sent_other">%1$s ಕ್ಕೆ ಫೋನ್ ಅದನ್ನು ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ.</string>
+    <string name="sched_sent_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ಹೋಯಿತು</string>
+    <string name="sched_sent_late_title">ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಮೆಸೇಜ್ ತಡವಾಗಿ ಹೋಯಿತು</string>
 </resources>

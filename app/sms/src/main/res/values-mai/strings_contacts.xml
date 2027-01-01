@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">कॉन्टैक्ट चुनू</string>
+    <string name="compose_remove">%1$s केँ हटाउ</string>
+    <string name="compose_no_contacts">फोन नंबर बला कोनो कॉन्टैक्ट नहि</string>
+    <string name="compose_contacts_denied">लोक चुनबाक लेल कॉन्टैक्टक अनुमति दियौ।</string>
+</resources>

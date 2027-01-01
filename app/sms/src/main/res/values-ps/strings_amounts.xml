@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ستاسو د SMS پر بنسټ. اصلي اندازې ممکن توپیر ولري.</string>
+    <string name="fin_transfer_label">لېږد</string>
+    <string name="fin_transfer_choice_title">دا پیسې څه دي؟</string>
+    <string name="fin_transfer_option">زما د حسابونو ترمنځ لېږد</string>
+    <string name="fin_transfer_option_sub">لکه د خپلو حسابونو ترمنځ پیسې لېږدول یا د کارت بل ورکول. د راغلو یا تللو پیسو په توګه نه شمېرل کېږي.</string>
+    <string name="fin_money_in_option">راغلې پیسې</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Dựa trên SMS của bạn. Số tiền thực tế có thể khác.</string>
+    <string name="fin_transfer_label">Chuyển khoản</string>
+    <string name="fin_transfer_choice_title">Khoản tiền này là gì?</string>
+    <string name="fin_transfer_option">Chuyển giữa các tài khoản của tôi</string>
+    <string name="fin_transfer_option_sub">Như chuyển tiền giữa các tài khoản của bạn hoặc trả nợ thẻ tín dụng. Không tính là tiền vào hay tiền ra.</string>
+    <string name="fin_money_in_option">Tiền vào</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">तुमच्या SMS वयल्यान. खरी रक्कम वेगळी आसूं येता.</string>
+    <string name="fin_transfer_label">ट्रान्स्फर</string>
+    <string name="fin_transfer_choice_title">हे पयशे कसले?</string>
+    <string name="fin_transfer_option">म्हज्या खात्यां मदीं ट्रान्स्फर</string>
+    <string name="fin_transfer_option_sub">जशें तुमच्या खात्यां मदीं पयशे हालोवप वा तुमचें कार्ड बिल भरप. आयिल्ले वा गेल्ले पयशे म्हूण मेजनात.</string>
+    <string name="fin_money_in_option">आयिल्ले पयशे</string>
+</resources>

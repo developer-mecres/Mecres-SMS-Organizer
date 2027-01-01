@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Chwazi kontak</string>
+    <string name="compose_remove">Retire %1$s</string>
+    <string name="compose_no_contacts">Pa gen kontak ki gen nimewo telefòn</string>
+    <string name="compose_contacts_denied">Bay aksè a kontak yo pou chwazi moun.</string>
+</resources>

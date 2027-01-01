@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ترتيب</string>
+    <string name="sort_date_newest">تاريخ: نئين پهريان</string>
+    <string name="sort_date_oldest">تاريخ: پراڻي پهريان</string>
+    <string name="sort_amount_low_high">رقم: گهٽ کان وڌيڪ</string>
+    <string name="sort_amount_high_low">رقم: وڌيڪ کان گهٽ</string>
+</resources>

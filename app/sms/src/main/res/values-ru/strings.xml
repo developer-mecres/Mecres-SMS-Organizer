@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Назад</string>
     <string name="common_close">Закрыть</string>
     <string name="common_cancel">Отмена</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Начать</string>
     <string name="common_change_language">Сменить язык</string>
     <string name="common_step_of">Шаг %1$d из %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Оформление</string>
     <string name="set_theme">Тема</string>
     <string name="set_theme_follow">Как на телефоне</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Отправлять данные</string>
     <string name="set_share_data_sub">Какие функции используются, а также сбои и ошибки. Только чтобы улучшить приложение.</string>
     <string name="set_privacy_policy_sub">Простыми словами или юридический текст</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Написать в поддержку, отправить отзыв</string>
     <string name="sup_contact_sub">Задайте вопрос или сообщите о проблеме</string>
     <string name="sup_feedback_sub">Расскажите, что улучшить</string>
@@ -81,8 +75,6 @@
     <string name="sup_attach_screenshot">Прикрепить снимок этого экрана</string>
     <string name="sup_message_sent">Сообщение отправлено</string>
     <string name="sup_thanks_feedback">Спасибо за отзыв</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Политика конфиденциальности</string>
     <string name="pp_simple_tab">Простыми словами</string>
     <string name="pp_legal_tab">Юридический текст</string>
@@ -97,8 +89,6 @@
     <string name="pp_consent_body">Делитесь тем, какими функциями пользуетесь, и сбоями. Ничего личного.</string>
     <string name="pp_dont_share">Не отправлять</string>
     <string name="pp_change_later">Это можно изменить в любой момент в настройках.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Сообщения</string>
     <string name="nav_reminders">Напоминания</string>
@@ -107,13 +97,9 @@
     <string name="new_message">Новое сообщение</string>
     <string name="new_message_short">Новое</string>
     <string name="nav_messages_app">Приложение для сообщений</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Отметить все как прочитанные</string>
     <string name="menu_blocked_senders">Заблокированные отправители</string>
     <string name="menu_scam_filter">Фильтр мошенников</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Все</string>
     <string name="chip_personal">Личные</string>
     <string name="chip_transactions">Операции</string>
@@ -154,8 +140,6 @@
     <string name="blocked_as_scam">Заблокирован как мошенник</string>
     <string name="unblock">Разблокировать</string>
     <string name="blocked_empty">Заблокированных нет. Откройте мошенническое сообщение и нажмите «Заблокировать».</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Сообщения</string>
     <string name="set_default_filter">Фильтр по умолчанию</string>
     <string name="set_default_filter_sub">Показывается при открытии приложения</string>
@@ -198,8 +182,6 @@
     <string name="set_drive_backup">Копия на Google Диске</string>
     <string name="set_drive_backup_off">Выкл. · с телефона ничего не уходит</string>
     <string name="set_drive_backup_on">%1$s, зашифровано · последняя: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Справка</string>
     <string name="help_articles_sub">СМС по умолчанию, коды, резервные копии, фильтр мошенников</string>
     <string name="contact_topic_otp">Код не приходит</string>
@@ -216,8 +198,6 @@
     <string name="fb_cat_design">Дизайн</string>
     <string name="fb_hint">Что нам изменить?</string>
     <string name="fb_done_body">Отзыв уходит прямо команде, которая делает приложение.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Резервное копирование</string>
     <string name="backup_off_body">Выключено. Сообщения хранятся только на этом телефоне, пока вы не включите копирование.</string>
     <string name="backup_on_body">Включено. Последняя копия: %1$s.</string>
@@ -239,8 +219,6 @@
     <string name="backup_just_now">Сегодня, только что</string>
     <string name="backup_toast_on">Копирование включено. Каждый день, с шифрованием.</string>
     <string name="backup_toast_done">Копия создана</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Семья</string>
     <string name="hh_link_partner">Связать с партнёром</string>
     <string name="hh_scan">Отсканируйте на телефоне партнёра</string>
@@ -266,8 +244,6 @@
     <string name="hh_qr">QR-код для связи</string>
     <string name="hh_toast_shared">Общий счёт доступен партнёру</string>
     <string name="hh_toast_stopped">Доступ закрыт</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Что мы собираем, только чтобы улучшить приложение</string>
     <string name="pp_sms_features_sub">Чтобы понимать, что улучшать</string>
     <string name="pp_sms_crashes_sub">Чтобы чинить то, что ломается</string>
@@ -281,8 +257,6 @@
     <string name="pp_sms_no_ip">IP-адреса не хранятся</string>
     <string name="pp_sms_no_ip_sub">Отчёты о сбоях и использовании хранятся без вашего IP-адреса.</string>
     <string name="pp_policy_version">Вариант политики</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Просрочено</string>
     <string name="rem_today">Сегодня</string>
     <string name="rem_upcoming">Скоро</string>
@@ -303,8 +277,6 @@
     <string name="rem_your_reminder">ваше напоминание</string>
     <string name="rem_checkin_opens">Онлайн-регистрация с %1$s</string>
     <string name="rem_mark_bill_paid">Отметить счёт оплаченным</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Обзор</string>
     <string name="fin_recent">Последние операции</string>
     <string name="fin_recent_short">Операции</string>
@@ -358,8 +330,6 @@
     <string name="acc_savings">Сберегательный</string>
     <string name="acc_salary">Зарплатный</string>
     <string name="acc_salary_credit">Зачисление зарплаты</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Одноразовый код</string>
     <string name="otp_login_code">Код для входа · действует %1$d мин</string>
     <string name="otp_copy">Копировать код</string>
@@ -388,12 +358,10 @@
     <string name="toast_not_scam">Спасибо. Приложение учится на этом.</string>
     <string name="toast_describe_first">Сначала опишите проблему</string>
     <string name="lang_choose">Выберите язык</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">Ваши СМС по полочкам: коды, счета и траты в одном месте.</string>
     <string name="onb_card_noads">В этом приложении нет рекламы и не будет.</string>
     <string name="onb_card_phone">Всё остаётся на телефоне</string>
-    <string name="onb_card_phone_body">Ваши сообщения, имя, номер, финансовые данные и коды никогда не покидают телефон.</string>
+    <string name="onb_card_phone_body">Ваши сообщения, коды, имя, номер и операции никогда не покидают телефон. Настройки, бюджеты и напоминания попадают только в вашу собственную зашифрованную резервную копию Google.</string>
     <string name="onb_card_help">Помогите нам стать лучше</string>
     <string name="onb_card_help_body">Пишите нам, если что-то не работает, через «Помощь и поддержку».</string>
     <string name="onb_off_note">Копия на Google Диске и общий счёт выключены, пока вы сами их не включите.</string>
@@ -437,8 +405,6 @@
     <string name="lock_pin">Ввести PIN телефона</string>
     <string name="reopen_body">Приложение закрылось. Откройте его снова, чтобы настроить.</string>
     <string name="reopen_btn">Открыть приложение</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Работать в фоне без ограничений</string>
     <string name="perm_battery_why">Чтобы коды и напоминания приходили вовремя, даже когда приложение закрыто</string>
     <string name="perm_battery_hint">Нажмите «Батарея», затем «Без ограничений»</string>
@@ -465,4 +431,80 @@
     <string name="voice_discard">Удалить</string>
     <string name="react_sends">Им будет отправлено SMS</string>
     <string name="react_copy">Копировать</string>
+    <string name="sched_button">Запланировать</string>
+    <string name="sched_send_scheduled">Запланировать сообщение</string>
+    <string name="sched_clear">Не планировать</string>
+    <string name="sched_goes">Отправится %1$s</string>
+    <string name="sched_title">Запланировать сообщение</string>
+    <string name="sched_change_time">Изменить время</string>
+    <string name="sched_pick_custom">Выбрать дату и время</string>
+    <string name="sched_next">Далее</string>
+    <string name="sched_back">Назад</string>
+    <string name="sched_set_time">Задать время</string>
+    <string name="sched_quick_later">Сегодня попозже</string>
+    <string name="sched_quick_tonight">Сегодня вечером</string>
+    <string name="sched_quick_tomorrow_morning">Завтра утром</string>
+    <string name="sched_quick_tomorrow_evening">Завтра вечером</string>
+    <string name="sched_quick_monday">В следующий понедельник</string>
+    <string name="sched_today_at">Сегодня, %1$s</string>
+    <string name="sched_tomorrow_at">Завтра, %1$s</string>
+    <string name="sched_too_soon">Выберите время хотя бы на 2 минуты позже.</string>
+    <string name="sched_too_far">Выберите время в пределах года.</string>
+    <string name="sched_empty">Сначала напишите сообщение.</string>
+    <string name="sched_no_recipients">На некоторые из этих номеров нельзя отправить SMS.</string>
+    <string name="sched_too_many">Запланировано слишком много сообщений. Сначала отправьте или удалите часть.</string>
+    <string name="sched_failed">Не получилось запланировать. Попробуйте ещё раз.</string>
+    <string name="sched_done">Запланировано на %1$s</string>
+    <string name="sched_done_several">Запланировано отдельными сообщениями (%1$d), %2$s</string>
+    <string name="sched_moved">Перенесено на %1$s</string>
+    <string name="sched_note_inexact">Точное время выключено, поэтому сообщения могут уйти на несколько минут позже. Включить его можно в настройках.</string>
+    <string name="sched_may_be_late">может уйти на несколько минут позже</string>
+    <string name="sched_exact_title">Пусть запланированные сообщения уходят вовремя</string>
+    <string name="sched_exact_body">Android нужно ваше разрешение, чтобы приложение могло сделать что-то точно в нужную минуту. Без него запланированные сообщения могут уйти на несколько минут позже, когда телефон в режиме покоя.\n\nСейчас откроется «Будильники и напоминания» для этого приложения. Включите и вернитесь.</string>
+    <string name="sched_exact_allow">Открыть «Будильники и напоминания»</string>
+    <string name="sched_not_now">Не сейчас</string>
+    <string name="sched_status_pending">Запланировано · %1$s</string>
+    <string name="sched_status_pending_sim">Запланировано · %1$s · %2$s</string>
+    <string name="sched_status_sending">Отправляется…</string>
+    <string name="sched_status_waiting">Нет сети в %1$s. Пробуем до %2$s</string>
+    <string name="sched_status_late">Опоздало, телефон был выключен. Нажмите, чтобы отправить или удалить</string>
+    <string name="sched_status_sim">Этой SIM-карты нет в телефоне. Нажмите, чтобы выбрать другую</string>
+    <string name="sched_status_failed">Не отправлено. Нажмите, чтобы повторить</string>
+    <string name="sched_separate">Уйдёт отдельными сообщениями: %1$d</string>
+    <string name="sched_photo_beta">Сообщение с фото (бета)</string>
+    <string name="sched_send_now">Отправить сейчас</string>
+    <string name="sched_retry">Повторить</string>
+    <string name="sched_edit">Изменить текст</string>
+    <string name="sched_change_sim">Сменить SIM</string>
+    <string name="sched_delete">Удалить</string>
+    <string name="sched_everyone">Изменения здесь касаются всех получателей (%1$d).</string>
+    <string name="sched_deleted">Запланированное сообщение удалено</string>
+    <string name="sched_updated">Запланированное сообщение изменено</string>
+    <string name="sched_list_title">Запланированные сообщения</string>
+    <string name="sched_list_empty">Запланированных сообщений нет. Нажмите на часы рядом с «Отправить» или удерживайте «Отправить», чтобы запланировать.</string>
+    <string name="sched_card_title">Запланированные сообщения: %1$d</string>
+    <string name="sched_card_next">Следующее: %1$s</string>
+    <string name="sched_card_needs">Некоторые ждут вашего решения</string>
+    <string name="sched_exact_row">Точное время</string>
+    <string name="sched_exact_on">Разрешено. Сообщения уходят точно в нужную минуту.</string>
+    <string name="sched_exact_off">Не разрешено. Сообщения могут уйти на несколько минут позже.</string>
+    <string name="sched_exact_allow_short">Разрешить</string>
+    <string name="sched_late_row">Если запланированное сообщение опаздывает</string>
+    <string name="sched_late_hour">Отправить, если опоздание меньше часа, иначе спросить</string>
+    <string name="sched_late_send">Всегда отправлять</string>
+    <string name="sched_late_ask">Всегда спрашивать</string>
+    <string name="sched_notify_row">Сообщать об отправке</string>
+    <string name="sched_notify_sub">Тихое уведомление. О неотправленных вы узнаете всегда.</string>
+    <string name="sched_channel">Запланированные сообщения</string>
+    <string name="sched_late_title">Запланированное сообщение для %1$s опаздывает</string>
+    <string name="sched_late_text">В %1$s телефон был выключен. Отправить сейчас?</string>
+    <string name="sched_dont_send">Не отправлять</string>
+    <string name="sched_sim_missing_title">Нет SIM-карты для запланированного сообщения</string>
+    <string name="sched_sim_missing_text">Сообщение для %1$s должно было уйти с SIM-карты, которой сейчас нет в телефоне.</string>
+    <string name="sched_send_from_other">Отправить с SIM %1$d</string>
+    <string name="sched_not_sent_title">Запланированное сообщение для %1$s не отправлено</string>
+    <string name="sched_not_sent_no_signal">Нет сети с %1$s в течение 2 часов.</string>
+    <string name="sched_not_sent_other">Телефону не удалось отправить его в %1$s.</string>
+    <string name="sched_sent_title">Запланированное сообщение отправлено</string>
+    <string name="sched_sent_late_title">Запланированное сообщение отправлено с опозданием</string>
 </resources>

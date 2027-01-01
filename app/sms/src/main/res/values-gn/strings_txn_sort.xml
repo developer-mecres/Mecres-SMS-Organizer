@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Emohenda</string>
+    <string name="sort_date_newest">Ára: ipyahuvéva raẽ</string>
+    <string name="sort_date_oldest">Ára: itujavéva raẽ</string>
+    <string name="sort_amount_low_high">Monto: michĩvégui tuichavéva peve</string>
+    <string name="sort_amount_high_low">Monto: tuichavégui michĩvéva peve</string>
+</resources>

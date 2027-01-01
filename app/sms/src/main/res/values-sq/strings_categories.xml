@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Të ardhura</string>
+    <string name="fin_cat_housing">Banesa (qira/mirëmbajtje)</string>
+    <string name="fin_cat_loans_emi">Kredi dhe këste</string>
+    <string name="fin_cat_insurance">Sigurime</string>
+    <string name="fin_cat_education">Arsim</string>
+    <string name="fin_cat_children">Fëmijët</string>
+    <string name="fin_cat_gifts_donations">Dhurata dhe donacione</string>
+    <string name="fin_cat_taxes_fees">Taksa dhe tarifa bankare</string>
+    <string name="fin_cat_cash_atm">Para në dorë dhe ATM</string>
+    <string name="fin_cat_personal_care">Kujdes personal</string>
+    <string name="fin_cat_fitness">Fitnes</string>
+    <string name="fin_cat_pets">Kafshët shtëpiake</string>
+    <string name="fin_cat_business">Biznes</string>
+    <string name="fin_cat_investment">Investime</string>
+    <string name="fin_cat_ignore">Injoro</string>
+    <string name="fin_ignored_label">Injoruar</string>
+    <string name="fin_ignore_sub">Nuk llogaritet askund</string>
+    <string name="fb_top_new_category">Sugjero një kategori të re</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Tlhopha dikgolagano</string>
+    <string name="compose_remove">Tlosa %1$s</string>
+    <string name="compose_no_contacts">Ga go na dikgolagano tse di nang le nomoro ya founu</string>
+    <string name="compose_contacts_denied">Letla go tsena mo dikgolaganong gore o tlhophe batho.</string>
+</resources>

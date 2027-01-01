@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Перавод паміж вашымі рахункамі?</string>
+    <string name="fin_sugg_card_title">Аплачаны рахунак па крэдытцы?</string>
+    <string name="fin_sugg_sender_transfer_title">Пераводы ад гэтага адпраўніка?</string>
+    <string name="fin_sugg_sender_income_title">Даход ад гэтага адпраўніка?</string>
+    <string name="fin_sugg_pair_body">%1$s спісана з %2$s і залічана на %3$s.</string>
+    <string name="fin_sugg_out_body">%1$s з %2$s падобна на аплату рахунку па картцы.</string>
+    <string name="fin_sugg_in_body">%1$s паступіла на %2$s.</string>
+    <string name="fin_sugg_sender_one">1 плацёж ад %1$s. Раней вы выбіралі для яго гэта.</string>
+    <string name="fin_sugg_sender_many">Плацяжоў ад %2$s: %1$d. Раней вы выбіралі для іх гэта.</string>
+    <string name="fin_sugg_yes_transfer">Гэта перавод</string>
+    <string name="fin_sugg_yes_income">Гэта даход</string>
+    <string name="fin_sugg_no">Не</string>
+    <string name="fin_suggest_category">Няма патрэбнай катэгорыі? Прапануйце сваю</string>
+</resources>

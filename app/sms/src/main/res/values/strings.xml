@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mecres SMS Organizer: source strings (English). Translations are supplied in values-*/; do not machine-translate. -->
+<!-- Mecres SMS Organizer: source strings (English). Translations live in values-*/ and are edited in Weblate (WEBLATE.md, docs/TRANSLATING.md). -->
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- common -->
@@ -435,7 +435,7 @@
     <string name="onb_tagline">Your texts, sorted, with OTPs, bills and spending in one place.</string>
     <string name="onb_card_noads">This app is ad-free and will stay ad-free.</string>
     <string name="onb_card_phone">Stays on your phone</string>
-    <string name="onb_card_phone_body">Your messages, name, phone number, financial data and OTPs never leave your phone.</string>
+    <string name="onb_card_phone_body">Your messages, OTPs, name, number and transactions never leave your phone. Settings, budgets and reminders go only to your own encrypted Google backup.</string>
     <string name="onb_card_help">Help us improve</string>
     <string name="onb_card_help_body">Tell us when something isn\'t working, from Help and support.</string>
     <string name="onb_off_note">Google Drive backup and joint-account sharing stay off unless you turn them on.</string>
@@ -518,4 +518,81 @@
     <string name="voice_discard">Delete</string>
     <string name="react_sends">Sends them a text</string>
     <string name="react_copy">Copy</string>
+    <!-- Scheduled send (30 Dec 2026) -->
+    <string name="sched_button">Schedule</string>
+    <string name="sched_send_scheduled">Schedule message</string>
+    <string name="sched_clear">Don\'t schedule</string>
+    <string name="sched_goes">Goes %1$s</string>
+    <string name="sched_title">Schedule message</string>
+    <string name="sched_change_time">Change time</string>
+    <string name="sched_pick_custom">Pick date and time</string>
+    <string name="sched_next">Next</string>
+    <string name="sched_back">Back</string>
+    <string name="sched_set_time">Set time</string>
+    <string name="sched_quick_later">Later today</string>
+    <string name="sched_quick_tonight">Tonight</string>
+    <string name="sched_quick_tomorrow_morning">Tomorrow morning</string>
+    <string name="sched_quick_tomorrow_evening">Tomorrow evening</string>
+    <string name="sched_quick_monday">Next Monday</string>
+    <string name="sched_today_at">Today, %1$s</string>
+    <string name="sched_tomorrow_at">Tomorrow, %1$s</string>
+    <string name="sched_too_soon">Pick a time at least 2 minutes from now.</string>
+    <string name="sched_too_far">Pick a time within a year.</string>
+    <string name="sched_empty">Type a message first.</string>
+    <string name="sched_no_recipients">Some of these numbers can\'t get texts.</string>
+    <string name="sched_too_many">Too many texts are scheduled. Send or delete some first.</string>
+    <string name="sched_failed">Couldn\'t schedule it. Please try again.</string>
+    <string name="sched_done">Scheduled for %1$s</string>
+    <string name="sched_done_several">Scheduled as %1$d separate texts, %2$s</string>
+    <string name="sched_moved">Moved to %1$s</string>
+    <string name="sched_note_inexact">Exact timing is off, so texts can go a few minutes late. You can turn it on in Settings.</string>
+    <string name="sched_may_be_late">may go a few minutes late</string>
+    <string name="sched_exact_title">Let scheduled texts go on time</string>
+    <string name="sched_exact_body">Android needs your OK for an app to do something at an exact minute. Without it, scheduled texts can go a few minutes late when the phone is idle.\n\nThis opens Alarms and reminders for this app. Turn it on, then come back.</string>
+    <string name="sched_exact_allow">Open Alarms and reminders</string>
+    <string name="sched_not_now">Not now</string>
+    <string name="sched_status_pending">Scheduled · %1$s</string>
+    <string name="sched_status_pending_sim">Scheduled · %1$s · %2$s</string>
+    <string name="sched_status_sending">Sending…</string>
+    <string name="sched_status_waiting">No signal at %1$s. Trying until %2$s</string>
+    <string name="sched_status_late">Late, the phone was off. Tap to send or delete</string>
+    <string name="sched_status_sim">That SIM isn\'t in the phone. Tap to choose another</string>
+    <string name="sched_status_failed">Not sent. Tap to retry</string>
+    <string name="sched_separate">Goes as %1$d separate texts</string>
+    <string name="sched_photo_beta">Picture message (Beta)</string>
+    <string name="sched_send_now">Send now</string>
+    <string name="sched_retry">Retry</string>
+    <string name="sched_edit">Edit text</string>
+    <string name="sched_change_sim">Change SIM</string>
+    <string name="sched_delete">Delete</string>
+    <string name="sched_everyone">Changes here apply to all %1$d people.</string>
+    <string name="sched_deleted">Scheduled text deleted</string>
+    <string name="sched_updated">Scheduled text updated</string>
+    <string name="sched_list_title">Scheduled messages</string>
+    <string name="sched_list_empty">No scheduled messages. Tap the clock next to Send, or hold Send, to schedule one.</string>
+    <string name="sched_card_title">Scheduled messages: %1$d</string>
+    <string name="sched_card_next">Next: %1$s</string>
+    <string name="sched_card_needs">Some need you</string>
+    <string name="sched_exact_row">Exact timing</string>
+    <string name="sched_exact_on">Allowed. Texts go at the exact minute.</string>
+    <string name="sched_exact_off">Not allowed. Texts can go a few minutes late.</string>
+    <string name="sched_exact_allow_short">Allow</string>
+    <string name="sched_late_row">If a scheduled text is late</string>
+    <string name="sched_late_hour">Send if under 1 hour late, otherwise ask</string>
+    <string name="sched_late_send">Always send</string>
+    <string name="sched_late_ask">Always ask me</string>
+    <string name="sched_notify_row">Tell me when one is sent</string>
+    <string name="sched_notify_sub">A quiet notification. You always hear when one isn\'t sent.</string>
+    <string name="sched_channel">Scheduled messages</string>
+    <string name="sched_late_title">Scheduled text to %1$s is late</string>
+    <string name="sched_late_text">The phone was off at %1$s. Send it now?</string>
+    <string name="sched_dont_send">Don\'t send</string>
+    <string name="sched_sim_missing_title">SIM missing for a scheduled text</string>
+    <string name="sched_sim_missing_text">A text to %1$s was set to go from a SIM that isn\'t in the phone now.</string>
+    <string name="sched_send_from_other">Send from SIM %1$d</string>
+    <string name="sched_not_sent_title">Scheduled text to %1$s not sent</string>
+    <string name="sched_not_sent_no_signal">No signal from %1$s for 2 hours.</string>
+    <string name="sched_not_sent_other">The phone couldn\'t send it at %1$s.</string>
+    <string name="sched_sent_title">Scheduled text sent</string>
+    <string name="sched_sent_late_title">Scheduled text sent late</string>
 </resources>

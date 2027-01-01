@@ -3,15 +3,15 @@ package com.mecres.core.testing
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
-/** Handoff S6.1: 35 languages + en-XA + ar-XB, 4 sizes, font 1.0 and 2.0, dark and light. PR runs a subset. */
+/** Handoff S6.1: every app language (120 since Dec 30 2026) + en-XA + ar-XB, 4 sizes, font 1.0 and 2.0, dark and light. PR runs a subset. */
 class ScreenshotMatrixTest {
     @Test fun fullMatrix() {
         val m = ScreenshotMatrix.full()
-        assertThat(m.map { it.locale }.toSet()).hasSize(37)
+        assertThat(m.map { it.locale }.toSet()).hasSize(122)
         assertThat(m.map { it.size }.toSet()).containsExactly(DeviceSize(360, 800), DeviceSize(412, 915), DeviceSize(840, 1280), DeviceSize(1280, 800))
         assertThat(m.map { it.fontScale }.toSet()).containsExactly(1.0f, 2.0f)
         assertThat(m.map { it.dark }.toSet()).containsExactly(true, false)
-        assertThat(m).hasSize(37 * 4 * 2 * 2)
+        assertThat(m).hasSize(122 * 4 * 2 * 2)
     }
 
     @Test fun pullRequestSubset() {

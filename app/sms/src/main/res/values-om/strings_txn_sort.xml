@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Akkaataa itti tartiibessan</string>
+    <string name="sort_date_newest">Guyyaa: kan haaraa jalqaba</string>
+    <string name="sort_date_oldest">Guyyaa: kan durii jalqaba</string>
+    <string name="sort_amount_low_high">Hanga: xiqqaa irraa gara guddaatti</string>
+    <string name="sort_amount_high_low">Hanga: guddaa irraa gara xiqqaatti</string>
+</resources>

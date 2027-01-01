@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Qala kabusha bese ubuyisela isipele</string>
+    <string name="db_restore_body">Izikhumbuzi nedatha ye-Imali engakwazi ukuvulwa kuyasulwa futhi kwakhiwe kabusha kusuka emilayezweni yakho. Bese ukhetha ifayela lakho lesipele ukuze ubuyise izikhumbuzi zakho, amamaki athi Kukhokhiwe, amabhajethi nezigaba. Imilayezo yakho ayithintwa.</string>
+    <string name="backup_keep_data">Uyayikhipha i-app? Uma i-Android ibuza, khetha u-\"Gcina idatha ye-app\" futhi ukufaka kabusha kuzobuyisa izikhumbuzi zakho, idatha ye-Imali nezilungiselelo. Akuwona wonke amafoni abonisa lokhu kukhetha, ngakho gcina nefayela lesipele.</string>
+    <string name="google_backup_title">Yenza isipele sokukhetha kwami nge-Google</string>
+    <string name="google_backup_body">Isipele se-Android uqobo sigcina izilungiselelo zakho, ukukhetha izigaba, amabhajethi, izikhumbuzi nezinkanyezi ku-akhawunti yakho ye-Google, kubethelwe ngokukhiya kwesikrini sakho, ukuze ifoni entsha ikubuyise. Imilayezo yakho nezintengiselwano azikho kuso: kuphinde kufundwe emilayezweni yakho. Uma ungenakho ukukhiya isikrini, akukho okwenzelwa isipele.</string>
+</resources>

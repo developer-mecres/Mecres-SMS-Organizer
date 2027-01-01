@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">SMS буенча. Чын суммалар аермалы булырга мөмкин.</string>
+    <string name="fin_transfer_label">Күчерү</string>
+    <string name="fin_transfer_choice_title">Бу нинди акча?</string>
+    <string name="fin_transfer_option">Үз счетларым арасында күчерү</string>
+    <string name="fin_transfer_option_sub">Мәсәлән, үз счетларыгыз арасында акча күчерү яки карта буенча бурычны түләү. Керем яки чыгым булып саналмый.</string>
+    <string name="fin_money_in_option">Керем</string>
+</resources>

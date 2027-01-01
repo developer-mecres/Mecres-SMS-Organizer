@@ -15,7 +15,10 @@ import kotlinx.coroutines.withContext
 
 sealed interface DbState {
     data class Ready(val db: SmsDatabase) : DbState
-    /** The data cannot be opened again; the user may rebuild it from the messages. */
+    /**
+     * The data cannot be opened by this app again (key gone, file damaged, or kept data this version cannot migrate);
+     * Try again cannot help. The user may restore a backup file or rebuild from the messages.
+     */
     data object KeyLost : DbState
     /** Something else went wrong; worth trying again. */
     data object Failed : DbState
@@ -39,9 +42,9 @@ class AppDatabase(private val opener: () -> SmsDatabase, private val wipe: () ->
             } catch (e: CancellationException) {
                 throw e
             } catch (e: DatabaseKeyUnavailableException) { ErrorReport.report("AppDatabase.1", e);
-                DbState.KeyLost
+                classify(e)
             } catch (e: Throwable) { ErrorReport.report("AppDatabase.2", e); // includes a native library that does not load
-                if (e.message.orEmpty().contains("not a database")) DbState.KeyLost else DbState.Failed
+                classify(e)
             }
         }.also { current.value = it }
     }
@@ -49,5 +52,23 @@ class AppDatabase(private val opener: () -> SmsDatabase, private val wipe: () ->
     suspend fun reset(): DbState {
         lock.withLock { withContext(Dispatchers.IO) { wipe() }; current.value = null }
         return open()
+    }
+
+    companion object {
+        /**
+         * Whether a failure to open is for good ([DbState.KeyLost]) or may pass ([DbState.Failed]). Room's own messages
+         * for a missing migration (kept data from a version this build cannot read, either way) and for a changed
+         * schema without a new version are for good: retrying gives the same error every time.
+         */
+        internal fun classify(e: Throwable): DbState {
+            if (e is DatabaseKeyUnavailableException) return DbState.KeyLost
+            val m = e.message.orEmpty()
+            return when {
+                "not a database" in m -> DbState.KeyLost
+                e is IllegalStateException && "migration from" in m && "was required but not found" in m -> DbState.KeyLost
+                e is IllegalStateException && "Room cannot verify the data integrity" in m -> DbState.KeyLost
+                else -> DbState.Failed
+            }
+        }
     }
 }

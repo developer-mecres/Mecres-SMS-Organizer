@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Gusoma gusa. Muyishyireho nk\'isanzwe kugira ngo mwohereze ubutumwa.</string>
+    <string name="readonly_no_access">Mutange uburenganzira kugira ngo ubutumwa bwanyu bugaragare.</string>
+    <string name="readonly_allow">Emera</string>
+</resources>

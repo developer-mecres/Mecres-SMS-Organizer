@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">並べ替え</string>
+    <string name="sort_date_newest">日付: 新しい順</string>
+    <string name="sort_date_oldest">日付: 古い順</string>
+    <string name="sort_amount_low_high">金額: 安い順</string>
+    <string name="sort_amount_high_low">金額: 高い順</string>
+</resources>

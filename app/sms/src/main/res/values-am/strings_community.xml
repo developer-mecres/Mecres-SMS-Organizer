@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">ወጪዎችዎን በማኅበረሰቡ እገዛ በራስ-ሰር ይደርድሩ</string>
+    <string name="set_share_categories_sub">ሌሎች ተጠቃሚዎች ለተመሳሳይ ሱቅ በመረጡት መሠረት ክፍያዎች እንደ ምግብ ወይም ጉዞ ያለ ምድብ በራስ-ሰር ያገኛሉ። በምትኩ፣ እርስዎ መለያ ሲሰጡ የሚጋሩት የሱቁ ወይም የተከፋዩ ስም፣ የክፍያው ID፣ የክፍያ ዓይነቱ (እንደ UPI) እና ምድቡ ብቻ ናቸው። የገንዘብ መጠንዎ፣ የባንክ ወይም የካርድ መረጃዎ፣ ስልክ ቁጥርዎ ወይም መልእክቶችዎ በፍጹም አይጋሩም።</string>
+    <string name="community_refresh">አሁን አድስ</string>
+    <string name="community_failed">ማዘመን አልተቻለም። ኢንተርኔትዎን ያረጋግጡ።</string>
+</resources>

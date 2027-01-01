@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Peyamên bi wêne bi vê operatorê re naxebitin. Tu hîn dikarî biceribînî, an bi rêyeke din parve bikî.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Peyamên wêne, deng û vîdyoyê (MMS) di qonaxa Beta de ne û dibe ku bi hin operatoran re nexebitin.</string>
+    <string name="group_sent_separately">Peyamên komê ji her kesî re wek peyameke cuda diçin.</string>
+</resources>

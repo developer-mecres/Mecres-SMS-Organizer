@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">Indietro</string>
     <string name="common_close">Chiudi</string>
     <string name="common_cancel">Annulla</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">Inizia</string>
     <string name="common_change_language">Cambia lingua</string>
     <string name="common_step_of">Passaggio %1$d di %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">Aspetto</string>
     <string name="set_theme">Tema</string>
     <string name="set_theme_follow">Come il telefono</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">Condividi dati di utilizzo</string>
     <string name="set_share_data_sub">Quali funzioni vengono usate, e arresti anomali o bug. Solo per migliorare l\'app.</string>
     <string name="set_privacy_policy_sub">Versione semplice o testo legale</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">Contatta l\'assistenza, invia un feedback</string>
     <string name="sup_contact_sub">Fai una domanda o segnala un problema</string>
     <string name="sup_feedback_sub">Dicci cosa migliorare</string>
@@ -80,8 +74,6 @@
     <string name="sup_attach_screenshot">Allega uno screenshot di questa schermata</string>
     <string name="sup_message_sent">Messaggio inviato</string>
     <string name="sup_thanks_feedback">Grazie per il feedback</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">Informativa sulla privacy</string>
     <string name="pp_simple_tab">Spiegamelo in breve</string>
     <string name="pp_legal_tab">Testo legale</string>
@@ -96,8 +88,6 @@
     <string name="pp_consent_body">Condividi quali funzioni usi ed eventuali arresti anomali. Niente di personale.</string>
     <string name="pp_dont_share">Non condividere</string>
     <string name="pp_change_later">Puoi cambiare idea quando vuoi nelle Impostazioni.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">Messaggi</string>
     <string name="nav_reminders">Promemoria</string>
@@ -106,13 +96,9 @@
     <string name="new_message">Nuovo messaggio</string>
     <string name="new_message_short">Nuovo</string>
     <string name="nav_messages_app">App di messaggi</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">Segna tutti come letti</string>
     <string name="menu_blocked_senders">Mittenti bloccati</string>
     <string name="menu_scam_filter">Filtro truffe</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">Tutti</string>
     <string name="chip_personal">Personali</string>
     <string name="chip_transactions">Transazioni</string>
@@ -153,8 +139,6 @@
     <string name="blocked_as_scam">Bloccato come truffa</string>
     <string name="unblock">Sblocca</string>
     <string name="blocked_empty">Nessun mittente bloccato. Apri un messaggio truffa e tocca Blocca mittente.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">Messaggi</string>
     <string name="set_default_filter">Filtro predefinito</string>
     <string name="set_default_filter_sub">Quello che vedi quando apri l\'app</string>
@@ -197,8 +181,6 @@
     <string name="set_drive_backup">Backup su Google Drive</string>
     <string name="set_drive_backup_off">Disattivato · niente esce dal telefono</string>
     <string name="set_drive_backup_on">%1$s, criptato · ultimo: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">Guide</string>
     <string name="help_articles_sub">App SMS predefinita, codici, backup, filtro truffe</string>
     <string name="contact_topic_otp">Il codice non compare</string>
@@ -215,8 +197,6 @@
     <string name="fb_cat_design">Design</string>
     <string name="fb_hint">Cosa dovremmo cambiare?</string>
     <string name="fb_done_body">Arriva dritto al team che sviluppa l\'app.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">Backup</string>
     <string name="backup_off_body">Disattivato. I tuoi messaggi restano solo su questo telefono finché non attivi il backup.</string>
     <string name="backup_on_body">Attivo. Ultimo backup: %1$s.</string>
@@ -238,8 +218,6 @@
     <string name="backup_just_now">Oggi, proprio ora</string>
     <string name="backup_toast_on">Backup attivo. Parte ogni giorno, criptato.</string>
     <string name="backup_toast_done">Backup completato</string>
-
-    <!-- sms_household -->
     <string name="hh_title">Famiglia</string>
     <string name="hh_link_partner">Collegati con il tuo partner</string>
     <string name="hh_scan">Inquadra con il telefono del tuo partner</string>
@@ -265,8 +243,6 @@
     <string name="hh_qr">Codice QR per collegarsi</string>
     <string name="hh_toast_shared">Conto cointestato condiviso con il tuo partner</string>
     <string name="hh_toast_stopped">Condivisione interrotta</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">Cosa raccogliamo, solo per migliorare l\'app</string>
     <string name="pp_sms_features_sub">Per sapere quali parti migliorare</string>
     <string name="pp_sms_crashes_sub">Per sistemare ciò che si rompe</string>
@@ -280,8 +256,6 @@
     <string name="pp_sms_no_ip">Nessun indirizzo IP salvato</string>
     <string name="pp_sms_no_ip_sub">I report su arresti anomali e utilizzo vengono conservati senza il tuo indirizzo IP.</string>
     <string name="pp_policy_version">Versione dell\'informativa</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">Scaduti</string>
     <string name="rem_today">Oggi</string>
     <string name="rem_upcoming">In arrivo</string>
@@ -302,8 +276,6 @@
     <string name="rem_your_reminder">il tuo promemoria</string>
     <string name="rem_checkin_opens">Check-in online dal %1$s</string>
     <string name="rem_mark_bill_paid">Segna bolletta come pagata</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">Riepilogo</string>
     <string name="fin_recent">Transazioni recenti</string>
     <string name="fin_recent_short">Transazioni</string>
@@ -357,8 +329,6 @@
     <string name="acc_savings">Risparmi</string>
     <string name="acc_salary">Stipendio</string>
     <string name="acc_salary_credit">Accredito stipendio</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">Codice monouso</string>
     <string name="otp_login_code">Codice di accesso · valido %1$d min</string>
     <string name="otp_copy">Copia codice</string>
@@ -387,12 +357,10 @@
     <string name="toast_not_scam">Grazie. L\'app impara da questo.</string>
     <string name="toast_describe_first">Prima descrivi il problema</string>
     <string name="lang_choose">Scegli la lingua</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">I tuoi SMS in ordine, con codici, bollette e spese in un unico posto.</string>
     <string name="onb_card_noads">Questa app è senza pubblicità e lo resterà.</string>
     <string name="onb_card_phone">Resta sul tuo telefono</string>
-    <string name="onb_card_phone_body">Messaggi, nome, numero, dati finanziari e codici non lasciano mai il tuo telefono.</string>
+    <string name="onb_card_phone_body">Messaggi, codici, nome, numero e movimenti non lasciano mai il tuo telefono. Impostazioni, budget e promemoria finiscono solo nel tuo backup Google crittografato.</string>
     <string name="onb_card_help">Aiutaci a migliorare</string>
     <string name="onb_card_help_body">Dicci quando qualcosa non funziona, da Assistenza.</string>
     <string name="onb_off_note">Backup su Google Drive e condivisione del conto cointestato restano disattivati finché non li attivi tu.</string>
@@ -436,8 +404,6 @@
     <string name="lock_pin">Usa il PIN del telefono</string>
     <string name="reopen_body">L\'app si è chiusa. Riaprila per configurarla.</string>
     <string name="reopen_btn">Apri l\'app</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">Funzionare in background senza limiti</string>
     <string name="perm_battery_why">Fa arrivare in orario codici e promemoria anche quando l\'app è chiusa</string>
     <string name="perm_battery_hint">Tocca Batteria, poi Senza restrizioni</string>
@@ -464,4 +430,80 @@
     <string name="voice_discard">Elimina</string>
     <string name="react_sends">Invia loro un SMS</string>
     <string name="react_copy">Copia</string>
+    <string name="sched_button">Programma</string>
+    <string name="sched_send_scheduled">Programma messaggio</string>
+    <string name="sched_clear">Non programmare</string>
+    <string name="sched_goes">Parte %1$s</string>
+    <string name="sched_title">Programma messaggio</string>
+    <string name="sched_change_time">Cambia orario</string>
+    <string name="sched_pick_custom">Scegli data e ora</string>
+    <string name="sched_next">Avanti</string>
+    <string name="sched_back">Indietro</string>
+    <string name="sched_set_time">Imposta ora</string>
+    <string name="sched_quick_later">Più tardi oggi</string>
+    <string name="sched_quick_tonight">Stasera</string>
+    <string name="sched_quick_tomorrow_morning">Domattina</string>
+    <string name="sched_quick_tomorrow_evening">Domani sera</string>
+    <string name="sched_quick_monday">Lunedì prossimo</string>
+    <string name="sched_today_at">Oggi, %1$s</string>
+    <string name="sched_tomorrow_at">Domani, %1$s</string>
+    <string name="sched_too_soon">Scegli un orario almeno 2 minuti più avanti.</string>
+    <string name="sched_too_far">Scegli un orario entro un anno.</string>
+    <string name="sched_empty">Prima scrivi un messaggio.</string>
+    <string name="sched_no_recipients">Ad alcuni di questi numeri non si possono mandare SMS.</string>
+    <string name="sched_too_many">Ci sono troppi messaggi programmati. Inviane o eliminane qualcuno prima.</string>
+    <string name="sched_failed">Non è stato possibile programmarlo. Riprova.</string>
+    <string name="sched_done">Programmato per %1$s</string>
+    <string name="sched_done_several">Programmato come %1$d messaggi separati, %2$s</string>
+    <string name="sched_moved">Spostato a %1$s</string>
+    <string name="sched_note_inexact">L\'orario esatto è disattivato, quindi i messaggi possono partire con qualche minuto di ritardo. Puoi attivarlo nelle Impostazioni.</string>
+    <string name="sched_may_be_late">potrebbe partire con qualche minuto di ritardo</string>
+    <string name="sched_exact_title">Fai partire in orario i messaggi programmati</string>
+    <string name="sched_exact_body">Android ha bisogno del tuo ok perché un\'app faccia qualcosa al minuto esatto. Senza, i messaggi programmati possono partire con qualche minuto di ritardo quando il telefono è inattivo.\n\nOra si apre \"Sveglie e promemoria\" per questa app. Attivalo e poi torna qui.</string>
+    <string name="sched_exact_allow">Apri Sveglie e promemoria</string>
+    <string name="sched_not_now">Non ora</string>
+    <string name="sched_status_pending">Programmato · %1$s</string>
+    <string name="sched_status_pending_sim">Programmato · %1$s · %2$s</string>
+    <string name="sched_status_sending">Invio in corso…</string>
+    <string name="sched_status_waiting">Nessun segnale alle %1$s. Nuovi tentativi fino alle %2$s</string>
+    <string name="sched_status_late">In ritardo, il telefono era spento. Tocca per inviare o eliminare</string>
+    <string name="sched_status_sim">Quella SIM non è nel telefono. Tocca per sceglierne un\'altra</string>
+    <string name="sched_status_failed">Non inviato. Tocca per riprovare</string>
+    <string name="sched_separate">Parte come %1$d messaggi separati</string>
+    <string name="sched_photo_beta">Messaggio con immagine (beta)</string>
+    <string name="sched_send_now">Invia ora</string>
+    <string name="sched_retry">Riprova</string>
+    <string name="sched_edit">Modifica testo</string>
+    <string name="sched_change_sim">Cambia SIM</string>
+    <string name="sched_delete">Elimina</string>
+    <string name="sched_everyone">Le modifiche qui valgono per tutte le %1$d persone.</string>
+    <string name="sched_deleted">Messaggio programmato eliminato</string>
+    <string name="sched_updated">Messaggio programmato aggiornato</string>
+    <string name="sched_list_title">Messaggi programmati</string>
+    <string name="sched_list_empty">Nessun messaggio programmato. Tocca l\'orologio accanto a Invia, o tieni premuto Invia, per programmarne uno.</string>
+    <string name="sched_card_title">Messaggi programmati: %1$d</string>
+    <string name="sched_card_next">Prossimo: %1$s</string>
+    <string name="sched_card_needs">Alcuni aspettano te</string>
+    <string name="sched_exact_row">Orario esatto</string>
+    <string name="sched_exact_on">Consentito. I messaggi partono al minuto esatto.</string>
+    <string name="sched_exact_off">Non consentito. I messaggi possono partire con qualche minuto di ritardo.</string>
+    <string name="sched_exact_allow_short">Consenti</string>
+    <string name="sched_late_row">Se un messaggio programmato è in ritardo</string>
+    <string name="sched_late_hour">Invia se il ritardo è sotto 1 ora, altrimenti chiedi</string>
+    <string name="sched_late_send">Invia sempre</string>
+    <string name="sched_late_ask">Chiedimelo sempre</string>
+    <string name="sched_notify_row">Avvisami quando parte</string>
+    <string name="sched_notify_sub">Una notifica silenziosa. Se uno non parte, lo saprai sempre.</string>
+    <string name="sched_channel">Messaggi programmati</string>
+    <string name="sched_late_title">Il messaggio programmato per %1$s è in ritardo</string>
+    <string name="sched_late_text">Alle %1$s il telefono era spento. Inviarlo ora?</string>
+    <string name="sched_dont_send">Non inviare</string>
+    <string name="sched_sim_missing_title">Manca la SIM di un messaggio programmato</string>
+    <string name="sched_sim_missing_text">Un messaggio per %1$s doveva partire da una SIM che ora non è nel telefono.</string>
+    <string name="sched_send_from_other">Invia dalla SIM %1$d</string>
+    <string name="sched_not_sent_title">Messaggio programmato per %1$s non inviato</string>
+    <string name="sched_not_sent_no_signal">Nessun segnale dalle %1$s per 2 ore.</string>
+    <string name="sched_not_sent_other">Il telefono non è riuscito a inviarlo alle %1$s.</string>
+    <string name="sched_sent_title">Messaggio programmato inviato</string>
+    <string name="sched_sent_late_title">Messaggio programmato inviato in ritardo</string>
 </resources>

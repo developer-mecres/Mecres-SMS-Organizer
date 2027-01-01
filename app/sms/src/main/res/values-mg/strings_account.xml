@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Rehetra</string>
+    <string name="account_credit">Crédit</string>
+    <string name="account_debit">Débit</string>
+    <string name="card_spent">Lany</string>
+    <string name="fin_show_balance">Asehoy ny solde</string>
+    <string name="fin_show_balance_sub">Avy amin\'ny SMS-nao ny solde; mety hafa ny vola tena izy</string>
+    <string name="fin_updated">Vao novaina</string>
+    <string name="fin_accounts">Kaonty</string>
+    <string name="fin_avbl_on">Solde amin\'ny %1$s</string>
+    <string name="fin_privacy_shared">Mijanona ao amin\'ity finday ity ny hafatrao. Mba hanampiana amin\'ny fanasokajiana ny fandaniana, ny anaran\'ny fivarotana na ny mpandray vola, ny ID-n\'ny fandoavana, ny karazana fandoavana ary ny sokajy ihany no zaraina. Azonao vonoina ao amin\'ny Paramètres izany.</string>
+    <string name="fin_privacy_local">Mijanona ao amin\'ity finday ity ny hafatrao. Tsy misy zaraina avy aminy.</string>
+</resources>

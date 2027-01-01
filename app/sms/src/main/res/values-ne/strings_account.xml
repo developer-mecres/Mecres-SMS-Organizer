@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">सबै</string>
+    <string name="account_credit">जम्मा</string>
+    <string name="account_debit">खर्च</string>
+    <string name="card_spent">खर्च</string>
+    <string name="fin_show_balance">ब्यालेन्स देखाउने</string>
+    <string name="fin_show_balance_sub">ब्यालेन्स तपाईंको SMS बाट लिइन्छ; वास्तविक रकम फरक हुन सक्छ</string>
+    <string name="fin_updated">भर्खरै अपडेट भएको</string>
+    <string name="fin_accounts">खाताहरू</string>
+    <string name="fin_avbl_on">%1$s मा उपलब्ध ब्यालेन्स</string>
+    <string name="fin_privacy_shared">तपाईंका म्यासेज यही फोनमा रहन्छन्। खर्च छुट्याउन सघाउन पसल वा भुक्तानी पाउनेको नाम, भुक्तानी ID, भुक्तानीको किसिम र क्याटेगरी मात्र सेयर गरिन्छ। तपाईं यसलाई सेटिङमा अफ गर्न सक्नुहुन्छ।</string>
+    <string name="fin_privacy_local">तपाईंका म्यासेज यही फोनमा रहन्छन्। तिनबाट केही पनि सेयर गरिँदैन।</string>
+</resources>

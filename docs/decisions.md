@@ -19,6 +19,7 @@ This file records choices made while building, and the results of **CHECK AT BUI
 | D-012 | Tests changed after the tests-first commit, each to match supplied material: Help and support copyright is "© 2026 Mecres" (supplied wording `© %1$s Mecres`); folder qualifiers (D-008); `StringFilesTest` now checks every module, not one file. | Supplied strings arrived after the tests were written. |
 | D-013 | Kotlin 2.4.21 (the reference project used 2.3.0). | Gradle 9.7.1's `kotlin-dsl` already brings Kotlin 2.4. |
 | D-014 | SMS app quiet hours: left out. | Not decided by Arif. |
+| D-015 | 120 languages (30 Dec 2026), Resource Monitor's list and order. New folders: `en-rGB`, `pt-rPT`, `fr-rCA` for a country; `b+es+419` and `b+sr+Latn` for a region number or script; plain `values-sr` for Serbian Cyrillic (Android's default script for sr); 3-letter codes as they are (`ckb`, `kmr`, `kok`, `mai`, `ceb`, `nso`). Every language folder mirrors the English files, for Weblate. | Arif asked for the same as Resource Monitor. **CHECK ON A PHONE**: per-app language picker (Android 13+) lists all 120; a phone set to es-MX gets Latin American Spanish. |
 
 ## Open questions for Arif
 
@@ -52,4 +53,4 @@ None measured yet (no Android SDK on the machine that wrote this PR). Record eac
 
 ## Version numbers (2026-12-29)
 
-- versionCode is a plain build number that started at 10 (Arif), kept in `version.properties`; `./gradlew bumpVersion` adds one before each release build. versionName stays the build date. This replaces the date-based YYYYMMDDNN codes; no date-based build was released on Play.
+- versionCode is a plain build number that started at 10 (Arif), kept in `version.properties`; `./gradlew bumpVersion` adds two before each release build (one until 30 Dec 2026; Arif chose two so the legacy build for Android 8 and 9 can take the code just below, docs/legacy-android-8-9.md). versionName stays the build date. This replaces the date-based YYYYMMDDNN codes; no date-based build was released on Play.

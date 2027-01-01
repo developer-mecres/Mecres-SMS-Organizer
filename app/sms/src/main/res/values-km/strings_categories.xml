@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">ចំណូល</string>
+    <string name="fin_cat_housing">លំនៅដ្ឋាន (ថ្លៃជួល/ថែទាំ)</string>
+    <string name="fin_cat_loans_emi">ប្រាក់កម្ចី និងការបង់រំលស់</string>
+    <string name="fin_cat_insurance">ធានារ៉ាប់រង</string>
+    <string name="fin_cat_education">ការអប់រំ</string>
+    <string name="fin_cat_children">កូនៗ</string>
+    <string name="fin_cat_gifts_donations">កាដូ និងការបរិច្ចាគ</string>
+    <string name="fin_cat_taxes_fees">ពន្ធ និងថ្លៃសេវាធនាគារ</string>
+    <string name="fin_cat_cash_atm">សាច់ប្រាក់ និង ATM</string>
+    <string name="fin_cat_personal_care">ថែទាំខ្លួន</string>
+    <string name="fin_cat_fitness">ហាត់ប្រាណ</string>
+    <string name="fin_cat_pets">សត្វចិញ្ចឹម</string>
+    <string name="fin_cat_business">អាជីវកម្ម</string>
+    <string name="fin_cat_investment">ការវិនិយោគ</string>
+    <string name="fin_cat_ignore">មិនរាប់</string>
+    <string name="fin_ignored_label">មិនរាប់</string>
+    <string name="fin_ignore_sub">មិនរាប់បញ្ចូលកន្លែងណាទាំងអស់</string>
+    <string name="fb_top_new_category">ស្នើប្រភេទថ្មី</string>
+</resources>

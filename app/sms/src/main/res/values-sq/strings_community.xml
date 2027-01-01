@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Renditi shpenzimet automatikisht, me ndihmën e komunitetit</string>
+    <string name="set_share_categories_sub">Pagesat marrin automatikisht një kategori si Ushqim ose Udhëtime, sipas asaj që kanë zgjedhur përdoruesit e tjerë për të njëjtin dyqan. Në këmbim, kur etiketon një pagesë, ndahen vetëm emri i dyqanit ose i përfituesit, ID-ja e pagesës, lloji i pagesës (si UPI) dhe kategoria. Asnjëherë shumat, të dhënat e bankës ose të kartës, numri i telefonit ose mesazhet.</string>
+    <string name="community_refresh">Rifresko tani</string>
+    <string name="community_failed">Përditësimi nuk u krye. Kontrollo lidhjen.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Tsohle</string>
+    <string name="account_credit">Kredite</string>
+    <string name="account_debit">Debit</string>
+    <string name="card_spent">E sebedisitswe</string>
+    <string name="fin_show_balance">Bontsha tjhelete e setseng</string>
+    <string name="fin_show_balance_sub">Tjhelete e setseng e tswa ho di-SMS tsa hao; tjhelete ya nnete e ka fapana</string>
+    <string name="fin_updated">E ntjhafaditswe haufinyane</string>
+    <string name="fin_accounts">Diakhaonte</string>
+    <string name="fin_avbl_on">E teng ka %1$s</string>
+    <string name="fin_privacy_shared">Melaetsa ya hao e dula fonong ena. Ho thusa ho hlopha tshebediso, ho arolelanwa feela lebitso la lebenkele kapa la ya lefuwang, ID ya tefo, mofuta wa tefo le lekala. O ka kwala sena ho Disetting.</string>
+    <string name="fin_privacy_local">Melaetsa ya hao e dula fonong ena. Ha ho letho la yona le arolelanwang.</string>
+</resources>

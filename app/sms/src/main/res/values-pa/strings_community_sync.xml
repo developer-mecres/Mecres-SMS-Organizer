@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">ਤੁਹਾਡਾ ਯੋਗਦਾਨ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਕਮਿਊਨਿਟੀ ਦੇ ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਹੁੰਦੇ ਹਨ, ਲਗਭਗ ਹਰ %1$s ਬਾਅਦ।</string>
+    <string name="community_sync_note_daily">ਤੁਹਾਡਾ ਯੋਗਦਾਨ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਕਮਿਊਨਿਟੀ ਦੇ ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਹੁੰਦੇ ਹਨ, ਲਗਭਗ ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ।</string>
+    <string name="community_sync_note_hourly">ਤੁਹਾਡਾ ਯੋਗਦਾਨ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਕਮਿਊਨਿਟੀ ਦੇ ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਹੁੰਦੇ ਹਨ, ਲਗਭਗ ਹਰ ਘੰਟੇ।</string>
+</resources>

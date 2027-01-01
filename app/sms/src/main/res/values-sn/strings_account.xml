@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Zvose</string>
+    <string name="account_credit">Yapinda</string>
+    <string name="account_debit">Yabuda</string>
+    <string name="card_spent">Yashandiswa</string>
+    <string name="fin_show_balance">Ratidza bhalansi</string>
+    <string name="fin_show_balance_sub">Bhalansi inobva muSMS dzenyu; mari chaiyo inogona kusiyana</string>
+    <string name="fin_updated">Zvichangovandudzwa</string>
+    <string name="fin_accounts">Maakaundi</string>
+    <string name="fin_avbl_on">Bhalansi pa %1$s</string>
+    <string name="fin_privacy_shared">Meseji dzenyu dzinogara pafoni ino. Kuti tibatsire kuronga mari yamunoshandisa, zita rechitoro kana remunhu abhadharwa, ID yekubhadhara, mhando yekubhadhara nechikamu chete ndizvo zvinogoverwa. Munogona kuzvidzima muMasetingi.</string>
+    <string name="fin_privacy_local">Meseji dzenyu dzinogara pafoni ino. Hapana chinobva madziri chinogoverwa.</string>
+</resources>

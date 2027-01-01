@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Bildmessage funktionéieren net mat dësem Provider. Du kanns et trotzdem probéieren oder et op eng aner Manéier deelen.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Foto-, Sprooch- a Videomessagen (MMS) sinn an der Beta a funktionéieren eventuell net mat all Provider.</string>
+    <string name="group_sent_separately">Gruppemessage ginn als eenzel SMS un all Persoun geschéckt.</string>
+</resources>

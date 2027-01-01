@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">A na-ezipu ihe ị na-enye, na-ebudatakwa mmelite obodo, ihe dị ka kwa %1$s.</string>
+    <string name="community_sync_note_daily">A na-ezipu ihe ị na-enye, na-ebudatakwa mmelite obodo, ihe dị ka otu ugboro kwa ụbọchị.</string>
+    <string name="community_sync_note_hourly">A na-ezipu ihe ị na-enye, na-ebudatakwa mmelite obodo, ihe dị ka otu ugboro kwa awa.</string>
+</resources>

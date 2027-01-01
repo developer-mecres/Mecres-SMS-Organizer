@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">വീഡിയോ മെസേജ് റെക്കോർഡ് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക</string>
+    <string name="video_fits">ഒരു മെസേജിൽ ഏകദേശം %d സെക്കൻഡ് ഉൾക്കൊള്ളും</string>
+    <string name="video_play">വീഡിയോ മെസേജ് പ്ലേ ചെയ്യുക</string>
+    <string name="video_show">വീഡിയോ കാണിക്കുക</string>
+    <string name="video_camera_needed">ഫോട്ടോയും വീഡിയോ മെസേജുകളും എടുക്കാൻ ക്യാമറ അനുവദിക്കുക</string>
+    <string name="video_to_video">വീഡിയോ മെസേജിലേക്ക് മാറുക</string>
+    <string name="video_to_voice">വോയ്സ് മെസേജിലേക്ക് മാറുക</string>
+</resources>

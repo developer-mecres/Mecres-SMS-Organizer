@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Daliwch i recordio neges fideo</string>
+    <string name="video_fits">Mae tua %d eiliad yn ffitio mewn un neges</string>
+    <string name="video_play">Chwarae\'r neges fideo</string>
+    <string name="video_show">Dangos fideo</string>
+    <string name="video_camera_needed">Caniatewch y camera i dynnu lluniau a negeseuon fideo</string>
+    <string name="video_to_video">Newid i neges fideo</string>
+    <string name="video_to_voice">Newid i neges llais</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">ସଜାନ୍ତୁ</string>
+    <string name="sort_date_newest">ତାରିଖ: ନୂଆ ପ୍ରଥମେ</string>
+    <string name="sort_date_oldest">ତାରିଖ: ପୁରୁଣା ପ୍ରଥମେ</string>
+    <string name="sort_amount_low_high">ରାଶି: କମ୍‌ରୁ ଅଧିକ</string>
+    <string name="sort_amount_high_low">ରାଶି: ଅଧିକରୁ କମ୍</string>
+</resources>

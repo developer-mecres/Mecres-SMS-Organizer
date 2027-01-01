@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">სურათიანი შეტყობინებები ამ ოპერატორთან არ მუშაობს. მაინც შეგიძლიათ სცადოთ ან სხვა გზით გააზიაროთ.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">ფოტო, ხმოვანი და ვიდეო შეტყობინებები (MMS) სატესტო რეჟიმშია და ზოგიერთ ოპერატორთან შეიძლება არ იმუშაოს.</string>
+    <string name="group_sent_separately">ჯგუფური შეტყობინებები თითოეულ ადამიანს ცალკე SMS-ად მიდის.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">የቪዲዮ መልእክት ለመቅዳት ተጭነው ይያዙ</string>
+    <string name="video_fits">በአንድ መልእክት ውስጥ በግምት %d ሰከንድ ይገባል</string>
+    <string name="video_play">የቪዲዮ መልእክት አጫውት</string>
+    <string name="video_show">ቪዲዮ አሳይ</string>
+    <string name="video_camera_needed">ፎቶዎችንና የቪዲዮ መልእክቶችን ለማንሳት ካሜራውን ይፍቀዱ</string>
+    <string name="video_to_video">ወደ ቪዲዮ መልእክት ቀይር</string>
+    <string name="video_to_voice">ወደ ድምፅ መልእክት ቀይር</string>
+</resources>

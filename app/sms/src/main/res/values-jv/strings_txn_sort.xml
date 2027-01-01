@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Urutake miturut</string>
+    <string name="sort_date_newest">Tanggal: paling anyar dhisik</string>
+    <string name="sort_date_oldest">Tanggal: paling lawas dhisik</string>
+    <string name="sort_amount_low_high">Jumlah: cilik menyang gedhe</string>
+    <string name="sort_amount_high_low">Jumlah: gedhe menyang cilik</string>
+</resources>

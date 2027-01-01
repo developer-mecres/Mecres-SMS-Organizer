@@ -1,7 +1,12 @@
 package com.mecres.smsorganizer
 
 import com.mecres.smsorganizer.finance.SpendCategory
+import com.mecres.smsorganizer.finance.CategorySuggestion
+import com.mecres.smsorganizer.finance.Direction
 import com.mecres.smsorganizer.finance.Txn
+import com.mecres.smsorganizer.finance.TxnOrder
+import com.mecres.smsorganizer.finance.TxnSort
+import androidx.compose.foundation.lazy.rememberLazyListState
 import java.time.YearMonth
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -11,8 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Flight
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.Train
 import androidx.compose.material3.ListItemDefaults
@@ -59,6 +62,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -106,17 +110,26 @@ fun reminderTitle(strings: StringLookup, kind: String, title: String): String = 
     else -> title
 }
 
-/** Shown above either tab when its data is missing or cannot update. The buttons do not scroll. */
+/**
+ * Shown above either tab when its data is missing or cannot update. The buttons do not scroll.
+ * [onRestoreBackup] opens the backup screen; restoring needs a working database, so it is offered only together with
+ * starting fresh (for example after a reinstall whose kept data cannot be opened, docs/keep-app-data.md).
+ */
 @Composable
-private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () -> Unit, onRebuild: () -> Unit) {
+private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: () -> Unit, onRebuild: () -> Unit, onRestoreBackup: (() -> Unit)? = null) {
     var confirm by remember { mutableStateOf(false) }
+    var confirmRestore by remember { mutableStateOf(false) }
     if (!state.isDefault) TextButton(onClick = onMakeDefault, modifier = Modifier.padding(horizontal = 8.dp)) { Text(str("perm_set_default")) }
     if (state.db == DbState.KeyLost || state.db == DbState.Failed) {
         Column(Modifier.padding(16.dp)) {
             Text(str("db_error"))
             Row {
                 TextButton(onClick = onRetry, modifier = Modifier.testTag("db_retry")) { Text(str("db_retry")) }
-                if (state.db == DbState.KeyLost) TextButton(onClick = { confirm = true }) { Text(str("db_rebuild")) }
+                if (state.db == DbState.KeyLost) TextButton(onClick = { confirm = true }, modifier = Modifier.testTag("db_rebuild")) { Text(str("db_rebuild")) }
+            }
+            // Its own line: three buttons in one row do not fit small phones or large text.
+            if (state.db == DbState.KeyLost && onRestoreBackup != null) {
+                TextButton(onClick = { confirmRestore = true }, modifier = Modifier.testTag("db_restore")) { Text(str("db_restore")) }
             }
         }
     }
@@ -124,8 +137,18 @@ private fun Problems(state: OrganizerState, onMakeDefault: () -> Unit, onRetry: 
         onDismissRequest = { confirm = false },
         title = { Text(str("db_rebuild")) },
         text = { Text(str("db_rebuild_confirm")) },
-        confirmButton = { TextButton(onClick = { confirm = false; onRebuild() }) { Text(str("common_ok")) } },
+        confirmButton = { TextButton(onClick = { confirm = false; onRebuild() }, modifier = Modifier.testTag("db_rebuild_confirm")) { Text(str("common_ok")) } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text(str("common_cancel")) } },
+    )
+    if (confirmRestore && onRestoreBackup != null) AlertDialog(
+        onDismissRequest = { confirmRestore = false },
+        title = { Text(str("db_restore")) },
+        // Scrolls on small screens and large text, so the buttons stay in view.
+        text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(str("db_restore_body")) } },
+        confirmButton = {
+            TextButton(onClick = { confirmRestore = false; onRebuild(); onRestoreBackup() }, modifier = Modifier.testTag("db_restore_confirm")) { Text(str("common_ok")) }
+        },
+        dismissButton = { TextButton(onClick = { confirmRestore = false }, modifier = Modifier.testTag("db_restore_cancel")) { Text(str("common_cancel")) } },
     )
 }
 
@@ -142,6 +165,8 @@ fun RemindersScreen(
     onMakeDefault: () -> Unit,
     onRetry: () -> Unit,
     onRebuild: () -> Unit,
+    /** Start fresh, then open the backup screen (unreadable data only). */
+    onRestoreBackup: (() -> Unit)? = null,
 ) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -151,7 +176,7 @@ fun RemindersScreen(
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Text(str("nav_reminders"), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.padding(18.dp, 14.dp, 16.dp, 8.dp))
-            Problems(state, onMakeDefault, onRetry, onRebuild)
+            Problems(state, onMakeDefault, onRetry, onRebuild, onRestoreBackup)
             val sections = listOf("rem_overdue" to state.reminders.overdue, "rem_today" to state.reminders.today, "rem_upcoming" to state.reminders.upcoming)
             if (state.db is DbState.Ready && sections.all { it.second.isEmpty() }) Text(str("rem_empty"), Modifier.padding(16.dp))
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 96.dp)) {
@@ -278,7 +303,32 @@ fun FinanceScreen(
     onShowBalance: (Boolean) -> Unit = {},
     /** Whether shop names and categories are shared, so the footer says what really happens. */
     shares: Boolean = false,
+    /** The saved sort order of each list of transactions; a missing one is newest first. */
+    sortOrders: Map<TxnListView, TxnOrder> = emptyMap(),
+    onSort: (TxnListView, TxnOrder) -> Unit = { _, _ -> },
+    /** Start fresh, then open the backup screen (unreadable data only). */
+    onRestoreBackup: (() -> Unit)? = null,
+    /** Yes or No to a transfer suggestion; nothing changes without one of them. */
+    onAcceptSuggestion: (CategorySuggestion) -> Unit = {},
+    onDismissSuggestion: (CategorySuggestion) -> Unit = {},
+    /** "Don't see your category? Suggest one": opens Send feedback on Suggest a new category. Hidden when null. */
+    onSuggestCategory: (() -> Unit)? = null,
+    /** The category change just made, shown once with an Undo. */
+    changed: CategoryChanged? = null,
+    onUndoCategory: (Long) -> Unit = {},
+    onCategoryChangeShown: (Long) -> Unit = {},
 ) {
+    fun orderOf(v: TxnListView) = sortOrders[v] ?: TxnOrder.DEFAULT
+    val snackbar = remember { SnackbarHostState() }
+    changed?.let { c ->
+        val message = if (c.vendorWide) str("fin_cat_vendor_changed", c.name, str("fin_cat_${c.category.key}")) else str("fin_cat_payment_changed", str("fin_cat_${c.category.key}"))
+        val undo = str("common_undo")
+        LaunchedEffect(c.token) {
+            // A newer change cancels this one, which dismisses it.
+            if (snackbar.showSnackbar(message, undo, withDismissAction = true, duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed) onUndoCategory(c.token)
+            onCategoryChangeShown(c.token)
+        }
+    }
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by rememberSaveable { mutableStateOf<Long?>(null) }
     var categorizing by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -286,16 +336,23 @@ fun FinanceScreen(
     var view by rememberSaveable { mutableStateOf("overview") }
     var range by rememberSaveable { mutableStateOf(RangeKind.THIS_MONTH) }
     var account by rememberSaveable { mutableStateOf<Long?>(null) }
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
         // An account that is gone (for example after a database rebuild) falls back to the overview.
         val opened = account?.takeIf { it in state.finance.accountNames }
         if (opened != null) {
             BackHandler { account = null }
-            AccountScreen(opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f))
+            AccountScreen(
+                opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f),
+                order = orderOf(TxnListView.ACCOUNT), onOrder = { onSort(TxnListView.ACCOUNT, it) }, onSettings = onMenu,
+            )
         } else {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(str("nav_finance"), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
-            IconButton(onClick = onMenu, modifier = Modifier.testTag("finance_overflow")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
+            // Sorting where the view lists transactions (Recent Transactions; the payments under a spending bar on the
+            // overview); the budget view lists none, so its menu has only Settings.
+            val sortView = when (view) { "txns" -> TxnListView.RECENT; "overview" -> TxnListView.CATEGORY; else -> null }
+            TxnOverflowMenu(sortView?.let(::orderOf), { o -> sortView?.let { onSort(it, o) } }, onMenu, "finance_overflow")
         }
         Row(Modifier.padding(horizontal = 16.dp)) {
             FilterChip(view == "overview", { view = "overview" }, { Text(str("fin_overview")) })
@@ -314,16 +371,29 @@ fun FinanceScreen(
             }
         }
         if (view != "budget") PeriodChips(range) { range = it }
-        Problems(state, onMakeDefault, onRetry, onRebuild)
+        Problems(state, onMakeDefault, onRetry, onRebuild, onRestoreBackup)
         val finance = state.finance
-        LazyColumn(Modifier.weight(1f)) {
+        val recentOrder = orderOf(TxnListView.RECENT)
+        val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
+        // Filtered and sorted once per change, not on every recomposition, and only while that view is open.
+        val recent = remember(view, finance.txns, period, recentOrder, currency) {
+            if (view == "txns") TxnSort.sort(finance.txns.filter { it.postedAtMillis in period }, recentOrder, currency) else emptyList()
+        }
+        // Questions about payments shown in this period; answering one is the only way it changes anything.
+        val asked = remember(recent, finance.suggestions) {
+            val shown = recent.mapTo(HashSet()) { it.id }
+            finance.suggestions.filter { s -> s.txnIds.any { it in shown } }
+        }
+        val listState = rememberLazyListState()
+        ScrollToTopOnOrderChange(listState, recentOrder)
+        LazyColumn(Modifier.weight(1f), state = listState) {
             if (view == "budget") {
                 budgetRows(finance.spending, finance.budgets, shownCurrency, YearMonth.now(), ZoneId.systemDefault()) { editing = it?.id ?: 0L }
             } else if (view == "overview") {
                 val o = finance.overview
                 if (state.db is DbState.Ready && o.rows.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
-                val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
                 if (o.rows.isNotEmpty()) {
+                    item("sms_disclaimer") { SmsDisclaimer() }
                     item("balance_switch") { BalanceSwitch(showBalance, onShowBalance) }
                     if (state.db is DbState.Ready) item("updated") { RecentlyUpdated() }
                     // Every account's credit and debit for the chosen period.
@@ -334,11 +404,14 @@ fun FinanceScreen(
                 }
                 accountSections(o.rows, finance, period, showBalance) { account = it }
                 for (code in finance.spending.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()) {
-                    spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }) { categorizing = it }
+                    spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }, orderOf(TxnListView.CATEGORY)) { categorizing = it }
                 }
             } else {
-                val period = RecentTransactions.range(range, LocalDate.now(), ZoneId.systemDefault())
-                val inRange = finance.txns.filter { it.postedAtMillis in period }
+                val inRange = recent
+                if (inRange.isNotEmpty()) item("sms_disclaimer") { SmsDisclaimer() }
+                asked.forEachIndexed { i, s ->
+                    item("suggestion_${s.key}") { SuggestionCard(s, finance.txns, finance.accountNames, i, { onAcceptSuggestion(s) }, { onDismissSuggestion(s) }) }
+                }
                 if (state.db is DbState.Ready && inRange.isEmpty()) item { Text(str("fin_empty"), Modifier.padding(16.dp)) }
                 for (currency in inRange.map { it.money.currency }.distinct()) {
                     val summary = RecentTransactions.summarize(inRange, period, currency)
@@ -359,6 +432,8 @@ fun FinanceScreen(
         if (view == "overview") PrivacyFooter(shares)
         }
     }
+    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(8.dp).testTag("fin_snackbar"))
+    }
     editing?.let { id ->
         val category = SpendCategory.of(id)
         val current = state.finance.budgets.firstOrNull { it.categoryId == category?.id && it.monthlyLimit.currency == (picked ?: currency) }?.monthlyLimit
@@ -366,10 +441,15 @@ fun FinanceScreen(
     }
     categorizing?.let { id ->
         val txn = state.finance.txns.firstOrNull { it.id == id }
-        if (txn != null) ChoiceDialog(
-            str("budget_category"), SpendCategory.entries.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
-            onPick = { onSetCategory(txn, SpendCategory.entries[it]); categorizing = null }, onDismiss = { categorizing = null },
+        // Money in: only "is this a transfer between my accounts?"; money out: its spending category (Transfer included).
+        if (txn != null && txn.direction == Direction.IN) CreditKindDialog(
+            current = SpendCategory.of(txn.categoryId),
+            onPick = { onSetCategory(txn, it); categorizing = null }, onDismiss = { categorizing = null },
+        ) else if (txn != null) ChoiceDialog(
+            str("budget_category"), SpendCategory.debitChoices.map { str("fin_cat_${it.key}") to (it.id == txn.categoryId) },
+            onPick = { onSetCategory(txn, SpendCategory.debitChoices[it]); categorizing = null }, onDismiss = { categorizing = null },
             note = str("choice_stays_note"),
+            footer = onSuggestCategory?.let { open -> { SuggestCategoryLink { categorizing = null; open() } } },
         )
     }
 }

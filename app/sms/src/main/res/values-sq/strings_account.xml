@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Të gjitha</string>
+    <string name="account_credit">Kredit</string>
+    <string name="account_debit">Debit</string>
+    <string name="card_spent">Shpenzuar</string>
+    <string name="fin_show_balance">Shfaq bilancin</string>
+    <string name="fin_show_balance_sub">Bilanci merret nga SMS-të e tua; shuma e vërtetë mund të ndryshojë</string>
+    <string name="fin_updated">Përditësuar së fundi</string>
+    <string name="fin_accounts">Llogaritë</string>
+    <string name="fin_avbl_on">Bilanci i disp. më %1$s</string>
+    <string name="fin_privacy_shared">Mesazhet e tua mbeten në këtë telefon. Për të ndihmuar në renditjen e shpenzimeve, ndahen vetëm emri i dyqanit ose i përfituesit, ID-ja e pagesës, lloji i pagesës dhe kategoria. Mund ta çaktivizosh këtë te Cilësimet.</string>
+    <string name="fin_privacy_local">Mesazhet e tua mbeten në këtë telefon. Asgjë prej tyre nuk ndahet.</string>
+</resources>

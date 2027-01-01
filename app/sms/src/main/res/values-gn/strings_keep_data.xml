@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Eñepyrũ jey ha emoĩjey peteĩ backup</string>
+    <string name="db_restore_body">Mandu\'arã ha Pirapire dato ndaikatúiva ojeabri oñemboguete ha oñemopu\'ã jey nde mensaje-gui. Upéi eiporavo nde archivo backup regueru jey hag̃ua nde mandu\'arã, marca Ojehepyme\'ẽma, presupuesto ha categoría. Nde mensaje de texto ndojepokói.</string>
+    <string name="backup_keep_data">Reipe\'átapa ko app? Android oporandúramo, emarka \"Conservar datos de la app\" ha reinstala jey jave ou jey nde mandu\'arã, Pirapire dato ha configuración. Ndaha\'éi opa celular ohechauka ko opción, upévare eñongatu avei peteĩ archivo backup.</string>
+    <string name="google_backup_title">Ejapo backup che reiporavóvape Google ndive</string>
+    <string name="google_backup_body">Android backup voi oñongatu nde configuración, categoría reiporavóva, presupuesto, mandu\'arã ha mbyja nde cuenta de Google-pe, cifrado nde bloqueo de pantalla reheve, ha upéicha peteĩ celular pyahu ohupyty jey. Nde mensaje ha transacción ndaipóri upépe: ojelee jey nde mensaje-gui. Ndaipóriramo bloqueo de pantalla, mba\'eve ndojejapói backup.</string>
+</resources>

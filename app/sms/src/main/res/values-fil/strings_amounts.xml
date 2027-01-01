@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Batay sa mga SMS mo. Puwedeng iba ang aktwal na halaga.</string>
+    <string name="fin_transfer_label">Transfer</string>
+    <string name="fin_transfer_choice_title">Para saan ang perang ito?</string>
+    <string name="fin_transfer_option">Transfer sa pagitan ng mga account ko</string>
+    <string name="fin_transfer_option_sub">Gaya ng paglipat ng pera sa pagitan ng mga account mo o pagbabayad ng card bill mo. Hindi ito bilang na pumasok o lumabas na pera.</string>
+    <string name="fin_money_in_option">Pumasok na pera</string>
+</resources>

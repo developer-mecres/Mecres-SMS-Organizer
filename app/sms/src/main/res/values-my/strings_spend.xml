@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">အသုံးစရိတ်အသစ်အတွက် အမျိုးအစား မေးရန်</string>
+    <string name="set_ask_category_sub">ငွေသုံးကြောင်း မက်ဆေ့ချ် ဝင်လာလျှင် ပေါ်လာပါမည်</string>
+    <string name="spend_title">သင် %1$s သုံးခဲ့သည်</string>
+    <string name="spend_ask">ဒါက ဘယ်အမျိုးအစားလဲ?</string>
+    <string name="spend_later">နောက်မှ</string>
+</resources>

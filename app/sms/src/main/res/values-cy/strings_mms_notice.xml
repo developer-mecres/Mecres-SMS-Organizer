@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Dydy negeseuon llun ddim yn gweithio gyda\'r darparwr hwn. Gallwch chi drio o hyd, neu ei rannu mewn ffordd arall.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Mae negeseuon llun, llais a fideo (MMS) mewn beta ac efallai na fyddan nhw\'n gweithio gyda rhai darparwyr.</string>
+    <string name="group_sent_separately">Mae negeseuon grŵp yn mynd at bob person fel neges destun ar wahân.</string>
+</resources>

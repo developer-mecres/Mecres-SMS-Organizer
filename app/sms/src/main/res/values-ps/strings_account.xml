@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">ټول</string>
+    <string name="account_credit">کریډټ</string>
+    <string name="account_debit">ډیبټ</string>
+    <string name="card_spent">لګول شوي</string>
+    <string name="fin_show_balance">بیلانس ښکاره کړئ</string>
+    <string name="fin_show_balance_sub">بیلانس ستاسو له SMS څخه راځي؛ اصلي اندازه ممکن توپیر ولري</string>
+    <string name="fin_updated">په دې وروستیو کې تازه شوي</string>
+    <string name="fin_accounts">حسابونه</string>
+    <string name="fin_avbl_on">د %1$s موجود بیلانس</string>
+    <string name="fin_privacy_shared">ستاسو پیغامونه په همدې تلیفون کې پاتې کېږي. د لګښتونو د ډلبندۍ لپاره یوازې د دوکان یا ترلاسه کوونکي نوم، د تادیې ID، د تادیې ډول او کټګوري شریکېږي. دا په تنظیماتو کې بندولی شئ.</string>
+    <string name="fin_privacy_local">ستاسو پیغامونه په همدې تلیفون کې پاتې کېږي. له هغوی څخه هېڅ شی نه شریکېږي.</string>
+</resources>

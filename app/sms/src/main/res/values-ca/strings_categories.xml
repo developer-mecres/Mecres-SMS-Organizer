@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Ingressos</string>
+    <string name="fin_cat_housing">Habitatge (lloguer/manteniment)</string>
+    <string name="fin_cat_loans_emi">Préstecs i quotes</string>
+    <string name="fin_cat_insurance">Assegurances</string>
+    <string name="fin_cat_education">Educació</string>
+    <string name="fin_cat_children">Fills</string>
+    <string name="fin_cat_gifts_donations">Regals i donatius</string>
+    <string name="fin_cat_taxes_fees">Impostos i comissions</string>
+    <string name="fin_cat_cash_atm">Efectiu i caixers</string>
+    <string name="fin_cat_personal_care">Cura personal</string>
+    <string name="fin_cat_fitness">Esport</string>
+    <string name="fin_cat_pets">Mascotes</string>
+    <string name="fin_cat_business">Negoci</string>
+    <string name="fin_cat_investment">Inversions</string>
+    <string name="fin_cat_ignore">Ignora</string>
+    <string name="fin_ignored_label">Ignorat</string>
+    <string name="fin_ignore_sub">No compta enlloc</string>
+    <string name="fb_top_new_category">Suggereix una categoria nova</string>
+</resources>

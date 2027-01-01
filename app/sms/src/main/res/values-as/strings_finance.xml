@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">এই বছৰ</string>
+    <string name="fin_all_time">আজিলৈকে সকলো</string>
+    <string name="fin_spending_by_category">কেটেগৰী অনুসৰি খৰচ</string>
+    <string name="sort_automatic">স্বয়ংক্ৰিয়</string>
+    <string name="choice_stays_note">আপুনি বেকআপ নল\'লে আপোনাৰ বাছনিবোৰ এই ফ\'নতেই থাকে।</string>
+</resources>

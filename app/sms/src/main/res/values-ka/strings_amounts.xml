@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">ეფუძნება თქვენს SMS-ებს. რეალური თანხები შეიძლება განსხვავდებოდეს.</string>
+    <string name="fin_transfer_label">გადარიცხვა</string>
+    <string name="fin_transfer_choice_title">რა თანხაა ეს?</string>
+    <string name="fin_transfer_option">გადარიცხვა ჩემს ანგარიშებს შორის</string>
+    <string name="fin_transfer_option_sub">მაგალითად, ფულის გადატანა თქვენს ანგარიშებს შორის ან ბარათის დავალიანების დაფარვა. არ ითვლება შემოსავლად ან გასავლად.</string>
+    <string name="fin_money_in_option">შემოსავალი</string>
+</resources>

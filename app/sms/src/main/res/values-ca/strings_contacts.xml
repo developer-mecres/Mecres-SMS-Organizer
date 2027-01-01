@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Tria contactes</string>
+    <string name="compose_remove">Treu %1$s</string>
+    <string name="compose_no_contacts">No hi ha contactes amb número de telèfon</string>
+    <string name="compose_contacts_denied">Permet l\'accés als contactes per triar persones.</string>
+</resources>

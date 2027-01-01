@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">ستاسو ونډې لېږل کېږي او د ټولنې تازه معلومات ډاونلوډېږي، نږدې هر %1$s.</string>
+    <string name="community_sync_note_daily">ستاسو ونډې لېږل کېږي او د ټولنې تازه معلومات ډاونلوډېږي، نږدې ورځ کې یو ځل.</string>
+    <string name="community_sync_note_hourly">ستاسو ونډې لېږل کېږي او د ټولنې تازه معلومات ډاونلوډېږي، نږدې ساعت کې یو ځل.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">আপোনাৰ SMSৰ ওপৰত ভিত্তি কৰি। প্ৰকৃত পৰিমাণ বেলেগ হ\'ব পাৰে।</string>
+    <string name="fin_transfer_label">ট্ৰেন্সফাৰ</string>
+    <string name="fin_transfer_choice_title">এই টকা কিহৰ?</string>
+    <string name="fin_transfer_option">মোৰ একাউণ্টৰ মাজত ট্ৰেন্সফাৰ</string>
+    <string name="fin_transfer_option_sub">যেনে নিজৰ একাউণ্টৰ মাজত টকা নিয়া বা কাৰ্ডৰ বিল দিয়া। ইয়াক অহা বা যোৱা টকা হিচাপে ধৰা নহয়।</string>
+    <string name="fin_money_in_option">অহা টকা</string>
+</resources>

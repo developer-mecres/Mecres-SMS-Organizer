@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Karantawa kawai. Ku sa ta a matsayin ta asali don aika saƙonni.</string>
+    <string name="readonly_no_access">Ku ba da izini don nuna saƙonninku.</string>
+    <string name="readonly_allow">Ba da izini</string>
+</resources>

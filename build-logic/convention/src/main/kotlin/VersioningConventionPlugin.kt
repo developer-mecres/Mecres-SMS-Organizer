@@ -8,7 +8,8 @@ import java.time.ZoneOffset
 /**
  * versionName = build date YYYY.MM.DD, versionCode = a build number starting at 10.
  * Both live in version.properties at the repo root; run `bumpVersion` before a release build.
- * Exposes `mecresVersionName` and `mecresVersionCode` as extra properties for the app module.
+ * Exposes `mecresVersionName`, `mecresVersionCode` and `mecresLegacyVersionCode` (Android 8 and 9 build) as extra
+ * properties for the app module.
  */
 class VersioningConventionPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
@@ -19,6 +20,7 @@ class VersioningConventionPlugin : Plugin<Project> {
         val code = state.code
         extensions.extraProperties["mecresVersionName"] = name
         extensions.extraProperties["mecresVersionCode"] = code
+        extensions.extraProperties["mecresLegacyVersionCode"] = AppVersion.legacyCode(code)
         tasks.register("bumpVersion") {
             group = "release"
             description = "Moves version.properties to today's date and the next versionCode."

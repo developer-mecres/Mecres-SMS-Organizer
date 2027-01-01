@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">Mantén premut per gravar un missatge de vídeo</string>
+    <string name="video_fits">Hi caben uns %d segons en un missatge</string>
+    <string name="video_play">Reprodueix el missatge de vídeo</string>
+    <string name="video_show">Mostra el vídeo</string>
+    <string name="video_camera_needed">Permet l\'accés a la càmera per fer fotos i missatges de vídeo</string>
+    <string name="video_to_video">Canvia a missatge de vídeo</string>
+    <string name="video_to_voice">Canvia a missatge de veu</string>
+</resources>

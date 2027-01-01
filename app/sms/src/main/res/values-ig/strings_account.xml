@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Ha niile</string>
+    <string name="account_credit">Ego batara</string>
+    <string name="account_debit">Ego pụrụ</string>
+    <string name="card_spent">E mefuru</string>
+    <string name="fin_show_balance">Gosi ego fọdụrụ</string>
+    <string name="fin_show_balance_sub">Ego fọdụrụ si n\'ozi SMS gị; ego n\'ezie nwere ike ịdị iche</string>
+    <string name="fin_updated">Emelitere nso nso a</string>
+    <string name="fin_accounts">Akaụntụ</string>
+    <string name="fin_avbl_on">Ego fọdụrụ na %1$s</string>
+    <string name="fin_privacy_shared">Ozi gị na-anọ n\'ekwentị a. Iji nyere aka hazie mmefu ego, naanị aha ụlọ ahịa ma ọ bụ onye a kwụrụ ụgwọ, ID ịkwụ ụgwọ, ụdị ịkwụ ụgwọ na ụdị mmefu ka a na-ekesa. I nwere ike ịgbanyụ nke a na Ntọala.</string>
+    <string name="fin_privacy_local">Ozi gị na-anọ n\'ekwentị a. Ọ dịghị ihe sitere na ha a na-ekesa.</string>
+</resources>

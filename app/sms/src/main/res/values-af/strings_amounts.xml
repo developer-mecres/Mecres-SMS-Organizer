@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Gebaseer op jou SMS\'e. Werklike bedrae kan verskil.</string>
+    <string name="fin_transfer_label">Oordrag</string>
+    <string name="fin_transfer_choice_title">Watter geld is dit?</string>
+    <string name="fin_transfer_option">Oordrag tussen my rekeninge</string>
+    <string name="fin_transfer_option_sub">Soos om geld tussen jou rekeninge te skuif of jou kaartrekening te betaal. Tel nie as geld in of uit nie.</string>
+    <string name="fin_money_in_option">Geld in</string>
+</resources>

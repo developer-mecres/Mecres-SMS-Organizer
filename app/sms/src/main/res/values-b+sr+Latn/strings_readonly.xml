@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Samo za čitanje. Postavi kao podrazumevanu aplikaciju za slanje poruka.</string>
+    <string name="readonly_no_access">Dozvoli pristup da bi se prikazale tvoje poruke.</string>
+    <string name="readonly_allow">Dozvoli</string>
+</resources>

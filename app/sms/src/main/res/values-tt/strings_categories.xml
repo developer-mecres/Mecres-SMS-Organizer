@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">Керем</string>
+    <string name="fin_cat_housing">Торак (аренда/карап тоту)</string>
+    <string name="fin_cat_loans_emi">Кредитлар һәм айлык түләүләр</string>
+    <string name="fin_cat_insurance">Иминият</string>
+    <string name="fin_cat_education">Белем</string>
+    <string name="fin_cat_children">Балалар</string>
+    <string name="fin_cat_gifts_donations">Бүләкләр һәм иганә</string>
+    <string name="fin_cat_taxes_fees">Салымнар һәм банк комиссияләре</string>
+    <string name="fin_cat_cash_atm">Нәкд акча һәм банкомат</string>
+    <string name="fin_cat_personal_care">Үзеңне карау</string>
+    <string name="fin_cat_fitness">Фитнес</string>
+    <string name="fin_cat_pets">Йорт хайваннары</string>
+    <string name="fin_cat_business">Бизнес</string>
+    <string name="fin_cat_investment">Инвестицияләр</string>
+    <string name="fin_cat_ignore">Исәпкә алмау</string>
+    <string name="fin_ignored_label">Исәпкә алынмый</string>
+    <string name="fin_ignore_sub">Беркайда да саналмый</string>
+    <string name="fb_top_new_category">Яңа категория тәкъдим итү</string>
+</resources>

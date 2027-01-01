@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Adkregiñ a-nevez hag assevel ur gwarez</string>
+    <string name="db_restore_body">Roadennoù an Dalc\'hoù-soñj hag Arc\'hant na c\'haller ket digeriñ a vez skarzhet hag adsavet diwar ho kemennadennoù. Goude-se dibabit ho restr gwarez evit kavout en-dro ho talc\'hoù-soñj, ho merkoù Paeet, ho pudjedoù hag ho rummadoù deoc\'h. Ho SMS ne vezont ket cheñchet.</string>
+    <string name="backup_keep_data">O tistaliañ emaoc\'h? Ma c\'houlenn Android, askit \"Mirout roadennoù an arload\" ha gant un adstaliadur e kavot en-dro ho talc\'hoù-soñj, ho roadennoù Arc\'hant hag hoc\'h arventennoù. Ne ziskouez ket an holl bellgomzerioù an dibab-se, neuze mirit ur restr gwarez ivez.</string>
+    <string name="google_backup_title">Gwareziñ ma dibaboù gant Google</string>
+    <string name="google_backup_body">Gwarez Android e-unan a vir hoc\'h arventennoù, ho tibaboù rummadoù, ho pudjedoù, ho talc\'hoù-soñj hag ho steredennoù en ho kont Google, enrineget gant prenn ho skramm, evit ma kavfe ur pellgomzer nevez anezho en-dro. Ho kemennadennoù hag ho treuzgreadoù n\'emaint ket ennañ: lennet e vezont en-dro diwar ho SMS. Hep prenn skramm ne vez gwarezet netra.</string>
+</resources>

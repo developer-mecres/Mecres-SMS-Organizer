@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Say jàppale dinañu leen yónnee, te yeesal yu mbooloo mi dinañu leen télécharger, benn yoon ci %1$s yu nekk, lu jege.</string>
+    <string name="community_sync_note_daily">Say jàppale dinañu leen yónnee, te yeesal yu mbooloo mi dinañu leen télécharger, benn yoon ci bés, lu jege.</string>
+    <string name="community_sync_note_hourly">Say jàppale dinañu leen yónnee, te yeesal yu mbooloo mi dinañu leen télécharger, benn yoon ci waxtu, lu jege.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Alle</string>
+    <string name="account_credit">Kreditt</string>
+    <string name="account_debit">Debet</string>
+    <string name="card_spent">Brukt</string>
+    <string name="fin_show_balance">Vis saldo</string>
+    <string name="fin_show_balance_sub">Saldoen hentes fra SMS-ene dine; det faktiske beløpet kan være annerledes</string>
+    <string name="fin_updated">Nylig oppdatert</string>
+    <string name="fin_accounts">Kontoer</string>
+    <string name="fin_avbl_on">Disp. saldo %1$s</string>
+    <string name="fin_privacy_shared">Meldingene dine blir på denne telefonen. For å hjelpe med å sortere kjøp deles bare navnet på butikken eller mottakeren, betalings-ID, betalingstype og kategori. Du kan slå dette av i Innstillinger.</string>
+    <string name="fin_privacy_local">Meldingene dine blir på denne telefonen. Ingenting fra dem deles.</string>
+</resources>

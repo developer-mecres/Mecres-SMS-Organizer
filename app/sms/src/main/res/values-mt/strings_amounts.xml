@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sms_disclaimer">Ibbażat fuq l-SMS tiegħek. L-ammonti attwali jistgħu jvarjaw.</string>
+    <string name="fin_transfer_label">Trasferiment</string>
+    <string name="fin_transfer_choice_title">X\'inhuma dawn il-flus?</string>
+    <string name="fin_transfer_option">Trasferiment bejn il-kontijiet tiegħi</string>
+    <string name="fin_transfer_option_sub">Bħal meta tgħaddi flus bejn il-kontijiet tiegħek jew tħallas il-kont tal-card. Ma jingħaddx bħala flus dieħla jew ħierġa.</string>
+    <string name="fin_money_in_option">Flus dieħla</string>
+</resources>

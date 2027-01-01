@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- common -->
+<resources>
     <string name="common_back">رجوع</string>
     <string name="common_close">إغلاق</string>
     <string name="common_cancel">إلغاء</string>
@@ -32,8 +30,6 @@
     <string name="common_get_started">لنبدأ</string>
     <string name="common_change_language">تغيير اللغة</string>
     <string name="common_step_of">الخطوة %1$d من %2$d</string>
-
-    <!-- common_settings -->
     <string name="set_appearance">المظهر</string>
     <string name="set_theme">المظهر العام</string>
     <string name="set_theme_follow">مثل الهاتف</string>
@@ -58,8 +54,6 @@
     <string name="set_share_data_short">مشاركة بيانات الاستخدام</string>
     <string name="set_share_data_sub">الميزات المستخدمة، والأعطال أو الأخطاء. فقط لتحسين التطبيق.</string>
     <string name="set_privacy_policy_sub">نسخة مبسّطة أو صياغة قانونية</string>
-
-    <!-- common_support -->
     <string name="sup_help_sub">التواصل مع الدعم، إرسال ملاحظات</string>
     <string name="sup_contact_sub">اطرح سؤالًا أو أبلغ عن مشكلة</string>
     <string name="sup_feedback_sub">أخبرنا بما يمكن تحسينه</string>
@@ -83,8 +77,6 @@
     <string name="sup_attach_screenshot">إرفاق لقطة لهذه الشاشة</string>
     <string name="sup_message_sent">تم إرسال الرسالة</string>
     <string name="sup_thanks_feedback">شكرًا على ملاحظاتك</string>
-
-    <!-- common_privacy -->
     <string name="pp_title">سياسة الخصوصية</string>
     <string name="pp_simple_tab">اشرحها ببساطة</string>
     <string name="pp_legal_tab">الصياغة القانونية</string>
@@ -99,8 +91,6 @@
     <string name="pp_consent_body">شارك الميزات التي تستخدمها وأي أعطال. لا شيء شخصي.</string>
     <string name="pp_dont_share">عدم المشاركة</string>
     <string name="pp_change_later">يمكنك تغيير ذلك في أي وقت من الإعدادات.</string>
-
-    <!-- sms_nav -->
     <string name="app_name">Mecres SMS Organizer</string>
     <string name="nav_messages">الرسائل</string>
     <string name="nav_reminders">التذكيرات</string>
@@ -109,13 +99,9 @@
     <string name="new_message">رسالة جديدة</string>
     <string name="new_message_short">جديدة</string>
     <string name="nav_messages_app">تطبيق الرسائل</string>
-
-    <!-- sms_menu -->
     <string name="menu_mark_all_read">تعليم الكل كمقروء</string>
     <string name="menu_blocked_senders">المرسلون المحظورون</string>
     <string name="menu_scam_filter">فلتر الاحتيال</string>
-
-    <!-- sms_messages -->
     <string name="chip_all">الكل</string>
     <string name="chip_personal">شخصية</string>
     <string name="chip_transactions">المعاملات</string>
@@ -156,8 +142,6 @@
     <string name="blocked_as_scam">محظور لأنه احتيال</string>
     <string name="unblock">إلغاء الحظر</string>
     <string name="blocked_empty">لا يوجد مرسلون محظورون. افتح رسالة احتيال واضغط حظر المرسل.</string>
-
-    <!-- sms_settings -->
     <string name="set_messages">الرسائل</string>
     <string name="set_default_filter">الفلتر الافتراضي</string>
     <string name="set_default_filter_sub">يظهر عند فتح التطبيق</string>
@@ -200,8 +184,6 @@
     <string name="set_drive_backup">نسخة احتياطية على Google Drive</string>
     <string name="set_drive_backup_off">غير مفعّل · لا شيء يغادر هاتفك</string>
     <string name="set_drive_backup_on">%1$s، مشفّرة · آخر نسخة: %2$s</string>
-
-    <!-- sms_help -->
     <string name="help_articles">مقالات المساعدة</string>
     <string name="help_articles_sub">تطبيق الرسائل الافتراضي، الرموز، النسخ الاحتياطي، فلتر الاحتيال</string>
     <string name="contact_topic_otp">الرمز لا يظهر</string>
@@ -218,8 +200,6 @@
     <string name="fb_cat_design">التصميم</string>
     <string name="fb_hint">ما الذي يجب أن نغيّره؟</string>
     <string name="fb_done_body">تصل مباشرة إلى الفريق الذي يصنع التطبيق.</string>
-
-    <!-- sms_backup -->
     <string name="backup_title">النسخ الاحتياطي</string>
     <string name="backup_off_body">غير مفعّل. تبقى رسائلك على هذا الهاتف فقط حتى تفعّل النسخ الاحتياطي.</string>
     <string name="backup_on_body">مفعّل. آخر نسخة: %1$s.</string>
@@ -241,8 +221,6 @@
     <string name="backup_just_now">اليوم، قبل لحظات</string>
     <string name="backup_toast_on">تم تفعيل النسخ الاحتياطي. يعمل يوميًا، مشفّرًا.</string>
     <string name="backup_toast_done">اكتمل النسخ الاحتياطي</string>
-
-    <!-- sms_household -->
     <string name="hh_title">الأسرة</string>
     <string name="hh_link_partner">الربط مع شريك حياتك</string>
     <string name="hh_scan">امسح الرمز بهاتف شريك حياتك</string>
@@ -268,8 +246,6 @@
     <string name="hh_qr">رمز QR للربط</string>
     <string name="hh_toast_shared">تمت مشاركة الحساب المشترك مع شريك حياتك</string>
     <string name="hh_toast_stopped">توقفت المشاركة</string>
-
-    <!-- sms_privacy -->
     <string name="pp_sms_collect">ما نجمعه، فقط لتحسين التطبيق</string>
     <string name="pp_sms_features_sub">لنعرف ما الذي نحسّنه</string>
     <string name="pp_sms_crashes_sub">لنصلح ما يتعطّل</string>
@@ -283,8 +259,6 @@
     <string name="pp_sms_no_ip">لا نحفظ عناوين IP</string>
     <string name="pp_sms_no_ip_sub">تُحفظ تقارير الأعطال والاستخدام بدون عنوان IP الخاص بك.</string>
     <string name="pp_policy_version">نسخة السياسة</string>
-
-    <!-- sms_reminders -->
     <string name="rem_overdue">متأخرة</string>
     <string name="rem_today">اليوم</string>
     <string name="rem_upcoming">قادمة</string>
@@ -305,8 +279,6 @@
     <string name="rem_your_reminder">تذكيرك</string>
     <string name="rem_checkin_opens">يبدأ تسجيل الوصول عبر الإنترنت في %1$s</string>
     <string name="rem_mark_bill_paid">تعليم الفاتورة كمدفوعة</string>
-
-    <!-- sms_finance -->
     <string name="fin_overview">نظرة عامة</string>
     <string name="fin_recent">المعاملات الأخيرة</string>
     <string name="fin_recent_short">المعاملات</string>
@@ -360,8 +332,6 @@
     <string name="acc_savings">توفير</string>
     <string name="acc_salary">راتب</string>
     <string name="acc_salary_credit">إيداع الراتب</string>
-
-    <!-- sms_dialogs -->
     <string name="otp_dialog">رمز لمرة واحدة</string>
     <string name="otp_login_code">رمز الدخول · صالح %1$d دقيقة</string>
     <string name="otp_copy">نسخ الرمز</string>
@@ -390,12 +360,10 @@
     <string name="toast_not_scam">شكرًا. التطبيق يتعلّم من هذا.</string>
     <string name="toast_describe_first">صف المشكلة أولًا</string>
     <string name="lang_choose">اختر لغتك</string>
-
-    <!-- sms_onboarding -->
     <string name="onb_tagline">رسائلك النصية مرتّبة، والرموز والفواتير والمصروفات في مكان واحد.</string>
     <string name="onb_card_noads">هذا التطبيق بلا إعلانات وسيبقى كذلك.</string>
     <string name="onb_card_phone">يبقى على هاتفك</string>
-    <string name="onb_card_phone_body">رسائلك واسمك ورقمك وبياناتك المالية ورموزك لا تغادر هاتفك أبدًا.</string>
+    <string name="onb_card_phone_body">رسائلك ورموز التحقق واسمك ورقمك ومعاملاتك لا تغادر هاتفك أبدًا. الإعدادات والميزانيات والتذكيرات تُحفظ فقط في نسخة Google الاحتياطية المشفّرة الخاصة بك.</string>
     <string name="onb_card_help">ساعدنا على التحسين</string>
     <string name="onb_card_help_body">أخبرنا عندما لا يعمل شيء، من المساعدة والدعم.</string>
     <string name="onb_off_note">يبقى النسخ الاحتياطي على Google Drive ومشاركة الحساب المشترك غير مفعّلين حتى تفعّلهما بنفسك.</string>
@@ -439,8 +407,6 @@
     <string name="lock_pin">استخدام رمز PIN للهاتف</string>
     <string name="reopen_body">أُغلق التطبيق. افتحه مرة أخرى لإعداده.</string>
     <string name="reopen_btn">فتح التطبيق</string>
-
-    <!-- sms_onboarding_background -->
     <string name="perm_battery">التشغيل في الخلفية بلا قيود</string>
     <string name="perm_battery_why">تصل الرموز والتذكيرات في وقتها حتى عندما يكون التطبيق مغلقًا</string>
     <string name="perm_battery_hint">اضغط على البطارية، ثم غير مقيَّد</string>
@@ -467,4 +433,80 @@
     <string name="voice_discard">حذف</string>
     <string name="react_sends">يرسل إليهم رسالة نصية</string>
     <string name="react_copy">نسخ</string>
+    <string name="sched_button">جدولة</string>
+    <string name="sched_send_scheduled">جدولة الرسالة</string>
+    <string name="sched_clear">بدون جدولة</string>
+    <string name="sched_goes">تُرسل %1$s</string>
+    <string name="sched_title">جدولة الرسالة</string>
+    <string name="sched_change_time">تغيير الوقت</string>
+    <string name="sched_pick_custom">اختيار التاريخ والوقت</string>
+    <string name="sched_next">التالي</string>
+    <string name="sched_back">رجوع</string>
+    <string name="sched_set_time">تعيين الوقت</string>
+    <string name="sched_quick_later">لاحقًا اليوم</string>
+    <string name="sched_quick_tonight">الليلة</string>
+    <string name="sched_quick_tomorrow_morning">غدًا صباحًا</string>
+    <string name="sched_quick_tomorrow_evening">غدًا مساءً</string>
+    <string name="sched_quick_monday">الاثنين القادم</string>
+    <string name="sched_today_at">اليوم، %1$s</string>
+    <string name="sched_tomorrow_at">غدًا، %1$s</string>
+    <string name="sched_too_soon">اختر وقتًا بعد دقيقتين على الأقل من الآن.</string>
+    <string name="sched_too_far">اختر وقتًا خلال سنة.</string>
+    <string name="sched_empty">اكتب رسالة أولًا.</string>
+    <string name="sched_no_recipients">بعض هذه الأرقام لا تستقبل الرسائل النصية.</string>
+    <string name="sched_too_many">هناك رسائل مجدولة كثيرة جدًا. أرسل بعضها أو احذفه أولًا.</string>
+    <string name="sched_failed">تعذّرت الجدولة. حاول مرة أخرى.</string>
+    <string name="sched_done">مجدولة في %1$s</string>
+    <string name="sched_done_several">مجدولة كرسائل منفصلة (%1$d)، %2$s</string>
+    <string name="sched_moved">نُقلت إلى %1$s</string>
+    <string name="sched_note_inexact">التوقيت الدقيق متوقف، لذا قد تُرسل الرسائل متأخرة بضع دقائق. يمكنك تشغيله من الإعدادات.</string>
+    <string name="sched_may_be_late">قد تتأخر بضع دقائق</string>
+    <string name="sched_exact_title">لتُرسل الرسائل المجدولة في وقتها</string>
+    <string name="sched_exact_body">يحتاج Android إلى موافقتك ليقوم تطبيق بشيء في دقيقة محددة. بدونها، قد تُرسل الرسائل المجدولة متأخرة بضع دقائق عندما يكون الهاتف خاملًا.\n\nستُفتح الآن «المنبّهات والتذكيرات» لهذا التطبيق. شغّلها ثم عُد.</string>
+    <string name="sched_exact_allow">فتح المنبّهات والتذكيرات</string>
+    <string name="sched_not_now">ليس الآن</string>
+    <string name="sched_status_pending">مجدولة · %1$s</string>
+    <string name="sched_status_pending_sim">مجدولة · %1$s · %2$s</string>
+    <string name="sched_status_sending">جارٍ الإرسال…</string>
+    <string name="sched_status_waiting">لا توجد شبكة عند %1$s. نحاول حتى %2$s</string>
+    <string name="sched_status_late">متأخرة، كان الهاتف مغلقًا. انقر للإرسال أو الحذف</string>
+    <string name="sched_status_sim">هذه الشريحة ليست في الهاتف. انقر لاختيار أخرى</string>
+    <string name="sched_status_failed">لم تُرسل. انقر لإعادة المحاولة</string>
+    <string name="sched_separate">تُرسل كرسائل منفصلة: %1$d</string>
+    <string name="sched_photo_beta">رسالة بصورة (تجريبية)</string>
+    <string name="sched_send_now">إرسال الآن</string>
+    <string name="sched_retry">إعادة المحاولة</string>
+    <string name="sched_edit">تعديل النص</string>
+    <string name="sched_change_sim">تغيير الشريحة</string>
+    <string name="sched_delete">حذف</string>
+    <string name="sched_everyone">التغييرات هنا تشمل كل الأشخاص (%1$d).</string>
+    <string name="sched_deleted">حُذفت الرسالة المجدولة</string>
+    <string name="sched_updated">حُدّثت الرسالة المجدولة</string>
+    <string name="sched_list_title">الرسائل المجدولة</string>
+    <string name="sched_list_empty">لا توجد رسائل مجدولة. انقر الساعة بجانب «إرسال» أو اضغط مطولًا على «إرسال» لجدولة رسالة.</string>
+    <string name="sched_card_title">الرسائل المجدولة: %1$d</string>
+    <string name="sched_card_next">التالية: %1$s</string>
+    <string name="sched_card_needs">بعضها ينتظرك</string>
+    <string name="sched_exact_row">التوقيت الدقيق</string>
+    <string name="sched_exact_on">مسموح. تُرسل الرسائل في الدقيقة المحددة.</string>
+    <string name="sched_exact_off">غير مسموح. قد تُرسل الرسائل متأخرة بضع دقائق.</string>
+    <string name="sched_exact_allow_short">سماح</string>
+    <string name="sched_late_row">إذا تأخرت رسالة مجدولة</string>
+    <string name="sched_late_hour">أرسلها إذا كان التأخير أقل من ساعة، وإلا اسألني</string>
+    <string name="sched_late_send">أرسل دائمًا</string>
+    <string name="sched_late_ask">اسألني دائمًا</string>
+    <string name="sched_notify_row">أخبرني عند إرسال رسالة</string>
+    <string name="sched_notify_sub">إشعار هادئ. ستعرف دائمًا إذا لم تُرسل رسالة.</string>
+    <string name="sched_channel">الرسائل المجدولة</string>
+    <string name="sched_late_title">الرسالة المجدولة إلى %1$s متأخرة</string>
+    <string name="sched_late_text">كان الهاتف مغلقًا عند %1$s. هل تُرسلها الآن؟</string>
+    <string name="sched_dont_send">لا ترسل</string>
+    <string name="sched_sim_missing_title">الشريحة غير موجودة لرسالة مجدولة</string>
+    <string name="sched_sim_missing_text">كانت رسالة إلى %1$s ستُرسل من شريحة ليست في الهاتف الآن.</string>
+    <string name="sched_send_from_other">أرسل من الشريحة %1$d</string>
+    <string name="sched_not_sent_title">لم تُرسل الرسالة المجدولة إلى %1$s</string>
+    <string name="sched_not_sent_no_signal">لا توجد شبكة منذ %1$s لمدة ساعتين.</string>
+    <string name="sched_not_sent_other">لم يتمكن الهاتف من إرسالها عند %1$s.</string>
+    <string name="sched_sent_title">أُرسلت الرسالة المجدولة</string>
+    <string name="sched_sent_late_title">أُرسلت الرسالة المجدولة متأخرة</string>
 </resources>

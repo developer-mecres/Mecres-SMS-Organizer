@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_this_year">دا کال</string>
+    <string name="fin_all_time">ټول وخت</string>
+    <string name="fin_spending_by_category">لګښت د کټګورۍ له مخې</string>
+    <string name="sort_automatic">اتوماتیک</string>
+    <string name="choice_stays_note">ستاسو انتخابونه په دې تلیفون کې پاتې کېږي، مګر دا چې بیک اپ یې کړئ.</string>
+</resources>

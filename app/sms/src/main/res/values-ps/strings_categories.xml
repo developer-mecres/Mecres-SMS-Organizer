@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">عاید</string>
+    <string name="fin_cat_housing">کور (کرایه/ساتنه)</string>
+    <string name="fin_cat_loans_emi">پورونه او قسطونه</string>
+    <string name="fin_cat_insurance">بیمه</string>
+    <string name="fin_cat_education">زده کړه</string>
+    <string name="fin_cat_children">ماشومان</string>
+    <string name="fin_cat_gifts_donations">ډالۍ او خیرات</string>
+    <string name="fin_cat_taxes_fees">مالیات او بانکي فیسونه</string>
+    <string name="fin_cat_cash_atm">نغدې او ATM</string>
+    <string name="fin_cat_personal_care">شخصي پاملرنه</string>
+    <string name="fin_cat_fitness">ورزش</string>
+    <string name="fin_cat_pets">کورني ژوي</string>
+    <string name="fin_cat_business">سوداګري</string>
+    <string name="fin_cat_investment">پانګونه</string>
+    <string name="fin_cat_ignore">پرېږدئ</string>
+    <string name="fin_ignored_label">پرېښودل شوی</string>
+    <string name="fin_ignore_sub">هېڅ ځای کې نه شمېرل کېږي</string>
+    <string name="fb_top_new_category">نوې کټګوري وړاندیز کړئ</string>
+</resources>

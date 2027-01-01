@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sorting lists of transactions (29 Dec 2026). -->
+<resources>
+    <string name="sort_by">Sort by</string>
+    <string name="sort_date_newest">Date: newest first</string>
+    <string name="sort_date_oldest">Date: oldest first</string>
+    <string name="sort_amount_low_high">Amount: low to high</string>
+    <string name="sort_amount_high_low">Amount: high to low</string>
+</resources>

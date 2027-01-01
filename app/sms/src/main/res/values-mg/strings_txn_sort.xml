@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Alaharo araka ny</string>
+    <string name="sort_date_newest">Daty: ny vaovao indrindra aloha</string>
+    <string name="sort_date_oldest">Daty: ny taloha indrindra aloha</string>
+    <string name="sort_amount_low_high">Vola: kely ho lehibe</string>
+    <string name="sort_amount_high_low">Vola: lehibe ho kely</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_ask_category">Pitaj za kategoriju nove potrošnje</string>
+    <string name="set_ask_category_sub">Prikaži prozor kad stigne poruka da je novac potrošen</string>
+    <string name="spend_title">Potrošeno: %1$s</string>
+    <string name="spend_ask">Koja je ovo kategorija?</string>
+    <string name="spend_later">Ne sada</string>
+</resources>

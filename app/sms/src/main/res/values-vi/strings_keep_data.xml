@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Làm lại từ đầu và khôi phục bản sao lưu</string>
+    <string name="db_restore_body">Dữ liệu Lời nhắc và Tài chính không mở được sẽ bị xóa và tạo lại từ tin nhắn của bạn. Sau đó, chọn tệp sao lưu để lấy lại lời nhắc bạn tự thêm, các dấu Đã trả, ngân sách và danh mục. Tin nhắn SMS của bạn vẫn giữ nguyên.</string>
+    <string name="backup_keep_data">Sắp gỡ ứng dụng? Nếu Android hỏi, hãy đánh dấu \"Giữ lại dữ liệu ứng dụng\" để khi cài lại, lời nhắc, dữ liệu Tài chính và cài đặt sẽ trở lại. Không phải điện thoại nào cũng có lựa chọn này, nên hãy giữ thêm một tệp sao lưu.</string>
+    <string name="google_backup_title">Sao lưu lựa chọn của tôi qua Google</string>
+    <string name="google_backup_body">Tính năng sao lưu sẵn có của Android lưu cài đặt, lựa chọn danh mục, ngân sách, lời nhắc và dấu sao vào Tài khoản Google của bạn, được mã hóa bằng khóa màn hình, để điện thoại mới lấy lại được. Tin nhắn và giao dịch không nằm trong đó: chúng sẽ được đọc lại từ SMS của bạn. Nếu không đặt khóa màn hình thì không có gì được sao lưu.</string>
+</resources>

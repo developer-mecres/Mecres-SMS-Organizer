@@ -50,11 +50,15 @@ class ManifestTest {
             "android.permission.RECEIVE_MMS", "android.permission.RECEIVE_WAP_PUSH", "android.permission.READ_CONTACTS",
             "android.permission.READ_PHONE_STATE", "android.permission.POST_NOTIFICATIONS", "android.permission.SYSTEM_ALERT_WINDOW",
             "android.permission.INTERNET", "android.permission.USE_BIOMETRIC",
+            // Arif, 30 Dec 2026: scheduled send asks for "Alarms and reminders" so texts go at the minute picked,
+            // and re-arms after a restart. The user can refuse it; times are then approximate.
+            "android.permission.SCHEDULE_EXACT_ALARM", "android.permission.RECEIVE_BOOT_COMPLETED",
         )
         assertThat(perms).containsNoneOf(
             "android.permission.READ_CALL_LOG", "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
             "android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION",
-            "android.permission.MANAGE_EXTERNAL_STORAGE", "android.permission.SCHEDULE_EXACT_ALARM",
+            "android.permission.MANAGE_EXTERNAL_STORAGE",
+            // USE_EXACT_ALARM is granted without asking and Play keeps it for alarm and calendar apps, so it stays out.
             "android.permission.USE_EXACT_ALARM", "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
         )
     }
@@ -64,8 +68,14 @@ class ManifestTest {
         assertThat(info.metaData.getBoolean("io.sentry.auto-init", true)).isFalse()
     }
 
-    @Test fun backupIsDisabled() {
-        assertThat(ctx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP).isEqualTo(0)
+    /**
+     * Was "backup is disabled". Arif, 29 Dec 2026: Android's own backup is on, but only through our agent and rules,
+     * which keep the database, its key, messages and transactions out (AutoBackupRulesTest).
+     */
+    @Test fun backupGoesOnlyThroughOurAgent() {
+        val info = ctx.applicationInfo
+        assertThat(info.flags and android.content.pm.ApplicationInfo.FLAG_ALLOW_BACKUP).isNotEqualTo(0)
+        assertThat(info.backupAgentName).isEqualTo("com.mecres.smsorganizer.backup.UserDataBackupAgent")
     }
 
     @Test fun rtlSupported() {

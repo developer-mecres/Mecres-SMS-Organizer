@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">ລາຍຮັບ</string>
+    <string name="fin_cat_housing">ທີ່ຢູ່ອາໄສ (ຄ່າເຊົ່າ/ຄ່າບຳລຸງຮັກສາ)</string>
+    <string name="fin_cat_loans_emi">ເງິນກູ້ ແລະ ຄ່າຜ່ອນ</string>
+    <string name="fin_cat_insurance">ປະກັນໄພ</string>
+    <string name="fin_cat_education">ການສຶກສາ</string>
+    <string name="fin_cat_children">ລູກ</string>
+    <string name="fin_cat_gifts_donations">ຂອງຂວັນ ແລະ ການບໍລິຈາກ</string>
+    <string name="fin_cat_taxes_fees">ພາສີ ແລະ ຄ່າທຳນຽມທະນາຄານ</string>
+    <string name="fin_cat_cash_atm">ເງິນສົດ ແລະ ATM</string>
+    <string name="fin_cat_personal_care">ດູແລຕົນເອງ</string>
+    <string name="fin_cat_fitness">ອອກກຳລັງກາຍ</string>
+    <string name="fin_cat_pets">ສັດລ້ຽງ</string>
+    <string name="fin_cat_business">ທຸລະກິດ</string>
+    <string name="fin_cat_investment">ການລົງທຶນ</string>
+    <string name="fin_cat_ignore">ບໍ່ນັບ</string>
+    <string name="fin_ignored_label">ບໍ່ນັບແລ້ວ</string>
+    <string name="fin_ignore_sub">ບໍ່ຖືກນັບຢູ່ບ່ອນໃດເລີຍ</string>
+    <string name="fb_top_new_category">ສະເໜີໝວດໝູ່ໃໝ່</string>
+</resources>

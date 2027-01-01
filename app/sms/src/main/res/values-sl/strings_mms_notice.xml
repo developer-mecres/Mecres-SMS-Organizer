@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Sporočila MMS pri tem operaterju ne delujejo. Še vedno lahko poskusite ali delite na drug način.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Sporočila s fotografijami, glasom in videom (MMS) so v beta različici in pri nekaterih operaterjih morda ne bodo delovala.</string>
+    <string name="group_sent_separately">Skupinska sporočila gredo vsaki osebi kot ločen SMS.</string>
+</resources>

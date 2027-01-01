@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Pona ba contact</string>
+    <string name="compose_remove">Longola %1$s</string>
+    <string name="compose_no_contacts">Contact moko te na nimero ya téléphone</string>
+    <string name="compose_contacts_denied">Pesa nzela na ba contact mpo opona bato.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sanjani motsatira</string>
+    <string name="sort_date_newest">Tsiku: zatsopano poyamba</string>
+    <string name="sort_date_oldest">Tsiku: zakale poyamba</string>
+    <string name="sort_amount_low_high">Ndalama: zochepa kupita zambiri</string>
+    <string name="sort_amount_high_low">Ndalama: zambiri kupita zochepa</string>
+</resources>

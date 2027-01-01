@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">پەیوەندییەکان هەڵبژێرە</string>
+    <string name="compose_remove">لابردنی %1$s</string>
+    <string name="compose_no_contacts">هیچ پەیوەندییەک بە ژمارەی مۆبایلەوە نییە</string>
+    <string name="compose_contacts_denied">بۆ هەڵبژاردنی کەسەکان ڕێگە بە دەستگەیشتن بە پەیوەندییەکان بدە.</string>
+</resources>

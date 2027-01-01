@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Xerciyên xwe bixweber rêz bike, bi alîkariya civakê</string>
+    <string name="set_share_categories_sub">Dayîn bixweber kategoriyek wek Xwarin an Rêwîtî distînin, li gorî tiştê ku bikarhênerên din ji bo heman dikanê hilbijartine. Li hember vê, gava tu yekê etîket dikî, tenê navê dikan an wergir, IDya dayîna wê, cureyê dayînê (wek UPI) û kategorî tên parvekirin. Qet mîqdarên te, agahiyên bank an kartê, hejmara telefonê an peyamên te nayên parvekirin.</string>
+    <string name="community_refresh">Niha nû bike</string>
+    <string name="community_failed">Nehat nûkirin. Girêdana xwe kontrol bike.</string>
+</resources>

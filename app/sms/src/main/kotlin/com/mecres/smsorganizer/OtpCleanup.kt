@@ -13,6 +13,8 @@ import com.mecres.smsorganizer.model.OtpAutoDelete
 import com.mecres.smsorganizer.otp.OtpDetector
 import com.mecres.smsorganizer.telephony.DefaultSmsRole
 import com.mecres.smsorganizer.telephony.Stars
+import com.mecres.smsorganizer.telephony.MessageCategories
+import com.mecres.smsorganizer.parse.community.CorrectionTarget
 import java.util.concurrent.TimeUnit
 
 /**
@@ -32,9 +34,11 @@ object OtpCleanup {
     fun delete(context: Context, id: Long, codeHash: Int): Boolean {
         if (SettingsStore(context).settings.value.otpAutoDelete == OtpAutoDelete.OFF) return false
         if (!DefaultSmsRole.isHeld(context) || id in Stars(context).all()) return false
-        val body = context.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms.BODY), "${Sms._ID} = ? AND ${Sms.TYPE} = ${Sms.MESSAGE_TYPE_INBOX}", arrayOf("$id"), null)
-            ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: return false
+        val (body, address) = context.contentResolver.query(Sms.CONTENT_URI, arrayOf(Sms.BODY, Sms.ADDRESS), "${Sms._ID} = ? AND ${Sms.TYPE} = ${Sms.MESSAGE_TYPE_INBOX}", arrayOf("$id"), null)
+            ?.use { if (it.moveToFirst()) (it.getString(0) ?: return false) to it.getString(1).orEmpty() else null } ?: return false
         if (OtpDetector.detect(body)?.code?.hashCode() != codeHash) return false
+        // The user moved it out of OTP: they said it is not a throw-away code, so it stays.
+        if (MessageCategories.store(context).keepsFromOtpCleanup(CorrectionTarget.messageKeyOf(address, body))) return false
         return context.contentResolver.delete(Sms.CONTENT_URI, "${Sms._ID} = ?", arrayOf("$id")) == 1
     }
 }

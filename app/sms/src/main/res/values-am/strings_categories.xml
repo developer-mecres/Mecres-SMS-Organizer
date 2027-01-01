@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_cat_income">ገቢ</string>
+    <string name="fin_cat_housing">ቤት (ኪራይ/ጥገና)</string>
+    <string name="fin_cat_loans_emi">ብድር እና ወርሃዊ ክፍያ</string>
+    <string name="fin_cat_insurance">ኢንሹራንስ</string>
+    <string name="fin_cat_education">ትምህርት</string>
+    <string name="fin_cat_children">ልጆች</string>
+    <string name="fin_cat_gifts_donations">ስጦታ እና ልገሳ</string>
+    <string name="fin_cat_taxes_fees">ግብር እና የባንክ ክፍያዎች</string>
+    <string name="fin_cat_cash_atm">ጥሬ ገንዘብ እና ኤቲኤም</string>
+    <string name="fin_cat_personal_care">የግል እንክብካቤ</string>
+    <string name="fin_cat_fitness">ስፖርት እና ጂም</string>
+    <string name="fin_cat_pets">የቤት እንስሳት</string>
+    <string name="fin_cat_business">ንግድ</string>
+    <string name="fin_cat_investment">ኢንቨስትመንት</string>
+    <string name="fin_cat_ignore">ችላ ይባል</string>
+    <string name="fin_ignored_label">ችላ የተባለ</string>
+    <string name="fin_ignore_sub">የትም አይቆጠርም</string>
+    <string name="fb_top_new_category">አዲስ ምድብ ይጠቁሙ</string>
+</resources>

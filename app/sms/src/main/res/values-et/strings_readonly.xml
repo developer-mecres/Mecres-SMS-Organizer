@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Ainult lugemiseks. Sõnumite saatmiseks määra see vaikerakenduseks.</string>
+    <string name="readonly_no_access">Luba juurdepääs, et sõnumeid näidata.</string>
+    <string name="readonly_allow">Luba</string>
+</resources>

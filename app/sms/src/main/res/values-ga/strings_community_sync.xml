@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Seoltar an méid a chuireann tú leis, agus íoslódáiltear nuashonruithe an phobail, timpeall gach %1$s.</string>
+    <string name="community_sync_note_daily">Seoltar an méid a chuireann tú leis, agus íoslódáiltear nuashonruithe an phobail, timpeall uair sa lá.</string>
+    <string name="community_sync_note_hourly">Seoltar an méid a chuireann tú leis, agus íoslódáiltear nuashonruithe an phobail, timpeall uair san uair.</string>
+</resources>

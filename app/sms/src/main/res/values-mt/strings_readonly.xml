@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="readonly_banner">Qari biss. Agħmilha default biex tibgħat messaġġi.</string>
+    <string name="readonly_no_access">Ippermetti l-aċċess biex jidhru l-messaġġi tiegħek.</string>
+    <string name="readonly_allow">Ippermetti</string>
+</resources>

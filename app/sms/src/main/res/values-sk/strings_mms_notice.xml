@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Správy s obrázkami u tohto operátora nefungujú. Aj tak to môžeš skúsiť, alebo to zdieľať inak.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Správy s fotkou, hlasom a videom (MMS) sú vo verzii beta a u niektorých operátorov nemusia fungovať.</string>
+    <string name="group_sent_separately">Skupinové správy idú každému zvlášť ako samostatná SMS.</string>
+</resources>

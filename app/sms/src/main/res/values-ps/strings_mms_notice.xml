@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">انځوریز پیغامونه د دې شرکت سره کار نه کوي. بیا هم هڅه کولی شئ، یا یې په بله لاره شریک کړئ.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">انځوریز، غږیز او ویډیویي پیغامونه (MMS) په بیټا کې دي او ممکن د ځینو شرکتونو سره کار ونه کړي.</string>
+    <string name="group_sent_separately">ګروپي پیغامونه هر کس ته د جلا پیغام په توګه ځي.</string>
+</resources>

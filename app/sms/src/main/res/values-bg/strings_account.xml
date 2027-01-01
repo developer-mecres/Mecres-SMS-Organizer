@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Всички</string>
+    <string name="account_credit">Кредитни</string>
+    <string name="account_debit">Дебитни</string>
+    <string name="card_spent">Похарчено</string>
+    <string name="fin_show_balance">Показване на салдото</string>
+    <string name="fin_show_balance_sub">Салдото е взето от SMS съобщенията ви; реалната сума може да е различна</string>
+    <string name="fin_updated">Скоро обновени</string>
+    <string name="fin_accounts">Сметки</string>
+    <string name="fin_avbl_on">Наличност към %1$s</string>
+    <string name="fin_privacy_shared">Съобщенията ви остават на този телефон. За да подреждаме разходите, се споделят само името на магазина или получателя, идентификаторът на плащането, видът на плащането и категорията. Можете да изключите това от настройките.</string>
+    <string name="fin_privacy_local">Съобщенията ви остават на този телефон. Нищо от тях не се споделя.</string>
+</resources>

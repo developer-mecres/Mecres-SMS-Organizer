@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_all">Összes</string>
+    <string name="account_credit">Jóváírás</string>
+    <string name="account_debit">Terhelés</string>
+    <string name="card_spent">Elköltve</string>
+    <string name="fin_show_balance">Egyenleg mutatása</string>
+    <string name="fin_show_balance_sub">Az egyenleg az SMS-eidből származik; a tényleges összeg eltérhet</string>
+    <string name="fin_updated">Nemrég frissítve</string>
+    <string name="fin_accounts">Számlák</string>
+    <string name="fin_avbl_on">Elérhető egyenleg (%1$s)</string>
+    <string name="fin_privacy_shared">Az üzeneteid ezen a telefonon maradnak. A költések rendezéséhez csak a bolt vagy a kedvezményezett neve, a fizetési azonosító, a fizetés típusa és a kategória kerül megosztásra. Ezt a Beállításokban kikapcsolhatod.</string>
+    <string name="fin_privacy_local">Az üzeneteid ezen a telefonon maradnak. Semmit nem osztunk meg belőlük.</string>
+</resources>

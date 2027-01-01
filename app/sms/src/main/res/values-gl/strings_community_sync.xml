@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">As túas contribucións envíanse, e as actualizacións da comunidade descárganse, aproximadamente cada %1$s.</string>
+    <string name="community_sync_note_daily">As túas contribucións envíanse, e as actualizacións da comunidade descárganse, aproximadamente unha vez ao día.</string>
+    <string name="community_sync_note_hourly">As túas contribucións envíanse, e as actualizacións da comunidade descárganse, aproximadamente unha vez cada hora.</string>
+</resources>

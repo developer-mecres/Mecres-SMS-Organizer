@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fin_sugg_own_title">Oʻz hisoblaringiz orasida oʻtkazmami?</string>
+    <string name="fin_sugg_card_title">Kredit karta qarzi toʻlandimi?</string>
+    <string name="fin_sugg_sender_transfer_title">Bu joʻnatuvchidan oʻtkazmalarmi?</string>
+    <string name="fin_sugg_sender_income_title">Bu joʻnatuvchidan daromadmi?</string>
+    <string name="fin_sugg_pair_body">%1$s %2$s dan chiqib, %3$s ga tushdi.</string>
+    <string name="fin_sugg_out_body">%2$s dan %1$s karta qarzini toʻlashga oʻxshaydi.</string>
+    <string name="fin_sugg_in_body">%1$s %2$s ga tushdi.</string>
+    <string name="fin_sugg_sender_one">%1$s dan 1 ta toʻlov. Avval unga shuni tanlagansiz.</string>
+    <string name="fin_sugg_sender_many">%2$s dan %1$d ta toʻlov. Avval ularga shuni tanlagansiz.</string>
+    <string name="fin_sugg_yes_transfer">Oʻtkazma deb belgilash</string>
+    <string name="fin_sugg_yes_income">Daromad deb belgilash</string>
+    <string name="fin_sugg_no">Yoʻq</string>
+    <string name="fin_suggest_category">Kerakli kategoriya yoʻqmi? Taklif qiling</string>
+</resources>

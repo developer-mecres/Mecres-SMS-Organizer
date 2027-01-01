@@ -30,6 +30,7 @@ import com.google.common.truth.Truth.assertWithMessage
 import com.mecres.core.common.NavigationKind
 import com.mecres.core.common.WindowLayout
 import com.mecres.core.designsystem.MecresTheme
+import com.mecres.core.l10n.AppLanguages
 import com.mecres.core.ui.AdaptiveScaffold
 import com.mecres.core.ui.HelpAndSupportScreen
 import com.mecres.core.ui.LocalStrings
@@ -61,7 +62,8 @@ import java.util.Collections
 /**
  * Review 2026-12-19, rendering on popular screen sizes. Every main screen, with the real translated strings,
  * on phones (small, common, large, landscape), foldables and tablets, at normal and largest font size, in
- * English, German (long words), Tamil (long script) and Arabic (right to left). Checks, not just pictures:
+ * English, German (long words), Tamil (long script) and Arabic (right to left); and every other app language
+ * (120 in all) once on the smallest phone at normal font size. Checks, not just pictures:
  * the main buttons are on screen, nothing that can be tapped sits outside the screen, the navigation matches
  * the width, and at normal font size no text had to be cut (self-healing reports nothing).
  * With -Proborazzi.test.record=true the same run writes the pictures (CI uploads them).
@@ -74,8 +76,9 @@ import java.util.Collections
 @RunWith(RobolectricTestRunner::class)
 class RenderingMatrixTest {
     data class Config(val name: String, val w: Int, val h: Int, val font: Float, val lang: String) {
-        val rtl get() = lang == "ar"
-        val qualifiers get() = "$lang-${if (rtl) "ldrtl" else "ldltr"}-w${w}dp-h${h}dp-notnight"
+        private val language get() = AppLanguages.byTag(lang)!!
+        val rtl get() = language.isRtl
+        val qualifiers get() = "${language.resourceQualifier.ifEmpty { "en" }}-${if (rtl) "ldrtl" else "ldltr"}-w${w}dp-h${h}dp-notnight"
         override fun toString() = "$name ${w}x$h font$font $lang"
     }
 
@@ -93,6 +96,9 @@ class RenderingMatrixTest {
                 add(Config(n, w, h, f, "en"))
                 if (n in focused) for (l in listOf("de", "ta", "ar")) add(Config(n, w, h, f, l))
             }
+            // All 120 languages (Dec 30 2026): every other language once, on the smallest phone at normal font size,
+            // where long words and tall scripts are most likely to be cut.
+            for (l in AppLanguages.all.map { it.tag } - setOf("en", "de", "ta", "ar")) add(Config("small phone", 360, 640, 1.0f, l))
         }
     }
 

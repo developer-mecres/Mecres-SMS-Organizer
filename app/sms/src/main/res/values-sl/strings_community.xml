@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Samodejno razvrščanje porabe s pomočjo skupnosti</string>
+    <string name="set_share_categories_sub">Plačila samodejno dobijo kategorijo, na primer Hrana ali Potovanja, glede na to, kaj so za isto trgovino izbrali drugi uporabniki. V zameno se, ko vi označite plačilo, delijo samo ime trgovine ali prejemnika, ID plačila, vrsta plačila (na primer UPI) in kategorija. Nikoli vaši zneski, bančni podatki ali podatki o kartici, telefonska številka ali sporočila.</string>
+    <string name="community_refresh">Osveži zdaj</string>
+    <string name="community_failed">Posodobitev ni uspela. Preverite povezavo.</string>
+</resources>

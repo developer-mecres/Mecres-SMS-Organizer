@@ -22,11 +22,10 @@ class PlaceholderConsistencyTest {
         root.walkTopDown().onEnter { it.name != "build" && it.name != "node_modules" && !it.name.startsWith(".") }
             .filter { it.name == "strings.xml" && it.parentFile.name == "values" && it.invariantSeparatorsPath.contains("src/main/res") }
             .forEach { en ->
-                val english = strings(en)
+                // Every English strings*.xml file of this res folder, against every strings*.xml of each language (120 languages, Dec 30 2026).
+                val english = en.parentFile.listFiles()!!.filter { it.name.startsWith("strings") && it.extension == "xml" }.map { strings(it) }.reduce { a, b -> a + b }
                 en.parentFile.parentFile.listFiles()!!.filter { it.name.startsWith("values-") }.forEach { dir ->
-                    val f = File(dir, "strings.xml")
-                    if (!f.exists()) return@forEach
-                    for ((k, v) in strings(f)) {
+                    for (f in dir.listFiles()!!.filter { it.name.startsWith("strings") && it.extension == "xml" }) for ((k, v) in strings(f)) {
                         val e = english[k] ?: continue
                         if (ph(e) != ph(v)) problems += "${dir.name}/$k: ${ph(v)} vs English ${ph(e)}"
                     }

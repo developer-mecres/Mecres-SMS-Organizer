@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sórtáil de réir</string>
+    <string name="sort_date_newest">Dáta: is nuaí ar dtús</string>
+    <string name="sort_date_oldest">Dáta: is sine ar dtús</string>
+    <string name="sort_amount_low_high">Méid: íseal go hard</string>
+    <string name="sort_amount_high_low">Méid: ard go híseal</string>
+</resources>

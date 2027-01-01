@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_pick_contacts">Ընտրել կոնտակտներ</string>
+    <string name="compose_remove">Հեռացնել %1$s</string>
+    <string name="compose_no_contacts">Հեռախոսահամարով կոնտակտներ չկան</string>
+    <string name="compose_contacts_denied">Մարդկանց ընտրելու համար թույլատրեք մուտքը կոնտակտներ։</string>
+</resources>

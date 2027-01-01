@@ -45,6 +45,7 @@ val jvmModules = listOf(
     ":sms:reminders",
     ":sms:household",
     ":sms:backup",
+    ":sms:schedule",
 )
 val androidModules = listOf(
     ":app:sms",

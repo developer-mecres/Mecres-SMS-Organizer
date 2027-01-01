@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">តម្រៀបតាម</string>
+    <string name="sort_date_newest">កាលបរិច្ឆេទ៖ ថ្មីបំផុតមុន</string>
+    <string name="sort_date_oldest">កាលបរិច្ឆេទ៖ ចាស់បំផុតមុន</string>
+    <string name="sort_amount_low_high">ចំនួនទឹកប្រាក់៖ តិចទៅច្រើន</string>
+    <string name="sort_amount_high_low">ចំនួនទឹកប្រាក់៖ ច្រើនទៅតិច</string>
+</resources>

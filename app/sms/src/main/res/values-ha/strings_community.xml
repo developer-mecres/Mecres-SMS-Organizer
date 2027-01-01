@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_share_categories">Jera kashe kuɗinku da kansa, da taimakon al\'umma</string>
+    <string name="set_share_categories_sub">Biyan kuɗi suna samun rukuni kamar Abinci ko Tafiya da kansu, bisa abin da sauran masu amfani suka zaɓa don shago ɗaya. A madadin haka, idan kuka sa alama ga ɗaya, sunan shago ko na wanda aka biya, ID na biyan, irin biyan (kamar UPI) da rukunin kawai ake rabawa. Ba a taɓa raba adadin kuɗinku, bayanan bankinku ko katinku, lambar wayarku ko saƙonninku ba.</string>
+    <string name="community_refresh">Sabunta yanzu</string>
+    <string name="community_failed">Ba a iya sabuntawa ba. Ku duba haɗin intanet ɗinku.</string>
+</resources>

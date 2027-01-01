@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Gumaachi kee ni ergama, haaromsi hawaasaas ni buufama, gara %1$s tokko tokkoon.</string>
+    <string name="community_sync_note_daily">Gumaachi kee ni ergama, haaromsi hawaasaas ni buufama, gara guyyaatti al tokko.</string>
+    <string name="community_sync_note_hourly">Gumaachi kee ni ergama, haaromsi hawaasaas ni buufama, gara sa\'aatiitti al tokko.</string>
+</resources>

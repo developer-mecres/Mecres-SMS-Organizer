@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_restore">Börja om och återställ en säkerhetskopia</string>
+    <string name="db_restore_body">Data för Påminnelser och Ekonomi som inte går att öppna rensas och byggs upp igen från dina meddelanden. Välj sedan din säkerhetskopia för att få tillbaka dina egna påminnelser, Betald-markeringar, budgetar och kategorier. Dina sms rörs inte.</string>
+    <string name="backup_keep_data">Ska du avinstallera? Om Android frågar, kryssa i ”Behåll appdata”, så får du tillbaka dina påminnelser, din ekonomidata och dina inställningar när du installerar om. Alla telefoner visar inte det här valet, så spara även en säkerhetskopia som fil.</string>
+    <string name="google_backup_title">Säkerhetskopiera mina val hos Google</string>
+    <string name="google_backup_body">Androids egen säkerhetskopiering sparar dina inställningar, kategorival, budgetar, påminnelser och stjärnor i ditt Google-konto, krypterade med skärmlåset, så att en ny telefon får tillbaka dem. Dina meddelanden och transaktioner ingår inte: de läses in igen från dina sms. Utan skärmlås säkerhetskopieras ingenting.</string>
+</resources>

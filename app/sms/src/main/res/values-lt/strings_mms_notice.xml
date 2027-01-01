@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mms_not_working">Su šiuo operatoriumi MMS žinutės neveikia. Vis tiek galite pabandyti arba pasidalyti kitu būdu.</string>
+    <string name="mms_beta">Beta</string>
+    <string name="mms_beta_note">Nuotraukų, balso ir vaizdo žinutės (MMS) yra beta versijos ir su kai kuriais operatoriais gali neveikti.</string>
+    <string name="group_sent_separately">Grupinės žinutės kiekvienam žmogui siunčiamos kaip atskira SMS žinutė.</string>
+</resources>

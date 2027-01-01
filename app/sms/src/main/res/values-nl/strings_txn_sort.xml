@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sort_by">Sorteren op</string>
+    <string name="sort_date_newest">Datum: nieuwste eerst</string>
+    <string name="sort_date_oldest">Datum: oudste eerst</string>
+    <string name="sort_amount_low_high">Bedrag: laag naar hoog</string>
+    <string name="sort_amount_high_low">Bedrag: hoog naar laag</string>
+</resources>

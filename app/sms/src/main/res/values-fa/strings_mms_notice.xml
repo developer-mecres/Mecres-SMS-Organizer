@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mms_not_working">پیام تصویری با این اپراتور کار نمی‌کند. می‌توانید امتحان کنید یا از راه دیگری بفرستید.</string>
-    <string name="mms_group_texts">پیام چندرسانه‌ای با این اپراتور کار نمی‌کند، پس پیام گروهی به صورت پیامک‌های جدا فرستاده می‌شود.</string>
+    <string name="mms_beta">بتا</string>
+    <string name="mms_beta_note">پیام‌های عکس، صدا و ویدیو (MMS) هنوز آزمایشی‌اند و ممکن است با بعضی اپراتورها کار نکنند.</string>
+    <string name="group_sent_separately">پیام گروهی برای هر نفر جداگانه به صورت پیامک فرستاده می‌شود.</string>
 </resources>

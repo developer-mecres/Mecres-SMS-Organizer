@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_record">व्हिडिओ मेसेज रेकॉर्ड करपाक दाबून धरात</string>
+    <string name="video_fits">एका मेसेजांत सादारण %d सेकंद बसतात</string>
+    <string name="video_play">व्हिडिओ मेसेज चालू करात</string>
+    <string name="video_show">व्हिडिओ दाखयात</string>
+    <string name="video_camera_needed">फोटो आनी व्हिडिओ मेसेज काडपाक कॅमेऱ्याक परवानगी दियात</string>
+    <string name="video_to_video">व्हिडिओ मेसेजाचेर वचात</string>
+    <string name="video_to_voice">व्हॉयस मेसेजाचेर वचात</string>
+</resources>

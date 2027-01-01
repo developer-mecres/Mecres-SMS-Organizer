@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Tvoje příspěvky se odesílají a aktualizace komunity stahují zhruba jednou za %1$s.</string>
+    <string name="community_sync_note_daily">Tvoje příspěvky se odesílají a aktualizace komunity stahují zhruba jednou denně.</string>
+    <string name="community_sync_note_hourly">Tvoje příspěvky se odesílají a aktualizace komunity stahují zhruba jednou za hodinu.</string>
+</resources>

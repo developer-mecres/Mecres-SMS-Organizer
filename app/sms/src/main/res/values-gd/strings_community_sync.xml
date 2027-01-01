@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="community_sync_note_hours">Thèid na chuir thu ris a chur, agus ùrachaidhean na coimhearsnachd a luchdadh a-nuas, mu gach %1$s.</string>
+    <string name="community_sync_note_daily">Thèid na chuir thu ris a chur, agus ùrachaidhean na coimhearsnachd a luchdadh a-nuas, mu aon turas san latha.</string>
+    <string name="community_sync_note_hourly">Thèid na chuir thu ris a chur, agus ùrachaidhean na coimhearsnachd a luchdadh a-nuas, mu aon turas san uair.</string>
+</resources>
