@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Bu shu telefon ulashgan hamma narsani serverimizdan va shu roʻyxatdan oʻchiradi hamda keyin ulashadigan narsalaringiz uchun yangi tasodifiy kod yaratadi. Kamida 3 ta tarmoq bir xil shablon yoki doʻkon haqida xabar bergan boʻlsa, ovozingiz faqat oddiy son sifatida qoladi va unda sizga yoki shu telefonga bogʻlaydigan hech narsa boʻlmaydi. Turmush oʻrtogʻingiz bilan ulashilgan umumiy hisob alohida, u Moliya sozlamalarida.</string>
     <string name="shared_deleted">Serverimizdan va shu telefondan oʻchirildi.</string>
     <string name="shared_delete_failed">Serverimizga ulanib boʻlmadi. Hech narsa oʻchirilmadi. Internet aloqasini tekshirib, qayta urinib koʻring.</string>
-    <string name="comm_p1_title">Hammaning xabarlari oʻz-oʻzidan saralanishiga yordam bering</string>
-    <string name="comm_p1_body">Banklar va doʻkonlar xabarlarining koʻrinishini oʻzgartirib turadi. Bir kishi xabarni toʻgʻri kategoriyaga koʻchirsa, hammaning ilovasi bir kun ichida yangi shablonni oʻrganib oladi.</string>
-    <string name="comm_p1_body2">Xarajatlarda ham shunday: siz doʻkonni «Ovqat» yoki «Sayohat» deb teglasangiz, boshqalarda u avtomatik toʻgʻri chiqadi.</string>
-    <string name="comm_p2_title">Faqat shablon, xabaringiz hech qachon</string>
-    <string name="comm_p2_body">Hech narsa ulashilishidan oldin telefoningiz ismlar, summalar, hisob raqamlari, telefon raqamlari, kodlar va havolalarni olib tashlaydi. Masalan:</string>
-    <string name="comm_p2_before">Xabaringiz (oʻylab topilgan misol)</string>
-    <string name="comm_p2_after">Nima ulashiladi</string>
-    <string name="comm_p2_never">Odamlardan va kontaktlaringizdan kelgan xabarlar hech qachon ulashilmaydi, odamlarga qilingan toʻlovlar ham.</string>
-    <string name="comm_p3_title">Hammasini koʻra olasiz</string>
-    <string name="comm_p3_body">Hammasi toʻliq ochiq: Sozlamalar &gt; «Men ulashganlarim» har bir narsani telefoningizdan qanday chiqsa, aynan shunday koʻrsatadi. Uni eksport qilishingiz, serverimizdan oʻchirishingiz yoki istalgan vaqtda toʻxtatishingiz mumkin.</string>
-    <string name="comm_p3_ask">Hissa qoʻshishni xohlaysizmi? Hamjamiyat yangilanishlarini faqat hissa qoʻshadiganlar oladi. Buni istalgan vaqtda Sozlamalarda oʻzgartirishingiz mumkin.</string>
-    <string name="comm_p3_on">Hamjamiyatga hissa qoʻshish yoqilgan. Uni hozir yoki istalgan vaqtda Sozlamalarda oʻchirib qoʻyishingiz mumkin.</string>
     <string name="comm_next">Keyingi</string>
-    <string name="comm_share">Ulashish</string>
-    <string name="comm_not_now">Hozir emas</string>
     <string name="comm_continue">Davom etish</string>
-    <string name="comm_turn_off">Oʻchirib qoʻyish</string>
 </resources>

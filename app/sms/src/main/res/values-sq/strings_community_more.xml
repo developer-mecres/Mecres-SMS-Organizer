@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Kjo fshin nga serveri ynë dhe nga kjo listë gjithçka që ka ndarë ky telefon, dhe nis një kod të ri të rastësishëm për çdo gjë që do të ndash më vonë. Aty ku të paktën 3 rrjete raportuan të njëjtin format ose dyqan, vota jote mbetet vetëm si një numër i thjeshtë, pa asgjë që e lidh me ty ose me këtë telefon. Llogaria e përbashkët e ndarë me partnerin është më vete, te cilësimet e Financave.</string>
     <string name="shared_deleted">U fshi nga serveri ynë dhe nga ky telefon.</string>
     <string name="shared_delete_failed">Nuk arritëm të lidhemi me serverin. Nuk u fshi asgjë. Kontrollo lidhjen dhe provo përsëri.</string>
-    <string name="comm_p1_title">Ndihmo që mesazhet e të gjithëve të renditen vetë</string>
-    <string name="comm_p1_body">Bankat dhe dyqanet ndryshojnë pamjen e mesazheve të tyre. Kur një person zhvendos një mesazh në kategorinë e duhur, aplikacioni i të gjithëve mund ta mësojë formatin e ri brenda një dite.</string>
-    <string name="comm_p1_body2">E njëjta gjë vlen për shpenzimet: kur etiketon një dyqan si Ushqim ose Udhëtime, të tjerët e marrin automatikisht saktë.</string>
-    <string name="comm_p2_title">Vetëm formati, kurrë mesazhi yt</string>
-    <string name="comm_p2_body">Telefoni yt heq emrat, shumat, shifrat e llogarive, numrat e telefonit, kodet dhe lidhjet para se të ndahet ndonjë gjë. Për shembull:</string>
-    <string name="comm_p2_before">Mesazhi yt (shembull i sajuar)</string>
-    <string name="comm_p2_after">Çfarë ndahet</string>
-    <string name="comm_p2_never">Mesazhet nga njerëzit dhe nga kontaktet e tua nuk ndahen kurrë, as pagesat te njerëzit.</string>
-    <string name="comm_p3_title">Mund t\'i shohësh të gjitha</string>
-    <string name="comm_p3_body">Është plotësisht transparente: Cilësimet, Çfarë kam ndarë tregon çdo element saktësisht ashtu si largohet nga telefoni. Mund ta eksportosh, ta fshish nga serveri ynë ose të ndalosh kur të duash.</string>
-    <string name="comm_p3_ask">Dëshiron të kontribuosh? Vetëm ata që kontribuojnë marrin përditësimet e komunitetit. Këtë mund ta ndryshosh kur të duash te Cilësimet.</string>
-    <string name="comm_p3_on">Kontributi në komunitet është aktiv. Mund ta çaktivizosh tani ose kur të duash te Cilësimet.</string>
     <string name="comm_next">Përpara</string>
-    <string name="comm_share">Ndaj</string>
-    <string name="comm_not_now">Jo tani</string>
     <string name="comm_continue">Vazhdo</string>
-    <string name="comm_turn_off">Çaktivizo</string>
 </resources>

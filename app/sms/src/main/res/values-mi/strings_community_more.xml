@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ka mukua e tēnei ngā mea katoa i tiria e tēnei waea mai i tō mātou tūmau me tēnei rārangi, ā, ka tīmata he waehere matapōkere hou mō ngā mea ka tiria e koe ā muri ake. Ki te 3 neke atu ngā whatunga i pūrongo i te hanga ōrite, i te toa ōrite rānei, ka noho tō pōti hei tatau noa anake, kāore he mea e hono ana ki a koe, ki tēnei waea rānei. He motuhake te pūkete hono i tiria ki tō hoa, kei ngā tautuhinga Pūtea.</string>
     <string name="shared_deleted">Kua mukua mai i tō mātou tūmau me tēnei waea.</string>
     <string name="shared_delete_failed">Kāore i taea te tae ki tō mātou tūmau. Kāore tētahi mea i mukua. Tirohia tō hononga, ka whakamātau anō.</string>
-    <string name="comm_p1_title">Āwhina kia whakaraupapa ai ngā karere a te katoa i a rātou anō</string>
-    <string name="comm_p1_body">Ka huri ngā pēke me ngā toa i te āhua o ā rātou karere. Ina neke tētahi tangata i tētahi karere ki te kāwai tika, ka taea e ngā taupānga a te katoa te ako i te hanga hou i roto i te rā kotahi.</string>
-    <string name="comm_p1_body2">He pērā anō mō ngā whakapaunga: ina tūtohu koe i tētahi toa hei Kai, hei Haerenga rānei, ka tika aunoa mā ētahi atu.</string>
-    <string name="comm_p2_title">Ko te hanga anake, kaua rawa tō karere</string>
-    <string name="comm_p2_body">Ka tangohia e tō waea ngā ingoa, ngā moni, ngā mati pūkete, ngā nama waea, ngā waehere me ngā hono i mua i te tiritanga o tētahi mea. Hei tauira:</string>
-    <string name="comm_p2_before">Tō karere (he tauira hanga noa)</string>
-    <string name="comm_p2_after">Ko te aha ka tiria</string>
-    <string name="comm_p2_never">Kāore rawa e tiria ngā karere mai i ngā tāngata me ō hoapā, kāore hoki ngā utu ki ngā tāngata.</string>
-    <string name="comm_p3_title">Ka kite koe i ngā mea katoa</string>
-    <string name="comm_p3_body">He mārama katoa: ko Tautuhinga, Ngā mea kua tiria e au ka whakaatu i ia mea kia rite tonu ki tōna wehenga atu i tō waea. Ka taea e koe te kaweake, te muku mai i tō mātou tūmau, te whakamutu rānei i ngā wā katoa.</string>
-    <string name="comm_p3_ask">Kei te pīrangi koe ki te tāpae? Ko te hunga anake e tāpae ana ka whiwhi i ngā whakahou a te hapori. Ka taea tēnei te huri i ngā wā katoa i Tautuhinga.</string>
-    <string name="comm_p3_on">Kei te kā te Tāpae ki te hapori. Ka taea e koe te whakaweto ināianei, i ngā wā katoa rānei i Tautuhinga.</string>
     <string name="comm_next">Panuku</string>
-    <string name="comm_share">Tiri</string>
-    <string name="comm_not_now">Ā tōna wā</string>
     <string name="comm_continue">Haere tonu</string>
-    <string name="comm_turn_off">Whakaweto</string>
 </resources>

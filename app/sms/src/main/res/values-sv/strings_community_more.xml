@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Det här raderar allt som den här telefonen har delat, både från vår server och från listan, och skapar en ny slumpmässig kod för det du delar senare. Om minst 3 nätverk har rapporterat samma format eller butik finns din röst bara kvar som en enkel siffra i en räkning, utan något som kopplar den till dig eller den här telefonen. Ett gemensamt konto som du delar med din partner hanteras separat, i inställningarna för Ekonomi.</string>
     <string name="shared_deleted">Raderat från vår server och från den här telefonen.</string>
     <string name="shared_delete_failed">Det gick inte att nå vår server. Inget raderades. Kontrollera anslutningen och försök igen.</string>
-    <string name="comm_p1_title">Hjälp allas meddelanden att sortera sig själva</string>
-    <string name="comm_p1_body">Banker och butiker ändrar hur deras meddelanden ser ut. När en person flyttar ett meddelande till rätt kategori kan allas appar lära sig det nya formatet inom ett dygn.</string>
-    <string name="comm_p1_body2">Samma sak gäller utgifter: när du taggar en butik som Mat eller Resor blir det automatiskt rätt för andra.</string>
-    <string name="comm_p2_title">Bara formatet, aldrig ditt meddelande</string>
-    <string name="comm_p2_body">Telefonen tar bort namn, belopp, kontosiffror, telefonnummer, koder och länkar innan något delas. Till exempel:</string>
-    <string name="comm_p2_before">Ditt meddelande (påhittat exempel)</string>
-    <string name="comm_p2_after">Det här delas</string>
-    <string name="comm_p2_never">Meddelanden från personer och från dina kontakter delas aldrig, och inte heller betalningar till personer.</string>
-    <string name="comm_p3_title">Du kan se allt</string>
-    <string name="comm_p3_body">Allt är helt öppet: under Inställningar, Det jag har delat ser du varje sak exakt som den lämnar telefonen. Du kan exportera det, radera det från vår server eller sluta när som helst.</string>
-    <string name="comm_p3_ask">Vill du bidra? Bara de som bidrar får communityns uppdateringar. Du kan ändra det här när som helst i Inställningar.</string>
-    <string name="comm_p3_on">Bidra till communityn är på. Du kan stänga av det nu eller när som helst i Inställningar.</string>
     <string name="comm_next">Nästa</string>
-    <string name="comm_share">Dela</string>
-    <string name="comm_not_now">Inte nu</string>
     <string name="comm_continue">Fortsätt</string>
-    <string name="comm_turn_off">Stäng av</string>
 </resources>

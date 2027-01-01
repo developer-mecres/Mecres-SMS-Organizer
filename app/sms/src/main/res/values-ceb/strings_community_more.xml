@@ -50,21 +50,6 @@
     <string name="shared_delete_body">I-delete niini ang tanang gi-share ani nga phone gikan sa among server ug ani nga listahan, ug magsugod og bag-ong random code para sa bisan unsa nga imong i-share sa umaabot. Kung labing menos 3 ka network ang nag-report sa parehas nga format o tindahan, ang imong boto magpabilin isip simple nga ihap ra, nga walay bisan unsa nga magkonektar niini nimo o ani nga phone. Ang joint account nga gi-share nimo sa imong partner lahi, naa kini sa settings sa Finance.</string>
     <string name="shared_deleted">Na-delete na gikan sa among server ug ani nga phone.</string>
     <string name="shared_delete_failed">Dili maabot ang among server. Walay na-delete. Susiha ang imong connection ug sulayi pag-usab.</string>
-    <string name="comm_p1_title">Tabangi nga ma-sort ang mga message sa tanan sa ilang kaugalingon</string>
-    <string name="comm_p1_body">Ang mga bangko ug tindahan mag-usab-usab sa hitsura sa ilang mga message. Kung ang usa ka tawo mobalhin og message sa saktong category, ang app sa tanan makakat-on sa bag-ong format sulod sa usa ka adlaw.</string>
-    <string name="comm_p1_body2">Parehas ra sa mga gasto: kung i-tag nimo ang usa ka tindahan isip Pagkaon o Biyahe, automatic nga sakto na pud sa uban.</string>
-    <string name="comm_p2_title">Format ra, dili gyud ang imong message</string>
-    <string name="comm_p2_body">Tangtangon sa imong phone ang mga pangalan, kantidad, numero sa account, numero sa phone, code ug link sa dili pa i-share. Pananglitan:</string>
-    <string name="comm_p2_before">Imong message (hinimo-himo nga pananglitan)</string>
-    <string name="comm_p2_after">Unsay i-share</string>
-    <string name="comm_p2_never">Ang mga message gikan sa mga tawo ug sa imong contacts dili gyud i-share, ingon man ang mga bayad ngadto sa mga tawo.</string>
-    <string name="comm_p3_title">Makita nimo ang tanan</string>
-    <string name="comm_p3_body">Klaro kaayo ang tanan: ang Settings, Unsay akong na-share nagpakita sa matag item eksakto kung giunsa kini mogawas sa imong phone. Pwede nimo kini i-export, i-delete gikan sa among server, o hunongon bisan kanus-a.</string>
-    <string name="comm_p3_ask">Gusto ka mo-contribute? Ang mga mo-contribute ra ang makadawat sa mga update sa community. Pwede nimo ni usbon bisan kanus-a sa Settings.</string>
-    <string name="comm_p3_on">Naka-on ang Mo-contribute sa community. Pwede nimo kini i-off karon o bisan kanus-a sa Settings.</string>
     <string name="comm_next">Sunod</string>
-    <string name="comm_share">I-share</string>
-    <string name="comm_not_now">Unya na lang</string>
     <string name="comm_continue">Padayon</string>
-    <string name="comm_turn_off">I-off</string>
 </resources>

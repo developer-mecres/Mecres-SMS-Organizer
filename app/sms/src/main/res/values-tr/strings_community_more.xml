@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Bu telefonun paylaştığı her şey sunucumuzdan ve bu listeden silinir, sonra paylaşacakların için yeni bir rastgele kod oluşturulur. En az 3 ağın aynı biçimi veya mağazayı bildirdiği yerlerde oyun yalnızca bir sayı olarak kalır; seninle ya da bu telefonla bağını gösteren hiçbir şey kalmaz. Eşinle paylaştığın ortak hesap ayrıdır, Finans ayarlarındadır.</string>
     <string name="shared_deleted">Sunucumuzdan ve bu telefondan silindi.</string>
     <string name="shared_delete_failed">Sunucumuza ulaşılamadı. Hiçbir şey silinmedi. Bağlantını kontrol edip tekrar dene.</string>
-    <string name="comm_p1_title">Herkesin mesajları kendiliğinden sıralansın</string>
-    <string name="comm_p1_body">Bankalar ve mağazalar mesajlarının görünümünü değiştirir. Biri bir mesajı doğru kategoriye taşıdığında, herkesin uygulaması yeni biçimi bir gün içinde öğrenebilir.</string>
-    <string name="comm_p1_body2">Harcamalarda da aynısı geçerli: bir mağazayı Yemek ya da Seyahat olarak etiketlediğinde, diğerlerinde otomatik olarak doğru görünür.</string>
-    <string name="comm_p2_title">Yalnızca biçim, asla mesajın</string>
-    <string name="comm_p2_body">Telefonun bir şey paylaşmadan önce adları, tutarları, hesap rakamlarını, telefon numaralarını, kodları ve bağlantıları çıkarır. Örneğin:</string>
-    <string name="comm_p2_before">Mesajın (uydurma örnek)</string>
-    <string name="comm_p2_after">Paylaşılan</string>
-    <string name="comm_p2_never">Kişilerden ve rehberindeki kişilerden gelen mesajlar asla paylaşılmaz, kişilere yapılan ödemeler de.</string>
-    <string name="comm_p3_title">Her şeyi görebilirsin</string>
-    <string name="comm_p3_body">Tamamen şeffaf: Ayarlar, Paylaştıklarım her öğeyi telefonundan çıktığı haliyle gösterir. Dışa aktarabilir, sunucumuzdan silebilir ya da istediğin zaman durdurabilirsin.</string>
-    <string name="comm_p3_ask">Katkıda bulunmak ister misin? Topluluğun güncellemelerini yalnızca katkıda bulunanlar alır. Bunu istediğin zaman Ayarlar\'dan değiştirebilirsin.</string>
-    <string name="comm_p3_on">Topluluğa katkıda bulun açık. Şimdi ya da istediğin zaman Ayarlar\'dan kapatabilirsin.</string>
     <string name="comm_next">İleri</string>
-    <string name="comm_share">Paylaş</string>
-    <string name="comm_not_now">Şimdi değil</string>
     <string name="comm_continue">Devam</string>
-    <string name="comm_turn_off">Kapat</string>
 </resources>

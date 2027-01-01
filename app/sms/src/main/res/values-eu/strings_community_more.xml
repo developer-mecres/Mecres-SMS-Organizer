@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Honek telefono honek partekatu duen guztia ezabatzen du gure zerbitzaritik eta zerrenda honetatik, eta ausazko kode berri bat sortzen du aurrerantzean partekatzen duzun guztirako. Gutxienez 3 sarek formatu edo denda bera jakinarazi badute, zure botoa zenbaketa huts gisa bakarrik geratzen da, zurekin edo telefono honekin lotzen duen ezer gabe. Bikotekidearekin partekatutako baterako kontua bereizita dago, Finantzen ezarpenetan.</string>
     <string name="shared_deleted">Gure zerbitzaritik eta telefono honetatik ezabatu da.</string>
     <string name="shared_delete_failed">Ezin izan da gure zerbitzarira konektatu. Ez da ezer ezabatu. Egiaztatu konexioa eta saiatu berriro.</string>
-    <string name="comm_p1_title">Lagundu denen mezuak beren kabuz sailkatzen</string>
-    <string name="comm_p1_body">Bankuek eta dendek mezuen itxura aldatzen dute. Pertsona batek mezu bat kategoria egokira mugitzen duenean, denen aplikazioak formatu berria ikas dezake egun bateko epean.</string>
-    <string name="comm_p1_body2">Gauza bera gertatzen da gastuekin: denda bat Janaria edo Bidaiak gisa etiketatzen duzunean, besteek automatikoki asmatzen dute.</string>
-    <string name="comm_p2_title">Formatua soilik, inoiz ez zure mezua</string>
-    <string name="comm_p2_body">Zure telefonoak izenak, zenbatekoak, kontu-zenbakiak, telefono-zenbakiak, kodeak eta estekak kentzen ditu ezer partekatu aurretik. Adibidez:</string>
-    <string name="comm_p2_before">Zure mezua (asmatutako adibidea)</string>
-    <string name="comm_p2_after">Partekatzen dena</string>
-    <string name="comm_p2_never">Pertsonen eta zure kontaktuen mezuak ez dira inoiz partekatzen, ezta pertsonei egindako ordainketak ere.</string>
-    <string name="comm_p3_title">Dena ikus dezakezu</string>
-    <string name="comm_p3_body">Guztiz gardena da: Ezarpenak &gt; Partekatu dudana atalean, elementu bakoitza zure telefonotik ateratzen den bezalaxe ikus dezakezu. Esporta dezakezu, gure zerbitzaritik ezaba dezakezu edo noiznahi utz diezaiokezu partekatzeari.</string>
-    <string name="comm_p3_ask">Lagundu nahi duzu? Laguntzen dutenek soilik jasotzen dituzte komunitatearen eguneraketak. Ezarpenetan alda dezakezu, noiznahi.</string>
-    <string name="comm_p3_on">Lagundu komunitateari aktibatuta dago. Orain edo noiznahi desaktiba dezakezu Ezarpenetan.</string>
     <string name="comm_next">Hurrengoa</string>
-    <string name="comm_share">Partekatu</string>
-    <string name="comm_not_now">Orain ez</string>
     <string name="comm_continue">Jarraitu</string>
-    <string name="comm_turn_off">Desaktibatu</string>
 </resources>

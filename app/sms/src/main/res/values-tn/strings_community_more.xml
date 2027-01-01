@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Se se phimola sengwe le sengwe se founu e se abetseng mo seveng ya rona le mo lenaneong le, mme se simolola khoutu e ntšha e e sa akanngweng ya sengwe le sengwe se o tla se abelanang mo isagweng. Fa bonnye dineteweke di le 3 di begile sebopego kgotsa lebenkele le le tshwanang, voutu ya gago e sala fela jaaka palo e e motlhofo, e se na sepe se se e golaganyang le wena kgotsa founu e. Akhaonto ya mmogo e o e abelanang le molekane wa gago e farologane, e mo dithulaganyong tsa Ditšhelete.</string>
     <string name="shared_deleted">Go phimotswe mo seveng ya rona le mo founung e.</string>
     <string name="shared_delete_failed">Ga re a kgona go fitlhelela seva ya rona. Ga go sepe se se phimotsweng. Tlhola kgolagano ya gago mme o leke gape.</string>
-    <string name="comm_p1_title">Thusa melaetsa ya mongwe le mongwe go itlhaola</string>
-    <string name="comm_p1_body">Dibanka le mabenkele di fetola ka fa melaetsa ya tsone e lebegang ka teng. Fa motho a le mongwe a isa molaetsa kwa legorong le le nepagetseng, app ya mongwe le mongwe e ka ithuta sebopego se sesha mo letsatsing le le lengwe.</string>
-    <string name="comm_p1_body2">Go dira jalo le ka tiriso ya madi: fa o tshwaya lebenkele jaaka Dijo kgotsa Mosepele, ba bangwe ba e bona e nepagetse ka boyone.</string>
-    <string name="comm_p2_title">Sebopego fela, e seng molaetsa wa gago</string>
-    <string name="comm_p2_body">Founu ya gago e tlosa maina, dipalo tsa madi, dinomoro tsa akhaonto, dinomoro tsa founu, dikhoutu le dilinki pele ga sepe se abelanwa. Ka sekai:</string>
-    <string name="comm_p2_before">Molaetsa wa gago (sekai se se itlhametsweng)</string>
-    <string name="comm_p2_after">Se se abelanwang</string>
-    <string name="comm_p2_never">Melaetsa go tswa kwa bathong le kwa dikgolaganong tsa gago ga e ke e abelanwa, le dituelo kwa bathong ga di abelanwe.</string>
-    <string name="comm_p3_title">O ka bona sengwe le sengwe</string>
-    <string name="comm_p3_body">Go bonagala sentle gotlhelele: Dithulaganyo, Se ke se abetseng di bontsha sengwe le sengwe fela jaaka se tswa mo founung ya gago. O ka se ntsha, wa se phimola mo seveng ya rona, kgotsa wa emisa nako nngwe le nngwe.</string>
-    <string name="comm_p3_ask">A o ka rata go abelana? Ke batho fela ba ba abelanang ba ba amogelang dintšhafatso tsa setšhaba. O ka fetola se nako nngwe le nngwe mo Dithulaganyong.</string>
-    <string name="comm_p3_on">Abelana le setšhaba e butswe. O ka e tima jaanong kgotsa nako nngwe le nngwe mo Dithulaganyong.</string>
     <string name="comm_next">E e latelang</string>
-    <string name="comm_share">Abelana</string>
-    <string name="comm_not_now">E seng jaanong</string>
     <string name="comm_continue">Tswelela</string>
-    <string name="comm_turn_off">Tima</string>
 </resources>

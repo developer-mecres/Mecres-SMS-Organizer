@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Hiermee wordt alles wat deze telefoon heeft gedeeld van onze server en uit deze lijst verwijderd, en krijg je een nieuwe willekeurige code voor wat je later deelt. Waar minstens 3 netwerken hetzelfde format of dezelfde winkel hebben gemeld, blijft je stem alleen over als getal, zonder iets dat het aan jou of deze telefoon koppelt. Een gezamenlijke rekening met je partner staat daar los van, in de instellingen van Financiën.</string>
     <string name="shared_deleted">Verwijderd van onze server en van deze telefoon.</string>
     <string name="shared_delete_failed">Kan onze server niet bereiken. Er is niets verwijderd. Controleer je verbinding en probeer het opnieuw.</string>
-    <string name="comm_p1_title">Laat ieders berichten zichzelf sorteren</string>
-    <string name="comm_p1_body">Banken en winkels veranderen hoe hun berichten eruitzien. Als één persoon een bericht naar de juiste categorie verplaatst, kan ieders app het nieuwe format binnen een dag leren.</string>
-    <string name="comm_p1_body2">Voor uitgaven werkt het net zo: als je een winkel als Eten of Reizen markeert, krijgen anderen het automatisch goed.</string>
-    <string name="comm_p2_title">Alleen het format, nooit je bericht</string>
-    <string name="comm_p2_body">Je telefoon verwijdert namen, bedragen, rekeningcijfers, telefoonnummers, codes en links voordat er iets wordt gedeeld. Bijvoorbeeld:</string>
-    <string name="comm_p2_before">Je bericht (verzonnen voorbeeld)</string>
-    <string name="comm_p2_after">Wat wordt gedeeld</string>
-    <string name="comm_p2_never">Berichten van mensen en van je contacten worden nooit gedeeld, en betalingen aan mensen ook niet.</string>
-    <string name="comm_p3_title">Je kunt alles zien</string>
-    <string name="comm_p3_body">Alles is open: in Instellingen, Wat ik heb gedeeld zie je elk item precies zoals het je telefoon verlaat. Je kunt het exporteren, van onze server verwijderen of op elk moment stoppen.</string>
-    <string name="comm_p3_ask">Wil je bijdragen? Alleen wie bijdraagt, krijgt de updates van de community. Je kunt dit altijd wijzigen in Instellingen.</string>
-    <string name="comm_p3_on">Bijdragen aan de community staat aan. Je kunt het nu of later in Instellingen uitzetten.</string>
     <string name="comm_next">Volgende</string>
-    <string name="comm_share">Delen</string>
-    <string name="comm_not_now">Niet nu</string>
     <string name="comm_continue">Doorgaan</string>
-    <string name="comm_turn_off">Uitzetten</string>
 </resources>

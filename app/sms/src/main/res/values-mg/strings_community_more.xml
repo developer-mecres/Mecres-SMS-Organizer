@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Mamafa izay rehetra nozarain\'ity finday ity ao amin\'ny serveur-nay sy amin\'ity lisitra ity izany, ary manomboka kaody kisendrasendra vaovao ho an\'izay hozarainao any aoriana. Raha tambajotra 3 farafahakeliny no nitatitra endrika na fivarotana mitovy, dia isa fotsiny no mijanona amin\'ny vatonao, tsy misy zavatra mampifandray azy aminao na amin\'ity finday ity. Misaraka ny kaonty iombonana nozarainao tamin\'ny vadinao, ao amin\'ny Paramètres-n\'ny Vola izy.</string>
     <string name="shared_deleted">Voafafa tao amin\'ny serveur-nay sy tao amin\'ity finday ity.</string>
     <string name="shared_delete_failed">Tsy tratra ny serveur-nay. Tsy nisy voafafa. Jereo ny connexion-nao dia andramo indray.</string>
-    <string name="comm_p1_title">Ampio hilamina ho azy ny hafatry ny rehetra</string>
-    <string name="comm_p1_body">Manova ny endriky ny hafatra alefany ny banky sy ny fivarotana. Rehefa misy olona iray mamindra hafatra any amin\'ny sokajy marina, dia afaka mianatra ilay endrika vaovao ao anatin\'ny iray andro ny application-n\'ny rehetra.</string>
-    <string name="comm_p1_body2">Toy izany koa ny fandaniana: rehefa manisy marika fivarotana ho Sakafo na Dia ianao, dia marina ho azy ho an\'ny hafa.</string>
-    <string name="comm_p2_title">Ny endrika ihany, fa tsy ny hafatrao mihitsy</string>
-    <string name="comm_p2_body">Esorin\'ny findainao ny anarana, ny vola, ny isan\'ny kaonty, ny nomeraon-telefaonina, ny kaody ary ny rohy alohan\'ny hizarana na inona na inona. Ohatra:</string>
-    <string name="comm_p2_before">Ny hafatrao (ohatra noforonina)</string>
-    <string name="comm_p2_after">Izay zaraina</string>
-    <string name="comm_p2_never">Tsy zaraina mihitsy ny hafatra avy amin\'olona sy avy amin\'ny contacts-nao, ary tsy zaraina koa ny fandoavana ho an\'olona.</string>
-    <string name="comm_p3_title">Hitanao daholo ny zava-drehetra</string>
-    <string name="comm_p3_body">Mangarahara tanteraka izany: ao amin\'ny Paramètres, Izay efa nozaraiko no ahitana ny zavatra tsirairay araka ny tena fivoahany amin\'ny findainao. Azonao avoaka, fafana ao amin\'ny serveur-nay, na atsahatra amin\'ny fotoana rehetra.</string>
-    <string name="comm_p3_ask">Te handray anjara ve ianao? Izay mandray anjara ihany no mahazo ny fanavaozan\'ny fiarahamonina. Azonao ovaina amin\'ny fotoana rehetra ao amin\'ny Paramètres izany.</string>
-    <string name="comm_p3_on">Mandeha ny fandraisana anjara amin\'ny fiarahamonina. Azonao vonoina izao na amin\'ny fotoana rehetra ao amin\'ny Paramètres.</string>
     <string name="comm_next">Manaraka</string>
-    <string name="comm_share">Hizara</string>
-    <string name="comm_not_now">Tsy izao</string>
     <string name="comm_continue">Tohizana</string>
-    <string name="comm_turn_off">Vonoy</string>
 </resources>

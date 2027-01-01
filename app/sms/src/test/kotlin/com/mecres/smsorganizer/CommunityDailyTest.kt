@@ -53,12 +53,15 @@ class CommunityDailyTest {
         Community.post = { path, _ -> calls += "POST $path"; Posted(if (path == "/v1/forget") 200 else 202, null) }
         Community.fetch = { path -> calls += "GET $path"; null }
         SettingsStore(context).save(on)
+        // The community screen has been seen.
+        Community.consent(context).record(true, "IN", "test")
     }
 
     @After fun restore() {
         Community.http = originalHttp; Community.post = originalPost; Community.fetch = originalFetch; Community.publicKey = originalKey
         context.getSharedPreferences("community_daily", 0).edit().clear().commit()
         context.getSharedPreferences("community_requests", 0).edit().clear().commit()
+        context.getSharedPreferences("community_consent", 0).edit().clear().commit()
         Community.log(context).clear()
         Community.asks(context).clear()
     }
@@ -172,6 +175,14 @@ class CommunityDailyTest {
         assertThat(second.newlyMarked).isEmpty()
         Community.cancelVote(context, second)
         assertThat(Community.sharedVendors(context).first()).contains("cafe noir")
+    }
+
+    @Test fun nothingIsSentBeforeTheCommunityScreenHasBeenSeen(): Unit = runBlocking {
+        context.getSharedPreferences("community_consent", 0).edit().clear().commit()
+        Community.submit(context, on, "Cafe Noir", null, "CARD", SpendCategory.FOOD)
+        TestListenableWorkerBuilder<CommunityWorker>(context).build().doWork()
+        assertThat(calls).isEmpty()
+        assertThat(Community.log(context).entries().single().status).isEqualTo(ShareStatus.WAITING)
     }
 
     @Test fun nothingIsQueuedForIncomeTransfersOrIgnore(): Unit = runBlocking {

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Tím se z našeho serveru i z tohoto seznamu smaže všechno, co tento telefon sdílel, a pro všechno, co budeš sdílet později, se vytvoří nový náhodný kód. Pokud stejný formát nebo obchod nahlásily aspoň 3 sítě, tvůj hlas zůstane jen jako obyčejný počet, bez čehokoli, co by ho spojovalo s tebou nebo s tímto telefonem. Společný účet sdílený s partnerem je zvlášť, v nastavení Financí.</string>
     <string name="shared_deleted">Smazáno z našeho serveru i z tohoto telefonu.</string>
     <string name="shared_delete_failed">Nepodařilo se spojit s naším serverem. Nic se nesmazalo. Zkontroluj připojení a zkus to znovu.</string>
-    <string name="comm_p1_title">Ať se zprávy všem třídí samy</string>
-    <string name="comm_p1_body">Banky a obchody mění podobu svých zpráv. Když jeden člověk přesune zprávu do správné kategorie, aplikace u všech ostatních se nový formát může naučit do jednoho dne.</string>
-    <string name="comm_p1_body2">Stejně to funguje u výdajů: když označíš obchod jako Jídlo nebo Cestování, ostatním se zařadí správně automaticky.</string>
-    <string name="comm_p2_title">Jen formát, nikdy tvoje zpráva</string>
-    <string name="comm_p2_body">Tvůj telefon odstraní jména, částky, čísla účtů, telefonní čísla, kódy a odkazy ještě předtím, než se cokoli sdílí. Například:</string>
-    <string name="comm_p2_before">Tvoje zpráva (vymyšlený příklad)</string>
-    <string name="comm_p2_after">Co se sdílí</string>
-    <string name="comm_p2_never">Zprávy od lidí a od tvých kontaktů se nikdy nesdílejí, stejně jako platby lidem.</string>
-    <string name="comm_p3_title">Uvidíš všechno</string>
-    <string name="comm_p3_body">Je to naprosto průhledné: v Nastavení, Co sdílím uvidíš každou položku přesně tak, jak opouští tvůj telefon. Všechno můžeš exportovat, smazat z našeho serveru nebo sdílení kdykoli zastavit.</string>
-    <string name="comm_p3_ask">Chceš přispívat? Aktualizace od komunity dostávají jen ti, kdo přispívají. Změnit to můžeš kdykoli v Nastavení.</string>
-    <string name="comm_p3_on">Přispívání komunitě je zapnuté. Vypnout ho můžeš teď nebo kdykoli v Nastavení.</string>
     <string name="comm_next">Další</string>
-    <string name="comm_share">Sdílet</string>
-    <string name="comm_not_now">Teď ne</string>
     <string name="comm_continue">Pokračovat</string>
-    <string name="comm_turn_off">Vypnout</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Sa ap efase tout sa telefòn sa a pataje sou sèvè nou an ak nan lis sa a, epi l ap kòmanse yon nouvo kòd o aza pou tout sa ou pataje pita. Kote omwen 3 rezo te rapòte menm fòma oswa menm boutik la, vòt ou rete sèlman kòm yon kantite senp, san anyen ki konekte l ak ou oswa ak telefòn sa a. Yon kont konjwen ou pataje ak patnè ou se yon lòt bagay, nan paramèt Finans.</string>
     <string name="shared_deleted">Efase sou sèvè nou an ak sou telefòn sa a.</string>
     <string name="shared_delete_failed">Nou pa t ka jwenn sèvè nou an. Anyen pa efase. Verifye koneksyon ou epi eseye ankò.</string>
-    <string name="comm_p1_title">Ede mesaj tout moun klase poukont yo</string>
-    <string name="comm_p1_body">Bank ak boutik chanje jan mesaj yo parèt. Lè yon moun deplase yon mesaj nan bon kategori a, aplikasyon tout moun ka aprann nouvo fòma a nan yon jou.</string>
-    <string name="comm_p1_body2">Se menm bagay pou depans: lè ou mete etikèt Manje oswa Vwayaj sou yon boutik, lòt moun jwenn li kòrèk otomatikman.</string>
-    <string name="comm_p2_title">Sèlman fòma a, pa janm mesaj ou</string>
-    <string name="comm_p2_body">Telefòn ou retire non, montan, chif kont, nimewo telefòn, kòd ak lyen anvan anyen pataje. Pa egzanp:</string>
-    <string name="comm_p2_before">Mesaj ou (egzanp envante)</string>
-    <string name="comm_p2_after">Sa ki pataje</string>
-    <string name="comm_p2_never">Mesaj ki soti nan moun ak nan kontak ou pa janm pataje, ni peman bay moun.</string>
-    <string name="comm_p3_title">Ou ka wè tout bagay</string>
-    <string name="comm_p3_body">Tout bagay klè: Paramèt, Sa mwen pataje montre chak eleman egzakteman jan li kite telefòn ou. Ou ka ekspòte l, efase l sou sèvè nou an, oswa sispann nenpòt ki lè.</string>
-    <string name="comm_p3_ask">Èske ou ta renmen kontribiye? Se sèlman moun ki kontribiye ki resevwa mizajou kominote a. Ou ka chanje sa nenpòt ki lè nan Paramèt.</string>
-    <string name="comm_p3_on">Kontribiye nan kominote a limen. Ou ka etenn li kounye a oswa nenpòt ki lè nan Paramèt.</string>
     <string name="comm_next">Swivan</string>
-    <string name="comm_share">Pataje</string>
-    <string name="comm_not_now">Pa kounye a</string>
     <string name="comm_continue">Kontinye</string>
-    <string name="comm_turn_off">Etenn</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">このスマートフォンが共有したものがすべてサーバーとこの一覧から削除され、今後共有するもののために新しいランダムなコードが作られます。同じ形式やお店を 3 つ以上のネットワークが報告している場合、あなたの票は単なる数として残るだけで、あなたやこのスマートフォンとは結び付きません。パートナーとの共同口座は別で、[ファイナンス] の設定にあります。</string>
     <string name="shared_deleted">サーバーとこのスマートフォンから削除しました。</string>
     <string name="shared_delete_failed">サーバーに接続できませんでした。何も削除されていません。接続を確認して、もう一度お試しください。</string>
-    <string name="comm_p1_title">みんなのメッセージが自然に整理されるように</string>
-    <string name="comm_p1_body">銀行やお店はメッセージの見た目を変えることがあります。誰か 1 人がメッセージを正しいカテゴリに移動すると、みんなのアプリが 1 日以内に新しい形式を覚えられます。</string>
-    <string name="comm_p1_body2">支出も同じです。お店を「食事」や「旅行」にタグ付けすると、ほかの人にも自動で正しく分類されます。</string>
-    <string name="comm_p2_title">共有するのは形式だけ。メッセージは共有しません</string>
-    <string name="comm_p2_body">共有する前に、スマートフォンが名前、金額、口座番号、電話番号、コード、リンクを取り除きます。例:</string>
-    <string name="comm_p2_before">あなたのメッセージ（架空の例）</string>
-    <string name="comm_p2_after">共有される内容</string>
-    <string name="comm_p2_never">個人や連絡先からのメッセージは共有されません。個人への支払いも同様です。</string>
-    <string name="comm_p3_title">すべて確認できます</string>
-    <string name="comm_p3_body">すべてが見える仕組みです。[設定] の [共有した内容] で、スマートフォンから送信される各項目をそのまま確認できます。エクスポートやサーバーからの削除、協力の停止はいつでもできます。</string>
-    <string name="comm_p3_ask">協力しますか？コミュニティの更新を受け取れるのは、協力している人だけです。これは [設定] でいつでも変更できます。</string>
-    <string name="comm_p3_on">コミュニティへの協力はオンです。今すぐ、またはいつでも [設定] でオフにできます。</string>
     <string name="comm_next">次へ</string>
-    <string name="comm_share">共有する</string>
-    <string name="comm_not_now">後で</string>
     <string name="comm_continue">続ける</string>
-    <string name="comm_turn_off">オフにする</string>
 </resources>

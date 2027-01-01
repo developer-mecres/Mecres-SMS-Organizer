@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Lokhu kususa konke le foni eyabelane ngakho kuseva yethu nakulolu hlu, futhi kuqale ikhodi entsha engahleliwe yanoma yini oyokwabelana ngayo kamuva. Lapho okungenani amanethiwekhi angu-3 ebike isimo esifanayo noma isitolo esifanayo, ivoti lakho lihlala kuphela njengesibalo nje, kungekho lutho oluxhumanisa lona nawe noma nale foni. I-akhawunti ehlanganyelwe owabelane ngayo nomlingani wakho ihlukile, kuzilungiselelo ze-Imali.</string>
     <string name="shared_deleted">Kususwe kuseva yethu nakule foni.</string>
     <string name="shared_delete_failed">Asikwazanga ukufinyelela iseva yethu. Akukho okususiwe. Hlola ukuxhumana kwakho bese uzama futhi.</string>
-    <string name="comm_p1_title">Siza imilayezo yawo wonke umuntu izihlele yona</string>
-    <string name="comm_p1_body">Amabhange nezitolo bayashintsha indlela imilayezo yabo ebukeka ngayo. Uma umuntu oyedwa ehambisa umlayezo esigabeni esifanele, ama-app awo wonke umuntu angafunda isimo esisha kungakapheli usuku.</string>
-    <string name="comm_p1_body2">Kunjalo nangokusebenzisa imali: uma ufaka isitolo ithegi ethi Ukudla noma Ukuhamba, abanye bakuthola kulungile ngokuzenzakalela.</string>
-    <string name="comm_p2_title">Isimo kuphela, hhayi umlayezo wakho</string>
-    <string name="comm_p2_body">Ifoni yakho isusa amagama, amanani, izinombolo ze-akhawunti, izinombolo zefoni, amakhodi namalinki ngaphambi kokuthi kwabelwane ngalutho. Isibonelo:</string>
-    <string name="comm_p2_before">Umlayezo wakho (isibonelo esingesona esangempela)</string>
-    <string name="comm_p2_after">Okwabiwayo</string>
-    <string name="comm_p2_never">Imilayezo evela kubantu nakoxhumana nabo ayikaze yabiwe, futhi nezinkokhelo eziya kubantu azabiwa.</string>
-    <string name="comm_p3_title">Ungabona konke</string>
-    <string name="comm_p3_body">Kusobala ngokuphelele: Izilungiselelo, Engikwabelene ngakho kukhombisa yonke into njengoba kanye iphuma efonini yakho. Ungakukhipha, ukususe kuseva yethu, noma uyeke noma nini.</string>
-    <string name="comm_p3_ask">Ungathanda ukufaka isandla? Abantu abafaka isandla kuphela abathola izibuyekezo zomphakathi. Ungakushintsha lokhu noma nini kuzilungiselelo.</string>
-    <string name="comm_p3_on">Ukufaka isandla emphakathini kuvuliwe. Ungakuvala manje noma nini kuzilungiselelo.</string>
     <string name="comm_next">Okulandelayo</string>
-    <string name="comm_share">Yabelana</string>
-    <string name="comm_not_now">Hhayi manje</string>
     <string name="comm_continue">Qhubeka</string>
-    <string name="comm_turn_off">Vala</string>
 </resources>

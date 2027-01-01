@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Se se phumola se sengwe le se sengwe seo founu ye e se abetšego go seva ya rena le lenaneong le, gomme se thoma khoutu ye mpsha yeo e sa akanywego ya se sengwe le se sengwe seo o tla se abelanago ka moso. Moo bonyenyane dineteweke tše 3 di begilego sebopego goba lebenkele le le swanago, boutu ya gago e šala fela bjalo ka palo ye bonolo, e se na selo seo se e kgokaganyago le wena goba founu ye. Akhaonto ya mmogo yeo o e abelanago le molekane wa gago e arogile, e ka dipeakanyong tša Ditšhelete.</string>
     <string name="shared_deleted">Go phumotšwe go seva ya rena le founung ye.</string>
     <string name="shared_delete_failed">Ga re a kgona go fihlelela seva ya rena. Ga go selo seo se phumotšwego. Lekola kgokagano ya gago gomme o leke gape.</string>
-    <string name="comm_p1_title">Thuša melaetša ya bohle go ihlopha</string>
-    <string name="comm_p1_body">Dipanka le mabenkele di fetola ka moo melaetša ya tšona e bonagalago ka gona. Ge motho o tee a iša molaetša go mohuta wo o nepagetšego, app ya bohle e ka ithuta sebopego se seswa ka gare ga letšatši.</string>
-    <string name="comm_p1_body2">Go šoma bjalo le ka tšhomišo ya tšhelete: ge o swaya lebenkele bjalo ka Dijo goba Leeto, ba bangwe ba e hwetša e nepagetše ka boyona.</string>
-    <string name="comm_p2_title">Sebopego fela, e sego molaetša wa gago</string>
-    <string name="comm_p2_body">Founu ya gago e tloša maina, dipalo tša tšhelete, dinomoro tša akhaonto, dinomoro tša founu, dikhoutu le dilinki pele ga ge selo se abelanwa. Mohlala:</string>
-    <string name="comm_p2_before">Molaetša wa gago (mohlala wo o itlhametšwego)</string>
-    <string name="comm_p2_after">Seo se abelanwago</string>
-    <string name="comm_p2_never">Melaetša go tšwa go batho le go dikgokagano tša gago ga e ke e abelanwa, le ditefo go batho ga di abelanwe.</string>
-    <string name="comm_p3_title">O ka bona se sengwe le se sengwe</string>
-    <string name="comm_p3_body">Go bonagala gabotse ka botlalo: Dipeakanyo, Seo ke se abetšego di bontšha se sengwe le se sengwe fela bjalo ka ge se tšwa founung ya gago. O ka se ntšha, wa se phumola go seva ya rena, goba wa emiša nako efe goba efe.</string>
-    <string name="comm_p3_ask">Na o ka rata go abelana? Ke batho fela bao ba abelanago bao ba hwetšago dimpshafatšo tša setšhaba. O ka fetola se nako efe goba efe ka Dipeakanyong.</string>
-    <string name="comm_p3_on">Abelana le setšhaba e butšwe. O ka e tima bjale goba nako efe goba efe ka Dipeakanyong.</string>
     <string name="comm_next">Ye e latelago</string>
-    <string name="comm_share">Abelana</string>
-    <string name="comm_not_now">E sego bjale</string>
     <string name="comm_continue">Tšwela pele</string>
-    <string name="comm_turn_off">Tima</string>
 </resources>

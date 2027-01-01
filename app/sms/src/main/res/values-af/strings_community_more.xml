@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Dit vee alles wat hierdie foon gedeel het van ons bediener en van hierdie lys uit, en begin \'n nuwe ewekansige kode vir enigiets wat jy later deel. Waar minstens 3 netwerke dieselfde formaat of winkel gerapporteer het, bly jou stem net as \'n gewone telling, met niks wat dit aan jou of hierdie foon koppel nie. \'n Gesamentlike rekening wat met jou maat gedeel word, is apart, in Finansies-instellings.</string>
     <string name="shared_deleted">Van ons bediener en van hierdie foon uitgevee.</string>
     <string name="shared_delete_failed">Kon nie ons bediener bereik nie. Niks is uitgevee nie. Gaan jou verbinding na en probeer weer.</string>
-    <string name="comm_p1_title">Help almal se boodskappe om hulself te sorteer</string>
-    <string name="comm_p1_body">Banke en winkels verander hoe hul boodskappe lyk. Wanneer een persoon \'n boodskap na die regte kategorie skuif, kan almal se app die nuwe formaat binne \'n dag leer.</string>
-    <string name="comm_p1_body2">Dieselfde werk vir uitgawes: wanneer jy \'n winkel as Kos of Reis etiketteer, kry ander dit outomaties reg.</string>
-    <string name="comm_p2_title">Net die formaat, nooit jou boodskap nie</string>
-    <string name="comm_p2_body">Jou foon verwyder name, bedrae, rekeningsyfers, foonnommers, kodes en skakels voordat enigiets gedeel word. Byvoorbeeld:</string>
-    <string name="comm_p2_before">Jou boodskap (opgemaakte voorbeeld)</string>
-    <string name="comm_p2_after">Wat gedeel word</string>
-    <string name="comm_p2_never">Boodskappe van mense en van jou kontakte word nooit gedeel nie, en ook nie betalings aan mense nie.</string>
-    <string name="comm_p3_title">Jy kan alles sien</string>
-    <string name="comm_p3_body">Dit is heeltemal deursigtig: Instellings, Wat ek gedeel het, wys elke item presies soos dit jou foon verlaat. Jy kan dit uitvoer, van ons bediener uitvee of enige tyd ophou.</string>
-    <string name="comm_p3_ask">Wil jy bydra? Net mense wat bydra, kry die gemeenskap se bywerkings. Jy kan dit enige tyd in Instellings verander.</string>
-    <string name="comm_p3_on">Dra by tot die gemeenskap is aan. Jy kan dit nou of enige tyd in Instellings afskakel.</string>
     <string name="comm_next">Volgende</string>
-    <string name="comm_share">Deel</string>
-    <string name="comm_not_now">Nie nou nie</string>
     <string name="comm_continue">Gaan voort</string>
-    <string name="comm_turn_off">Skakel af</string>
 </resources>

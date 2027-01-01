@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Sena se hlakola tsohle tseo fono ena e di arolelaneng ho seva ya rona le lethathamong lena, mme se qala khoutu e ntjha e sa reralwang bakeng sa eng kapa eng eo o tla e arolelana hamorao. Moo bonyane dinetweke tse 3 di tlalehileng sebopeho kapa lebenkele le tshwanang, voutu ya hao e sala feela e le palo e hlakileng, ntle le letho le e hokahanyang le wena kapa fono ena. Akhaonte e kopanetsweng eo o e arolelanang le molekane wa hao e arohane, ho disetting tsa Ditjhelete.</string>
     <string name="shared_deleted">E hlakotswe ho seva ya rona le fonong ena.</string>
     <string name="shared_delete_failed">Ha ho a kgoneha ho fihla ho seva ya rona. Ha ho letho le hlakotsweng. Hlahloba kgokahano ya hao mme o leke hape.</string>
-    <string name="comm_p1_title">Thusa melaetsa ya bohle hore e ihlophe</string>
-    <string name="comm_p1_body">Dibanka le mabenkele di fetola tsela eo melaetsa ya tsona e shebahalang ka yona. Ha motho a le mong a isa molaetsa lekaleng le nepahetseng, app ya e mong le e mong e ka ithuta sebopeho se setjha ka letsatsi.</string>
-    <string name="comm_p1_body2">Ho sebetsa jwalo le ka tshebediso ya tjhelete: ha o tshwaya lebenkele e le Dijo kapa Maeto, ba bang ba e fumana e nepahetse ka bowona.</string>
-    <string name="comm_p2_title">Ke sebopeho feela, le ka mohla e seng molaetsa wa hao</string>
-    <string name="comm_p2_body">Fono ya hao e tlosa mabitso, ditjhelete, dinomoro tsa akhaonte, dinomoro tsa fono, dikhoutu le di-link pele ho arolelanwa letho. Ka mohlala:</string>
-    <string name="comm_p2_before">Molaetsa wa hao (mohlala o iqapetsweng)</string>
-    <string name="comm_p2_after">Se arolelanwang</string>
-    <string name="comm_p2_never">Melaetsa e tswang ho batho le ho dikhontheke tsa hao ha e arolelanwe le ka mohla, esita le ditefo tse yang ho batho.</string>
-    <string name="comm_p3_title">O ka bona tsohle</string>
-    <string name="comm_p3_body">Ho bonahala ka botlalo: Disetting, Seo ke se arolelaneng e bontsha ntho e nngwe le e nngwe hantle jwalo ka ha e tswa fonong ya hao. O ka e boloka e le faele, wa e hlakola ho seva ya rona, kapa wa emisa nako efe kapa efe.</string>
-    <string name="comm_p3_ask">Na o ka rata ho kenya letsoho? Ke batho feela ba kenyang letsoho ba fumanang dintjhafatso tsa setjhaba. O ka fetola sena nako efe kapa efe ho Disetting.</string>
-    <string name="comm_p3_on">Kenya letsoho setjhabeng e butswe. O ka e kwala hona jwale kapa nako efe kapa efe ho Disetting.</string>
     <string name="comm_next">E latelang</string>
-    <string name="comm_share">Arolelana</string>
-    <string name="comm_not_now">Eseng hona jwale</string>
     <string name="comm_continue">Tswela pele</string>
-    <string name="comm_turn_off">Kwala</string>
 </resources>

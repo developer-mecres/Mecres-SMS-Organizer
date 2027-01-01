@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Oku kucima yonke into le fowuni yabelene ngayo kwiseva yethu nakolu luhlu, kwaye kuqalise ikhowudi entsha engacwangciswanga yayo nantoni na oza kwabelana ngayo kamva. Apho ubuncinane iinethiwekhi ezi-3 zixele ifomathi efanayo okanye ivenkile efanayo, ivoti yakho ihlala kuphela njengenani nje, kungekho nto iyidibanisa nawe okanye nale fowuni. I-akhawunti edibeneyo owabelane ngayo neqabane lakho yahlukile, kwiisetingi ze-Imali.</string>
     <string name="shared_deleted">Icinyiwe kwiseva yethu nakule fowuni.</string>
     <string name="shared_delete_failed">Asikwazanga ukufikelela kwiseva yethu. Akukho nto icinyiweyo. Jonga uqhagamshelo lwakho uze uzame kwakhona.</string>
-    <string name="comm_p1_title">Nceda imiyalezo yawo wonke umntu izihlele</string>
-    <string name="comm_p1_body">Iibhanki neevenkile ziyayitshintsha indlela imiyalezo yazo ekhangeleka ngayo. Xa umntu omnye ehambisa umyalezo kudidi olufanelekileyo, ii-app zabo bonke abantu zingafunda ifomathi entsha phakathi kosuku.</string>
-    <string name="comm_p1_body2">Kunjalo nakwinkcitho: xa ufaka ithegi ethi Ukutya okanye Ukuhamba kwivenkile, abanye bayifumana ichanekile ngokuzenzekelayo.</string>
-    <string name="comm_p2_title">Ifomathi kuphela, hayi umyalezo wakho</string>
-    <string name="comm_p2_body">Ifowuni yakho isusa amagama, izixa, iinombolo ze-akhawunti, iinombolo zefowuni, iikhowudi neelinki phambi kokuba kwabelwane ngantoni na. Umzekelo:</string>
-    <string name="comm_p2_before">Umyalezo wakho (umzekelo oqanjiweyo)</string>
-    <string name="comm_p2_after">Into kwabelwana ngayo</string>
-    <string name="comm_p2_never">Imiyalezo evela ebantwini nakubantu obaqhagamshelana nabo ayize yabelwane, kwaye neentlawulo eziya ebantwini azabelwana.</string>
-    <string name="comm_p3_title">Ungabona yonke into</string>
-    <string name="comm_p3_body">Kucace ngokupheleleyo: iiSetingi, Endabelane ngazo ibonisa yonke into kanye njengoko iphuma kwifowuni yakho. Ungayikhupha, uyicime kwiseva yethu, okanye uyeke nanini na.</string>
-    <string name="comm_p3_ask">Ungathanda ukuba negalelo? Kuphela abantu abanegalelo abafumana uhlaziyo loluntu. Ungakutshintsha oku nanini na kwiiSetingi.</string>
-    <string name="comm_p3_on">Ukuba negalelo eluntwini kuvuliwe. Ungakuvala ngoku okanye nanini na kwiiSetingi.</string>
     <string name="comm_next">Okulandelayo</string>
-    <string name="comm_share">Yabelana</string>
-    <string name="comm_not_now">Hayi ngoku</string>
     <string name="comm_continue">Qhubeka</string>
-    <string name="comm_turn_off">Vala</string>
 </resources>

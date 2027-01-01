@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ev her tiştê ku vê telefonê parve kiriye ji servera me û ji vê lîsteyê jê dibe, û ji bo her tiştê ku tu paşê parve bikî kodeke nû ya rasthatî dide destpêkirin. Li cihê ku herî kêm 3 toran heman şêwe an dikan ragihandibe, dengê te tenê wek hejmareke sade dimîne, bêyî tiştekî ku wê bi te an vê telefonê ve girê bide. Hesabekî hevpar ê ku te bi hevjîna xwe re parve kiriye cuda ye, di mîhengên Darayî de ye.</string>
     <string name="shared_deleted">Ji servera me û ji vê telefonê hate jêbirin.</string>
     <string name="shared_delete_failed">Em negihîştin servera xwe. Tiştek nehat jêbirin. Girêdana xwe kontrol bike û dîsa biceribîne.</string>
-    <string name="comm_p1_title">Alîkarî bike ku peyamên her kesî bi xwe rêz bibin</string>
-    <string name="comm_p1_body">Bank û dikan şêweyê peyamên xwe diguherînin. Gava kesek peyamekê dibe kategoriya rast, sepana her kesî dikare di nava rojekê de şêweyê nû fêr bibe.</string>
-    <string name="comm_p1_body2">Ji bo xerciyan jî wisa ye: gava tu dikanekê wek Xwarin an Rêwîtî etîket dikî, yên din bixweber rast distînin.</string>
-    <string name="comm_p2_title">Tenê şêwe, qet peyama te na</string>
-    <string name="comm_p2_body">Berî ku tiştek bê parvekirin, telefona te nav, mîqdar, hejmarên hesabê, hejmarên telefonê, kod û lînkan radike. Mînak:</string>
-    <string name="comm_p2_before">Peyama te (mînaka çêkirî)</string>
-    <string name="comm_p2_after">Tiştê ku tê parvekirin</string>
-    <string name="comm_p2_never">Peyamên ji mirovan û ji kontaktên te qet nayên parvekirin, dayînên ji mirovan re jî nayên parvekirin.</string>
-    <string name="comm_p3_title">Tu dikarî her tiştî bibînî</string>
-    <string name="comm_p3_body">Bi tevahî zelal e: Mîheng, Tiştên ku min parve kirine her tiştî tam wek ku ji telefona te derdikeve nîşan dide. Tu dikarî wê derxî, ji servera me jê bibî, an kengê bixwazî rawestînî.</string>
-    <string name="comm_p3_ask">Tu dixwazî beşdar bibî? Tenê kesên ku beşdar dibin nûkirinên civakê distînin. Tu dikarî vê kengê bixwazî di Mîhengan de biguherînî.</string>
-    <string name="comm_p3_on">Beşdarî civakê bibe vekirî ye. Tu dikarî niha an kengê bixwazî di Mîhengan de bigirî.</string>
     <string name="comm_next">Pêş</string>
-    <string name="comm_share">Parve bike</string>
-    <string name="comm_not_now">Niha na</string>
     <string name="comm_continue">Berdewam bike</string>
-    <string name="comm_turn_off">Bigire</string>
 </resources>

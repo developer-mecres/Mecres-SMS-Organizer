@@ -50,21 +50,6 @@
     <string name="shared_delete_body">See kustutab kõik, mida see telefon on jaganud, meie serverist ja sellest loendist ning loob uue juhusliku koodi kõige jaoks, mida edaspidi jagad. Kui vähemalt 3 võrku teatasid samast vormingust või poest, jääb sinu hääl alles ainult lihtsa arvuna, ilma millegita, mis seoks selle sinu või selle telefoniga. Partneriga jagatud ühiskonto on eraldi, Rahaasjade seadetes.</string>
     <string name="shared_deleted">Kustutatud meie serverist ja sellest telefonist.</string>
     <string name="shared_delete_failed">Meie serveriga ei saanud ühendust. Midagi ei kustutatud. Kontrolli ühendust ja proovi uuesti.</string>
-    <string name="comm_p1_title">Aita kõigi sõnumitel end ise sortida</string>
-    <string name="comm_p1_body">Pangad ja poed muudavad oma sõnumite kuju. Kui üks inimene teisaldab sõnumi õigesse kategooriasse, saab kõigi rakendus uue vormingu päeva jooksul selgeks.</string>
-    <string name="comm_p1_body2">Sama toimib kuludega: kui sildistad poe kui Toit või Reisimine, saavad teised selle automaatselt õigesti.</string>
-    <string name="comm_p2_title">Ainult vorming, mitte kunagi sinu sõnum</string>
-    <string name="comm_p2_body">Sinu telefon eemaldab enne jagamist nimed, summad, kontonumbrite numbrid, telefoninumbrid, koodid ja lingid. Näiteks:</string>
-    <string name="comm_p2_before">Sinu sõnum (väljamõeldud näide)</string>
-    <string name="comm_p2_after">Mida jagatakse</string>
-    <string name="comm_p2_never">Inimestelt ja sinu kontaktidelt tulnud sõnumeid ei jagata kunagi, samuti mitte makseid inimestele.</string>
-    <string name="comm_p3_title">Sa näed kõike</string>
-    <string name="comm_p3_body">Kõik on täiesti läbipaistev: Seaded › „Mida olen jaganud” näitab iga üksust täpselt sellisena, nagu see sinu telefonist lahkub. Saad selle eksportida, meie serverist kustutada või igal ajal lõpetada.</string>
-    <string name="comm_p3_ask">Kas soovid panustada? Kogukonna uuendusi saavad ainult need, kes panustavad. Saad seda igal ajal seadetes muuta.</string>
-    <string name="comm_p3_on">„Panusta kogukonda” on sees. Saad selle kohe või igal ajal seadetes välja lülitada.</string>
     <string name="comm_next">Edasi</string>
-    <string name="comm_share">Jaga</string>
-    <string name="comm_not_now">Mitte praegu</string>
     <string name="comm_continue">Jätka</string>
-    <string name="comm_turn_off">Lülita välja</string>
 </resources>

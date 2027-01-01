@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Usuwa to z naszego serwera i z tej listy wszystko, co udostępnił ten telefon, i tworzy nowy losowy kod dla tego, co udostępnisz później. Gdy co najmniej 3 sieci zgłosiły ten sam format lub sklep, Twój głos zostaje tylko jako zwykła liczba, bez niczego, co łączy go z Tobą lub tym telefonem. Wspólne konto z partnerem jest osobno, w ustawieniach Finansów.</string>
     <string name="shared_deleted">Usunięto z naszego serwera i z tego telefonu.</string>
     <string name="shared_delete_failed">Nie udało się połączyć z naszym serwerem. Nic nie usunięto. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="comm_p1_title">Niech wiadomości wszystkich sortują się same</string>
-    <string name="comm_p1_body">Banki i sklepy zmieniają wygląd swoich wiadomości. Gdy jedna osoba przeniesie wiadomość do właściwej kategorii, aplikacja każdego może nauczyć się nowego formatu w ciągu doby.</string>
-    <string name="comm_p1_body2">Z wydatkami jest tak samo: gdy oznaczysz sklep jako Jedzenie albo Podróże, inni dostaną to automatycznie.</string>
-    <string name="comm_p2_title">Tylko format, nigdy Twoja wiadomość</string>
-    <string name="comm_p2_body">Telefon usuwa imiona, kwoty, cyfry kont, numery telefonów, kody i linki, zanim cokolwiek udostępni. Na przykład:</string>
-    <string name="comm_p2_before">Twoja wiadomość (zmyślony przykład)</string>
-    <string name="comm_p2_after">Co jest udostępniane</string>
-    <string name="comm_p2_never">Wiadomości od ludzi i od Twoich kontaktów nigdy nie są udostępniane, podobnie jak płatności dla ludzi.</string>
-    <string name="comm_p3_title">Możesz wszystko zobaczyć</string>
-    <string name="comm_p3_body">Wszystko jest jawne: w Ustawieniach, w sekcji Co udostępniłem, widać każdy element dokładnie tak, jak opuszcza telefon. Możesz go wyeksportować, usunąć z naszego serwera albo w każdej chwili przestać.</string>
-    <string name="comm_p3_ask">Chcesz pomagać? Tylko osoby, które pomagają, dostają aktualizacje od społeczności. Możesz to zmienić w każdej chwili w Ustawieniach.</string>
-    <string name="comm_p3_on">Pomagaj społeczności jest włączone. Możesz to wyłączyć teraz albo w każdej chwili w Ustawieniach.</string>
     <string name="comm_next">Dalej</string>
-    <string name="comm_share">Udostępnij</string>
-    <string name="comm_not_now">Nie teraz</string>
     <string name="comm_continue">Kontynuuj</string>
-    <string name="comm_turn_off">Wyłącz</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Þetta eyðir öllu sem þessi sími hefur deilt, af þjóninum okkar og úr þessum lista, og býr til nýjan handahófskenndan kóða fyrir það sem þú deilir síðar. Þar sem að minnsta kosti 3 net tilkynntu sama snið eða verslun stendur atkvæðið þitt aðeins eftir sem einföld talning, án nokkurs sem tengir það við þig eða þennan síma. Sameiginlegur reikningur sem þú deilir með maka þínum er sér, í stillingum Fjármála.</string>
     <string name="shared_deleted">Eytt af þjóninum okkar og úr þessum síma.</string>
     <string name="shared_delete_failed">Ekki náðist samband við þjóninn okkar. Engu var eytt. Athugaðu nettenginguna og reyndu aftur.</string>
-    <string name="comm_p1_title">Hjálpaðu skilaboðum allra að flokkast sjálfkrafa</string>
-    <string name="comm_p1_body">Bankar og verslanir breyta því hvernig skilaboðin þeirra líta út. Þegar einn einstaklingur færir skilaboð í réttan flokk getur app allra lært nýja sniðið innan sólarhrings.</string>
-    <string name="comm_p1_body2">Það sama gildir um útgjöld: þegar þú flokkar verslun sem Matur eða Ferðalög fá aðrir það rétt sjálfkrafa.</string>
-    <string name="comm_p2_title">Aðeins sniðið, aldrei skilaboðin þín</string>
-    <string name="comm_p2_body">Síminn þinn fjarlægir nöfn, upphæðir, reikningsnúmer, símanúmer, kóða og hlekki áður en nokkru er deilt. Til dæmis:</string>
-    <string name="comm_p2_before">Skilaboðin þín (tilbúið dæmi)</string>
-    <string name="comm_p2_after">Það sem er deilt</string>
-    <string name="comm_p2_never">Skilaboðum frá fólki og tengiliðum þínum er aldrei deilt, og ekki heldur greiðslum til einstaklinga.</string>
-    <string name="comm_p3_title">Þú getur séð allt</string>
-    <string name="comm_p3_body">Allt er fullkomlega gagnsætt: Stillingar, Það sem ég hef deilt sýnir hvert atriði nákvæmlega eins og það fer úr símanum þínum. Þú getur flutt það út, eytt því af þjóninum okkar eða hætt hvenær sem er.</string>
-    <string name="comm_p3_ask">Viltu leggja þitt af mörkum? Aðeins þau sem leggja sitt af mörkum fá uppfærslur frá samfélaginu. Þú getur breytt þessu hvenær sem er í Stillingum.</string>
-    <string name="comm_p3_on">Kveikt er á Leggja samfélaginu lið. Þú getur slökkt á því núna eða hvenær sem er í Stillingum.</string>
     <string name="comm_next">Áfram</string>
-    <string name="comm_share">Deila</string>
-    <string name="comm_not_now">Ekki núna</string>
     <string name="comm_continue">Halda áfram</string>
-    <string name="comm_turn_off">Slökkva</string>
 </resources>

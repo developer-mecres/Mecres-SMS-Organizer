@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Dine-delete nito sa server namin at sa listahang ito ang lahat ng naibahagi ng phone na ito, at gagawa ng bagong random code para sa anumang ibabahagi mo pagkatapos. Kung saan may hindi bababa sa 3 network na nag-ulat ng parehong format o tindahan, mananatili lang ang boto mo bilang simpleng bilang, na walang anumang nag-uugnay nito sa iyo o sa phone na ito. Hiwalay ang joint account mo kasama ang partner mo, nasa settings ng Finance.</string>
     <string name="shared_deleted">Na-delete sa server namin at sa phone na ito.</string>
     <string name="shared_delete_failed">Hindi maabot ang server namin. Walang na-delete. Tingnan ang koneksyon mo at subukan ulit.</string>
-    <string name="comm_p1_title">Tulungang kusang maayos ang mga mensahe ng lahat</string>
-    <string name="comm_p1_body">Binabago ng mga bangko at tindahan ang itsura ng mga mensahe nila. Kapag may isang taong naglipat ng mensahe sa tamang kategorya, matututunan ng app ng lahat ang bagong format sa loob ng isang araw.</string>
-    <string name="comm_p1_body2">Ganoon din sa mga gastos: kapag na-tag mo ang isang tindahan bilang Pagkain o Biyahe, tama na rin ito agad para sa iba.</string>
-    <string name="comm_p2_title">Format lang, hindi kailanman ang mensahe mo</string>
-    <string name="comm_p2_body">Tinatanggal ng phone mo ang mga pangalan, halaga, numero ng account, numero ng telepono, code at link bago may ibahagi. Halimbawa:</string>
-    <string name="comm_p2_before">Ang mensahe mo (gawa-gawang halimbawa)</string>
-    <string name="comm_p2_after">Ang ibinabahagi</string>
-    <string name="comm_p2_never">Hindi kailanman ibinabahagi ang mga mensahe mula sa mga tao at sa mga contact mo, pati ang mga bayad sa mga tao.</string>
-    <string name="comm_p3_title">Makikita mo ang lahat</string>
-    <string name="comm_p3_body">Lantad ang lahat: sa Settings, ipinapakita ng Ang mga naibahagi ko ang bawat item eksakto kung paano ito umaalis sa phone mo. Pwede mo itong i-export, i-delete sa server namin, o itigil anumang oras.</string>
-    <string name="comm_p3_ask">Gusto mo bang mag-ambag? Ang mga nag-aambag lang ang nakakatanggap ng mga update ng komunidad. Pwede mo itong baguhin anumang oras sa Settings.</string>
-    <string name="comm_p3_on">Naka-on ang Mag-ambag sa komunidad. Pwede mo itong i-off ngayon o anumang oras sa Settings.</string>
     <string name="comm_next">Susunod</string>
-    <string name="comm_share">Ibahagi</string>
-    <string name="comm_not_now">Hindi muna</string>
     <string name="comm_continue">Magpatuloy</string>
-    <string name="comm_turn_off">I-off</string>
 </resources>

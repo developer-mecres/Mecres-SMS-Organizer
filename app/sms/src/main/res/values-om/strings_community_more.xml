@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Kun waan bilbilli kun qoode hunda sarvara keenyaa fi tarree kana irraa haqa, akkasumas waan booda qoodduuf koodii tasaa haaraa jalqaba. Bakka neetworkiiwwan yoo xiqqaate 3 bifa ykn suuqii wal fakkaatu gabaasanitti, sagaleen kee lakkoofsa qofa ta\'ee hafa, waan siin ykn bilbila kana waliin walitti hidhu tokko malee. Herregni waloo hiriyaa kee waliin qoodde adda, Qindaa\'ina Maallaqaa keessa jira.</string>
     <string name="shared_deleted">Sarvara keenyaa fi bilbila kana irraa haqameera.</string>
     <string name="shared_delete_failed">Sarvara keenya qaqqabuu hin dandeenye. Wanti tokkollee hin haqamne. Walqunnamtii kee ilaaliitii irra deebi\'ii yaali.</string>
-    <string name="comm_p1_title">Ergaawwan nama hundaa ofumaan akka qoqqoodaman gargaari</string>
-    <string name="comm_p1_body">Baankiiwwan fi suuqiiwwan bifa ergaa isaanii ni jijjiiru. Namni tokko ergaa tokko gara ramaddii sirriitti yoo dabarse, appiin nama hundaa guyyaa tokko keessatti bifa haaraa baruu danda\'a.</string>
-    <string name="comm_p1_body2">Baasiif illee akkasuma: yeroo ati suuqii tokko akka Nyaata ykn Imalaatti mallatteessitu, warri kaan ofumaan sirriitti argatu.</string>
-    <string name="comm_p2_title">Bifa qofa, ergaa kee gonkumaa miti</string>
-    <string name="comm_p2_body">Wanti tokko osoo hin qoodamin dura, bilbilli kee maqaawwan, hanga maallaqaa, lakkoofsa herregaa, lakkoofsa bilbilaa, koodii fi liinkiiwwan ni haqa. Fakkeenyaaf:</string>
-    <string name="comm_p2_before">Ergaa kee (fakkeenya uumame)</string>
-    <string name="comm_p2_after">Waan qoodamu</string>
-    <string name="comm_p2_never">Ergaawwan namoota irraa fi quunnamtii kee irraa dhufan gonkumaa hin qoodaman, kaffaltiin namootaaf godhamus hin qoodamu.</string>
-    <string name="comm_p3_title">Hunda ilaaluu dandeessa</string>
-    <string name="comm_p3_body">Guutummaatti ifa: Qindaa\'ina keessatti Waan ani qoode wanta hunda akkuma bilbila kee irraa bahutti agarsiisa. Baasuu, sarvara keenya irraa haquu ykn yeroo kamiyyuu dhaabuu dandeessa.</string>
-    <string name="comm_p3_ask">Gumaachuu barbaaddaa? Namoota gumaachan qofatu haaromsa hawaasaa argata. Kana yeroo kamiyyuu Qindaa\'ina keessatti jijjiiruu dandeessa.</string>
-    <string name="comm_p3_on">Hawaasaaf gumaachuun banaadha. Amma ykn yeroo kamiyyuu Qindaa\'ina keessatti cufuu dandeessa.</string>
     <string name="comm_next">Itti aanu</string>
-    <string name="comm_share">Qoodi</string>
-    <string name="comm_not_now">Amma miti</string>
     <string name="comm_continue">Itti fufi</string>
-    <string name="comm_turn_off">Cufi</string>
 </resources>

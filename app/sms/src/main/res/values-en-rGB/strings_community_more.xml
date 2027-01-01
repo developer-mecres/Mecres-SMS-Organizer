@@ -50,21 +50,6 @@
     <string name="shared_delete_body">This deletes everything this phone shared from our server and this list, and starts a new random code for anything you share later. Where at least 3 networks reported the same format or shop, your vote stays only as a plain count, with nothing that links it to you or this phone. A joint account shared with your partner is separate, in Finance settings.</string>
     <string name="shared_deleted">Deleted from our server and from this phone.</string>
     <string name="shared_delete_failed">Couldn\'t reach our server. Nothing was deleted. Check your connection and try again.</string>
-    <string name="comm_p1_title">Help everyone\'s messages sort themselves</string>
-    <string name="comm_p1_body">Banks and shops change how their messages look. When one person moves a message to the right category, everyone\'s app can learn the new format within a day.</string>
-    <string name="comm_p1_body2">The same works for spends: when you tag a shop as Food or Travel, others get it right automatically.</string>
-    <string name="comm_p2_title">Only the format, never your message</string>
-    <string name="comm_p2_body">Your phone removes names, amounts, account digits, phone numbers, codes and links before anything is shared. For example:</string>
-    <string name="comm_p2_before">Your message (made-up example)</string>
-    <string name="comm_p2_after">What is shared</string>
-    <string name="comm_p2_never">Messages from people and from your contacts are never shared, and nor are payments to people.</string>
-    <string name="comm_p3_title">You can see everything</string>
-    <string name="comm_p3_body">It\'s completely transparent: Settings, What I\'ve shared shows every item exactly as it leaves your phone. You can export it, delete it from our server, or stop at any time.</string>
-    <string name="comm_p3_ask">Would you like to contribute? Only people who contribute get the community\'s updates. You can change this any time in Settings.</string>
-    <string name="comm_p3_on">Contribute to community is on. You can turn it off now or any time in Settings.</string>
     <string name="comm_next">Next</string>
-    <string name="comm_share">Share</string>
-    <string name="comm_not_now">Not now</string>
     <string name="comm_continue">Continue</string>
-    <string name="comm_turn_off">Turn off</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Hii inafuta kwenye seva yetu na kwenye orodha hii kila kitu simu hii ilishiriki, na kuanzisha msimbo mpya wa nasibu kwa chochote utakachoshiriki baadaye. Pale ambapo angalau mitandao 3 iliripoti muundo au duka hilo hilo, kura yako inabaki kama hesabu tu, bila kitu chochote kinachoiunganisha na wewe au simu hii. Akaunti ya pamoja na mwenzi wako ni tofauti, kwenye mipangilio ya Fedha.</string>
     <string name="shared_deleted">Imefutwa kwenye seva yetu na kwenye simu hii.</string>
     <string name="shared_delete_failed">Imeshindikana kufikia seva yetu. Hakuna kilichofutwa. Angalia muunganisho wako kisha ujaribu tena.</string>
-    <string name="comm_p1_title">Saidia ujumbe wa kila mtu ujipange wenyewe</string>
-    <string name="comm_p1_body">Benki na maduka hubadilisha jinsi ujumbe wao unavyoonekana. Mtu mmoja anapohamisha ujumbe kwenye kundi sahihi, programu ya kila mtu inaweza kujifunza muundo mpya ndani ya siku moja.</string>
-    <string name="comm_p1_body2">Vivyo hivyo kwa matumizi: unapoweka duka kama Chakula au Usafiri, wengine wanalipata sahihi moja kwa moja.</string>
-    <string name="comm_p2_title">Muundo pekee, kamwe si ujumbe wako</string>
-    <string name="comm_p2_body">Simu yako huondoa majina, kiasi cha pesa, tarakimu za akaunti, namba za simu, misimbo na viungo kabla ya kushiriki chochote. Kwa mfano:</string>
-    <string name="comm_p2_before">Ujumbe wako (mfano wa kubuni)</string>
-    <string name="comm_p2_after">Kinachoshirikiwa</string>
-    <string name="comm_p2_never">Ujumbe kutoka kwa watu na kutoka kwa anwani zako haushirikiwi kamwe, wala malipo kwa watu.</string>
-    <string name="comm_p3_title">Unaweza kuona kila kitu</string>
-    <string name="comm_p3_body">Ni wazi kabisa: kwenye Mipangilio, Nilichoshiriki huonyesha kila kitu hasa kama kinavyoondoka kwenye simu yako. Unaweza kukisafirisha, kukifuta kwenye seva yetu, au kuacha wakati wowote.</string>
-    <string name="comm_p3_ask">Ungependa kuchangia? Wanaochangia pekee ndio hupata masasisho ya jumuiya. Unaweza kubadilisha hili wakati wowote kwenye Mipangilio.</string>
-    <string name="comm_p3_on">Changia jumuiya imewashwa. Unaweza kuizima sasa au wakati wowote kwenye Mipangilio.</string>
     <string name="comm_next">Ifuatayo</string>
-    <string name="comm_share">Shiriki</string>
-    <string name="comm_not_now">Si sasa</string>
     <string name="comm_continue">Endelea</string>
-    <string name="comm_turn_off">Zima</string>
 </resources>

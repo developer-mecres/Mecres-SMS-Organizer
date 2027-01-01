@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Elimina dal nostro server e da questo elenco tutto ciò che questo telefono ha condiviso, e crea un nuovo codice casuale per ciò che condividerai in seguito. Dove almeno 3 reti hanno segnalato lo stesso formato o negozio, il tuo voto resta solo come semplice conteggio, senza nulla che lo colleghi a te o a questo telefono. Un conto cointestato con il partner è a parte, nelle impostazioni di Finanze.</string>
     <string name="shared_deleted">Eliminato dal nostro server e da questo telefono.</string>
     <string name="shared_delete_failed">Impossibile raggiungere il nostro server. Non è stato eliminato nulla. Controlla la connessione e riprova.</string>
-    <string name="comm_p1_title">Aiuta i messaggi di tutti a ordinarsi da soli</string>
-    <string name="comm_p1_body">Banche e negozi cambiano l\'aspetto dei loro messaggi. Quando una persona sposta un messaggio nella categoria giusta, l\'app di tutti può imparare il nuovo formato entro un giorno.</string>
-    <string name="comm_p1_body2">Lo stesso vale per le spese: quando classifichi un negozio come Cibo o Viaggi, gli altri lo trovano già nella categoria giusta.</string>
-    <string name="comm_p2_title">Solo il formato, mai il tuo messaggio</string>
-    <string name="comm_p2_body">Il telefono toglie nomi, importi, cifre dei conti, numeri di telefono, codici e link prima di condividere qualsiasi cosa. Ad esempio:</string>
-    <string name="comm_p2_before">Il tuo messaggio (esempio inventato)</string>
-    <string name="comm_p2_after">Cosa viene condiviso</string>
-    <string name="comm_p2_never">I messaggi di persone e dei tuoi contatti non vengono mai condivisi, e nemmeno i pagamenti a persone.</string>
-    <string name="comm_p3_title">Puoi vedere tutto</string>
-    <string name="comm_p3_body">È tutto trasparente: in Impostazioni, Cosa ho condiviso mostra ogni elemento esattamente come esce dal tuo telefono. Puoi esportarlo, eliminarlo dal nostro server o smettere quando vuoi.</string>
-    <string name="comm_p3_ask">Vuoi contribuire? Solo chi contribuisce riceve gli aggiornamenti della community. Puoi cambiare idea quando vuoi in Impostazioni.</string>
-    <string name="comm_p3_on">Contribuisci alla community è attivo. Puoi disattivarlo ora o quando vuoi in Impostazioni.</string>
     <string name="comm_next">Avanti</string>
-    <string name="comm_share">Condividi</string>
-    <string name="comm_not_now">Non ora</string>
     <string name="comm_continue">Continua</string>
-    <string name="comm_turn_off">Disattiva</string>
 </resources>

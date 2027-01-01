@@ -159,8 +159,7 @@ class RenderingMatrixTest {
         onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick), useUnmergedTree = false)
 
     @Test fun welcome() = each("welcome", { OnboardingWelcome(onGetStarted = {}, onLanguage = {}, onPrivacyPolicy = {}, logo = { MecresBrandMark() }) }) {
-        compose.onNodeWithTag("get_started").assertIsDisplayed()
-        compose.onNodeWithTag("privacy_link").assertIsDisplayed()
+        compose.onNodeWithTag("welcome_next").assertIsDisplayed()
     }
 
     @Test fun permissions() {

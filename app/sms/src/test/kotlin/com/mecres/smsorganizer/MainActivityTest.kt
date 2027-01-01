@@ -20,26 +20,30 @@ import org.robolectric.RobolectricTestRunner
 class MainActivityTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    /** The community screens (29 Dec 2026) come between the welcome and the permissions. Test phones are in the US. */
-    private fun passCommunity() {
-        compose.onNodeWithTag("comm_next").assertIsDisplayed().performClick()
-        compose.onNodeWithTag("comm_next").performClick()
-        compose.onNodeWithTag("comm_continue").performClick()
+    /** Through the three welcome slides. */
+    private fun passWelcome() {
+        repeat(2) { compose.onNodeWithTag("welcome_next").assertIsDisplayed().performClick(); compose.waitForIdle() }
+        compose.onNodeWithTag("get_started").assertIsDisplayed().performClick()
     }
 
-    @Test fun firstStartShowsWelcomeThenCommunityThenPermissions() {
-        compose.onNodeWithTag("get_started").assertIsDisplayed().performClick()
-        passCommunity()
+    @Test fun firstStartShowsWelcomeThenPermissions() {
+        passWelcome()
         compose.onNodeWithTag("perm_title").assertIsDisplayed()
         compose.onNodeWithTag("row_default_sms").assertExists()
+        // Community sharing comes only after the permissions.
+        compose.onNodeWithTag("comm_next").assertDoesNotExist()
         // Finish stays off until the Needed rows are done (no SMS role in a fresh test phone).
         compose.onNodeWithTag("finish").assertExists()
     }
 
+    @Test fun skipWithoutTheSmsRoleSaysTheAppCannotWorkYet() {
+        passWelcome()
+        compose.onNodeWithTag("skip").performClick()
+        compose.onNodeWithTag("declined_title").assertIsDisplayed()
+    }
+
     @Test fun recreatingTheActivityKeepsTheStep() {
-        compose.onNodeWithTag("get_started").performClick()
-        compose.activityRule.scenario.recreate()
-        passCommunity()
+        passWelcome()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithTag("perm_title").assertIsDisplayed()
     }

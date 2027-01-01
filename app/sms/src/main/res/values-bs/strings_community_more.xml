@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ovo briše sve što je ovaj telefon podijelio sa našeg servera i sa ove liste, i pokreće novi nasumični kod za sve što ubuduće podijeliš. Ako su najmanje 3 mreže prijavile isti format ili prodavnicu, tvoj glas ostaje samo kao običan broj, bez ičega što ga povezuje s tobom ili ovim telefonom. Zajednički račun koji dijeliš sa partnerom je odvojen, u postavkama Finansija.</string>
     <string name="shared_deleted">Obrisano sa našeg servera i sa ovog telefona.</string>
     <string name="shared_delete_failed">Nije moguće povezati se sa našim serverom. Ništa nije obrisano. Provjeri internet konekciju i pokušaj ponovo.</string>
-    <string name="comm_p1_title">Pomozi da se svačije poruke same razvrstavaju</string>
-    <string name="comm_p1_body">Banke i prodavnice mijenjaju izgled svojih poruka. Kad jedna osoba premjesti poruku u pravu kategoriju, svačija aplikacija može naučiti novi format u roku od jednog dana.</string>
-    <string name="comm_p1_body2">Isto važi i za potrošnju: kad označiš prodavnicu kao Hrana ili Putovanja, drugima se automatski tačno razvrsta.</string>
-    <string name="comm_p2_title">Samo format, nikad tvoja poruka</string>
-    <string name="comm_p2_body">Tvoj telefon uklanja imena, iznose, brojeve računa, brojeve telefona, kodove i linkove prije nego što se išta podijeli. Na primjer:</string>
-    <string name="comm_p2_before">Tvoja poruka (izmišljen primjer)</string>
-    <string name="comm_p2_after">Šta se dijeli</string>
-    <string name="comm_p2_never">Poruke od ljudi i tvojih kontakata nikad se ne dijele, kao ni plaćanja ljudima.</string>
-    <string name="comm_p3_title">Sve možeš vidjeti</string>
-    <string name="comm_p3_body">Potpuno je transparentno: Postavke, Moji podijeljeni podaci prikazuju svaku stavku tačno onako kako napušta tvoj telefon. Možeš je izvesti, obrisati sa našeg servera ili prestati bilo kad.</string>
-    <string name="comm_p3_ask">Želiš li doprinijeti? Ažuriranja zajednice dobijaju samo oni koji doprinose. Ovo možeš promijeniti bilo kad u Postavkama.</string>
-    <string name="comm_p3_on">Doprinos zajednici je uključen. Možeš ga isključiti sada ili bilo kad u Postavkama.</string>
     <string name="comm_next">Dalje</string>
-    <string name="comm_share">Dijeli</string>
-    <string name="comm_not_now">Ne sada</string>
     <string name="comm_continue">Nastavi</string>
-    <string name="comm_turn_off">Isključi</string>
 </resources>

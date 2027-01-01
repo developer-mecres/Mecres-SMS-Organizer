@@ -2,20 +2,15 @@ package com.mecres.smsorganizer
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -25,79 +20,74 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Button
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import com.mecres.core.designsystem.LocalMecresColors
+import com.mecres.core.ui.PageDots
 import com.mecres.core.ui.str
 
 /**
- * Community sharing explained before anything is shared (Arif, 29 Dec 2026): why it helps, what exactly is sent (a
- * made-up message before and after masking), and that everything sent can be seen and deleted.
- *
- * Where the law wants a yes first ([askFirst], e.g. EU and UK), the last page asks, with "Share" and "Not now" the
- * same size and weight and nothing chosen beforehand, so the choice is freely given. Elsewhere it tells the user that
- * sharing is on and offers "Turn off" just as prominently. Buttons are pinned under the scrolling text.
+ * Community sharing, shown after the permissions (approved 1 Jan 2027): expense categories, message types, then the
+ * history and the switch. The switch starts off where the law wants a yes first ([askFirst], e.g. EU and UK) and on
+ * elsewhere; nothing is sent before Continue. The button is pinned under the scrolling text.
  */
 @Composable
 fun CommunityOnboarding(askFirst: Boolean, onChoice: (share: Boolean) -> Unit, onPrivacyPolicy: () -> Unit) {
     var page by rememberSaveable { mutableIntStateOf(0) }
+    var share by rememberSaveable { mutableStateOf(!askFirst) }
     BackHandler(enabled = page > 0) { page-- }
     Column(Modifier.fillMaxSize().padding(20.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Dots(page)
             when (page) {
-                0 -> {
-                    Title("comm_p1_title")
-                    Body("comm_p1_body")
-                    Body("comm_p1_body2")
-                }
-                1 -> {
-                    Title("comm_p2_title")
-                    Body("comm_p2_body")
-                    Label("comm_p2_before")
-                    Sample("comm_p2_example_before")
-                    Label("comm_p2_after")
-                    Sample("comm_p2_example_after")
-                    Body("comm_p2_never")
-                }
+                0 -> SharedThing("comm_spend_title", "comm_spend_body", "comm_spend_privacy")
+                1 -> SharedThing("comm_type_title", "comm_type_body", "comm_type_privacy")
                 else -> {
-                    Title("comm_p3_title")
-                    Body("comm_p3_body")
-                    Body(if (askFirst) "comm_p3_ask" else "comm_p3_on")
-                    TextButton(onClick = onPrivacyPolicy, modifier = Modifier.testTag("comm_privacy")) { Text(str("common_privacy_policy")) }
+                    Title("comm_history_title")
+                    Body("comm_history_body")
+                    Row(
+                        Modifier.fillMaxWidth().background(LocalMecresColors.current.rowAlt, RoundedCornerShape(16.dp))
+                            .toggleable(share, role = Role.Switch) { share = it }.padding(16.dp).testTag("comm_toggle"),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(str("comm_toggle"), style = MaterialTheme.typography.titleSmall)
+                            Text(str(if (share) "comm_toggle_on" else "comm_toggle_off"), style = MaterialTheme.typography.bodyMedium)
+                        }
+                        Switch(checked = share, onCheckedChange = null)
+                    }
+                    Text(str("comm_toggle_note"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            PageDots(page, 3)
             if (page < 2) {
-                OutlinedButton(onClick = { page++ }, modifier = Modifier.weight(1f).testTag("comm_next")) { Text(str("comm_next")) }
-            } else if (askFirst) {
-                // Same kind of button, same size, side by side: neither answer is pushed.
-                OutlinedButton(onClick = { onChoice(false) }, modifier = Modifier.weight(1f).testTag("comm_not_now")) { Text(str("comm_not_now")) }
-                OutlinedButton(onClick = { onChoice(true) }, modifier = Modifier.weight(1f).testTag("comm_share")) { Text(str("comm_share")) }
+                Button(onClick = { page++ }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("comm_next")) { Text(str("comm_next")) }
             } else {
-                OutlinedButton(onClick = { onChoice(false) }, modifier = Modifier.weight(1f).testTag("comm_turn_off")) { Text(str("comm_turn_off")) }
-                OutlinedButton(onClick = { onChoice(true) }, modifier = Modifier.weight(1f).testTag("comm_continue")) { Text(str("comm_continue")) }
+                TextButton(onClick = onPrivacyPolicy, modifier = Modifier.testTag("comm_privacy")) { Text(str("common_privacy_policy")) }
+                Button(onClick = { onChoice(share) }, modifier = Modifier.fillMaxWidth().testTag("comm_continue")) { Text(str("comm_continue")) }
             }
         }
     }
 }
 
-@Composable private fun Title(key: String) = Text(str(key), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-@Composable private fun Body(key: String) = Text(str(key), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 10.dp))
-@Composable private fun Label(key: String) = Text(str(key), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 6.dp, bottom = 4.dp))
-
 @Composable
-private fun Sample(key: String) = Text(
-    str(key), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
-    modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(10.dp).testTag("sample_$key"),
-)
-
-@Composable
-private fun Dots(page: Int) {
-    Row(Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        repeat(3) { i ->
-            Box(Modifier.size(8.dp).background(if (i == page) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, CircleShape))
-        }
-    }
+private fun SharedThing(title: String, body: String, privacy: String) {
+    Text(str("comm_title"), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 16.dp).semantics { heading() })
+    Text(str("comm_subtitle"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp))
+    Text(str(title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 8.dp))
+    Body(body)
+    Text(str(privacy), style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.fillMaxWidth().background(LocalMecresColors.current.rowAlt, RoundedCornerShape(12.dp)).padding(12.dp))
 }
+
+@Composable private fun Title(key: String) = Text(str(key), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp).semantics { heading() })
+@Composable private fun Body(key: String) = Text(str(key), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 10.dp))

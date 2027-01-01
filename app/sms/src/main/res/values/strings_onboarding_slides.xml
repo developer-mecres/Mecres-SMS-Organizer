@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Welcome slides and community sharing slides (approved 1 Jan 2027). English only until translated, see WEBLATE.md. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="onb_adfree_line">Ad-free, and stays that way.</string>
+    <string name="onb_skip">Skip</string>
+    <string name="onb_sorted_title">Sorted for you</string>
+    <string name="onb_sorted_body">Important messages are categorized automatically.</string>
+    <string name="onb_otp_title">Old OTPs cleared</string>
+    <string name="onb_otp_body">Auto-deleted after 24 hours.</string>
+    <string name="onb_money_slide">Your money, on track</string>
+    <string name="onb_spend_title">Expenses tracked</string>
+    <string name="onb_spend_body">From your texts, without logging into your bank.</string>
+    <string name="onb_bills_title">Bill reminders</string>
+    <string name="onb_bills_body">Pay your due bills on time.</string>
+    <string name="onb_safety_slide">Safe and private</string>
+    <string name="onb_scam_title">Scams flagged</string>
+    <string name="onb_scam_body">Suspicious messages are marked automatically.</string>
+    <string name="onb_private_title">Private</string>
+    <string name="onb_private_body">Your personal and financial data remains on your phone and never leaves.</string>
+    <string name="comm_title">Community sharing</string>
+    <string name="comm_subtitle">Give back and get</string>
+    <string name="comm_spend_title">Expense categories</string>
+    <string name="comm_spend_body">Tag a shop as Food or Transport, and other users get it tagged automatically. Their tags help you too.</string>
+    <string name="comm_spend_privacy">None of your personal data is shared. Only the shop\'s name or business payment ID, the category and how it was paid.</string>
+    <string name="comm_type_title">Message types</string>
+    <string name="comm_type_body">If a message is sorted into the wrong category, you can fix it, and the community benefits.</string>
+    <string name="comm_type_privacy">None of your personal or financial data is shared. Only a templatized message format.</string>
+    <string name="comm_history_title">See what you share</string>
+    <string name="comm_history_body">View the history of everything shared in Settings, What I\'ve shared.</string>
+    <string name="comm_toggle">Community sharing</string>
+    <string name="comm_toggle_on">On</string>
+    <string name="comm_toggle_off">Off</string>
+    <string name="comm_toggle_note">Only people who share get community updates. Change this any time in Settings.</string>
+</resources>

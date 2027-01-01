@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Wannan zai goge duk abin da wannan wayar ta raba daga sabarmu da wannan jerin, kuma ya fara sabuwar lamba ta bazuwar don duk abin da za ku raba nan gaba. Inda aƙalla hanyoyin sadarwa 3 suka bayar da rahoton tsari ko shago iri ɗaya, ƙuri\'arku za ta ci gaba a matsayin ƙidaya kawai, ba tare da wani abu da ke danganta ta da ku ko wannan wayar ba. Asusun haɗin gwiwa da aka raba da abokin rayuwarku daban yake, a saitunan Kuɗi.</string>
     <string name="shared_deleted">An goge daga sabarmu da daga wannan wayar.</string>
     <string name="shared_delete_failed">Ba a iya kaiwa ga sabarmu ba. Ba a goge komai ba. Ku duba haɗin intanet ɗinku ku sake gwadawa.</string>
-    <string name="comm_p1_title">Ku taimaka saƙonnin kowa su jeru da kansu</string>
-    <string name="comm_p1_body">Bankuna da shaguna suna canza yadda saƙonninsu suke. Idan mutum ɗaya ya mayar da saƙo zuwa rukunin da ya dace, manhajar kowa za ta iya koyon sabon tsarin cikin kwana ɗaya.</string>
-    <string name="comm_p1_body2">Haka ma kashe kuɗi: idan kuka sa wa shago alamar Abinci ko Tafiya, wasu za su samu daidai da kansu.</string>
-    <string name="comm_p2_title">Tsarin kawai, ba saƙonku ba</string>
-    <string name="comm_p2_body">Wayarku tana cire sunaye, adadin kuɗi, lambobin asusu, lambobin waya, lambobin sirri da hanyoyin haɗi kafin a raba wani abu. Misali:</string>
-    <string name="comm_p2_before">Saƙonku (misalin ƙirƙira)</string>
-    <string name="comm_p2_after">Abin da ake rabawa</string>
-    <string name="comm_p2_never">Ba a taɓa raba saƙonni daga mutane da daga lambobin sadarwarku ba, haka ma biyan kuɗi zuwa ga mutane.</string>
-    <string name="comm_p3_title">Kuna iya ganin komai</string>
-    <string name="comm_p3_body">A bayyane yake gaba ɗaya: Saituna, Abin da na raba yana nuna kowane abu daidai yadda yake barin wayarku. Kuna iya fitar da shi, ku goge shi daga sabarmu, ko ku daina a kowane lokaci.</string>
-    <string name="comm_p3_ask">Kuna so ku ba da gudummawa? Masu ba da gudummawa kawai ke samun sabuntawar al\'umma. Kuna iya canza wannan a kowane lokaci a Saituna.</string>
-    <string name="comm_p3_on">Ba da gudummawa ga al\'umma na kunne. Kuna iya kashe shi yanzu ko a kowane lokaci a Saituna.</string>
     <string name="comm_next">Gaba</string>
-    <string name="comm_share">Raba</string>
-    <string name="comm_not_now">Ba yanzu ba</string>
     <string name="comm_continue">Ci gaba</string>
-    <string name="comm_turn_off">Kashe</string>
 </resources>

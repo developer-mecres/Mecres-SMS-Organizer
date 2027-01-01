@@ -116,7 +116,7 @@ import com.mecres.smsorganizer.telephony.DefaultSmsRole
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Where the app is in the first-run flow. Saved, so rotation or process death keeps the step. */
-enum class Stage { WELCOME, COMMUNITY, PERMISSIONS, CANT_WORK_YET, MAIN }
+enum class Stage { WELCOME, PERMISSIONS, CANT_WORK_YET, MAIN }
 
 /** Remembers that onboarding finished, and the "Yes, it's on" answers for rows Android cannot read. */
 class OnboardingPrefs(context: Context) : ConfirmStore {
@@ -378,35 +378,41 @@ class MainActivity : AppCompatActivity() {
                     Surface(color = MaterialTheme.colorScheme.background) {
                         var stage by rememberSaveable { mutableStateOf(startStage(prefs.done, DefaultSmsRole.canRead(this@MainActivity))) }
                         var communityNotice by rememberSaveable { mutableStateOf(prefs.done && Community.needsNotice(this@MainActivity)) }
+                        // Community sharing comes after the permissions: it is the same screen as the one-time notice.
+                        fun finishSetup() {
+                            prefs.done = true
+                            communityNotice = Community.needsNotice(this@MainActivity)
+                            stage = Stage.MAIN
+                        }
                         SideEffect {
                             // Declining the role still leaves reading: ask for that, and go on to the messages.
                             onRoleResult = { held ->
                                 if (!held && stage == Stage.PERMISSIONS) {
                                     onReadResult = { granted ->
                                         onReadResult = {}
-                                        if (granted) { prefs.done = true; stage = Stage.MAIN } else stage = Stage.CANT_WORK_YET
+                                        if (granted) finishSetup() else stage = Stage.CANT_WORK_YET
                                     }
                                     if (DefaultSmsRole.canRead(this@MainActivity)) onReadResult(true) else readSms.launch(SMS_PERMISSIONS)
                                 }
                             }
                         }
                         when (stage) {
-                            Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = if (Community.needsNotice(this@MainActivity)) Stage.COMMUNITY else Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = ::openPrivacyPolicy, logo = { MecresBrandMark() }) }
-                            Stage.COMMUNITY -> Insets {
-                                CommunityOnboarding(
-                                    askFirst = Community.jurisdiction(this@MainActivity).askFirst,
-                                    onChoice = { share -> chooseCommunity(share, "onboarding"); stage = Stage.PERMISSIONS },
-                                    onPrivacyPolicy = ::openPrivacyPolicy,
-                                )
-                            }
+                            Stage.WELCOME -> Insets { OnboardingWelcome(onGetStarted = { stage = Stage.PERMISSIONS }, onLanguage = ::openLanguageSettings, onPrivacyPolicy = ::openPrivacyPolicy, logo = { MecresBrandMark() }) }
                             Stage.PERMISSIONS -> Insets {
-                                OnboardingPermissions(onboarding, onRequest = { r -> if (!handle(r)) stage = Stage.CANT_WORK_YET }, onFinish = { Analytics.track(TelemetryEvent.ONBOARDING_DONE); prefs.done = true; stage = Stage.MAIN })
+                                fun done() { Analytics.track(TelemetryEvent.ONBOARDING_DONE); finishSetup() }
+                                OnboardingPermissions(
+                                    onboarding,
+                                    onRequest = { r -> if (!handle(r)) stage = Stage.CANT_WORK_YET },
+                                    onFinish = { done() },
+                                    // Skipping is fine once texts can be read; without that the app cannot work.
+                                    onSkip = { if (DefaultSmsRole.canRead(this@MainActivity)) done() else stage = Stage.CANT_WORK_YET },
+                                )
                             }
                             Stage.CANT_WORK_YET -> Insets { OnboardingCantWorkYet(onRetry = { stage = Stage.PERMISSIONS; handle(SystemRequest.SmsRole) }, onClose = ::finish) }
                             Stage.MAIN -> if (appLocked) {
                                 Insets { LockScreen(str("lock_title")) { unlocker.authenticate(LockAction.OpenApp) } }
                             } else if (communityNotice) {
-                                // People who set the app up before community sharing changed are told (or asked) once.
+                                // After the first setup, and once for people who set up before community sharing changed.
                                 Insets {
                                     CommunityOnboarding(
                                         askFirst = Community.jurisdiction(this@MainActivity).askFirst,

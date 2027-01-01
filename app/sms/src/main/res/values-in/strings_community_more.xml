@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ini menghapus semua yang dibagikan ponsel ini dari server kami dan dari daftar ini, lalu membuat kode acak baru untuk apa pun yang Anda bagikan nanti. Jika setidaknya 3 jaringan melaporkan format atau toko yang sama, suara Anda hanya tersisa sebagai angka hitungan, tanpa apa pun yang mengaitkannya dengan Anda atau ponsel ini. Rekening bersama dengan pasangan Anda terpisah, di setelan Keuangan.</string>
     <string name="shared_deleted">Dihapus dari server kami dan dari ponsel ini.</string>
     <string name="shared_delete_failed">Tidak bisa terhubung ke server kami. Tidak ada yang dihapus. Periksa koneksi Anda lalu coba lagi.</string>
-    <string name="comm_p1_title">Bantu pesan semua orang tersortir sendiri</string>
-    <string name="comm_p1_body">Bank dan toko sering mengubah tampilan pesan mereka. Saat satu orang memindahkan pesan ke kategori yang benar, aplikasi semua orang bisa mempelajari format barunya dalam sehari.</string>
-    <string name="comm_p1_body2">Sama halnya dengan pengeluaran: saat Anda memberi label toko sebagai Makanan atau Perjalanan, orang lain langsung mendapat kategori yang benar.</string>
-    <string name="comm_p2_title">Hanya formatnya, bukan pesan Anda</string>
-    <string name="comm_p2_body">Ponsel Anda menghapus nama, jumlah, digit rekening, nomor telepon, kode, dan tautan sebelum apa pun dibagikan. Contohnya:</string>
-    <string name="comm_p2_before">Pesan Anda (contoh karangan)</string>
-    <string name="comm_p2_after">Yang dibagikan</string>
-    <string name="comm_p2_never">Pesan dari orang dan dari kontak Anda tidak pernah dibagikan, begitu juga pembayaran ke orang.</string>
-    <string name="comm_p3_title">Anda bisa melihat semuanya</string>
-    <string name="comm_p3_body">Semuanya transparan: di Setelan, Yang saya bagikan menampilkan setiap item persis seperti saat keluar dari ponsel Anda. Anda bisa mengekspornya, menghapusnya dari server kami, atau berhenti kapan saja.</string>
-    <string name="comm_p3_ask">Mau berkontribusi? Hanya yang berkontribusi yang mendapat pembaruan dari komunitas. Anda bisa mengubahnya kapan saja di Setelan.</string>
-    <string name="comm_p3_on">Berkontribusi ke komunitas aktif. Anda bisa menonaktifkannya sekarang atau kapan saja di Setelan.</string>
     <string name="comm_next">Berikutnya</string>
-    <string name="comm_share">Bagikan</string>
-    <string name="comm_not_now">Nanti saja</string>
     <string name="comm_continue">Lanjutkan</string>
-    <string name="comm_turn_off">Nonaktifkan</string>
 </resources>

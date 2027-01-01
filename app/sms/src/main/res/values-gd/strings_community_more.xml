@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Sguabaidh seo às gach rud a cho-roinn am fòn seo on fhrithealaiche againn agus on liosta seo, agus tòisichidh e còd tuaireamach ùr airson rud sam bith a cho-roinneas tu san àm ri teachd. Far an do dh\'innis co-dhiù 3 lìonraidhean mun aon chruth no bhùth, fanaidh do bhòt mar àireamh lom a-mhàin, gun dad a cheanglas e riut fhèin no ris an fhòn seo. Tha cunntas co-phàirteach a cho-roinn thu le do chèile fa leth, ann an roghainnean Ionmhais.</string>
     <string name="shared_deleted">Air a sguabadh às on fhrithealaiche againn agus on fhòn seo.</string>
     <string name="shared_delete_failed">Cha b\' urrainn dhuinn bruidhinn ris an fhrithealaiche againn. Cha deach dad a sguabadh às. Thoir sùil air a\' cheangal agad is feuch ris a-rithist.</string>
-    <string name="comm_p1_title">Cuidich teachdaireachdan a h-uile duine gus iad fhèin a sheòrsachadh</string>
-    <string name="comm_p1_body">Bidh bancaichean is bùthan ag atharrachadh coltas nan teachdaireachdan aca. Nuair a ghluaiseas aon neach teachdaireachd dhan roinn-seòrsa cheart, \'s urrainn do dh\'aplacaid a h-uile duine an cruth ùr ionnsachadh taobh a-staigh latha.</string>
-    <string name="comm_p1_body2">Obraichidh an aon rud airson cosgaisean: nuair a chuireas tu taga Biadh no Siubhal air bùth, gheibh càch ceart e leotha fhèin.</string>
-    <string name="comm_p2_title">An cruth a-mhàin, chan e an teachdaireachd agad idir</string>
-    <string name="comm_p2_body">Bheir am fòn agad air falbh ainmean, suimean, àireamhan cunntais, àireamhan fòn, còdan is ceanglaichean mus tèid dad a cho-roinneadh. Mar eisimpleir:</string>
-    <string name="comm_p2_before">An teachdaireachd agad (eisimpleir mhac-meanmnach)</string>
-    <string name="comm_p2_after">Na thèid a cho-roinneadh</string>
-    <string name="comm_p2_never">Cha tèid teachdaireachdan o dhaoine no on luchd-aithne agad a cho-roinneadh gu bràth, no pàighidhean gu daoine nas motha.</string>
-    <string name="comm_p3_title">Chì thu a h-uile rud</string>
-    <string name="comm_p3_body">Tha e follaiseach gu tur: seallaidh Roghainnean, Na cho-roinn mi gach nì dìreach mar a dh\'fhàgas e am fòn agad. \'S urrainn dhut às-phortadh, a sguabadh às on fhrithealaiche againn, no sgur uair sam bith.</string>
-    <string name="comm_p3_ask">Am bu toigh leat cuideachadh? Chan fhaigh ach an fheadhainn a chuidicheas ùrachaidhean na coimhearsnachd. \'S urrainn dhut seo atharrachadh uair sam bith sna Roghainnean.</string>
-    <string name="comm_p3_on">Tha Cuidich a\' choimhearsnachd air. \'S urrainn dhut a chur dheth an-dràsta no uair sam bith sna Roghainnean.</string>
     <string name="comm_next">Air adhart</string>
-    <string name="comm_share">Co-roinn</string>
-    <string name="comm_not_now">Chan ann an-dràsta</string>
     <string name="comm_continue">Lean air adhart</string>
-    <string name="comm_turn_off">Cuir dheth</string>
 </resources>

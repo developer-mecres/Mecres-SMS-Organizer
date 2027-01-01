@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Bu, bu telefonun paylaşdığı hər şeyi serverimizdən və bu siyahıdan silir və bundan sonra paylaşacaqlarınız üçün yeni təsadüfi kod başladır. Eyni format və ya mağaza barədə ən azı 3 şəbəkədən məlumat gəlibsə, səsiniz yalnız sadə say kimi qalır, onu sizə və ya bu telefona bağlayan heç nə olmadan. Həyat yoldaşınızla paylaşılan birgə hesab ayrıdır, Maliyyə ayarlarındadır.</string>
     <string name="shared_deleted">Serverimizdən və bu telefondan silindi.</string>
     <string name="shared_delete_failed">Serverimizə qoşulmaq alınmadı. Heç nə silinmədi. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.</string>
-    <string name="comm_p1_title">Hamının mesajları özü çeşidlənsin</string>
-    <string name="comm_p1_body">Banklar və mağazalar mesajlarının görünüşünü dəyişir. Bir nəfər mesajı düzgün kateqoriyaya köçürəndə, bir gün ərzində hamının tətbiqi yeni formatı öyrənə bilir.</string>
-    <string name="comm_p1_body2">Xərclərdə də belədir: siz mağazanı Yemək və ya Səyahət kimi etiketləyəndə, başqalarında da avtomatik düzgün olur.</string>
-    <string name="comm_p2_title">Mesajınız yox, yalnız formatı</string>
-    <string name="comm_p2_body">Telefonunuz nəsə paylaşılmazdan əvvəl adları, məbləğləri, hesab rəqəmlərini, telefon nömrələrini, kodları və linkləri silir. Məsələn:</string>
-    <string name="comm_p2_before">Mesajınız (uydurma nümunə)</string>
-    <string name="comm_p2_after">Nə paylaşılır</string>
-    <string name="comm_p2_never">İnsanlardan və kontaktlarınızdan gələn mesajlar, həmçinin insanlara edilən ödənişlər heç vaxt paylaşılmır.</string>
-    <string name="comm_p3_title">Hər şeyi görə bilərsiniz</string>
-    <string name="comm_p3_body">Hər şey tam şəffafdır: Ayarlarda \"Paylaşdıqlarım\" bölməsi hər elementi telefonunuzdan çıxdığı kimi göstərir. Onu ixrac edə, serverimizdən silə və ya istənilən vaxt dayandıra bilərsiniz.</string>
-    <string name="comm_p3_ask">Töhfə vermək istəyirsiniz? İcmanın yeniləmələrini yalnız töhfə verənlər alır. Bunu istənilən vaxt Ayarlarda dəyişə bilərsiniz.</string>
-    <string name="comm_p3_on">\"İcmaya töhfə ver\" aktivdir. Onu indi və ya istənilən vaxt Ayarlarda deaktiv edə bilərsiniz.</string>
     <string name="comm_next">Növbəti</string>
-    <string name="comm_share">Paylaş</string>
-    <string name="comm_not_now">İndi yox</string>
     <string name="comm_continue">Davam et</string>
-    <string name="comm_turn_off">Deaktiv et</string>
 </resources>

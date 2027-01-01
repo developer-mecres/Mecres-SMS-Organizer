@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Se borra de nuestro servidor y de esta lista todo lo que compartió este celular, y se crea un nuevo código aleatorio para lo que compartas más adelante. Si al menos 3 redes reportaron el mismo formato o la misma tienda, tu voto queda solo como un número en un conteo, sin nada que lo relacione contigo ni con este celular. La cuenta conjunta compartida con tu pareja es aparte, en la configuración de Finanzas.</string>
     <string name="shared_deleted">Se borró de nuestro servidor y de este celular.</string>
     <string name="shared_delete_failed">No se pudo conectar con nuestro servidor. No se borró nada. Revisa tu conexión y vuelve a intentarlo.</string>
-    <string name="comm_p1_title">Ayuda a que los mensajes de todos se ordenen solos</string>
-    <string name="comm_p1_body">Los bancos y las tiendas cambian el formato de sus mensajes. Cuando una persona mueve un mensaje a la categoría correcta, la app de todos puede aprender el nuevo formato en menos de un día.</string>
-    <string name="comm_p1_body2">Con los gastos pasa lo mismo: cuando etiquetas una tienda como Comida o Viajes, a los demás les aparece bien clasificada automáticamente.</string>
-    <string name="comm_p2_title">Solo el formato, nunca tu mensaje</string>
-    <string name="comm_p2_body">Tu celular quita nombres, montos, dígitos de cuentas, números de teléfono, códigos y enlaces antes de compartir cualquier cosa. Por ejemplo:</string>
-    <string name="comm_p2_before">Tu mensaje (ejemplo inventado)</string>
-    <string name="comm_p2_after">Lo que se comparte</string>
-    <string name="comm_p2_never">Nunca se comparten los mensajes de personas ni de tus contactos, ni tampoco los pagos a personas.</string>
-    <string name="comm_p3_title">Puedes verlo todo</string>
-    <string name="comm_p3_body">Es totalmente transparente: en Configuración, Lo que compartí muestra cada elemento tal cual sale de tu celular. Puedes exportarlo, borrarlo de nuestro servidor o dejar de compartir cuando quieras.</string>
-    <string name="comm_p3_ask">¿Quieres contribuir? Solo quienes contribuyen reciben las novedades de la comunidad. Puedes cambiarlo cuando quieras en Configuración.</string>
-    <string name="comm_p3_on">Contribuir a la comunidad está activado. Puedes desactivarlo ahora o cuando quieras en Configuración.</string>
     <string name="comm_next">Siguiente</string>
-    <string name="comm_share">Compartir</string>
-    <string name="comm_not_now">Ahora no</string>
     <string name="comm_continue">Continuar</string>
-    <string name="comm_turn_off">Desactivar</string>
 </resources>

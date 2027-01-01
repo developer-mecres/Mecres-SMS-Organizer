@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Tämä poistaa kaiken, mitä tämä puhelin on jakanut, palvelimeltamme ja tästä luettelosta, ja ottaa käyttöön uuden satunnaisen koodin kaikelle, mitä jaat myöhemmin. Jos vähintään 3 verkkoa on ilmoittanut saman muodon tai kaupan, äänesi säilyy vain pelkkänä lukumääränä ilman mitään, mikä yhdistäisi sen sinuun tai tähän puhelimeen. Kumppanisi kanssa jaettu yhteinen tili on erillinen, Raha-asioiden asetuksissa.</string>
     <string name="shared_deleted">Poistettu palvelimeltamme ja tästä puhelimesta.</string>
     <string name="shared_delete_failed">Palvelimeemme ei saatu yhteyttä. Mitään ei poistettu. Tarkista yhteys ja yritä uudelleen.</string>
-    <string name="comm_p1_title">Auta kaikkien viestejä lajittumaan itsestään</string>
-    <string name="comm_p1_body">Pankit ja kaupat muuttavat välillä viestiensä muotoa. Kun joku siirtää viestin oikeaan luokkaan, kaikkien sovellukset voivat oppia uuden muodon päivän sisällä.</string>
-    <string name="comm_p1_body2">Sama toimii kuluissa: kun merkitset kaupan luokkaan Ruoka tai Matkat, muilla se menee automaattisesti oikein.</string>
-    <string name="comm_p2_title">Vain muoto, ei koskaan viestiäsi</string>
-    <string name="comm_p2_body">Puhelimesi poistaa nimet, summat, tilinumeron numerot, puhelinnumerot, koodit ja linkit ennen kuin mitään jaetaan. Esimerkiksi:</string>
-    <string name="comm_p2_before">Viestisi (keksitty esimerkki)</string>
-    <string name="comm_p2_after">Mitä jaetaan</string>
-    <string name="comm_p2_never">Ihmisiltä ja yhteystiedoiltasi tulevia viestejä ei koskaan jaeta, eikä myöskään maksuja ihmisille.</string>
-    <string name="comm_p3_title">Näet kaiken</string>
-    <string name="comm_p3_body">Kaikki on täysin läpinäkyvää: Asetukset, Mitä olen jakanut näyttää jokaisen kohteen tarkalleen sellaisena kuin se lähtee puhelimestasi. Voit viedä sen, poistaa sen palvelimeltamme tai lopettaa milloin tahansa.</string>
-    <string name="comm_p3_ask">Haluatko osallistua? Vain osallistujat saavat yhteisön päivitykset. Voit muuttaa tätä milloin tahansa asetuksista.</string>
-    <string name="comm_p3_on">Osallistu yhteisöön on päällä. Voit kytkeä sen pois nyt tai milloin tahansa asetuksista.</string>
     <string name="comm_next">Seuraava</string>
-    <string name="comm_share">Jaa</string>
-    <string name="comm_not_now">Ei nyt</string>
     <string name="comm_continue">Jatka</string>
-    <string name="comm_turn_off">Kytke pois</string>
 </resources>

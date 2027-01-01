@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Dat läscht alles, wat dësen Handy gedeelt huet, vun eisem Server an aus dëser Lëscht, a mécht en neien Zoufallscode fir alles, wat s du spéider deels. Wou op d\'mannst 3 Netzwierker dee selwechte Format oder dat selwecht Geschäft gemellt hunn, bleift deng Stëmm just als einfach Zuel, ouni eppes, wat se mat dir oder dësem Handy a Verbindung bréngt. E gemeinsamt Kont, dat s du mat dengem Partner deels, ass separat, an den Astellunge vu Finanzen.</string>
     <string name="shared_deleted">Vun eisem Server a vun dësem Handy geläscht.</string>
     <string name="shared_delete_failed">Eise Server war net z\'erreechen. Et gouf näischt geläscht. Kontrolléier deng Verbindung a probéier nach eng Kéier.</string>
-    <string name="comm_p1_title">Hëllef, datt sech jidderengem seng Messagen eleng sortéieren</string>
-    <string name="comm_p1_body">Banken a Geschäfter änneren, wéi hir Messagen ausgesinn. Wann eng Persoun eng Message an déi richteg Kategorie verréckelt, kann d\'App vu jidderengem den neie Format bannent engem Dag léieren.</string>
-    <string name="comm_p1_body2">Bei Ausgabe geet dat genee esou: wann s du e Geschäft als Iessen oder Reese taggs, kréien aner et automatesch richteg.</string>
-    <string name="comm_p2_title">Nëmmen de Format, ni deng Message</string>
-    <string name="comm_p2_body">Däin Handy hëlt Nimm, Beträg, Kontonummeren, Telefonsnummeren, Coden a Linken eraus, ier iergendeppes gedeelt gëtt. Zum Beispill:</string>
-    <string name="comm_p2_before">Deng Message (erfonnt Beispill)</string>
-    <string name="comm_p2_after">Wat gedeelt gëtt</string>
-    <string name="comm_p2_never">Messagen vu Leit a vun denge Kontakter ginn ni gedeelt, an och keng Bezuelungen un aner Leit.</string>
-    <string name="comm_p3_title">Du gesäis alles</string>
-    <string name="comm_p3_body">Et ass komplett transparent: an den Astellungen ënner Wat ech gedeelt hunn gesäis du all Element genau esou, wéi et däin Handy verléisst. Du kanns et exportéieren, vun eisem Server läschen oder zu all Moment ophalen.</string>
-    <string name="comm_p3_ask">Wëlls du matmaachen? Nëmme Leit, déi matmaachen, kréien d\'Updates vun der Communautéit. Du kanns dat ëmmer an den Astellungen änneren.</string>
-    <string name="comm_p3_on">Bei der Communautéit matmaachen ass un. Du kanns et elo oder ëmmer an den Astellungen ausschalten.</string>
     <string name="comm_next">Weider</string>
-    <string name="comm_share">Deelen</string>
-    <string name="comm_not_now">Net elo</string>
     <string name="comm_continue">Weider</string>
-    <string name="comm_turn_off">Ausschalten</string>
 </resources>

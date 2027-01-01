@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Tani waxay ka tirtiraysaa server-kayaga iyo liiskan wax kasta oo taleefankan la wadaagay, waxayna bilaabaysaa kood cusub oo si kadis ah loo sameeyay wixii aad mustaqbalka la wadaagto. Meesha ugu yaraan 3 shabakadood ay soo sheegeen qaab ama dukaan isku mid ah, codkaagu wuxuu ku harayaa tiro keliya, iyadoo aan waxba kugu xirayn adiga ama taleefankan. Akoon wadaag ah oo aad la wadaagtay lammaanahaaga waa gaar, wuxuuna ku jiraa dejinta Maaliyadda.</string>
     <string name="shared_deleted">Waa laga tirtiray server-kayaga iyo taleefankan.</string>
     <string name="shared_delete_failed">Lama gaari karin server-kayaga. Waxba lama tirtirin. Hubi xiriirkaaga oo isku day mar kale.</string>
-    <string name="comm_p1_title">Caawi in fariimaha qof walba ay iskood u kala soocmaan</string>
-    <string name="comm_p1_body">Bangiyada iyo dukaamadu way beddelaan sida fariimahoodu u muuqdaan. Marka hal qof uu fariin u wareejiyo qaybta saxda ah, app-ka qof walba wuxuu baran karaa qaabka cusub hal maalin gudaheed.</string>
-    <string name="comm_p1_body2">Sidoo kale kharashka: marka aad dukaan u summadayso Cunto ama Safar, dadka kale si toos ah ayay u helayaan si sax ah.</string>
-    <string name="comm_p2_title">Kaliya qaabka, weligeed fariintaada</string>
-    <string name="comm_p2_body">Taleefankaagu wuxuu ka saaraa magacyada, qadarka lacagta, lambarrada akoonka, lambarrada taleefanka, koodadka iyo linkiyada ka hor inta aan waxba la wadaagin. Tusaale ahaan:</string>
-    <string name="comm_p2_before">Fariintaada (tusaale la sameeyay)</string>
-    <string name="comm_p2_after">Waxa la wadaagaa</string>
-    <string name="comm_p2_never">Fariimaha dadka iyo xiriiradaada ka yimaada weligood lama wadaago, sidoo kale lacagaha loo diro dadka lama wadaago.</string>
-    <string name="comm_p3_title">Wax walba waad arki kartaa</string>
-    <string name="comm_p3_body">Waa si buuxda u furan: Dejinta, Waxa aan la wadaagay wuxuu tusaa shay kasta sida saxda ah ee uu uga baxo taleefankaaga. Waad dhoofin kartaa, ka tirtiri kartaa server-kayaga, ama joojin kartaa wakhti kasta.</string>
-    <string name="comm_p3_ask">Ma jeclaan lahayd inaad ka qayb qaadato? Kaliya dadka ka qayb qaata ayaa hela cusboonaysiinta bulshada. Waxaad tan beddeli kartaa wakhti kasta gudaha Dejinta.</string>
-    <string name="comm_p3_on">Ka qayb qaadashada bulshada waa shidan tahay. Waxaad dami kartaa hadda ama wakhti kasta gudaha Dejinta.</string>
     <string name="comm_next">Xiga</string>
-    <string name="comm_share">La wadaag</string>
-    <string name="comm_not_now">Hadda maya</string>
     <string name="comm_continue">Sii wad</string>
-    <string name="comm_turn_off">Dami</string>
 </resources>

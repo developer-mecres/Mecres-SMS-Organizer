@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Iki mbusak kabeh sing wis dibagekake HP iki saka server kita lan saka dhaptar iki, banjur nggawe kode acak anyar kanggo apa wae sing panjenengan bagekake mengko. Yen paling ora 3 jaringan nglapurake format utawa toko sing padha, swara panjenengan mung kari dadi itungan angka, tanpa apa wae sing nyambungake karo panjenengan utawa HP iki. Rekening bareng sing dibagekake karo pasangan kuwi kapisah, ana ing setelan Keuangan.</string>
     <string name="shared_deleted">Wis dibusak saka server kita lan saka HP iki.</string>
     <string name="shared_delete_failed">Ora bisa nyambung menyang server kita. Ora ana sing dibusak. Priksa sambungan internet banjur jajal maneh.</string>
-    <string name="comm_p1_title">Bantu pesene kabeh wong ketata dhewe</string>
-    <string name="comm_p1_body">Bank lan toko asring ngganti rupane pesene. Nalika siji wong mindhah pesen menyang kategori sing bener, aplikasine kabeh wong bisa sinau format anyar kuwi sajrone sedina.</string>
-    <string name="comm_p1_body2">Semono uga kanggo pengeluaran: nalika panjenengan menehi label toko dadi Panganan utawa Lelungan, wong liya langsung oleh kategori sing bener kanthi otomatis.</string>
-    <string name="comm_p2_title">Mung formate, dudu pesen panjenengan</string>
-    <string name="comm_p2_body">HP panjenengan mbusak jeneng, jumlah, angka rekening, nomer telpon, kode lan link sadurunge ana sing dibagekake. Contone:</string>
-    <string name="comm_p2_before">Pesen panjenengan (conto karangan)</string>
-    <string name="comm_p2_after">Sing dibagekake</string>
-    <string name="comm_p2_never">Pesen saka wong lan saka kontak panjenengan ora tau dibagekake, semono uga pambayaran menyang wong.</string>
-    <string name="comm_p3_title">Panjenengan bisa ndeleng kabeh</string>
-    <string name="comm_p3_body">Kabeh transparan: ing Setelan, Sing wis dakbagekake nuduhake saben item persis kaya nalika metu saka HP panjenengan. Panjenengan bisa ngekspor, mbusak saka server kita, utawa mandheg kapan wae.</string>
-    <string name="comm_p3_ask">Purun nyumbang? Mung sing nyumbang sing oleh nganyari saka komunitas. Panjenengan bisa ngganti iki kapan wae ing Setelan.</string>
-    <string name="comm_p3_on">Nyumbang menyang komunitas lagi urip. Panjenengan bisa mateni saiki utawa kapan wae ing Setelan.</string>
     <string name="comm_next">Sabanjure</string>
-    <string name="comm_share">Bagekake</string>
-    <string name="comm_not_now">Mengko wae</string>
     <string name="comm_continue">Lanjut</string>
-    <string name="comm_turn_off">Pateni</string>
 </resources>

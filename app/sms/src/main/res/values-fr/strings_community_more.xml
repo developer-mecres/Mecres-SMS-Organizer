@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Tout ce que ce téléphone a partagé est supprimé de notre serveur et de cette liste, et un nouveau code aléatoire est créé pour ce que vous partagerez ensuite. Lorsque au moins 3 réseaux ont signalé le même format ou le même commerce, votre vote ne reste que sous forme de simple total, sans rien qui le relie à vous ou à ce téléphone. Un compte joint partagé avec votre partenaire est à part, dans les paramètres de Finances.</string>
     <string name="shared_deleted">Supprimé de notre serveur et de ce téléphone.</string>
     <string name="shared_delete_failed">Impossible de joindre notre serveur. Rien n\'a été supprimé. Vérifiez votre connexion et réessayez.</string>
-    <string name="comm_p1_title">Aidez les messages de tous à se trier tout seuls</string>
-    <string name="comm_p1_body">Les banques et les commerces changent la forme de leurs messages. Quand une personne déplace un message vers la bonne catégorie, l\'app de tout le monde peut apprendre le nouveau format en moins d\'un jour.</string>
-    <string name="comm_p1_body2">C\'est pareil pour les dépenses : quand vous classez un commerce en Repas ou Voyages, les autres l\'ont automatiquement dans la bonne catégorie.</string>
-    <string name="comm_p2_title">Seulement le format, jamais votre message</string>
-    <string name="comm_p2_body">Votre téléphone retire noms, montants, chiffres de compte, numéros de téléphone, codes et liens avant tout partage. Par exemple :</string>
-    <string name="comm_p2_before">Votre message (exemple fictif)</string>
-    <string name="comm_p2_after">Ce qui est partagé</string>
-    <string name="comm_p2_never">Les messages de personnes et de vos contacts ne sont jamais partagés, pas plus que les paiements à des personnes.</string>
-    <string name="comm_p3_title">Vous pouvez tout voir</string>
-    <string name="comm_p3_body">C\'est totalement transparent : dans Paramètres, Ce que j\'ai partagé montre chaque élément tel qu\'il quitte votre téléphone. Vous pouvez l\'exporter, le supprimer de notre serveur ou arrêter à tout moment.</string>
-    <string name="comm_p3_ask">Voulez-vous contribuer ? Seules les personnes qui contribuent reçoivent les mises à jour de la communauté. Vous pouvez changer d\'avis à tout moment dans Paramètres.</string>
-    <string name="comm_p3_on">Contribuer à la communauté est activé. Vous pouvez le désactiver maintenant ou à tout moment dans Paramètres.</string>
     <string name="comm_next">Suivant</string>
-    <string name="comm_share">Partager</string>
-    <string name="comm_not_now">Plus tard</string>
     <string name="comm_continue">Continuer</string>
-    <string name="comm_turn_off">Désactiver</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ieu ngahapus sadaya nu geus dibagikeun ku HP ieu tina server kami jeung tina daptar ieu, tuluy nyieun kode acak anyar pikeun naon waé nu dibagikeun ku anjeun engké. Upami sahenteuna 3 jaringan ngalaporkeun format atawa toko nu sarua, sora anjeun ngan nyésa salaku itungan angka, tanpa naon waé nu nyambungkeunana ka anjeun atawa HP ieu. Rekening babarengan nu dibagikeun jeung pasangan mah misah, aya di setélan Kauangan.</string>
     <string name="shared_deleted">Geus dihapus tina server kami jeung tina HP ieu.</string>
     <string name="shared_delete_failed">Teu tiasa nyambung ka server kami. Teu aya nu dihapus. Pariksa sambungan internét tuluy cobian deui.</string>
-    <string name="comm_p1_title">Bantosan pesen sadaya jalma kapilah sorangan</string>
-    <string name="comm_p1_body">Bank jeung toko sok ngarobah wujud pesenna. Waktu hiji jalma mindahkeun pesen ka kategori nu leres, aplikasi sadaya jalma tiasa diajar format anyar éta dina sapoé.</string>
-    <string name="comm_p1_body2">Kitu ogé pikeun pengeluaran: waktu anjeun méré label toko salaku Kadaharan atawa Lalampahan, batur langsung meunang kategori nu leres sacara otomatis.</string>
-    <string name="comm_p2_title">Ngan formatna, sanés pesen anjeun</string>
-    <string name="comm_p2_body">HP anjeun ngahapus ngaran, jumlah, angka rekening, nomer telepon, kode jeung link saméméh aya nu dibagikeun. Contona:</string>
-    <string name="comm_p2_before">Pesen anjeun (conto karangan)</string>
-    <string name="comm_p2_after">Nu dibagikeun</string>
-    <string name="comm_p2_never">Pesen ti jalma jeung ti kontak anjeun moal pernah dibagikeun, kitu ogé pamayaran ka jalma.</string>
-    <string name="comm_p3_title">Anjeun tiasa ningali sadayana</string>
-    <string name="comm_p3_body">Sadayana transparan: di Setélan, Nu geus dibagikeun ku abdi némbongkeun unggal item persis saperti waktu kaluar tina HP anjeun. Anjeun tiasa ngékspor, ngahapusna tina server kami, atawa eureun iraha waé.</string>
-    <string name="comm_p3_ask">Daék nyumbang? Ngan nu nyumbang nu meunang apdet ti komunitas. Anjeun tiasa ngarobah ieu iraha waé di Setélan.</string>
-    <string name="comm_p3_on">Nyumbang ka komunitas keur hurung. Anjeun tiasa mareumanana ayeuna atawa iraha waé di Setélan.</string>
     <string name="comm_next">Salajengna</string>
-    <string name="comm_share">Bagikeun</string>
-    <string name="comm_not_now">Engké waé</string>
     <string name="comm_continue">Teraskeun</string>
-    <string name="comm_turn_off">Pareuman</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">這會從我們的伺服器和這份清單中刪除這支手機分享過的所有內容，並為你之後分享的內容建立新的隨機代碼。如果至少有 3 個網路回報相同的格式或商店，你的投票只會以一般計數保留，不會與你或這支手機有任何關聯。與伴侶共用的聯名帳戶是分開的，在「財務」設定中。</string>
     <string name="shared_deleted">已從我們的伺服器和這支手機刪除。</string>
     <string name="shared_delete_failed">無法連線到我們的伺服器，未刪除任何內容。請檢查網路連線後再試一次。</string>
-    <string name="comm_p1_title">讓每個人的簡訊自動分類好</string>
-    <string name="comm_p1_body">銀行和商店會改變簡訊的樣式。只要有一個人把簡訊移到正確的類別，所有人的應用程式都能在一天內學會新格式。</string>
-    <string name="comm_p1_body2">支出也一樣：當你把一家店標為「餐飲」或「旅遊」，其他人那裡就會自動歸對類別。</string>
-    <string name="comm_p2_title">只分享格式，絕不分享你的簡訊</string>
-    <string name="comm_p2_body">分享任何內容之前，你的手機會移除姓名、金額、帳號數字、電話號碼、驗證碼和連結。例如：</string>
-    <string name="comm_p2_before">你的簡訊（虛構範例）</string>
-    <string name="comm_p2_after">分享的內容</string>
-    <string name="comm_p2_never">來自個人和你的聯絡人的簡訊絕不會被分享，付款給個人也一樣。</string>
-    <string name="comm_p3_title">你可以看到一切</string>
-    <string name="comm_p3_body">完全透明：在「設定 &gt; 我分享的內容」中，每一項都和離開你手機時一模一樣。你可以匯出、從我們的伺服器刪除，或隨時停止。</string>
-    <string name="comm_p3_ask">願意盡一份心力嗎？只有參與的人才會收到社群的更新。你可以隨時在「設定」中變更。</string>
-    <string name="comm_p3_on">「為社群盡一份心力」已開啟。你可以現在或隨時在「設定」中關閉。</string>
     <string name="comm_next">下一步</string>
-    <string name="comm_share">分享</string>
-    <string name="comm_not_now">稍後再說</string>
     <string name="comm_continue">繼續</string>
-    <string name="comm_turn_off">關閉</string>
 </resources>

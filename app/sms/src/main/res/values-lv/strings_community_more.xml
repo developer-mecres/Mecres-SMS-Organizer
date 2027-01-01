@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Tiks izdzēsts viss, ko šis tālrunis kopīgoja, no mūsu servera un šī saraksta, un tiks izveidots jauns nejaušs kods visam, ko kopīgosi turpmāk. Ja vismaz 3 tīkli ziņoja par to pašu formātu vai veikalu, tava balss paliek tikai kā vienkāršs skaitlis, bez nekā, kas to saistītu ar tevi vai šo tālruni. Ar partneri kopīgotais kopīgais konts ir atsevišķs, Finanšu iestatījumos.</string>
     <string name="shared_deleted">Izdzēsts no mūsu servera un no šī tālruņa.</string>
     <string name="shared_delete_failed">Neizdevās sazināties ar mūsu serveri. Nekas netika izdzēsts. Pārbaudi savienojumu un mēģini vēlreiz.</string>
-    <string name="comm_p1_title">Palīdzi, lai visu ziņas sakārtojas pašas</string>
-    <string name="comm_p1_body">Bankas un veikali maina savu ziņu izskatu. Kad viens cilvēks pārvieto ziņu pareizajā kategorijā, visu lietotnes dienas laikā var apgūt jauno formātu.</string>
-    <string name="comm_p1_body2">Tas pats darbojas ar tēriņiem: kad tu veikalam pieliec birku Ēdiens vai Ceļojumi, citiem tas automātiski būs pareizi.</string>
-    <string name="comm_p2_title">Tikai formāts, nekad tava ziņa</string>
-    <string name="comm_p2_body">Tavs tālrunis noņem vārdus, summas, konta ciparus, tālruņa numurus, kodus un saites, pirms kaut kas tiek kopīgots. Piemēram:</string>
-    <string name="comm_p2_before">Tava ziņa (izdomāts piemērs)</string>
-    <string name="comm_p2_after">Kas tiek kopīgots</string>
-    <string name="comm_p2_never">Ziņas no cilvēkiem un tavām kontaktpersonām nekad netiek kopīgotas, tāpat arī maksājumi cilvēkiem.</string>
-    <string name="comm_p3_title">Tu redzi visu</string>
-    <string name="comm_p3_body">Viss ir pilnīgi caurskatāms: Iestatījumi › “Mans kopīgotais” rāda katru vienumu tieši tādu, kāds tas atstāj tavu tālruni. To vari eksportēt, izdzēst no mūsu servera vai jebkurā brīdī pārtraukt.</string>
-    <string name="comm_p3_ask">Vai vēlies palīdzēt? Kopienas atjauninājumus saņem tikai tie, kas palīdz. To vari jebkurā laikā mainīt iestatījumos.</string>
-    <string name="comm_p3_on">“Palīdzēt kopienai” ir ieslēgts. To vari izslēgt tagad vai jebkurā laikā iestatījumos.</string>
     <string name="comm_next">Tālāk</string>
-    <string name="comm_share">Kopīgot</string>
-    <string name="comm_not_now">Ne tagad</string>
     <string name="comm_continue">Turpināt</string>
-    <string name="comm_turn_off">Izslēgt</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Nke a na-ehichapụ ihe niile ekwentị a kesara na sava anyị na na ndepụta a, ma malite koodu ọhụrụ a họọrọ na mberede maka ihe ọ bụla ị ga-ekesa n\'ọdịnihu. Ebe ọ dịkarịa ala netwọk 3 kọrọ otu ndokwa ma ọ bụ otu ụlọ ahịa, votu gị ga-afọdụ naanị dị ka ọnụọgụ nkịtị, na-enweghị ihe jikọrọ ya na gị ma ọ bụ ekwentị a. Akaụntụ nkwonkwo i kesara na onye ibe gị dị iche, ọ dị na ntọala Ego.</string>
     <string name="shared_deleted">E hichapụla ya na sava anyị na n\'ekwentị a.</string>
     <string name="shared_delete_failed">Enweghị ike iru sava anyị. E hichapụghị ihe ọ bụla. Lelee njikọ ịntanetị gị wee nwaa ọzọ.</string>
-    <string name="comm_p1_title">Nyere aka ka ozi onye ọ bụla na-ahazi onwe ya</string>
-    <string name="comm_p1_body">Banki na ụlọ ahịa na-agbanwe otu ozi ha si adị. Mgbe otu onye bugara ozi n\'ụdị ziri ezi, app onye ọ bụla nwere ike ịmụta ndokwa ọhụrụ ahụ n\'ime otu ụbọchị.</string>
-    <string name="comm_p1_body2">Otu a ka ọ na-adị maka mmefu ego: mgbe ị kpọrọ ụlọ ahịa Nri ma ọ bụ Njem, ndị ọzọ na-enweta ya nke ọma n\'onwe ya.</string>
-    <string name="comm_p2_title">Naanị ndokwa ya, ọ bụghị ozi gị</string>
-    <string name="comm_p2_body">Ekwentị gị na-ewepụ aha, ego ole, nọmba akaụntụ, nọmba ekwentị, koodu na link tupu a kesaa ihe ọ bụla. Dịka ọmụmaatụ:</string>
-    <string name="comm_p2_before">Ozi gị (ọmụmaatụ e mepụtara)</string>
-    <string name="comm_p2_after">Ihe a na-ekesa</string>
-    <string name="comm_p2_never">A naghị ekesa ozi si n\'aka mmadụ na n\'aka kọntaktị gị mgbe ọ bụla, a naghịkwa ekesa ego a kwụrụ mmadụ.</string>
-    <string name="comm_p3_title">I nwere ike ịhụ ihe niile</string>
-    <string name="comm_p3_body">Ọ dị nnọọ n\'ìhè: Ntọala, Ihe m kesara na-egosi ihe ọ bụla kpọmkwem otu o si apụ n\'ekwentị gị. I nwere ike ibupụ ya, hichapụ ya na sava anyị, ma ọ bụ kwụsị mgbe ọ bụla.</string>
-    <string name="comm_p3_ask">Ị ga-achọ inye aka? Naanị ndị na-enye aka na-enweta mmelite obodo. I nwere ike ịgbanwe nke a mgbe ọ bụla na Ntọala.</string>
-    <string name="comm_p3_on">Nye obodo aka gbanyere. I nwere ike ịgbanyụ ya ugbu a ma ọ bụ mgbe ọ bụla na Ntọala.</string>
     <string name="comm_next">Gaa n\'ihu</string>
-    <string name="comm_share">Kesaa</string>
-    <string name="comm_not_now">Ọ bụghị ugbu a</string>
     <string name="comm_continue">Gaa n\'ihu</string>
-    <string name="comm_turn_off">Gbanyụọ</string>
 </resources>

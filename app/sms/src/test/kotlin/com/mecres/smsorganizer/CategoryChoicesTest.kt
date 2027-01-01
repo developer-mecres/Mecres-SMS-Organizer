@@ -54,7 +54,7 @@ class CategoryChoicesTest {
 
     @Test fun theMerchantTableTellsFinanceAtOnce() = runBlocking<Unit> {
         val txns = seed("BLOCK A GROCERY", "Block A Grocery")
-        val next = async { withTimeout(5_000) { db.financeDao().merchants().drop(1).map { it.size }.first() } }
+        val next = async { withTimeout(5_000) { db.financeDao().merchants().map { it.size }.first { it > 0 } } }
         CategoryChoices.apply(db, txns[1], SpendCategory.HEALTH)
         assertThat(next.await()).isEqualTo(1)
         assertThat(shown(txns).distinct()).containsExactly(SpendCategory.HEALTH)

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Dette sletter alt denne telefonen har delt, fra serveren vår og fra denne listen, og lager en ny tilfeldig kode for det du deler senere. Der minst 3 nettverk har rapportert samme format eller butikk, blir stemmen din bare igjen som et rent antall, uten noe som knytter den til deg eller denne telefonen. En felleskonto du deler med partneren din er noe annet, og finnes i innstillingene for Økonomi.</string>
     <string name="shared_deleted">Slettet fra serveren vår og fra denne telefonen.</string>
     <string name="shared_delete_failed">Fikk ikke kontakt med serveren vår. Ingenting ble slettet. Sjekk tilkoblingen og prøv igjen.</string>
-    <string name="comm_p1_title">Hjelp alle med å få meldingene sortert av seg selv</string>
-    <string name="comm_p1_body">Banker og butikker endrer hvordan meldingene deres ser ut. Når én person flytter en melding til riktig kategori, kan appen til alle lære det nye formatet i løpet av et døgn.</string>
-    <string name="comm_p1_body2">Det samme gjelder kjøp: når du kategoriserer en butikk som Mat eller Reise, blir det riktig for andre automatisk.</string>
-    <string name="comm_p2_title">Bare formatet, aldri meldingen din</string>
-    <string name="comm_p2_body">Telefonen din fjerner navn, beløp, kontonumre, telefonnumre, koder og lenker før noe deles. For eksempel:</string>
-    <string name="comm_p2_before">Meldingen din (oppdiktet eksempel)</string>
-    <string name="comm_p2_after">Dette deles</string>
-    <string name="comm_p2_never">Meldinger fra personer og fra kontaktene dine deles aldri, og det gjør heller ikke betalinger til personer.</string>
-    <string name="comm_p3_title">Du kan se alt</string>
-    <string name="comm_p3_body">Alt er helt åpent: Innstillinger, Det jeg har delt viser hvert element nøyaktig slik det forlater telefonen din. Du kan eksportere det, slette det fra serveren vår eller stoppe når som helst.</string>
-    <string name="comm_p3_ask">Vil du bidra? Bare de som bidrar, får oppdateringer fra fellesskapet. Du kan endre dette når som helst i Innstillinger.</string>
-    <string name="comm_p3_on">Bidra til fellesskapet er på. Du kan slå det av nå eller når som helst i Innstillinger.</string>
     <string name="comm_next">Neste</string>
-    <string name="comm_share">Del</string>
-    <string name="comm_not_now">Ikke nå</string>
     <string name="comm_continue">Fortsett</string>
-    <string name="comm_turn_off">Slå av</string>
 </resources>

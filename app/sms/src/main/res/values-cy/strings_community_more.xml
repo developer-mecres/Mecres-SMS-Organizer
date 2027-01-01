@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Mae hyn yn dileu popeth mae\'r ffôn hwn wedi\'i rannu o\'n gweinydd ni ac o\'r rhestr hon, ac yn dechrau cod ar hap newydd ar gyfer unrhyw beth y byddwch chi\'n ei rannu wedyn. Lle mae o leiaf 3 rhwydwaith wedi rhoi gwybod am yr un fformat neu siop, mae eich pleidlais yn aros fel cyfrif plaen yn unig, heb ddim byd sy\'n ei chysylltu â chi neu\'r ffôn hwn. Mae cyfrif ar y cyd sy\'n cael ei rannu gyda\'ch partner ar wahân, yng ngosodiadau Arian.</string>
     <string name="shared_deleted">Wedi\'i ddileu o\'n gweinydd ni ac o\'r ffôn hwn.</string>
     <string name="shared_delete_failed">Methu cyrraedd ein gweinydd. Chafodd dim byd ei ddileu. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.</string>
-    <string name="comm_p1_title">Helpwch negeseuon pawb i drefnu eu hunain</string>
-    <string name="comm_p1_body">Mae banciau a siopau\'n newid sut mae eu negeseuon yn edrych. Pan fydd un person yn symud neges i\'r categori cywir, gall ap pawb ddysgu\'r fformat newydd o fewn diwrnod.</string>
-    <string name="comm_p1_body2">Mae\'r un peth yn gweithio i wario: pan fyddwch chi\'n tagio siop fel Bwyd neu Deithio, mae pobl eraill yn ei gael yn iawn yn awtomatig.</string>
-    <string name="comm_p2_title">Dim ond y fformat, byth eich neges</string>
-    <string name="comm_p2_body">Mae eich ffôn yn tynnu enwau, symiau, digidau cyfrif, rhifau ffôn, codau a dolenni allan cyn i ddim byd gael ei rannu. Er enghraifft:</string>
-    <string name="comm_p2_before">Eich neges (enghraifft ffug)</string>
-    <string name="comm_p2_after">Beth sy\'n cael ei rannu</string>
-    <string name="comm_p2_never">Dydy negeseuon gan bobl a chan eich cysylltiadau byth yn cael eu rhannu, na thaliadau i bobl chwaith.</string>
-    <string name="comm_p3_title">Gallwch chi weld popeth</string>
-    <string name="comm_p3_body">Mae\'n gwbl dryloyw: mae Gosodiadau, Beth rydw i wedi\'i rannu yn dangos pob eitem yn union fel mae\'n gadael eich ffôn. Gallwch chi ei allforio, ei ddileu o\'n gweinydd ni, neu stopio unrhyw bryd.</string>
-    <string name="comm_p3_ask">Hoffech chi gyfrannu? Dim ond pobl sy\'n cyfrannu sy\'n cael diweddariadau\'r gymuned. Gallwch chi newid hyn unrhyw bryd yn y Gosodiadau.</string>
-    <string name="comm_p3_on">Mae Cyfrannu at y gymuned ymlaen. Gallwch chi ei droi i ffwrdd nawr neu unrhyw bryd yn y Gosodiadau.</string>
     <string name="comm_next">Nesaf</string>
-    <string name="comm_share">Rhannu</string>
-    <string name="comm_not_now">Dim nawr</string>
     <string name="comm_continue">Parhau</string>
-    <string name="comm_turn_off">Troi i ffwrdd</string>
 </resources>

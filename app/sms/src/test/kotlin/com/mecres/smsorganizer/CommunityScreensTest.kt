@@ -4,7 +4,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -62,35 +63,44 @@ class CommunityScreensTest {
 
     private fun toLastPage() = repeat(2) { compose.onNodeWithTag("comm_next").performClick() }
 
-    @Test fun whereAYesIsNeededShareAndNotNowAreEquallyProminentAndNothingIsChosen() {
+    @Test fun whereAYesIsNeededTheSwitchStartsOff() {
         val choices = mutableListOf<Boolean>()
         onboarding(askFirst = true) { choices += it }
-        compose.onNodeWithTag("sample_comm_p2_example_before").assertDoesNotExist()
-        compose.onNodeWithTag("comm_next").performClick()
-        compose.onNodeWithTag("sample_comm_p2_example_after").assertIsDisplayed()
-        compose.onNodeWithTag("comm_next").performClick()
-        val share = compose.onNodeWithTag("comm_share").assertIsDisplayed().getBoundsInRoot()
-        val notNow = compose.onNodeWithTag("comm_not_now").assertIsDisplayed().getBoundsInRoot()
-        assertThat(share.right - share.left).isEqualTo(notNow.right - notNow.left)
-        assertThat(share.bottom - share.top).isEqualTo(notNow.bottom - notNow.top)
+        toLastPage()
+        compose.onNodeWithTag("comm_toggle").assertIsOff()
         assertThat(choices).isEmpty()
-        compose.onNodeWithTag("comm_not_now").performClick()
+        compose.onNodeWithTag("comm_continue").assertIsDisplayed().performClick()
         assertThat(choices).containsExactly(false)
     }
 
-    @Test fun elsewhereTheNoticeOffersTurnOffJustAsProminently() {
+    @Test fun whereAYesIsNeededTurningTheSwitchOnShares() {
+        val choices = mutableListOf<Boolean>()
+        onboarding(askFirst = true) { choices += it }
+        toLastPage()
+        compose.onNodeWithTag("comm_toggle").performClick().assertIsOn()
+        compose.onNodeWithTag("comm_continue").performClick()
+        assertThat(choices).containsExactly(true)
+    }
+
+    @Test fun elsewhereTheSwitchStartsOnAndCanBeTurnedOff() {
         val choices = mutableListOf<Boolean>()
         onboarding(askFirst = false) { choices += it }
         toLastPage()
-        compose.onNodeWithTag("comm_share").assertDoesNotExist()
-        compose.onNodeWithTag("comm_turn_off").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("comm_toggle").assertIsOn().performClick().assertIsOff()
+        compose.onNodeWithTag("comm_continue").performClick()
         assertThat(choices).containsExactly(false)
     }
 
-    @Test fun theExampleInTheOnboardingIsWhatTheMaskerReallySends() {
-        val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
-        val before = ctx.getString(R.string.comm_p2_example_before)
-        val after = ctx.getString(R.string.comm_p2_example_after).removePrefix("HDFCBK: ")
-        assertThat(com.mecres.smsorganizer.parse.community.TemplateMasker.mask(before)).isEqualTo(after)
+    @Test @Config(qualifiers = "w320dp-h480dp") fun continueStaysVisibleOnASmallScreen() {
+        onboarding(askFirst = true) {}
+        compose.onNodeWithTag("comm_next").assertIsDisplayed()
+        toLastPage()
+        compose.onNodeWithTag("comm_continue").assertIsDisplayed()
+    }
+
+    @Test fun whichRegionsStartWithSharingOff() {
+        val off = { r: String? -> com.mecres.smsorganizer.parse.community.CommunityJurisdiction.of(r).askFirst }
+        for (r in listOf("DE", "FR", "GB", "CH", "CA", "CN", null, "")) assertThat(off(r)).isTrue()
+        for (r in listOf("US", "IN", "BR", "AU", "NG")) assertThat(off(r)).isFalse()
     }
 }

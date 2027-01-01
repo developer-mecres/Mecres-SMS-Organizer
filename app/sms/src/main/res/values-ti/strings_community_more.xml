@@ -50,21 +50,6 @@
     <string name="shared_delete_body">እዚ፣ እዚ ተሌፎን ዘካፈሎ ኩሉ ካብ ሰርቨርናን ካብዚ ዝርዝርን ይድምስስ፣ ንዝመጽእ እተካፍልዎ ድማ ሓድሽ ናይ ዕድል ኮድ ይጅምር። እንተወሓደ 3 ኔትዎርካት ተመሳሳሊ ቅርጺ ወይ ድኳን ምስ ዝሓበሩ፣ ድምጽኹም ምሳኹም ወይ ምስዚ ተሌፎን ዘተኣሳስር ዋላ ሓደ ነገር ብዘይብሉ፣ ከም ቀሊል ቁጽሪ ጥራይ ይተርፍ። ምስ መጻምድትኹም ዝተኻፈለ ናይ ሓባር ሕሳብ በይኑ እዩ፣ ኣብ ቅጥዕታት ፋይናንስ ይርከብ።</string>
     <string name="shared_deleted">ካብ ሰርቨርናን ካብዚ ተሌፎንን ተደምሲሱ።</string>
     <string name="shared_delete_failed">ናብ ሰርቨርና ክበጽሕ ኣይከኣለን። ዋላ ሓደ ኣይተደምሰሰን። ኢንተርነትኩም ኣረጋጊጽኩም ደጊምኩም ፈትኑ።</string>
-    <string name="comm_p1_title">መልእኽትታት ኩሉ ሰብ ባዕሎም ክስርዑ ሓግዙ</string>
-    <string name="comm_p1_body">ባንክታትን ድኳናትን ኣቀራርባ መልእኽቶም ይቕይሩ። ሓደ ሰብ መልእኽቲ ናብ ቅኑዕ ምድብ ምስ ዘግዓዞ፣ ኣፕ ኩሉ ሰብ ነቲ ሓድሽ ቅርጺ ኣብ ውሽጢ ሓንቲ መዓልቲ ክመሃሮ ይኽእል።</string>
-    <string name="comm_p1_body2">ንወጻኢታት\'ውን ከምኡ እዩ፦ ሓደ ድኳን «መግቢ» ወይ «ጉዕዞ» ኢልኩም መለለዪ ምስ ሃብኩም፣ ካልኦት ብኣውቶማቲክ ብቕኑዕ ይረኽብዎ።</string>
-    <string name="comm_p2_title">ቅርጺ ጥራይ፣ መልእኽትኹም ፈጺሙ ኣይካፈልን</string>
-    <string name="comm_p2_body">ዝኾነ ነገር ቅድሚ ምክፋሉ፣ ተሌፎንኩም ኣስማት፣ መጠን ገንዘብ፣ ቁጽሪ ሕሳብ፣ ቁጽሪ ተሌፎን፣ ኮዳትን ሊንክታትን የእሊ። ንኣብነት፦</string>
-    <string name="comm_p2_before">መልእኽትኹም (ዝተፈጠረ ኣብነት)</string>
-    <string name="comm_p2_after">ዝካፈል</string>
-    <string name="comm_p2_never">ካብ ሰባትን ካብ ኮንታክትኩምን ዝመጹ መልእኽትታት ፈጺሞም ኣይካፈሉን፣ ናብ ሰባት ዝግበሩ ክፍሊታት\'ውን ኣይካፈሉን።</string>
-    <string name="comm_p3_title">ኩሉ ክትርእዩ ትኽእሉ</string>
-    <string name="comm_p3_body">ምሉእ ብምሉእ ግሉጽ እዩ፦ ኣብ ቅጥዕታት ዘሎ «ዘካፈልክዎ» ነፍሲ ወከፍ ነገር ካብ ተሌፎንኩም ክወጽእ ከሎ ልክዕ ከም ዘለዎ የርኢ። ኤክስፖርት ክትገብርዎ፣ ካብ ሰርቨርና ክትድምስስዎ ወይ ኣብ ዝኾነ ግዜ ከተቋርጹ ትኽእሉ ኢኹም።</string>
-    <string name="comm_p3_ask">ከተበርክቱ ትደልዩ ዶ? ሓደስቲ ሓበሬታታት ማሕበረሰብ ዝረኽቡ እቶም ዘበርክቱ ጥራይ እዮም። ነዚ ኣብ ዝኾነ ግዜ ኣብ ቅጥዕታት ክትቕይርዎ ትኽእሉ ኢኹም።</string>
-    <string name="comm_p3_on">ንማሕበረሰብ ምብርካት ክፉት እዩ። ሕጂ ወይ ኣብ ዝኾነ ግዜ ኣብ ቅጥዕታት ክትዓጽውዎ ትኽእሉ ኢኹም።</string>
     <string name="comm_next">ዝቕጽል</string>
-    <string name="comm_share">ኣካፍል</string>
-    <string name="comm_not_now">ሕጂ ኣይኮነን</string>
     <string name="comm_continue">ቀጽል</string>
-    <string name="comm_turn_off">ዕጸው</string>
 </resources>

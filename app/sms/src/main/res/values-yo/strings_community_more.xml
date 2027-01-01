@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Èyí máa pa gbogbo ohun tí fóònù yìí ti pín rẹ́ kúrò lórí sáfà wa àti nínú àkójọ yìí, yóò sì bẹ̀rẹ̀ kóòdù àìròtẹ́lẹ̀ tuntun fún ohunkóhun tí ẹ bá pín lẹ́yìn náà. Níbi tí ó kéré tán nẹ́tíwọ̀ọ̀kì 3 ti ròyìn ìrísí tàbí ṣọ́ọ̀bù kan náà, ìbò yín máa wà gẹ́gẹ́ bí iye lásán nìkan, láìsí ohunkóhun tó so ó mọ́ yín tàbí mọ́ fóònù yìí. Àkáǹtì àjùmọ̀ní tí ẹ pín pẹ̀lú ẹnìkejì yín yàtọ̀, ó wà nínú ètò Owó.</string>
     <string name="shared_deleted">A ti pa á rẹ́ kúrò lórí sáfà wa àti lórí fóònù yìí.</string>
     <string name="shared_delete_failed">A kò lè dé sáfà wa. A kò pa nǹkan kan rẹ́. Ẹ ṣàyẹ̀wò ìsopọ̀ íntánẹ́ẹ̀tì yín kí ẹ sì gbìyànjú lẹ́ẹ̀kan sí i.</string>
-    <string name="comm_p1_title">Ẹ ràn wá lọ́wọ́ kí àtẹ̀jíṣẹ́ gbogbo ènìyàn lè tò ara wọn</string>
-    <string name="comm_p1_body">Báǹkì àti ṣọ́ọ̀bù máa ń yí bí àtẹ̀jíṣẹ́ wọn ṣe rí padà. Tí ẹnìkan bá gbé àtẹ̀jíṣẹ́ kan lọ sí ẹ̀ka tó tọ́, áàpù gbogbo ènìyàn lè kọ́ ìrísí tuntun náà láàrin ọjọ́ kan.</string>
-    <string name="comm_p1_body2">Bẹ́ẹ̀ náà ló rí fún ìnáwó: tí ẹ bá fi àmì Oúnjẹ tàbí Ìrìnàjò sí ṣọ́ọ̀bù kan, àwọn míì máa rí i bó ṣe tọ́ fúnra rẹ̀.</string>
-    <string name="comm_p2_title">Ìrísí nìkan, kì í ṣe àtẹ̀jíṣẹ́ yín</string>
-    <string name="comm_p2_body">Fóònù yín máa ń yọ orúkọ, iye owó, nọ́ńbà àkáǹtì, nọ́ńbà fóònù, kóòdù àti lìǹkì kúrò kí a tó pín ohunkóhun. Fún àpẹẹrẹ:</string>
-    <string name="comm_p2_before">Àtẹ̀jíṣẹ́ yín (àpẹẹrẹ àròsọ)</string>
-    <string name="comm_p2_after">Ohun tí a ń pín</string>
-    <string name="comm_p2_never">A kì í pín àtẹ̀jíṣẹ́ láti ọ̀dọ̀ ènìyàn àti láti ọ̀dọ̀ àwọn olùbásọ̀rọ̀ yín láé, bẹ́ẹ̀ ni a kì í pín ìsanwó sí ènìyàn.</string>
-    <string name="comm_p3_title">Ẹ lè rí gbogbo rẹ̀</string>
-    <string name="comm_p3_body">Ó hàn gbangba pátápátá: Ètò, Ohun tí mo ti pín máa ń fi gbogbo nǹkan hàn gẹ́lẹ́ bí ó ṣe ń kúrò lórí fóònù yín. Ẹ lè gbé e jáde, pa á rẹ́ kúrò lórí sáfà wa, tàbí dá dúró nígbàkígbà.</string>
-    <string name="comm_p3_ask">Ṣé ẹ fẹ́ ṣe àfikún? Àwọn tó ń ṣe àfikún nìkan ló ń gba àtúnṣe láti ọ̀dọ̀ àwùjọ. Ẹ lè yí èyí padà nígbàkígbà nínú Ètò.</string>
-    <string name="comm_p3_on">Ṣe àfikún sí àwùjọ wà ní títàn. Ẹ lè pa á báyìí tàbí nígbàkígbà nínú Ètò.</string>
     <string name="comm_next">Tókàn</string>
-    <string name="comm_share">Pín in</string>
-    <string name="comm_not_now">Kì í ṣe báyìí</string>
     <string name="comm_continue">Tẹ̀síwájú</string>
-    <string name="comm_turn_off">Pa á</string>
 </resources>

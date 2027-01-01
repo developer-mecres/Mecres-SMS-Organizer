@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Izi zifufuta zonse zomwe foni iyi yagawana pa seva yathu ndi pa mndandanda uwu, ndipo ziyambitsa khodi yatsopano yachisawawa ya chilichonse chimene mudzagawana mtsogolo. Pomwe manetiweki osachepera 3 anena kalembedwe kofanana kapena shopu imodzimodzi, voti yanu imakhalabe ngati chiwerengero chabe, popanda chilichonse chokulumikizani ndi inu kapena foni iyi. Akaunti ya pamodzi yomwe mwagawana ndi mnzanu ndi yosiyana, ili mu zokonda za Ndalama.</string>
     <string name="shared_deleted">Zafufutidwa pa seva yathu ndi pa foni iyi.</string>
     <string name="shared_delete_failed">Sitinathe kufika pa seva yathu. Palibe chomwe chafufutidwa. Onani intaneti yanu ndipo yesaninso.</string>
-    <string name="comm_p1_title">Thandizani mauthenga a aliyense kudzisanja okha</string>
-    <string name="comm_p1_body">Mabanki ndi mashopu amasintha mmene mauthenga awo amaonekera. Munthu mmodzi akasuntha uthenga ku mtundu woyenera, app ya aliyense ingaphunzire kalembedwe katsopano pasanathe tsiku limodzi.</string>
-    <string name="comm_p1_body2">Zimagwiranso ntchito chimodzimodzi pa ndalama zogwiritsidwa: mukaika chizindikiro pa shopu ngati Chakudya kapena Maulendo, ena amapeza zolondola pawokha.</string>
-    <string name="comm_p2_title">Kalembedwe kokha, osati uthenga wanu</string>
-    <string name="comm_p2_body">Foni yanu imachotsa mayina, ndalama, manambala a akaunti, manambala a foni, makhodi ndi malinki chilichonse chisanagawidwe. Mwachitsanzo:</string>
-    <string name="comm_p2_before">Uthenga wanu (chitsanzo chongopeka)</string>
-    <string name="comm_p2_after">Zomwe zimagawidwa</string>
-    <string name="comm_p2_never">Mauthenga ochokera kwa anthu ndi kwa ma contact anu sagawidwa konse, komanso malipiro opita kwa anthu.</string>
-    <string name="comm_p3_title">Mukhoza kuona zonse</string>
-    <string name="comm_p3_body">Zonse zili poyera: Zokonda, Zomwe ndagawana zimaonetsa chinthu chilichonse ndendende monga chimachokera pa foni yanu. Mukhoza kuzisunga ngati fayilo, kuzifufuta pa seva yathu, kapena kusiya nthawi iliyonse.</string>
-    <string name="comm_p3_ask">Kodi mungakonde kuthandiza? Okhawo amene amathandiza ndiwo amalandira zosintha za gulu la ogwiritsa ntchito. Mukhoza kusintha izi nthawi iliyonse mu Zokonda.</string>
-    <string name="comm_p3_on">Kuthandiza gulu la ogwiritsa ntchito kwayatsidwa. Mukhoza kuzimitsa tsopano kapena nthawi iliyonse mu Zokonda.</string>
     <string name="comm_next">Kenako</string>
-    <string name="comm_share">Gawanani</string>
-    <string name="comm_not_now">Osati pano</string>
     <string name="comm_continue">Pitirizani</string>
-    <string name="comm_turn_off">Zimitsani</string>
 </resources>

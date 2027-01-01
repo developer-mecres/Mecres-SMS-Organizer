@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Thao tác này xóa khỏi máy chủ của chúng tôi và khỏi danh sách này mọi thứ điện thoại này đã chia sẻ, đồng thời tạo mã ngẫu nhiên mới cho những gì bạn chia sẻ sau này. Nơi có ít nhất 3 mạng báo cùng một định dạng hoặc cửa hàng, phiếu của bạn chỉ còn là một con số đếm, không có gì liên kết với bạn hay điện thoại này. Tài khoản chung với người bạn đời là riêng, trong phần cài đặt Tài chính.</string>
     <string name="shared_deleted">Đã xóa khỏi máy chủ của chúng tôi và khỏi điện thoại này.</string>
     <string name="shared_delete_failed">Không kết nối được với máy chủ của chúng tôi. Chưa xóa gì. Hãy kiểm tra kết nối và thử lại.</string>
-    <string name="comm_p1_title">Giúp tin nhắn của mọi người tự sắp xếp</string>
-    <string name="comm_p1_body">Ngân hàng và cửa hàng hay đổi kiểu tin nhắn. Khi một người chuyển tin nhắn sang đúng danh mục, ứng dụng của mọi người có thể học định dạng mới trong vòng một ngày.</string>
-    <string name="comm_p1_body2">Chi tiêu cũng vậy: khi bạn gắn nhãn một cửa hàng là Ăn uống hoặc Du lịch, người khác sẽ tự động có đúng danh mục.</string>
-    <string name="comm_p2_title">Chỉ định dạng, không bao giờ là tin nhắn của bạn</string>
-    <string name="comm_p2_body">Điện thoại của bạn xóa tên, số tiền, số tài khoản, số điện thoại, mã và đường liên kết trước khi chia sẻ bất cứ thứ gì. Ví dụ:</string>
-    <string name="comm_p2_before">Tin nhắn của bạn (ví dụ bịa ra)</string>
-    <string name="comm_p2_after">Những gì được chia sẻ</string>
-    <string name="comm_p2_never">Tin nhắn từ người khác và từ danh bạ của bạn không bao giờ được chia sẻ, các khoản thanh toán cho người khác cũng vậy.</string>
-    <string name="comm_p3_title">Bạn có thể xem mọi thứ</string>
-    <string name="comm_p3_body">Mọi thứ đều minh bạch: trong Cài đặt, Những gì tôi đã chia sẻ hiển thị từng mục đúng như khi rời điện thoại của bạn. Bạn có thể xuất, xóa khỏi máy chủ của chúng tôi hoặc dừng bất cứ lúc nào.</string>
-    <string name="comm_p3_ask">Bạn có muốn đóng góp không? Chỉ người đóng góp mới nhận được cập nhật từ cộng đồng. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
-    <string name="comm_p3_on">Đóng góp cho cộng đồng đang bật. Bạn có thể tắt ngay bây giờ hoặc bất cứ lúc nào trong Cài đặt.</string>
     <string name="comm_next">Tiếp</string>
-    <string name="comm_share">Chia sẻ</string>
-    <string name="comm_not_now">Để sau</string>
     <string name="comm_continue">Tiếp tục</string>
-    <string name="comm_turn_off">Tắt</string>
 </resources>

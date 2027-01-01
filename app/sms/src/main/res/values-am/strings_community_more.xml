@@ -50,21 +50,6 @@
     <string name="shared_delete_body">ይህ ስልክ ያጋራውን ሁሉ ከአገልጋያችን እና ከዚህ ዝርዝር ይሰርዛል፤ ወደፊት ለሚያጋሩት ደግሞ አዲስ የዘፈቀደ ኮድ ይጀምራል። ቢያንስ 3 ኔትወርኮች ተመሳሳይ ቅርጽ ወይም ሱቅ ካሳወቁ፣ ድምፅዎ ከእርስዎ ወይም ከዚህ ስልክ ጋር የሚያገናኘው ምንም ነገር ሳይኖር እንደ ተራ ቁጥር ብቻ ይቀራል። ከአጋርዎ ጋር የተጋራ የጋራ አካውንት ለብቻው ነው፤ በፋይናንስ ቅንብሮች ውስጥ ይገኛል።</string>
     <string name="shared_deleted">ከአገልጋያችን እና ከዚህ ስልክ ተሰርዟል።</string>
     <string name="shared_delete_failed">አገልጋያችንን ማግኘት አልተቻለም። ምንም አልተሰረዘም። ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።</string>
-    <string name="comm_p1_title">የሁሉም ሰው መልእክቶች በራሳቸው እንዲደረደሩ ያግዙ</string>
-    <string name="comm_p1_body">ባንኮች እና ሱቆች የመልእክቶቻቸውን ቅርጽ ይቀይራሉ። አንድ ሰው መልእክትን ወደ ትክክለኛው ምድብ ሲያዛውር፣ የሁሉም ሰው አፕ አዲሱን ቅርጽ በአንድ ቀን ውስጥ ሊማር ይችላል።</string>
-    <string name="comm_p1_body2">ለወጪዎችም እንዲሁ ነው፦ አንድን ሱቅ «ምግብ» ወይም «ጉዞ» ብለው መለያ ሲሰጡ፣ ሌሎች በራስ-ሰር በትክክል ያገኙታል።</string>
-    <string name="comm_p2_title">የሚጋራው ቅርጹ ብቻ ነው፤ መልእክትዎ በፍጹም አይጋራም</string>
-    <string name="comm_p2_body">ምንም ነገር ከመጋራቱ በፊት ስልክዎ ስሞችን፣ የገንዘብ መጠኖችን፣ የአካውንት ቁጥሮችን፣ ስልክ ቁጥሮችን፣ ኮዶችን እና ሊንኮችን ያስወግዳል። ለምሳሌ፦</string>
-    <string name="comm_p2_before">የእርስዎ መልእክት (የፈጠራ ምሳሌ)</string>
-    <string name="comm_p2_after">የሚጋራው</string>
-    <string name="comm_p2_never">ከሰዎች እና ከእውቂያዎችዎ የሚመጡ መልእክቶች በፍጹም አይጋሩም፤ ለሰዎች የሚደረጉ ክፍያዎችም አይጋሩም።</string>
-    <string name="comm_p3_title">ሁሉንም ማየት ይችላሉ</string>
-    <string name="comm_p3_body">ሙሉ በሙሉ ግልጽ ነው፦ ቅንብሮች ውስጥ ያለው «ያጋራሁት» እያንዳንዱን ነገር ከስልክዎ ሲወጣ ልክ እንዳለ ያሳያል። ወደ ውጭ መላክ፣ ከአገልጋያችን መሰረዝ ወይም በማንኛውም ጊዜ ማቆም ይችላሉ።</string>
-    <string name="comm_p3_ask">አስተዋጽኦ ማድረግ ይፈልጋሉ? የማኅበረሰቡን ዝማኔዎች የሚያገኙት አስተዋጽኦ የሚያደርጉ ብቻ ናቸው። ይህን በማንኛውም ጊዜ በቅንብሮች ውስጥ መቀየር ይችላሉ።</string>
-    <string name="comm_p3_on">ለማኅበረሰቡ አስተዋጽኦ ማድረግ በርቷል። አሁን ወይም በማንኛውም ጊዜ በቅንብሮች ውስጥ ማጥፋት ይችላሉ።</string>
     <string name="comm_next">ቀጣይ</string>
-    <string name="comm_share">አጋራ</string>
-    <string name="comm_not_now">አሁን አይደለም</string>
     <string name="comm_continue">ቀጥል</string>
-    <string name="comm_turn_off">አጥፋ</string>
 </resources>

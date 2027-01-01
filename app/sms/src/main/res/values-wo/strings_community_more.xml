@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Lii dina far lépp lu telefon bii séddoo ci sunu serveur ak ci liste bii, te dina sos benn code aléatoire bu bees ngir lépp lu nga séddoo ci kanam. Fu fekk lu mu néew 3 réseau wax nañu benn format bi walla benn bitik bi, sa vote dina des rekk ni benn waññ bu amul dara lu ko lëkkale ak yow walla telefon bii. Benn compte commun bu nga séddoo ak sa partenaire dafa wuute, mi ngi ci paramètres Finance.</string>
     <string name="shared_deleted">Far nañu ko ci sunu serveur ak ci telefon bii.</string>
     <string name="shared_delete_failed">Mënunu jot sunu serveur. Faruñu dara. Seetal sa connexion te jéemaat.</string>
-    <string name="comm_p1_title">Dimbali message yu ñépp ñu xàjjaloo seen bopp</string>
-    <string name="comm_p1_body">Bank yi ak bitik yi dañuy soppi ni seen message yi mel. Bu benn nit toxalee benn message ci xeet bu baax bi, appli bu ñépp mën na jàng format bu bees bi ci biir benn bés.</string>
-    <string name="comm_p1_body2">Noonu itam ci dépenses: bu nga tagee benn bitik ni Lekk walla Tukki, ñeneen ñi dinañu ko am ci boppam ni mu war.</string>
-    <string name="comm_p2_title">Format bi rekk, mukk sa message</string>
-    <string name="comm_p2_body">Sa telefon day dindi tur yi, limu xaalis, chiffres compte yi, nimero telefon yi, code yi ak lien yi balaa dara séddoo. Misaal:</string>
-    <string name="comm_p2_before">Sa message (misaal bu ñu sos)</string>
-    <string name="comm_p2_after">Li ñuy séddoo</string>
-    <string name="comm_p2_never">Message yu nit ñi ak yu say contacts duñu leen séddoo mukk, fey yu jëm ci nit ñi itam.</string>
-    <string name="comm_p3_title">Mën nga gis lépp</string>
-    <string name="comm_p3_body">Lépp a leer: Paramètres, Li ma séddoo day wone lépp ni mu génne sa telefon. Mën nga ko exporter, far ko ci sunu serveur, walla taxaw saa su la neexee.</string>
-    <string name="comm_p3_ask">Ndax bëgg nga jàppale? Ñi jàppale rekk ñooy jot yeesal yu mbooloo mi. Mën nga ko soppi saa su la neexee ci Paramètres.</string>
-    <string name="comm_p3_on">Jàppale mbooloo mi taal na. Mën nga ko fey léegi walla saa su la neexee ci Paramètres.</string>
     <string name="comm_next">Ci kanam</string>
-    <string name="comm_share">Séddoo</string>
-    <string name="comm_not_now">Du léegi</string>
     <string name="comm_continue">Wéy</string>
-    <string name="comm_turn_off">Fey</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ini memadam semua yang dikongsi oleh telefon ini daripada pelayan kami dan senarai ini, dan mencipta kod rawak baharu untuk apa-apa yang anda kongsi kemudian. Jika sekurang-kurangnya 3 rangkaian melaporkan format atau kedai yang sama, undian anda kekal hanya sebagai kiraan biasa, tanpa apa-apa yang mengaitkannya dengan anda atau telefon ini. Akaun bersama dengan pasangan anda adalah berasingan, dalam tetapan Kewangan.</string>
     <string name="shared_deleted">Dipadam daripada pelayan kami dan telefon ini.</string>
     <string name="shared_delete_failed">Tidak dapat menghubungi pelayan kami. Tiada apa yang dipadam. Semak sambungan anda dan cuba lagi.</string>
-    <string name="comm_p1_title">Bantu mesej semua orang tersusun sendiri</string>
-    <string name="comm_p1_body">Bank dan kedai menukar rupa mesej mereka. Apabila seorang mengalihkan mesej ke kategori yang betul, apl semua orang boleh mempelajari format baharu dalam sehari.</string>
-    <string name="comm_p1_body2">Begitu juga perbelanjaan: apabila anda melabel kedai sebagai Makanan atau Perjalanan, orang lain mendapatnya dengan betul secara automatik.</string>
-    <string name="comm_p2_title">Hanya format, bukan mesej anda</string>
-    <string name="comm_p2_body">Telefon anda membuang nama, jumlah, digit akaun, nombor telefon, kod dan pautan sebelum apa-apa dikongsi. Contohnya:</string>
-    <string name="comm_p2_before">Mesej anda (contoh rekaan)</string>
-    <string name="comm_p2_after">Yang dikongsi</string>
-    <string name="comm_p2_never">Mesej daripada orang dan daripada kenalan anda tidak sekali-kali dikongsi, begitu juga bayaran kepada orang.</string>
-    <string name="comm_p3_title">Anda boleh lihat semuanya</string>
-    <string name="comm_p3_body">Semuanya telus: dalam Tetapan, Yang saya kongsi menunjukkan setiap item tepat seperti ia meninggalkan telefon anda. Anda boleh mengeksportnya, memadamnya daripada pelayan kami, atau berhenti bila-bila masa.</string>
-    <string name="comm_p3_ask">Mahu menyumbang? Hanya penyumbang mendapat kemas kini komuniti. Anda boleh menukarnya bila-bila masa dalam Tetapan.</string>
-    <string name="comm_p3_on">Menyumbang kepada komuniti dihidupkan. Anda boleh mematikannya sekarang atau bila-bila masa dalam Tetapan.</string>
     <string name="comm_next">Seterusnya</string>
-    <string name="comm_share">Kongsi</string>
-    <string name="comm_not_now">Bukan sekarang</string>
     <string name="comm_continue">Teruskan</string>
-    <string name="comm_turn_off">Matikan</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Se șterge de pe serverul nostru și din această listă tot ce a trimis acest telefon și se creează un cod aleatoriu nou pentru ce trimiți mai târziu. Unde cel puțin 3 rețele au raportat același format sau magazin, votul tău rămâne doar ca un simplu număr, fără nimic care să-l lege de tine sau de acest telefon. Un cont comun cu partenerul este separat, în setările Finanțe.</string>
     <string name="shared_deleted">Șters de pe serverul nostru și de pe acest telefon.</string>
     <string name="shared_delete_failed">Nu am putut ajunge la serverul nostru. Nu s-a șters nimic. Verifică conexiunea și încearcă din nou.</string>
-    <string name="comm_p1_title">Ajută mesajele tuturor să se sorteze singure</string>
-    <string name="comm_p1_body">Băncile și magazinele schimbă felul în care arată mesajele lor. Când cineva mută un mesaj în categoria potrivită, aplicația tuturor poate învăța noul format în cel mult o zi.</string>
-    <string name="comm_p1_body2">La fel la cheltuieli: când etichetezi un magazin ca Mâncare sau Călătorii, ceilalți îl primesc automat în categoria bună.</string>
-    <string name="comm_p2_title">Doar formatul, niciodată mesajul tău</string>
-    <string name="comm_p2_body">Telefonul tău elimină nume, sume, cifre de cont, numere de telefon, coduri și linkuri înainte să trimită ceva. De exemplu:</string>
-    <string name="comm_p2_before">Mesajul tău (exemplu inventat)</string>
-    <string name="comm_p2_after">Ce se trimite</string>
-    <string name="comm_p2_never">Mesajele de la persoane și de la contactele tale nu se trimit niciodată, la fel nici plățile către persoane.</string>
-    <string name="comm_p3_title">Poți vedea tot</string>
-    <string name="comm_p3_body">Totul e transparent: în Setări, Ce am trimis arată fiecare element exact cum pleacă de pe telefon. Îl poți exporta, șterge de pe serverul nostru sau poți opri oricând.</string>
-    <string name="comm_p3_ask">Vrei să contribui? Doar cei care contribuie primesc actualizările comunității. Poți schimba asta oricând din Setări.</string>
-    <string name="comm_p3_on">Contribuie la comunitate este activat. Îl poți dezactiva acum sau oricând din Setări.</string>
     <string name="comm_next">Înainte</string>
-    <string name="comm_share">Trimite</string>
-    <string name="comm_not_now">Nu acum</string>
     <string name="comm_continue">Continuă</string>
-    <string name="comm_turn_off">Dezactivează</string>
 </resources>

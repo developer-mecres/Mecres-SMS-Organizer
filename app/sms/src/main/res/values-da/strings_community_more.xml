@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Det her sletter alt, hvad denne telefon har delt, fra vores server og fra listen og laver en ny tilfældig kode til det, du deler senere. Hvis mindst 3 netværk har indberettet det samme format eller den samme butik, bliver din stemme kun tilbage som et tal i en optælling, uden noget, der forbinder den med dig eller denne telefon. En fælleskonto, du deler med din partner, styres separat i indstillingerne for Økonomi.</string>
     <string name="shared_deleted">Slettet fra vores server og fra denne telefon.</string>
     <string name="shared_delete_failed">Kunne ikke få forbindelse til vores server. Intet blev slettet. Tjek din forbindelse, og prøv igen.</string>
-    <string name="comm_p1_title">Hjælp alles beskeder med at sortere sig selv</string>
-    <string name="comm_p1_body">Banker og butikker ændrer, hvordan deres beskeder ser ud. Når én person flytter en besked til den rigtige kategori, kan alles app lære det nye format inden for et døgn.</string>
-    <string name="comm_p1_body2">Det samme gælder forbrug: Når du tagger en butik som Mad eller Rejser, bliver det automatisk rigtigt for andre.</string>
-    <string name="comm_p2_title">Kun formatet, aldrig din besked</string>
-    <string name="comm_p2_body">Din telefon fjerner navne, beløb, kontocifre, telefonnumre, koder og links, før noget deles. For eksempel:</string>
-    <string name="comm_p2_before">Din besked (opdigtet eksempel)</string>
-    <string name="comm_p2_after">Det her deles</string>
-    <string name="comm_p2_never">Beskeder fra personer og fra dine kontakter deles aldrig, og det gør betalinger til personer heller ikke.</string>
-    <string name="comm_p3_title">Du kan se det hele</string>
-    <string name="comm_p3_body">Det er helt gennemsigtigt: Under Indstillinger, Det, jeg har delt, ser du hver eneste ting præcis, som den forlader din telefon. Du kan eksportere det, slette det fra vores server eller stoppe når som helst.</string>
-    <string name="comm_p3_ask">Vil du bidrage? Kun dem, der bidrager, får fællesskabets opdateringer. Du kan altid ændre det i Indstillinger.</string>
-    <string name="comm_p3_on">Bidrag til fællesskabet er slået til. Du kan slå det fra nu eller når som helst i Indstillinger.</string>
     <string name="comm_next">Næste</string>
-    <string name="comm_share">Del</string>
-    <string name="comm_not_now">Ikke nu</string>
     <string name="comm_continue">Fortsæt</string>
-    <string name="comm_turn_off">Slå fra</string>
 </resources>

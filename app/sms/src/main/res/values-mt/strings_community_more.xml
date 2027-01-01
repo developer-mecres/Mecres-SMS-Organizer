@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Dan iħassar kull ma qasam dan it-telefon mis-server tagħna u minn din il-lista, u jibda kodiċi każwali ġdid għal kull ma taqsam wara. Fejn mill-inqas 3 networks irrappurtaw l-istess format jew ħanut, il-vot tiegħek jibqa\' biss bħala għadd sempliċi, mingħajr xejn li jorbtu miegħek jew ma\' dan it-telefon. Kont konġunt maqsum mal-partner tiegħek huwa separat, fis-settings tal-Finanzi.</string>
     <string name="shared_deleted">Imħassar mis-server tagħna u minn dan it-telefon.</string>
     <string name="shared_delete_failed">Ma stajniex nikkuntattjaw is-server tagħna. Ma tħassar xejn. Iċċekkja l-konnessjoni u erġa\' pprova.</string>
-    <string name="comm_p1_title">Għin biex il-messaġġi ta\' kulħadd jitqassmu waħedhom</string>
-    <string name="comm_p1_body">Il-banek u l-ħwienet ibiddlu kif jidhru l-messaġġi tagħhom. Meta persuna waħda ċċaqlaq messaġġ għall-kategorija t-tajba, l-app ta\' kulħadd tista\' titgħallem il-format il-ġdid fi żmien ġurnata.</string>
-    <string name="comm_p1_body2">L-istess jaħdem għall-infiq: meta tagħti tag lil ħanut bħala Ikel jew Ivvjaġġar, ħaddieħor iġibu tajjeb awtomatikament.</string>
-    <string name="comm_p2_title">Il-format biss, qatt il-messaġġ tiegħek</string>
-    <string name="comm_p2_body">It-telefon tiegħek ineħħi l-ismijiet, l-ammonti, in-numri tal-kont, in-numri tat-telefon, il-kodiċijiet u l-links qabel ma jinqasam xejn. Pereżempju:</string>
-    <string name="comm_p2_before">Il-messaġġ tiegħek (eżempju inventat)</string>
-    <string name="comm_p2_after">X\'jinqasam</string>
-    <string name="comm_p2_never">Il-messaġġi minn nies u mill-kuntatti tiegħek qatt ma jinqasmu, u lanqas il-ħlasijiet lil persuni.</string>
-    <string name="comm_p3_title">Tista\' tara kollox</string>
-    <string name="comm_p3_body">Kollox trasparenti għalkollox: Settings, X\'qsamt juri kull oġġett eżatt kif joħroġ mit-telefon tiegħek. Tista\' tesportah, tħassru mis-server tagħna, jew tieqaf meta trid.</string>
-    <string name="comm_p3_ask">Tixtieq tikkontribwixxi? Dawk biss li jikkontribwixxu jieħdu l-aġġornamenti tal-komunità. Tista\' tbiddel dan meta trid mis-Settings.</string>
-    <string name="comm_p3_on">Ikkontribwixxi lill-komunità mixgħul. Tista\' titfih issa jew meta trid mis-Settings.</string>
     <string name="comm_next">Li jmiss</string>
-    <string name="comm_share">Aqsam</string>
-    <string name="comm_not_now">Mhux issa</string>
     <string name="comm_continue">Kompli</string>
-    <string name="comm_turn_off">Itfi</string>
 </resources>

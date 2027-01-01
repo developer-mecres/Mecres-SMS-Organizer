@@ -50,21 +50,6 @@
     <string name="shared_delete_body">这会从我们的服务器和此列表中删除这部手机分享过的所有内容，并为你以后分享的内容生成一个新的随机代码。如果至少有 3 个网络报告了相同的格式或商家，你的投票只会作为一个普通计数保留，不会与你或这部手机有任何关联。与伴侣共用的联名账户是独立的，在“财务”设置中。</string>
     <string name="shared_deleted">已从我们的服务器和这部手机中删除。</string>
     <string name="shared_delete_failed">无法连接到我们的服务器，未删除任何内容。请检查网络连接后重试。</string>
-    <string name="comm_p1_title">让每个人的短信自动整理好</string>
-    <string name="comm_p1_body">银行和商家会改变短信的样子。当有一个人把短信移到正确的类别后，所有人的应用都能在一天内学会新格式。</string>
-    <string name="comm_p1_body2">支出也一样：当你把一家店标为“餐饮”或“旅行”，其他人那里就会自动归对类。</string>
-    <string name="comm_p2_title">只分享格式，绝不分享你的短信</string>
-    <string name="comm_p2_body">在分享任何内容之前，你的手机会移除姓名、金额、账号数字、电话号码、验证码和链接。例如：</string>
-    <string name="comm_p2_before">你的短信（虚构示例）</string>
-    <string name="comm_p2_after">分享的内容</string>
-    <string name="comm_p2_never">来自个人和你的联系人的短信绝不会被分享，向个人的付款也一样。</string>
-    <string name="comm_p3_title">你可以看到一切</string>
-    <string name="comm_p3_body">完全透明：在“设置 &gt; 我分享的内容”中，每一项都与离开你手机时一模一样。你可以导出、从我们的服务器删除，或随时停止。</string>
-    <string name="comm_p3_ask">愿意出一份力吗？只有参与的人才能收到社区的更新。你可以随时在“设置”中更改。</string>
-    <string name="comm_p3_on">“为社区出一份力”已开启。你可以现在或随时在“设置”中关闭它。</string>
     <string name="comm_next">下一步</string>
-    <string name="comm_share">分享</string>
-    <string name="comm_not_now">以后再说</string>
     <string name="comm_continue">继续</string>
-    <string name="comm_turn_off">关闭</string>
 </resources>

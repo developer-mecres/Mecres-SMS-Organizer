@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Bu, şu telefonyň paýlaşan ähli zadyny serwerimizden we şu sanawdan pozýar hem-de soňra paýlaşjak zatlaryňyz üçin täze tötänleýin kod başladýar. Eger şol bir format ýa-da dükan barada azyndan 3 tor habar beren bolsa, sesiňiz diňe ýönekeý san hökmünde galýar, ony size ýa-da şu telefona baglaýan hiç zat bolmazdan. Ýanýoldaşyňyz bilen paýlaşylan umumy hasap aýratyn, ol Maliýe sazlamalarynda.</string>
     <string name="shared_deleted">Serwerimizden we şu telefondan pozuldy.</string>
     <string name="shared_delete_failed">Serwerimize birigip bolmady. Hiç zat pozulmady. Internet baglanyşygyňyzy barlaň we gaýtadan synanyşyň.</string>
-    <string name="comm_p1_title">Hemmeleriň habarlary özbaşdak tertiplensin</string>
-    <string name="comm_p1_body">Banklar we dükanlar habarlarynyň görnüşini üýtgedýärler. Bir adam habary dogry kategoriýa geçirende, bir günüň içinde hemmeleriň programmasy täze formaty öwrenip biler.</string>
-    <string name="comm_p1_body2">Çykdajylarda hem şeýle: siz bir dükany Iýmit ýa-da Syýahat diýip belläniňizde, beýlekilerde hem awtomatik dogry bolýar.</string>
-    <string name="comm_p2_title">Habaryňyz däl, diňe formaty</string>
-    <string name="comm_p2_body">Telefonyňyz bir zat paýlaşmazdan öň atlary, mukdarlary, hasap sanlaryny, telefon belgilerini, kodlary we salgylanmalary aýyrýar. Meselem:</string>
-    <string name="comm_p2_before">Siziň habaryňyz (oýlanyp tapylan mysal)</string>
-    <string name="comm_p2_after">Näme paýlaşylýar</string>
-    <string name="comm_p2_never">Adamlardan we kontaktlaryňyzdan gelen habarlar, şeýle hem adamlara edilen tölegler hiç haçan paýlaşylmaýar.</string>
-    <string name="comm_p3_title">Hemme zady görüp bilersiňiz</string>
-    <string name="comm_p3_body">Hemme zat doly açyk: Sazlamalardaky \"Paýlaşanlarym\" bölümi her bir zady telefonyňyzdan çykyşy ýaly görkezýär. Ony eksport edip, serwerimizden pozup ýa-da islän wagtyňyz bes edip bilersiňiz.</string>
-    <string name="comm_p3_ask">Goşant goşmak isleýärsiňizmi? Jemgyýetiň täzelenmelerini diňe goşant goşýanlar alýar. Muny islän wagtyňyz Sazlamalarda üýtgedip bilersiňiz.</string>
-    <string name="comm_p3_on">\"Jemgyýete goşant goş\" açyk. Ony häzir ýa-da islän wagtyňyz Sazlamalarda öçürip bilersiňiz.</string>
     <string name="comm_next">Indiki</string>
-    <string name="comm_share">Paýlaş</string>
-    <string name="comm_not_now">Häzir däl</string>
     <string name="comm_continue">Dowam et</string>
-    <string name="comm_turn_off">Öçür</string>
 </resources>

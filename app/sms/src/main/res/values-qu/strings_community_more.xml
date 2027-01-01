@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Kayqa kay celular compartisqan llapanta servidorniykumanta, kay listamantapas chinkachin, hinaspa hamuqpi compartinaykipaq musuq azar códigota qallarin. Maypichus aswan pisiqa 3 redkuna kikin formatota utaq tiendata willarqanku, chaypiqa votoykiqa yupaylla hinam qhipakun, mana imawanpas qamwan utaq kay celularwan tinkisqa. Parejaykiwan compartisqa cuenta mancomunadaqa sapaqmi, Qullqi configuraciónpi.</string>
     <string name="shared_deleted">Servidorniykumanta, kay celularmantapas chinkachisqañam.</string>
     <string name="shared_delete_failed">Manan servidorniykuman chayayta atikurqanchu. Manan imapas chinkachikurqanchu. Conexiónniykita qhaway, yapamanta ruway.</string>
-    <string name="comm_p1_title">Llapanpa mensajenkuna kikinmanta t\'aqakunanpaq yanapay</string>
-    <string name="comm_p1_body">Bancokuna, tiendakunapas mensajenkuq rikchayninta tikranku. Huk runa huk mensajeta chiqaq t\'aqaman kuyuchiptin, llapanpa appninkunam huk p\'unchaw ukhupi musuq formatota yachanku.</string>
-    <string name="comm_p1_body2">Gastokunapaqpas kikillantaqmi: huk tiendata Mikhuy utaq Puriy nispa etiquetaptiyki, hukkunapaqqa kikinmanta allin kanqa.</string>
-    <string name="comm_p2_title">Formatollam, manan hayk\'aqpas mensajeykiqa</string>
-    <string name="comm_p2_body">Celularniykiqa sutikunata, qullqikunata, cuenta númerokunata, celular númerokunata, códigokunata, enlacekunatapas qichun, imapas manaraq compartikushaqtin. Ejemplopaq:</string>
-    <string name="comm_p2_before">Mensajeyki (yanqa ejemplo)</string>
-    <string name="comm_p2_after">Ima compartikun</string>
-    <string name="comm_p2_never">Runakunamanta, contactoykikunamantapas mensajekunaqa manan hayk\'aqpas compartikunchu, runakunaman pagokunapas manataqmi.</string>
-    <string name="comm_p3_title">Llapantam rikuyta atinki</string>
-    <string name="comm_p3_body">Llapanmi sut\'i: Configuración, Compartisqaykuna nisqapi sapa imatapas rikunki, celularniykimanta imaynam lluqsin hinallata. Exportayta, servidorniykumanta chinkachiyta, utaq ima pachapas sayachiyta atinki.</string>
-    <string name="comm_p3_ask">¿Yanapayta munankichu? Yanapaqkunallam ayllup musuqchasqankunata chaskinku. Kaytaqa Configuraciónpi ima pachapas tikrayta atinki.</string>
-    <string name="comm_p3_on">Ayllupaq yanapay hap\'ichisqam. Kunan utaq ima pachapas Configuraciónpi wañuchiyta atinki.</string>
     <string name="comm_next">Qatiq</string>
-    <string name="comm_share">Compartiy</string>
-    <string name="comm_not_now">Manaraq</string>
     <string name="comm_continue">Qatipay</string>
-    <string name="comm_turn_off">Wañuchiy</string>
 </resources>

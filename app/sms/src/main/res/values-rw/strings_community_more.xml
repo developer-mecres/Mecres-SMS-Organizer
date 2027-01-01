@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ibi bisiba ibyo iyi telefoni yasangije byose kuri seriveri yacu no kuri uru rutonde, kandi bigatangiza kode nshya itunguranye ku byo muzasangiza nyuma. Aho nibura imiyoboro 3 yatanze imiterere cyangwa iduka bimwe, ijwi ryanyu rigumaho nk\'umubare gusa, nta kintu kiryerekeza kuri mwe cyangwa kuri iyi telefoni. Konti ihuriweho mwasangije uwo mubana ni ikindi kintu, iri mu igenamiterere ry\'Imari.</string>
     <string name="shared_deleted">Byasibwe kuri seriveri yacu no kuri iyi telefoni.</string>
     <string name="shared_delete_failed">Ntitwashoboye kugera kuri seriveri yacu. Nta kintu cyasibwe. Reba interineti yanyu maze mwongere mugerageze.</string>
-    <string name="comm_p1_title">Fasha ubutumwa bwa buri wese kwitondeka</string>
-    <string name="comm_p1_body">Banki n\'amaduka bihindura uko ubutumwa bwabo bugaragara. Iyo umuntu umwe yimuye ubutumwa mu cyiciro gikwiye, porogaramu ya buri wese ishobora kumenya imiterere mishya mu munsi umwe.</string>
-    <string name="comm_p1_body2">Ni na ko bigenda ku byo mukoresha: iyo muhaye iduka icyiciro nka Ibiryo cyangwa Ingendo, abandi bahita babibona neza.</string>
-    <string name="comm_p2_title">Imiterere gusa, ntabwo ari ubutumwa bwanyu</string>
-    <string name="comm_p2_body">Telefoni yanyu ikuramo amazina, amafaranga, imibare ya konti, nimero za telefoni, kode na link mbere y\'uko hagira igisangizwa. Urugero:</string>
-    <string name="comm_p2_before">Ubutumwa bwanyu (urugero rw\'igihimbano)</string>
-    <string name="comm_p2_after">Ibisangizwa</string>
-    <string name="comm_p2_never">Ubutumwa buturutse ku bantu no ku bo mubitse muri telefoni ntibusangizwa na rimwe, kimwe n\'ubwishyu bwahawe abantu.</string>
-    <string name="comm_p3_title">Mushobora kubona byose</string>
-    <string name="comm_p3_body">Nta kintu gihishwe: mu Igenamiterere, Ibyo nasangije herekana buri kintu uko kiva kuri telefoni yanyu nyine. Mushobora kubibika muri dosiye, kubisiba kuri seriveri yacu, cyangwa guhagarika igihe icyo ari cyo cyose.</string>
-    <string name="comm_p3_ask">Mwifuza gutanga umusanzu? Abatanga umusanzu ni bo bonyine bahabwa ibishya biva mu muryango w\'abakoresha. Mushobora kubihindura igihe cyose mu Igenamiterere.</string>
-    <string name="comm_p3_on">Gutanga umusanzu ku muryango birafunguye. Mushobora kubifunga ubu cyangwa igihe cyose mu Igenamiterere.</string>
     <string name="comm_next">Ibikurikira</string>
-    <string name="comm_share">Sangiza</string>
-    <string name="comm_not_now">Si ubu</string>
     <string name="comm_continue">Komeza</string>
-    <string name="comm_turn_off">Zimya</string>
 </resources>

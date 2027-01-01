@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ko\'ã omboguete opa mba\'e ko celular okomparti vaekue ore servidor-gui ha ko lista-gui, ha oñepyrũ peteĩ código pyahu aleatorio opa mba\'e rekompartítavape g̃uarã. Mbohapy red térã hetave omombe\'u ramo formato térã tenda peteĩchagua, nde voto opyta número ha\'eñóramo añoite, mba\'eve ombojoajúva nde térã ko celular ndive. Cuenta conjunta rekompartíva nde pareja ndive ijeheguiete oĩ, Pirapire configuración-pe.</string>
     <string name="shared_deleted">Oñemboguete ore servidor-gui ha ko celular-gui.</string>
     <string name="shared_delete_failed">Ndaikatúi oñeg̃uahẽ ore servidor-pe. Mba\'eve noñemboguetéi. Ehecha nde conexión ha eñeha\'ã jey.</string>
-    <string name="comm_p1_title">Eipytyvõ opavave mensaje oñemohenda hag̃ua ijehegui</string>
-    <string name="comm_p1_body">Banco ha tenda omoambue mba\'éichapa ojehecha imensaje. Peteĩ tapicha omongu\'e jave peteĩ mensaje categoría hekopetéva-pe, opavave app ikatu oikuaa formato pyahu peteĩ ára ryepýpe.</string>
-    <string name="comm_p1_body2">Upéicha avei gasto ndive: remoĩ jave etiqueta peteĩ tenda-pe Tembi\'u térã Viaje ramo, ambuévape g̃uarã oñemohenda porã ijehegui.</string>
-    <string name="comm_p2_title">Formato añoite, araka\'eve nde mensaje</string>
-    <string name="comm_p2_body">Nde celular oipe\'a téra, monto, cuenta número, número de teléfono, código ha link mba\'eve ojekomparti mboyve. Techapyrã:</string>
-    <string name="comm_p2_before">Nde mensaje (techapyrã ojejapo rei va\'ekue)</string>
-    <string name="comm_p2_after">Mba\'épa ojekomparti</string>
-    <string name="comm_p2_never">Araka\'eve ndojekompartíri mensaje tapicha-kuéra ha nde contacto-gui, ni pago tapicha-kuérape.</string>
-    <string name="comm_p3_title">Ikatu rehecha opa mba\'e</string>
-    <string name="comm_p3_body">Ojehecha porãite: Configuración, Mba\'e akompartíva ohechauka opa mba\'e osẽháicha voi nde celular-gui. Ikatu eexporta, emboguete ore servidor-gui, térã epyta oimeraẽ ára.</string>
-    <string name="comm_p3_ask">Reipytyvõsépa? Oipytyvõva añoite ohupyty comunidad actualización. Ikatu emoambue ko oimeraẽ ára Configuración-pe.</string>
-    <string name="comm_p3_on">Eipytyvõ comunidad-pe hendy. Ikatu embogue ko\'ág̃a térã oimeraẽ ára Configuración-pe.</string>
     <string name="comm_next">Tenonde</string>
-    <string name="comm_share">Ekomparti</string>
-    <string name="comm_not_now">Upéi</string>
     <string name="comm_continue">Tenonde</string>
-    <string name="comm_turn_off">Embogue</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Tým sa z nášho servera aj z tohto zoznamu odstráni všetko, čo tento telefón zdieľal, a pre všetko, čo budeš zdieľať neskôr, sa vytvorí nový náhodný kód. Ak rovnaký formát alebo obchod nahlásili aspoň 3 siete, tvoj hlas zostane len ako obyčajný počet, bez čohokoľvek, čo by ho spájalo s tebou alebo s týmto telefónom. Spoločný účet zdieľaný s partnerom je zvlášť, v nastaveniach Financií.</string>
     <string name="shared_deleted">Odstránené z nášho servera aj z tohto telefónu.</string>
     <string name="shared_delete_failed">Nepodarilo sa spojiť s naším serverom. Nič sa neodstránilo. Skontroluj pripojenie a skús to znova.</string>
-    <string name="comm_p1_title">Nech sa správy všetkým triedia samy</string>
-    <string name="comm_p1_body">Banky a obchody menia podobu svojich správ. Keď jeden človek presunie správu do správnej kategórie, aplikácia u všetkých ostatných sa môže nový formát naučiť do jedného dňa.</string>
-    <string name="comm_p1_body2">Rovnako to funguje pri výdavkoch: keď označíš obchod ako Jedlo alebo Cestovanie, ostatným sa zaradí správne automaticky.</string>
-    <string name="comm_p2_title">Len formát, nikdy tvoja správa</string>
-    <string name="comm_p2_body">Tvoj telefón odstráni mená, sumy, čísla účtov, telefónne čísla, kódy a odkazy ešte predtým, ako sa čokoľvek zdieľa. Napríklad:</string>
-    <string name="comm_p2_before">Tvoja správa (vymyslený príklad)</string>
-    <string name="comm_p2_after">Čo sa zdieľa</string>
-    <string name="comm_p2_never">Správy od ľudí a od tvojich kontaktov sa nikdy nezdieľajú, rovnako ako platby ľuďom.</string>
-    <string name="comm_p3_title">Uvidíš všetko</string>
-    <string name="comm_p3_body">Je to úplne transparentné: v Nastaveniach, Čo zdieľam uvidíš každú položku presne tak, ako opúšťa tvoj telefón. Všetko môžeš exportovať, odstrániť z nášho servera alebo zdieľanie kedykoľvek zastaviť.</string>
-    <string name="comm_p3_ask">Chceš prispievať? Aktualizácie od komunity dostávajú len tí, ktorí prispievajú. Zmeniť to môžeš kedykoľvek v Nastaveniach.</string>
-    <string name="comm_p3_on">Prispievanie komunite je zapnuté. Vypnúť ho môžeš teraz alebo kedykoľvek v Nastaveniach.</string>
     <string name="comm_next">Ďalej</string>
-    <string name="comm_share">Zdieľať</string>
-    <string name="comm_not_now">Teraz nie</string>
     <string name="comm_continue">Pokračovať</string>
-    <string name="comm_turn_off">Vypnúť</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Bus ištrinta viskas, ką šis telefonas bendrino, iš mūsų serverio ir iš šio sąrašo, o viskam, ką bendrinsite vėliau, bus sukurtas naujas atsitiktinis kodas. Jei apie tą patį formatą ar parduotuvę pranešė bent 3 tinklai, jūsų balsas lieka tik kaip paprastas skaičius, be nieko, kas jį sietų su jumis ar šiuo telefonu. Su partneriu bendrinama bendra sąskaita tvarkoma atskirai – finansų nustatymuose.</string>
     <string name="shared_deleted">Ištrinta iš mūsų serverio ir iš šio telefono.</string>
     <string name="shared_delete_failed">Nepavyko pasiekti mūsų serverio. Niekas neištrinta. Patikrinkite ryšį ir bandykite dar kartą.</string>
-    <string name="comm_p1_title">Padėkite visų žinutėms susirūšiuoti pačioms</string>
-    <string name="comm_p1_body">Bankai ir parduotuvės keičia savo žinučių išvaizdą. Kai vienas žmogus perkelia žinutę į tinkamą kategoriją, visų programėlės per dieną gali išmokti naują formatą.</string>
-    <string name="comm_p1_body2">Taip pat ir su išlaidomis: kai parduotuvę pažymite kaip „Maistas“ ar „Kelionės“, kitiems ji automatiškai priskiriama teisingai.</string>
-    <string name="comm_p2_title">Tik formatas, niekada jūsų žinutė</string>
-    <string name="comm_p2_body">Prieš ką nors bendrindamas, jūsų telefonas pašalina vardus, sumas, sąskaitų skaitmenis, telefono numerius, kodus ir nuorodas. Pavyzdžiui:</string>
-    <string name="comm_p2_before">Jūsų žinutė (išgalvotas pavyzdys)</string>
-    <string name="comm_p2_after">Kas bendrinama</string>
-    <string name="comm_p2_never">Žmonių ir jūsų kontaktų žinutės niekada nebendrinamos, kaip ir mokėjimai žmonėms.</string>
-    <string name="comm_p3_title">Matote viską</string>
-    <string name="comm_p3_body">Viskas visiškai skaidru: Nustatymai &gt; „Ką bendrinau“ rodo kiekvieną elementą tiksliai taip, kaip jis palieka jūsų telefoną. Galite jį eksportuoti, ištrinti iš mūsų serverio arba bet kada sustabdyti bendrinimą.</string>
-    <string name="comm_p3_ask">Ar norėtumėte prisidėti? Bendruomenės atnaujinimus gauna tik prisidedantys. Tai bet kada galite pakeisti nustatymuose.</string>
-    <string name="comm_p3_on">Prisidėjimas prie bendruomenės įjungtas. Jį galite išjungti dabar arba bet kada nustatymuose.</string>
     <string name="comm_next">Toliau</string>
-    <string name="comm_share">Bendrinti</string>
-    <string name="comm_not_now">Ne dabar</string>
     <string name="comm_continue">Tęsti</string>
-    <string name="comm_turn_off">Išjungti</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Scriosann sé seo gach rud a chomhroinn an fón seo ónár bhfreastalaí agus ón liosta seo, agus tosaíonn sé cód randamach nua le haghaidh aon rud a chomhroinnfidh tú amach anseo. Nuair a thuairiscigh 3 líonra ar a laghad an fhormáid nó an siopa céanna, fanann do vóta mar uimhir lom amháin, gan aon rud a nascann leat féin ná leis an bhfón seo é. Is rud ar leith é cuntas comhpháirteach atá comhroinnte le do pháirtí, i socruithe Airgeadais.</string>
     <string name="shared_deleted">Scriosta ónár bhfreastalaí agus ón bhfón seo.</string>
     <string name="shared_delete_failed">Níorbh fhéidir teacht ar ár bhfreastalaí. Níor scriosadh faic. Seiceáil do cheangal agus bain triail eile as.</string>
-    <string name="comm_p1_title">Cabhraigh le teachtaireachtaí gach duine iad féin a shórtáil</string>
-    <string name="comm_p1_body">Athraíonn bainc agus siopaí cuma a dteachtaireachtaí. Nuair a bhogann duine amháin teachtaireacht go dtí an chatagóir cheart, is féidir le haip gach duine an fhormáid nua a fhoghlaim laistigh de lá.</string>
-    <string name="comm_p1_body2">Oibríonn sé mar an gcéanna le caiteachas: nuair a chuireann tú clib Bia nó Taisteal ar shiopa, faigheann daoine eile i gceart é go huathoibríoch.</string>
-    <string name="comm_p2_title">An fhormáid amháin, riamh do theachtaireacht</string>
-    <string name="comm_p2_body">Baineann d\'fhón ainmneacha, méideanna, uimhreacha cuntais, uimhreacha fóin, cóid agus naisc sula gcomhroinntear aon rud. Mar shampla:</string>
-    <string name="comm_p2_before">Do theachtaireacht (sampla bréige)</string>
-    <string name="comm_p2_after">Cad a chomhroinntear</string>
-    <string name="comm_p2_never">Ní chomhroinntear riamh teachtaireachtaí ó dhaoine ná ó do theagmhálaithe, ná íocaíochtaí chuig daoine.</string>
-    <string name="comm_p3_title">Is féidir leat gach rud a fheiceáil</string>
-    <string name="comm_p3_body">Tá sé go hiomlán trédhearcach: taispeánann Socruithe, An méid atá comhroinnte agam gach mír díreach mar a fhágann sí d\'fhón. Is féidir leat é a easpórtáil, é a scriosadh ónár bhfreastalaí, nó stopadh am ar bith.</string>
-    <string name="comm_p3_ask">Ar mhaith leat cuidiú? Ní fhaigheann ach daoine a chuidíonn nuashonruithe an phobail. Is féidir leat é seo a athrú am ar bith i Socruithe.</string>
-    <string name="comm_p3_on">Tá Cuidigh leis an bpobal ar siúl. Is féidir leat é a mhúchadh anois nó am ar bith i Socruithe.</string>
     <string name="comm_next">Ar aghaidh</string>
-    <string name="comm_share">Comhroinn</string>
-    <string name="comm_not_now">Ní anois</string>
     <string name="comm_continue">Lean ar aghaidh</string>
-    <string name="comm_turn_off">Múch</string>
 </resources>

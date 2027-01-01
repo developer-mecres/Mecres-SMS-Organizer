@@ -38,11 +38,8 @@ class LegacyStartupTest {
     @After fun reset() = ShadowTelephony.ShadowSms.setDefaultSmsPackage(null)
 
     private fun toPermissions() {
+        repeat(2) { compose.onNodeWithTag("welcome_next").assertIsDisplayed().performClick(); compose.waitForIdle() }
         compose.onNodeWithTag("get_started").assertIsDisplayed().performClick()
-        // The community screens (29 Dec 2026); test phones are in the US.
-        compose.onNodeWithTag("comm_next").assertIsDisplayed().performClick()
-        compose.onNodeWithTag("comm_next").performClick()
-        compose.onNodeWithTag("comm_continue").performClick()
         compose.onNodeWithTag("perm_title").assertIsDisplayed()
     }
 

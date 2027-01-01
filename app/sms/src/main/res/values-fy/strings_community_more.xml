@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Hjirmei wurdt alles wat dizze telefoan dield hat fan ús server en út dizze list wiske, en komt der in nije willekeurige koade foar alles wat jo letter diele. Wêr\'t op syn minst 3 netwurken itselde formaat of deselde winkel meld hawwe, bliuwt jo stim allinnich oer as in gewoan oantal, sûnder wat dat it oan jo of dizze telefoan keppelet. In mienskiplike rekken dy\'t jo mei jo partner diele, stiet dêr los fan, yn de ynstellingen fan Finânsjes.</string>
     <string name="shared_deleted">Wiske fan ús server en fan dizze telefoan.</string>
     <string name="shared_delete_failed">Ús server wie net te berikken. Der is neat wiske. Kontrolearje jo ferbining en besykje it opnij.</string>
-    <string name="comm_p1_title">Help elkenien syn berjochten harsels sortearje te litten</string>
-    <string name="comm_p1_body">Banken en winkels feroarje hoe\'t harren berjochten derút sjogge. As ien persoan in berjocht nei de goede kategory ferpleatst, kin de app fan elkenien it nije formaat binnen in dei leare.</string>
-    <string name="comm_p1_body2">Foar útjeften wurket it itselde: as jo in winkel labelje as Iten of Reizgje, krije oaren it automatysk goed.</string>
-    <string name="comm_p2_title">Allinnich it formaat, nea jo berjocht</string>
-    <string name="comm_p2_body">Jo telefoan hellet nammen, bedraggen, rekkensifers, telefoannûmers, koaden en keppelings fuort foardat der wat dield wurdt. Bygelyks:</string>
-    <string name="comm_p2_before">Jo berjocht (betocht foarbyld)</string>
-    <string name="comm_p2_after">Wat der dield wurdt</string>
-    <string name="comm_p2_never">Berjochten fan minsken en fan jo kontakten wurde nea dield, en betellingen oan minsken ek net.</string>
-    <string name="comm_p3_title">Jo kinne alles sjen</string>
-    <string name="comm_p3_body">It is folslein transparant: Ynstellingen, Wat ik dield haw lit elk item sjen krekt sa as it jo telefoan ferlit. Jo kinne it eksportearje, fan ús server wiskje of op elk momint stopje.</string>
-    <string name="comm_p3_ask">Wolle jo bydrage? Allinnich minsken dy\'t bydrage, krije de updates fan de mienskip. Jo kinne dit altyd wizigje yn Ynstellingen.</string>
-    <string name="comm_p3_on">Bydrage oan de mienskip stiet oan. Jo kinne it no of letter útskeakelje yn Ynstellingen.</string>
     <string name="comm_next">Folgjende</string>
-    <string name="comm_share">Diele</string>
-    <string name="comm_not_now">No net</string>
     <string name="comm_continue">Trochgean</string>
-    <string name="comm_turn_off">Útskeakelje</string>
 </resources>

@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Tout ce que ce téléphone a partagé sera supprimé de notre serveur et de cette liste, et un nouveau code aléatoire sera créé pour ce que vous partagerez par la suite. Si au moins 3 réseaux ont signalé le même format ou le même commerce, votre vote reste seulement sous forme de simple total, sans rien qui le relie à vous ou à ce téléphone. Un compte conjoint partagé avec votre partenaire est géré à part, dans les paramètres de Finances.</string>
     <string name="shared_deleted">Supprimé de notre serveur et de ce téléphone.</string>
     <string name="shared_delete_failed">Impossible de joindre notre serveur. Rien n\'a été supprimé. Vérifiez votre connexion et réessayez.</string>
-    <string name="comm_p1_title">Aidez les messages de tout le monde à se classer tout seuls</string>
-    <string name="comm_p1_body">Les banques et les commerces changent l\'apparence de leurs messages. Quand une personne déplace un message dans la bonne catégorie, l\'appli de tout le monde peut apprendre le nouveau format en moins d\'une journée.</string>
-    <string name="comm_p1_body2">C\'est pareil pour les dépenses : quand vous étiquetez un commerce comme Repas ou Voyages, les autres l\'obtiennent automatiquement dans la bonne catégorie.</string>
-    <string name="comm_p2_title">Seulement le format, jamais votre message</string>
-    <string name="comm_p2_body">Votre téléphone retire les noms, les montants, les chiffres de compte, les numéros de téléphone, les codes et les liens avant tout partage. Par exemple :</string>
-    <string name="comm_p2_before">Votre message (exemple inventé)</string>
-    <string name="comm_p2_after">Ce qui est partagé</string>
-    <string name="comm_p2_never">Les messages de personnes et de vos contacts ne sont jamais partagés, pas plus que les paiements à des personnes.</string>
-    <string name="comm_p3_title">Vous pouvez tout voir</string>
-    <string name="comm_p3_body">C\'est complètement transparent : dans Paramètres, Ce que j\'ai partagé montre chaque élément exactement tel qu\'il quitte votre téléphone. Vous pouvez l\'exporter, le supprimer de notre serveur ou arrêter en tout temps.</string>
-    <string name="comm_p3_ask">Voulez-vous contribuer? Seules les personnes qui contribuent reçoivent les mises à jour de la communauté. Vous pouvez changer ça en tout temps dans les Paramètres.</string>
-    <string name="comm_p3_on">Contribuer à la communauté est activé. Vous pouvez le désactiver maintenant ou en tout temps dans les Paramètres.</string>
     <string name="comm_next">Suivant</string>
-    <string name="comm_share">Partager</string>
-    <string name="comm_not_now">Plus tard</string>
     <string name="comm_continue">Continuer</string>
-    <string name="comm_turn_off">Désactiver</string>
 </resources>

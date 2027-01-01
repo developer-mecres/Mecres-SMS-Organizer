@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Ez mindent töröl, amit ez a telefon megosztott, a szerverünkről és erről a listáról, és új véletlenszerű kódot indít mindahhoz, amit később megosztasz. Ahol legalább 3 hálózat jelentette ugyanazt a formátumot vagy boltot, a szavazatod csak egyszerű számként marad meg, semmi olyannal, ami hozzád vagy ehhez a telefonhoz kötné. A pároddal megosztott közös számla külön van, a Pénzügyek beállításaiban.</string>
     <string name="shared_deleted">Törölve a szerverünkről és erről a telefonról.</string>
     <string name="shared_delete_failed">Nem értük el a szerverünket. Semmi nem lett törölve. Ellenőrizd az internetkapcsolatot, és próbáld újra.</string>
-    <string name="comm_p1_title">Segíts, hogy mindenki üzenetei maguktól rendeződjenek</string>
-    <string name="comm_p1_body">A bankok és a boltok időnként megváltoztatják az üzeneteik formáját. Ha valaki a megfelelő kategóriába helyez egy üzenetet, egy napon belül mindenki alkalmazása megtanulhatja az új formátumot.</string>
-    <string name="comm_p1_body2">Ugyanez működik a költéseknél is: ha egy boltot Étel vagy Utazás címkével látsz el, másoknál ez automatikusan jó helyre kerül.</string>
-    <string name="comm_p2_title">Csak a formátum, soha nem az üzeneted</string>
-    <string name="comm_p2_body">A telefonod eltávolítja a neveket, összegeket, számlaszám-számjegyeket, telefonszámokat, kódokat és linkeket, mielőtt bármi megosztásra kerülne. Például:</string>
-    <string name="comm_p2_before">Az üzeneted (kitalált példa)</string>
-    <string name="comm_p2_after">Amit megosztunk</string>
-    <string name="comm_p2_never">Magánszemélyektől és a névjegyeidtől érkező üzeneteket soha nem osztunk meg, ahogy a magánszemélyeknek küldött fizetéseket sem.</string>
-    <string name="comm_p3_title">Mindent láthatsz</string>
-    <string name="comm_p3_body">Teljesen átlátható: a Beállítások, Amit megosztottam menü minden elemet pontosan úgy mutat, ahogy elhagyja a telefonodat. Exportálhatod, törölheted a szerverünkről, vagy bármikor leállíthatod.</string>
-    <string name="comm_p3_ask">Szeretnél hozzájárulni? A közösség frissítéseit csak azok kapják meg, akik hozzájárulnak. Ezt bármikor módosíthatod a Beállításokban.</string>
-    <string name="comm_p3_on">A Hozzájárulás a közösséghez be van kapcsolva. Most vagy bármikor később kikapcsolhatod a Beállításokban.</string>
     <string name="comm_next">Tovább</string>
-    <string name="comm_share">Megosztom</string>
-    <string name="comm_not_now">Most nem</string>
     <string name="comm_continue">Tovább</string>
-    <string name="comm_turn_off">Kikapcsolás</string>
 </resources>

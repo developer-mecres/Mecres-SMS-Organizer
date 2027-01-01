@@ -50,21 +50,6 @@
     <string name="shared_delete_body">Això suprimeix del nostre servidor i d\'aquesta llista tot el que ha compartit aquest telèfon, i crea un codi aleatori nou per a tot el que comparteixis a partir d\'ara. Quan almenys 3 xarxes hagin informat del mateix format o botiga, el teu vot es queda només com un simple recompte, sense res que el relacioni amb tu o amb aquest telèfon. Un compte conjunt compartit amb la teva parella va a part, a la configuració de Finances.</string>
     <string name="shared_deleted">Suprimit del nostre servidor i d\'aquest telèfon.</string>
     <string name="shared_delete_failed">No s\'ha pogut connectar amb el nostre servidor. No s\'ha suprimit res. Comprova la connexió i torna-ho a provar.</string>
-    <string name="comm_p1_title">Ajuda que els missatges de tothom s\'ordenin sols</string>
-    <string name="comm_p1_body">Els bancs i les botigues canvien l\'aspecte dels seus missatges. Quan una persona mou un missatge a la categoria correcta, l\'app de tothom pot aprendre el nou format en menys d\'un dia.</string>
-    <string name="comm_p1_body2">Amb les despeses passa el mateix: quan etiquetes una botiga com a Menjar o Viatges, als altres els surt bé automàticament.</string>
-    <string name="comm_p2_title">Només el format, mai el teu missatge</string>
-    <string name="comm_p2_body">El teu telèfon elimina noms, imports, xifres del compte, números de telèfon, codis i enllaços abans de compartir res. Per exemple:</string>
-    <string name="comm_p2_before">El teu missatge (exemple inventat)</string>
-    <string name="comm_p2_after">Què es comparteix</string>
-    <string name="comm_p2_never">Els missatges de persones i dels teus contactes no es comparteixen mai, i els pagaments a persones tampoc.</string>
-    <string name="comm_p3_title">Ho pots veure tot</string>
-    <string name="comm_p3_body">És totalment transparent: a Configuració &gt; Què he compartit es mostra cada element tal com surt del teu telèfon. Ho pots exportar, suprimir del nostre servidor o deixar de compartir quan vulguis.</string>
-    <string name="comm_p3_ask">Vols contribuir? Només les persones que contribueixen reben les actualitzacions de la comunitat. Ho pots canviar quan vulguis a Configuració.</string>
-    <string name="comm_p3_on">Contribueix a la comunitat està activat. El pots desactivar ara o quan vulguis a Configuració.</string>
     <string name="comm_next">Següent</string>
-    <string name="comm_share">Comparteix</string>
-    <string name="comm_not_now">Ara no</string>
     <string name="comm_continue">Continua</string>
-    <string name="comm_turn_off">Desactiva</string>
 </resources>

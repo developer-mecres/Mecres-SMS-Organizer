@@ -474,7 +474,8 @@ object Community {
 class CommunityWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val settings = SettingsStore(applicationContext).settings.value
-        if (!Community.isOn(applicationContext, settings)) return@withContext Result.success()
+        // Nothing is sent before the community screen has been seen, even where sharing starts on.
+        if (!Community.isOn(applicationContext, settings) || Community.needsNotice(applicationContext)) return@withContext Result.success()
         val outcome = reporting("Community.13") { Community.upload(applicationContext) }.getOrDefault(CommunityUploader.Outcome.RETRY)
         if (outcome == CommunityUploader.Outcome.RETRY) return@withContext Result.retry()
         Community.refresh(applicationContext, settings, force = true)
