@@ -50,6 +50,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -77,6 +81,7 @@ data class OrganizerState(
     val isDefault: Boolean = true,
     val reminders: ReminderSectionsResult = ReminderSectionsResult(emptyList(), emptyList(), emptyList()),
     val finance: FinanceState = FinanceState(FinanceOverview.compute(emptyList(), emptyList()), emptyList(), emptyMap()),
+    val subscriptions: SubscriptionList = SubscriptionList(),
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -90,7 +95,7 @@ class OrganizerViewModel @Inject constructor(
     val state: StateFlow<OrganizerState> = combine(database.state, refresh) { db, _ -> db }
         .flatMapLatest { db ->
             val base = OrganizerState(db, DefaultSmsRole.canRead(context))
-            if (db is DbState.Ready) content(db.db, base) else flowOf(base)
+            if (db is DbState.Ready) withSubscriptions(db.db, content(db.db, base)) else flowOf(base)
         }
         // Sorting every payment into its category is real work on a long history: never on the main thread.
         .flowOn(Dispatchers.Default)
@@ -102,6 +107,20 @@ class OrganizerViewModel @Inject constructor(
         viewModelScope.launch { database.open() }
         OrganizerWork.read(context)
     }
+
+    /** Looked for again when a payment arrives, the screen returns or an answer changes, not on every edit. */
+    private fun withSubscriptions(db: SmsDatabase, content: Flow<OrganizerState>): Flow<OrganizerState> {
+        val found = combine(content.map { it.finance.txns.size }.distinctUntilChanged(), refresh, SubscriptionStore.version) { _, _, _ -> }
+            .mapLatest { reporting("OrganizerViewModel.4") { SubscriptionStore.refresh(context, db) }.getOrNull() ?: SubscriptionList() }
+            .onStart { emit(SubscriptionList()) }
+        return combine(content, found) { state, subs -> state.copy(subscriptions = subs) }
+    }
+
+    val subscriptionActions = SubscriptionActions(
+        ignore = { SubscriptionStore.ignore(context, it) },
+        confirm = { SubscriptionStore.confirm(context, it) },
+        setReminder = { key, on -> SubscriptionStore.setReminder(context, key, on) },
+    )
 
     fun rebuild() {
         viewModelScope.launch { database.reset(); OrganizerWork.read(context, newMessage = true) }

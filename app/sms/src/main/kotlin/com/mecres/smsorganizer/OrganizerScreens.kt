@@ -317,6 +317,7 @@ fun FinanceScreen(
     changed: CategoryChanged? = null,
     onUndoCategory: (Long) -> Unit = {},
     onCategoryChangeShown: (Long) -> Unit = {},
+    subscriptionActions: SubscriptionActions = SubscriptionActions(),
 ) {
     fun orderOf(v: TxnListView) = sortOrders[v] ?: TxnOrder.DEFAULT
     val snackbar = remember { SnackbarHostState() }
@@ -336,6 +337,8 @@ fun FinanceScreen(
     var view by rememberSaveable { mutableStateOf("overview") }
     var range by rememberSaveable { mutableStateOf(RangeKind.THIS_MONTH) }
     var account by rememberSaveable { mutableStateOf<Long?>(null) }
+    var subsOpen by rememberSaveable { mutableStateOf(false) }
+    var subKey by rememberSaveable { mutableStateOf<String?>(null) }
     Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize()) {
         // An account that is gone (for example after a database rebuild) falls back to the overview.
@@ -346,6 +349,17 @@ fun FinanceScreen(
                 opened, state.finance, range, { range = it }, { account = null }, { categorizing = it.id }, Modifier.weight(1f),
                 order = orderOf(TxnListView.ACCOUNT), onOrder = { onSort(TxnListView.ACCOUNT, it) }, onSettings = onMenu,
             )
+        } else if (subsOpen) {
+            val subs = state.subscriptions
+            // One that is gone (ignored, or cancelled meanwhile) falls back to the list.
+            val one = subs.items.firstOrNull { it.key == subKey }
+            if (one != null) {
+                BackHandler { subKey = null }
+                SubscriptionDetail(one, one.key !in subs.remindersOff, subscriptionActions, { subKey = null }, Modifier.weight(1f))
+            } else {
+                BackHandler { subsOpen = false }
+                SubscriptionsScreen(subs.items, { subsOpen = false }, { subKey = it }, Modifier.weight(1f))
+            }
         } else {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(str("nav_finance"), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
@@ -402,6 +416,7 @@ fun FinanceScreen(
                         PeriodTotals(finance.txns, period, codes.ifEmpty { listOf(currency) })
                     }
                 }
+                if (state.subscriptions.items.isNotEmpty()) item("subscriptions") { SubscriptionsCard(state.subscriptions.items) { subKey = null; subsOpen = true } }
                 accountSections(o.rows, finance, period, showBalance) { account = it }
                 for (code in finance.spending.filter { it.postedAtMillis in period }.map { it.money.currency }.distinct()) {
                     spendBars(SpendBreakdown.byCategory(finance.spending, period, code), code, finance.accountNames, openBar, { openBar = it }, orderOf(TxnListView.CATEGORY)) { categorizing = it }

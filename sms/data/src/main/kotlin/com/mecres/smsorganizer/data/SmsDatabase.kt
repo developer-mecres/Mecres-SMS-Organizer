@@ -72,6 +72,8 @@ interface ReminderDao {
     @Query("UPDATE reminder SET status = :status WHERE id = :id") suspend fun setStatus(id: Long, status: String)
     @Query("UPDATE reminder SET dueDay = :dueDay, notifiedDay = NULL WHERE sourceKey = :sourceKey AND status = 'OPEN' AND dueDay <> :dueDay")
     suspend fun moveOpen(sourceKey: String, dueDay: Long)
+    /** Removes a reminder still open; one already paid or done stays, so it is not made again. */
+    @Query("DELETE FROM reminder WHERE sourceKey = :sourceKey AND status = 'OPEN'") suspend fun deleteOpen(sourceKey: String)
     @Query("UPDATE reminder SET status = 'DONE' WHERE sourceKey = :sourceKey AND status = 'OPEN'") suspend fun closeOpen(sourceKey: String)
     @Query("DELETE FROM reminder WHERE sourceMessageRef = :ref AND status = 'OPEN'") suspend fun deleteOpenOf(ref: String)
     @Query("SELECT * FROM reminder WHERE status = 'OPEN' AND dueDay BETWEEN :fromDay AND :toDay AND (notifiedDay IS NULL OR notifiedDay <> :today)")

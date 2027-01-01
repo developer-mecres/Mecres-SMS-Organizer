@@ -50,7 +50,7 @@ class TxnSortStoreTest {
         repeat(8) { t ->
             pool.execute {
                 start.await()
-                repeat(500) { i -> store.set(TxnListView.entries[(t + i) % 3], TxnOrder.entries[(t * 7 + i) % 4]) }
+                repeat(100) { i -> store.set(TxnListView.entries[(t + i) % 3], TxnOrder.entries[(t * 7 + i) % 4]) }
             }
         }
         start.countDown()

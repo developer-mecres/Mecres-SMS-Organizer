@@ -90,6 +90,6 @@ internal fun PrivacyFooter(shares: Boolean) {
     Row(Modifier.fillMaxWidth().padding(16.dp, 8.dp).testTag("privacy_footer"), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Filled.VerifiedUser, null, tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(12.dp))
-        Text(str(if (shares) "fin_privacy_shared" else "fin_privacy_local"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(str(if (shares) "fin_privacy_shared_all" else "fin_privacy_local"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

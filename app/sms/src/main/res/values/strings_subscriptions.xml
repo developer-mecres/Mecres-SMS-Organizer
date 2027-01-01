@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English only for now; see WEBLATE.md. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="subs_title">Subscriptions</string>
+    <string name="subs_card_line">%1$d active · %2$s on %3$s</string>
+    <string name="subs_check_count">%1$d to check</string>
+    <string name="subs_a_month">a month</string>
+    <string name="subs_total_note">%1$d active · yearly plans averaged in</string>
+    <string name="subs_coming">Coming up</string>
+    <string name="subs_check">Please check</string>
+    <string name="subs_next">Next charge: %1$s</string>
+    <string name="subs_weekly">weekly</string>
+    <string name="subs_monthly">monthly</string>
+    <string name="subs_quarterly">every 3 months</string>
+    <string name="subs_yearly">yearly</string>
+    <string name="subs_paid_year">Paid so far this year: %1$s</string>
+    <string name="subs_remind">Remind me the day before</string>
+    <string name="subs_found">Found in your messages</string>
+    <string name="subs_cancel_how">To cancel, use the company\'s app or website. This app can\'t cancel it for you.</string>
+    <string name="subs_not">Not a subscription</string>
+    <string name="subs_yes">Yes, it is a subscription</string>
+    <string name="subs_empty">No subscriptions found in your messages.</string>
+    <string name="subs_note">Found only from text messages. Subscriptions billed by email alone are not listed.</string>
+    <string name="fin_privacy_shared_all">Your messages stay on this phone. Sharing sends only payee names, payment IDs and types, categories and masked message layouts. Turn it off in Settings.</string>
+</resources>

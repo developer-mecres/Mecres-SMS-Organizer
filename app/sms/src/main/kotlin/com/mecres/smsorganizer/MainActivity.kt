@@ -706,6 +706,7 @@ class MainActivity : AppCompatActivity() {
                             onUndoCategory = organizer::undoCategory, onCategoryChangeShown = organizer::categoryChangeShown,
                             sortOrders = txnSort.orders.collectAsStateWithLifecycle().value, onSort = txnSort::set,
                             onAcceptSuggestion = organizer::acceptSuggestion, onDismissSuggestion = organizer::dismissSuggestion,
+                            subscriptionActions = organizer.subscriptionActions,
                             onSuggestCategory = { screen = "suggest_category" },
                             onRestoreBackup = { screen = "backup" })
                     }
