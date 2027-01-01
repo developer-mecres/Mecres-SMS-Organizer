@@ -125,6 +125,8 @@ fun ConversationScreen(
     val colors = LocalMecresColors.current
     val list = rememberLazyListState()
     var viewing by remember { mutableStateOf<Attachment?>(null) }
+    // Only received text can be moved; a conversation of sent messages or pictures offers no category change.
+    val move = onChangeCategory?.takeIf { state?.messages?.any { it.incoming && it.download == null && it.body.isNotBlank() } == true }
     // A keyed reverse list keeps the old position, which would hide a message just sent.
     val newest = state?.messages?.firstOrNull()
     LaunchedEffect(newest?.id) { if (newest != null && !newest.incoming) list.scrollToItem(0) }
@@ -133,22 +135,22 @@ fun ConversationScreen(
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(state?.title.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             if (onCall != null) IconButton(onClick = onCall, modifier = Modifier.testTag("call")) { Icon(Icons.Filled.Call, contentDescription = str("msg_call")) }
-            if (onBlock != null || onChangeCategory != null) Box {
+            if (onBlock != null || move != null) Box {
                 var menu by remember { mutableStateOf(false) }
                 IconButton(onClick = { menu = true }, modifier = Modifier.testTag("conversation_more")) { Icon(Icons.Filled.MoreVert, contentDescription = str("common_more_options")) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    if (onChangeCategory != null) DropdownMenuItem(text = { Text(str("cat_change")) }, onClick = { menu = false; onChangeCategory(null) }, modifier = Modifier.testTag("menu_change_category"))
+                    if (move != null) DropdownMenuItem(text = { Text(str("cat_change")) }, onClick = { menu = false; move(null) }, modifier = Modifier.testTag("menu_change_category"))
                     if (onBlock != null) DropdownMenuItem(text = { Text(str("scam_block_sender")) }, onClick = { menu = false; confirmBlock = true }, modifier = Modifier.testTag("block"))
                 }
             }
         }
         // The category, visible and tappable, so changing it is easy to find (a long press is hidden by nature).
-        if (category != null && onChangeCategory != null) {
+        if (category != null && move != null) {
             val name = str("chip_${category.name.lowercase()}")
             val mark = communityMarkText(categoryOrigin)
             val spoken = listOfNotNull(str("cat_label_a11y", name), mark).joinToString(" ")
             AssistChip(
-                onClick = { onChangeCategory(null) },
+                onClick = { move(null) },
                 label = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = if (categoryOrigin != CategoryOrigin.NONE) ({ CommunityMark(categoryOrigin, decorative = true) }) else null,
                 trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },

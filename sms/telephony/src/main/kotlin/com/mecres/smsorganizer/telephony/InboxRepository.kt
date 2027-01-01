@@ -199,8 +199,13 @@ class InboxRepository @Inject constructor(
     private fun mmsSender(id: Long): String =
         reporting("InboxRepository.6") { MmsStore(context).addresses(-id).firstOrNull { it.second == Mms.FROM || it.second == Mms.TO }?.first }.getOrNull().orEmpty()
 
-    /** One conversation: its [newest] message is shown, and its newest [incoming] one decides the category. */
-    private class ThreadRows(val id: Long, val messages: List<Row>, val newest: Row, val incoming: Row?)
+    /**
+     * One conversation: its [newest] message is shown, and its newest [incoming] one decides the category. When that
+     * one is a picture or voice message without text, the newest received SMS ([earlierText]) decides instead.
+     */
+    private class ThreadRows(val id: Long, val messages: List<Row>, val newest: Row, val incoming: Row?) {
+        val earlierText: Row? = if (incoming != null && incoming.id < 0) messages.firstOrNull { it.incoming && it.id > 0 } else null
+    }
 
     /**
      * The different sources are read side by side. In a full reading only two messages of each conversation need their
@@ -220,7 +225,7 @@ class InboxRepository @Inject constructor(
         val rows = (texts + pictures).sortedByDescending { it.date }.take(limit)
         val complete = !quick || texts.size + pictures.size < limit
         val threads = rows.groupBy { it.threadId }.map { (id, messages) -> ThreadRows(id, messages, messages.first(), messages.firstOrNull { it.incoming && it.download == null }) }
-        val needed = threads.flatMap { listOfNotNull(it.newest, it.incoming) }.distinct()
+        val needed = threads.flatMap { listOfNotNull(it.newest, it.incoming, it.earlierText) }.distinct()
         val readingBodies = async { if (quick) emptyMap<Long, String>() else smsBodies(needed.filter { it.id > 0 }.map { it.id }) }
         val pictureParts = withParts(needed.filter { it.id < 0 }).associateBy { it.id }
         val bodies = readingBodies.await()
@@ -251,8 +256,9 @@ class InboxRepository @Inject constructor(
                 }
                 // Category, scam and OTP come from the newest incoming message; a thread we only wrote to is personal,
                 // unless an app wrote it (device checks sent to a bank).
-                val decidingText = thread.incoming?.let { textOf(it) }
-                val sorted = thread.incoming?.let { row -> decidingText?.let { sorter.sort(row.id, address, it, name != null) } }
+                val deciding = thread.earlierText?.takeIf { textOf(thread.incoming!!).isNullOrBlank() } ?: thread.incoming
+                val decidingText = deciding?.let { textOf(it) }
+                val sorted = deciding?.let { row -> decidingText?.let { sorter.sort(row.id, address, it, name != null) } }
                 val unanswered = if (name == null && MachineText.matches(textOf(newest).orEmpty())) Category.SERVICES else Category.PERSONAL
                 val category = decide(corrected, community, address, decidingText, name != null, sorted, chosen.of(address), unanswered, home)
                 val attachments = pictureParts[newest.id]?.attachments.orEmpty()
@@ -298,12 +304,16 @@ class InboxRepository @Inject constructor(
 
     /**
      * What the user is re-filing: [messageId] in [threadId], or when null the message that decides the conversation's
-     * category (its newest received one). Null when there is no such text (a thread we only wrote to, a photo only).
+     * category (its newest received one, or the newest received SMS when that one is a picture or voice message without
+     * text). Null when there is no such text (a thread we only wrote to, photos only).
      */
     suspend fun categoryTarget(threadId: Long, messageId: Long?): CategoryTarget? = withContext(Dispatchers.IO) {
         reporting("InboxRepository.12") {
             val c = loadConversation(threadId)
-            val m = (if (messageId != null) c.messages.firstOrNull { it.id == messageId } else c.messages.firstOrNull { it.incoming && it.download == null })
+            // Newest first.
+            val received = c.messages.filter { it.incoming && it.download == null }
+            val deciding = received.firstOrNull()?.takeIf { it.body.isNotBlank() } ?: received.firstOrNull { it.id > 0 && it.body.isNotBlank() }
+            val m = (if (messageId != null) c.messages.firstOrNull { it.id == messageId } else deciding)
                 ?.takeIf { it.incoming && it.body.isNotBlank() } ?: return@reporting null
             val home = homeCountry(context)
             val isContact = contacts.nameFor(c.address) != null

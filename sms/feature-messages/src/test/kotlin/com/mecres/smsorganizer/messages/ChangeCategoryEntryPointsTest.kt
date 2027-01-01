@@ -52,6 +52,19 @@ class ChangeCategoryEntryPointsTest {
         assertThat(asked).containsExactly(2L)
     }
 
+    @Test fun aConversationWithNoReceivedTextOffersNoCategoryChange() {
+        val none = Conversation(
+            4, "+15550100", "Asha",
+            listOf(
+                ConversationMessage(-6, "", 2_000, incoming = true, unread = false, isScam = false),
+                ConversationMessage(5, "on my way", 1_000, incoming = false, unread = false, isScam = false),
+            ),
+        )
+        compose.setContent { ConversationScreen(none, category = Category.PERSONAL, onBlock = null, onChangeCategory = {}) }
+        compose.onNodeWithTag("category_label").assertDoesNotExist()
+        compose.onNodeWithTag("conversation_more").assertDoesNotExist()
+    }
+
     @Test fun sentMessagesAndScreensWithoutTheFeatureShowNoEntry() {
         compose.setContent { ConversationScreen(conversation, category = Category.PROMOTIONS, onChangeCategory = {}) }
         compose.onNodeWithTag("bubble_1").performTouchInput { longClick(Offset(centerX, 20f)) }

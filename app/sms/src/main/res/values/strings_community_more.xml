@@ -14,7 +14,7 @@
     <string name="cat_note_shared">This helps the community: only the message\'s format is shared, never the message. See Settings, What I\'ve shared.</string>
     <string name="cat_moved">Moved to %1$s</string>
     <string name="cat_label_a11y">Category: %1$s. Tap to change.</string>
-    <string name="cat_no_text">This conversation has no received text to move.</string>
+    <string name="cat_no_text">There\'s no received text here to sort into a category.</string>
 
     <!-- Deleting a backup file (Arif, 29 Dec 2026) -->
     <string name="backup_delete_file">Delete a backup file</string>
