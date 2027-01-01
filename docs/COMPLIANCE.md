@@ -46,8 +46,8 @@ treat them as personal data.
 - **Who counts** (Arif, 29 Dec 2026): each phone (contributor code) counts once; at most 2 phones per fixed network
   (IPv4 /24 or IPv6 /64) count for the same item, so a household or one person with many codes cannot decide alone. On
   a mobile carrier's shared IPv4 address (CGNAT: Jio, Airtel, Vi by network number, `MOBILE_ASNS`), there is no cap,
-  and a code counts once it is 7 days old. **Still open to abuse:** one person with many phones, or many reinstalls
-  spread over a week on mobile data. Light extra checks if it happens: a Play Integrity verdict when a code is first
+  and a code counts once it is 3 days old (7 until 1 Jan 2027). **Still open to abuse:** one person with many phones, or many reinstalls
+  spread over 3 days on mobile data. Light extra checks if it happens: a Play Integrity verdict when a code is first
   used (proves a real, unmodified phone), or a code's vote weight growing with its age and answers. Not built.
 - **Queued, sent every few hours** (Arif, 29 Dec 2026; every 4 hours from 30 Dec, set by the Worker within 1 to 24):
   uploads are queued and sent in one request with the download, at a random time per phone in each window; a choice

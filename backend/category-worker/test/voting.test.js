@@ -267,15 +267,15 @@ test("the list stays quick with many formats", async () => {
 import { CODE_RAMP, isMobileAsn } from "../src/core/rules.js";
 import { createApp } from "../src/node/server.js";
 
-test("on a mobile carrier there is no per-network cap, but a code counts only once it is a week old", async () => {
+test("on a mobile carrier there is no per-network cap, but a code counts only once it is 3 days old", async () => {
   let now = NOW;
   const { db, s } = store(() => now);
-  assert.equal(CODE_RAMP, 7 * DAY);
+  assert.equal(CODE_RAMP, 3 * DAY);
   for (let i = 1; i <= 3; i++) await s.reportFormats(net(1), dev(i), null, [report("transactions")], true);
   assert.equal(s.formats().questions[0][2], "open", "brand-new codes do not count yet");
   now += CODE_RAMP + 1;
   s.cachedFormats = null;
-  assert.equal(s.formats().items[0][2], "transactions", "3 week-old codes behind one carrier address confirm it");
+  assert.equal(s.formats().items[0][2], "transactions", "3 codes that are 3 days old behind one carrier address confirm it");
   db.close();
 });
 

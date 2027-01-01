@@ -116,7 +116,7 @@ export const MOBILE_ASNS = [55836, 45609, 38266, 45271];
 /** How many votes one fixed network (a home or office on Wi-Fi) can count for one format or shop. */
 export const NETWORK_CAP = 2;
 /** How old a contributor code must be before its votes count on a mobile carrier network. */
-export const CODE_RAMP = 7 * 86_400_000;
+export const CODE_RAMP = 3 * 86_400_000;
 
 /** True when [asn] is a mobile carrier's network number: from [list] (comma separated) if given, else the default. */
 export function isMobileAsn(asn, list) {

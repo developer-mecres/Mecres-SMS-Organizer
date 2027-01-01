@@ -1,5 +1,8 @@
 package com.mecres.smsorganizer.settings
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertTextEquals
@@ -68,6 +71,14 @@ class SettingsReviewTest {
     @Test fun chosenLanguageShowsItsOwnName() {
         show(AppSettings(languageTag = "hi"))
         compose.onNodeWithTag("settings_language_value", useUnmergedTree = true).assertTextEquals("हिन्दी")
+    }
+
+    @Test fun theThreeDayNoteShowsOnlyWhileSharing() {
+        var on by mutableStateOf(true)
+        compose.setContent { SettingsScreen(AppSettings(), false, {}, {}, shareCategories = on) }
+        compose.onNodeWithTag("settings_share_wait").performScrollTo().assertIsDisplayed()
+        on = false
+        compose.onNodeWithTag("settings_share_wait").assertDoesNotExist()
     }
 
     @Test fun tappingTheWholeRowTogglesTheSwitch() {

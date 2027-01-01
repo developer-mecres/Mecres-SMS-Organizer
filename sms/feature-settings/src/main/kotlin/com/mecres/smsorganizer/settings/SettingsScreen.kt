@@ -115,7 +115,12 @@ fun SettingsScreen(
         Group {
             if ("share_categories" !in hidden) {
                 toggle("share_categories", "set_contribute", "set_contribute_sub", shareCategories) { onChange(settings.copy(shareCategories = it)) }
-                if (shareCategories) community()
+                if (shareCategories) {
+                    // A new phone's picks on mobile data wait 3 days on the server (CODE_RAMP in the Worker's rules.js).
+                    Text(str("set_contribute_wait"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp).testTag("settings_share_wait"))
+                    community()
+                }
             }
             // Always there, so what was shared can be seen, exported and deleted after the switch is off too.
             if ("shared_data" !in hidden) ListItem(
