@@ -10,7 +10,7 @@
     <string name="cat_note_shared">این کار به جامعه کمک می‌کند: فقط قالب پیام هم‌رسانی می‌شود، هرگز خود پیام. به تنظیمات، آنچه هم‌رسانی کرده‌ام سر بزنید.</string>
     <string name="cat_moved">به %1$s منتقل شد</string>
     <string name="cat_label_a11y">دسته: %1$s. برای تغییر ضربه بزنید.</string>
-    <string name="cat_no_text">این گفتگو پیام دریافتی‌ای برای انتقال ندارد.</string>
+    <string name="cat_no_text">اینجا پیام دریافتی‌ای برای دسته‌بندی وجود ندارد.</string>
     <string name="backup_delete_file">حذف فایل پشتیبان</string>
     <string name="backup_delete_title">این پشتیبان حذف شود؟</string>
     <string name="backup_delete_body">از جایی که ذخیره‌اش کرده‌اید، مثلاً Google Drive، حذف می‌شود. این کار برگشت‌پذیر نیست.</string>

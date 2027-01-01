@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Tämä auttaa yhteisöä: vain viestin muoto jaetaan, ei koskaan itse viestiä. Katso Asetukset, Mitä olen jakanut.</string>
     <string name="cat_moved">Siirretty: %1$s</string>
     <string name="cat_label_a11y">Luokka: %1$s. Vaihda napauttamalla.</string>
-    <string name="cat_no_text">Tässä keskustelussa ei ole vastaanotettua viestiä siirrettäväksi.</string>
+    <string name="cat_no_text">Täällä ei ole vastaanotettua viestiä, jonka voisi lajitella luokkaan.</string>
     <string name="backup_delete_file">Poista varmuuskopiotiedosto</string>
     <string name="backup_delete_title">Poistetaanko tämä varmuuskopio?</string>
     <string name="backup_delete_body">Se poistetaan sieltä, minne tallensit sen, esimerkiksi Google Drivesta. Tätä ei voi kumota.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">這能幫助社群：只會分享簡訊的格式，絕不會分享簡訊本身。請到「設定 &gt; 我分享的內容」查看。</string>
     <string name="cat_moved">已移到%1$s</string>
     <string name="cat_label_a11y">類別：%1$s。輕觸即可變更。</string>
-    <string name="cat_no_text">這段對話中沒有可移動的已收到簡訊。</string>
+    <string name="cat_no_text">這裡沒有可歸入類別的已收到簡訊。</string>
     <string name="backup_delete_file">刪除備份檔案</string>
     <string name="backup_delete_title">要刪除這個備份嗎？</string>
     <string name="backup_delete_body">系統會從你儲存的位置（例如你的 Google 雲端硬碟）刪除，無法復原。</string>

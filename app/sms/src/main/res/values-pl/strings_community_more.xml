@@ -10,7 +10,7 @@
     <string name="cat_note_shared">To pomaga społeczności: udostępniany jest tylko format wiadomości, nigdy sama wiadomość. Zobacz Ustawienia, Co udostępniłem.</string>
     <string name="cat_moved">Przeniesiono do: %1$s</string>
     <string name="cat_label_a11y">Kategoria: %1$s. Kliknij, aby zmienić.</string>
-    <string name="cat_no_text">W tej rozmowie nie ma odebranej wiadomości do przeniesienia.</string>
+    <string name="cat_no_text">Nie ma tu odebranej wiadomości, którą można przypisać do kategorii.</string>
     <string name="backup_delete_file">Usuń plik kopii zapasowej</string>
     <string name="backup_delete_title">Usunąć tę kopię zapasową?</string>
     <string name="backup_delete_body">Zostanie usunięta z miejsca, w którym ją zapisano, np. z Twojego Dysku Google. Tego nie da się cofnąć.</string>

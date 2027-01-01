@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Iki mbantu komunitas: mung format pesen sing dibagekake, dudu isine. Deleng Setelan, Sing wis dakbagekake.</string>
     <string name="cat_moved">Dipindhah menyang %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Tutul kanggo ngganti.</string>
-    <string name="cat_no_text">Obrolan iki ora duwe SMS mlebu sing bisa dipindhah.</string>
+    <string name="cat_no_text">Ing kene ora ana SMS mlebu sing bisa dilebokake ing kategori.</string>
     <string name="backup_delete_file">Busak file backup</string>
     <string name="backup_delete_title">Busak backup iki?</string>
     <string name="backup_delete_body">File iki dibusak saka papan panjenengan nyimpen, kayata Google Drive panjenengan. Iki ora bisa dibalekake.</string>

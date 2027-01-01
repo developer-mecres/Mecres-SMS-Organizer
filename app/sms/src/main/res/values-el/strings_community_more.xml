@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Έτσι βοηθάτε την κοινότητα: κοινοποιείται μόνο η μορφή του μηνύματος, ποτέ το μήνυμα. Δείτε Ρυθμίσεις, Τι έχω κοινοποιήσει.</string>
     <string name="cat_moved">Μετακινήθηκε: %1$s</string>
     <string name="cat_label_a11y">Κατηγορία: %1$s. Πατήστε για αλλαγή.</string>
-    <string name="cat_no_text">Αυτή η συζήτηση δεν έχει ληφθέν μήνυμα για μετακίνηση.</string>
+    <string name="cat_no_text">Δεν υπάρχει εδώ ληφθέν μήνυμα για να μπει σε κατηγορία.</string>
     <string name="backup_delete_file">Διαγραφή αρχείου αντιγράφου ασφαλείας</string>
     <string name="backup_delete_title">Διαγραφή αυτού του αντιγράφου;</string>
     <string name="backup_delete_body">Διαγράφεται από το σημείο όπου το αποθηκεύσατε, π.χ. το Google Drive σας. Δεν αναιρείται.</string>

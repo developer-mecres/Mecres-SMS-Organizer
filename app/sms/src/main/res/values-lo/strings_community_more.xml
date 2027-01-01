@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ສິ່ງນີ້ຊ່ວຍຊຸມຊົນ: ຈະແບ່ງປັນສະເພາະຮູບແບບຂອງຂໍ້ຄວາມ, ບໍ່ແບ່ງປັນຕົວຂໍ້ຄວາມເດັດຂາດ. ເບິ່ງໃນ ການຕັ້ງຄ່າ, ສິ່ງທີ່ຂ້ອຍແບ່ງປັນ.</string>
     <string name="cat_moved">ຍ້າຍໄປ %1$s ແລ້ວ</string>
     <string name="cat_label_a11y">ໝວດໝູ່: %1$s. ແຕະເພື່ອປ່ຽນ.</string>
-    <string name="cat_no_text">ການສົນທະນານີ້ບໍ່ມີຂໍ້ຄວາມທີ່ໄດ້ຮັບໃຫ້ຍ້າຍ.</string>
+    <string name="cat_no_text">ບໍ່ມີຂໍ້ຄວາມທີ່ໄດ້ຮັບຢູ່ບ່ອນນີ້ເພື່ອຈັດເຂົ້າໝວດໝູ່.</string>
     <string name="backup_delete_file">ລຶບໄຟລ໌ສຳຮອງ</string>
     <string name="backup_delete_title">ລຶບຂໍ້ມູນສຳຮອງນີ້ບໍ?</string>
     <string name="backup_delete_body">ໄຟລ໌ຈະຖືກລຶບອອກຈາກບ່ອນທີ່ທ່ານບັນທຶກໄວ້ ເຊັ່ນ Google Drive ຂອງທ່ານ. ບໍ່ສາມາດກູ້ຄືນໄດ້.</string>

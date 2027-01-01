@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Det hjælper fællesskabet: Kun beskedens format deles, aldrig selve beskeden. Se Indstillinger, Det, jeg har delt.</string>
     <string name="cat_moved">Flyttet til %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Tryk for at skifte.</string>
-    <string name="cat_no_text">Denne samtale har ingen modtagen sms at flytte.</string>
+    <string name="cat_no_text">Der er ingen modtaget sms her at sortere i en kategori.</string>
     <string name="backup_delete_file">Slet en backupfil</string>
     <string name="backup_delete_title">Vil du slette denne backup?</string>
     <string name="backup_delete_body">Den slettes der, hvor du gemte den, fx på dit Google Drive. Det kan ikke fortrydes.</string>

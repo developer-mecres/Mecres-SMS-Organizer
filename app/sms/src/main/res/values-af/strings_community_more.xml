@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Dit help die gemeenskap: net die boodskap se formaat word gedeel, nooit die boodskap self nie. Sien Instellings, Wat ek gedeel het.</string>
     <string name="cat_moved">Geskuif na %1$s</string>
     <string name="cat_label_a11y">Kategorie: %1$s. Tik om te verander.</string>
-    <string name="cat_no_text">Hierdie gesprek het geen ontvangde SMS om te skuif nie.</string>
+    <string name="cat_no_text">Hier is geen ontvangde SMS om in \'n kategorie te sorteer nie.</string>
     <string name="backup_delete_file">Vee \'n rugsteunlêer uit</string>
     <string name="backup_delete_title">Vee hierdie rugsteun uit?</string>
     <string name="backup_delete_body">Dit word uitgevee waar jy dit gestoor het, soos jou Google Drive. Dit kan nie ontdoen word nie.</string>

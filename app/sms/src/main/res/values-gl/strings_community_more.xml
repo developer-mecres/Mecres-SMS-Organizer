@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Isto axuda á comunidade: só se comparte o formato da mensaxe, nunca a mensaxe. Consulta Configuración &gt; O que compartín.</string>
     <string name="cat_moved">Movida a %1$s</string>
     <string name="cat_label_a11y">Categoría: %1$s. Toca para cambiala.</string>
-    <string name="cat_no_text">Esta conversa non ten ningunha mensaxe recibida para mover.</string>
+    <string name="cat_no_text">Aquí non hai ningunha mensaxe recibida para clasificar nunha categoría.</string>
     <string name="backup_delete_file">Eliminar un ficheiro de copia</string>
     <string name="backup_delete_title">Queres eliminar esta copia?</string>
     <string name="backup_delete_body">Elimínase de onde a gardaches, como o teu Google Drive. Non se pode desfacer.</string>

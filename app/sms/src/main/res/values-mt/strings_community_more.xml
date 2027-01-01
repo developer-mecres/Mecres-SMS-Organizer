@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Dan jgħin lill-komunità: jinqasam biss il-format tal-messaġġ, qatt il-messaġġ innifsu. Ara Settings, X\'qsamt.</string>
     <string name="cat_moved">Imċaqlaq għal %1$s</string>
     <string name="cat_label_a11y">Kategorija: %1$s. Agħfas biex tbiddel.</string>
-    <string name="cat_no_text">Din il-konversazzjoni m\'għandhiex messaġġ riċevut biex jiċċaqlaq.</string>
+    <string name="cat_no_text">M\'hawn l-ebda messaġġ riċevut biex titqiegħed f\'kategorija.</string>
     <string name="backup_delete_file">Ħassar fajl tal-backup</string>
     <string name="backup_delete_title">Tħassar dan il-backup?</string>
     <string name="backup_delete_body">Jitħassar minn fejn salvajtu, bħall-Google Drive tiegħek. Dan ma jistax jitreġġa\' lura.</string>

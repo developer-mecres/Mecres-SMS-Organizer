@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ev alîkariya civakê dike: tenê şêweyê peyamê tê parvekirin, qet peyam bi xwe nayê parvekirin. Li Mîheng, Tiştên ku min parve kirine binêre.</string>
     <string name="cat_moved">Hate birin bo %1$s</string>
     <string name="cat_label_a11y">Kategorî: %1$s. Ji bo guhertinê bitikîne.</string>
-    <string name="cat_no_text">Di vê axaftinê de peyameke hatî tune ku bê birin.</string>
+    <string name="cat_no_text">Li vir peyameke hatî tune ku bikeve kategoriyekê.</string>
     <string name="backup_delete_file">Pelekî paşkeftê jê bibe</string>
     <string name="backup_delete_title">Ev paşkeft bê jêbirin?</string>
     <string name="backup_delete_body">Ji cihê ku te tomar kiriye tê jêbirin, wek Google Drivea te. Ev nayê vegerandin.</string>

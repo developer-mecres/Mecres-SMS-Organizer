@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Bu jemgyýete kömek edýär: habaryň özi däl, diňe formaty paýlaşylýar. Sazlamalarda \"Paýlaşanlarym\" bölümine serediň.</string>
     <string name="cat_moved">%1$s bölümine geçirildi</string>
     <string name="cat_label_a11y">Kategoriýa: %1$s. Üýtgetmek üçin basyň.</string>
-    <string name="cat_no_text">Bu ýazyşmada geçirer ýaly gelen habar ýok.</string>
+    <string name="cat_no_text">Bu ýerde kategoriýa bölüp boljak gelen habar ýok.</string>
     <string name="backup_delete_file">Ätiýaçlyk faýlyny poz</string>
     <string name="backup_delete_title">Bu ätiýaçlyk nusga pozulsynmy?</string>
     <string name="backup_delete_body">Ol saklan ýeriňizden, meselem Google Drive-dan pozular. Muny yzyna gaýtaryp bolmaz.</string>

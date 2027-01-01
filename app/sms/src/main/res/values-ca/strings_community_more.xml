@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Això ajuda la comunitat: només es comparteix el format del missatge, mai el missatge. Consulta Configuració &gt; Què he compartit.</string>
     <string name="cat_moved">Mogut a %1$s</string>
     <string name="cat_label_a11y">Categoria: %1$s. Toca per canviar-la.</string>
-    <string name="cat_no_text">Aquesta conversa no té cap missatge rebut per moure.</string>
+    <string name="cat_no_text">Aquí no hi ha cap missatge rebut per classificar en una categoria.</string>
     <string name="backup_delete_file">Suprimeix un fitxer de còpia</string>
     <string name="backup_delete_title">Vols suprimir aquesta còpia?</string>
     <string name="backup_delete_body">Se suprimeix d\'allà on la vas desar, com ara el teu Google Drive. No es pot desfer.</string>

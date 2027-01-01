@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ibi bifasha umuryango w\'abakoresha: hasangizwa imiterere y\'ubutumwa gusa, ntihasangizwa ubutumwa ubwabwo. Reba mu Igenamiterere, Ibyo nasangije.</string>
     <string name="cat_moved">Byimuriwe muri %1$s</string>
     <string name="cat_label_a11y">Icyiciro: %1$s. Kanda uhindure.</string>
-    <string name="cat_no_text">Iki kiganiro nta butumwa bwakiriwe gifite bwo kwimura.</string>
+    <string name="cat_no_text">Nta butumwa bwakiriwe buri hano bwo gushyira mu cyiciro.</string>
     <string name="backup_delete_file">Siba dosiye ya backup</string>
     <string name="backup_delete_title">Gusiba iyi backup?</string>
     <string name="backup_delete_body">Isibwa aho mwayibitse, nka kuri Google Drive yanyu. Ntibishobora gusubizwa inyuma.</string>

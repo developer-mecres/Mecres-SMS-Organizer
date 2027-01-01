@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ieu ngabantu komunitas: ngan format pesen nu dibagikeun, sanés eusina. Tingali Setélan, Nu geus dibagikeun ku abdi.</string>
     <string name="cat_moved">Dipindahkeun ka %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Toél pikeun ngarobah.</string>
-    <string name="cat_no_text">Obrolan ieu teu boga SMS asup nu tiasa dipindahkeun.</string>
+    <string name="cat_no_text">Di dieu teu aya SMS asup nu tiasa dilebetkeun kana kategori.</string>
     <string name="backup_delete_file">Hapus file backup</string>
     <string name="backup_delete_title">Hapus backup ieu?</string>
     <string name="backup_delete_body">File ieu dihapus tina tempat anjeun nyimpenna, saperti Google Drive anjeun. Ieu teu tiasa dibolaykeun.</string>

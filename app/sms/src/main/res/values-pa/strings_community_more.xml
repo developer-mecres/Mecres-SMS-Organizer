@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ਇਸ ਨਾਲ ਕਮਿਊਨਿਟੀ ਦੀ ਮਦਦ ਹੁੰਦੀ ਹੈ: ਸਿਰਫ਼ ਮੈਸੇਜ ਦਾ ਫਾਰਮੈਟ ਸਾਂਝਾ ਹੁੰਦਾ ਹੈ, ਮੈਸੇਜ ਕਦੇ ਨਹੀਂ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ, ਮੈਂ ਕੀ ਸਾਂਝਾ ਕੀਤਾ ਵੇਖੋ।</string>
     <string name="cat_moved">%1$s ਵਿੱਚ ਭੇਜਿਆ ਗਿਆ</string>
     <string name="cat_label_a11y">ਸ਼੍ਰੇਣੀ: %1$s। ਬਦਲਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
-    <string name="cat_no_text">ਇਸ ਗੱਲਬਾਤ ਵਿੱਚ ਭੇਜਣ ਲਈ ਕੋਈ ਆਇਆ ਮੈਸੇਜ ਨਹੀਂ ਹੈ।</string>
+    <string name="cat_no_text">ਇੱਥੇ ਕਿਸੇ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਰੱਖਣ ਲਈ ਕੋਈ ਆਇਆ ਮੈਸੇਜ ਨਹੀਂ ਹੈ।</string>
     <string name="backup_delete_file">ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਮਿਟਾਓ</string>
     <string name="backup_delete_title">ਇਹ ਬੈਕਅੱਪ ਮਿਟਾਉਣਾ ਹੈ?</string>
     <string name="backup_delete_body">ਇਹ ਉੱਥੋਂ ਮਿਟੇਗਾ ਜਿੱਥੇ ਤੁਸੀਂ ਇਸਨੂੰ ਸੇਵ ਕੀਤਾ ਸੀ, ਜਿਵੇਂ ਤੁਹਾਡੀ Google Drive। ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਂਦਾ ਜਾ ਸਕਦਾ।</string>

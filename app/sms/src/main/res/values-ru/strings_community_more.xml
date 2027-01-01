@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Это помогает сообществу: передаётся только шаблон сообщения, а не само сообщение. См. Настройки, «Что я передал».</string>
     <string name="cat_moved">Перемещено: %1$s</string>
     <string name="cat_label_a11y">Категория: %1$s. Нажмите, чтобы изменить.</string>
-    <string name="cat_no_text">В этой переписке нет полученных сообщений, которые можно переместить.</string>
+    <string name="cat_no_text">Здесь нет полученных сообщений, которые можно отнести к категории.</string>
     <string name="backup_delete_file">Удалить файл резервной копии</string>
     <string name="backup_delete_title">Удалить эту резервную копию?</string>
     <string name="backup_delete_body">Она удалится оттуда, где вы её сохранили, например с Google Диска. Отменить это нельзя.</string>

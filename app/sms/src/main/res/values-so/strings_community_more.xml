@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Tani waxay caawisaa bulshada: kaliya qaabka fariinta ayaa la wadaagaa, weligeed fariinta lama wadaago. Eeg Dejinta, Waxa aan la wadaagay.</string>
     <string name="cat_moved">Waxaa loo wareejiyay %1$s</string>
     <string name="cat_label_a11y">Qaybta: %1$s. Taabo si aad u beddesho.</string>
-    <string name="cat_no_text">Wada hadalkan ma laha fariin la helay oo la wareejiyo.</string>
+    <string name="cat_no_text">Halkan ma jirto fariin la helay oo qayb lagu rido.</string>
     <string name="backup_delete_file">Tirtir fayl kayd ah</string>
     <string name="backup_delete_title">Ma tirtiraysaa kaydkan?</string>
     <string name="backup_delete_body">Waxaa laga tirtirayaa meeshii aad ku kaydisay, sida Google Drive-kaaga. Tan dib looma celin karo.</string>

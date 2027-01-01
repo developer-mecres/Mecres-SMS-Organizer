@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Oyo esalisaka communauté: kaka format ya message nde ekabolamaka, message yango moko te. Tala Paramètres, Oyo nakaboli.</string>
     <string name="cat_moved">Etiami na %1$s</string>
     <string name="cat_label_a11y">Catégorie: %1$s. Finá mpo obongola.</string>
-    <string name="cat_no_text">Lisolo oyo ezali na SMS moko te oyo ozwaki, mpo na kotia na catégorie mosusu.</string>
+    <string name="cat_no_text">Ezali na SMS moko te awa oyo ozwaki mpo na kotia yango na catégorie.</string>
     <string name="backup_delete_file">Longola fichier ya sauvegarde</string>
     <string name="backup_delete_title">Olongola sauvegarde oyo?</string>
     <string name="backup_delete_body">Ekolongwa esika obombaki yango, lokola Google Drive na yo. Okoki kozongisa yango lisusu te.</string>

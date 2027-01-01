@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ଏହା କମ୍ୟୁନିଟିକୁ ସାହାଯ୍ୟ କରେ: କେବଳ ମେସେଜ୍‌ର ଫର୍ମାଟ୍ ସେୟାର୍ ହୁଏ, ମେସେଜ୍ କେବେ ବି ନୁହେଁ। ସେଟିଂସ୍‌ରେ \'ମୁଁ କ\'ଣ ସେୟାର୍ କରିଛି\' ଦେଖନ୍ତୁ।</string>
     <string name="cat_moved">%1$s କୁ ଘୁଞ୍ଚାଗଲା</string>
     <string name="cat_label_a11y">କ୍ୟାଟେଗୋରୀ: %1$s। ବଦଳାଇବାକୁ ଦବାନ୍ତୁ।</string>
-    <string name="cat_no_text">ଏହି ଚାଟ୍‌ରେ ଘୁଞ୍ଚାଇବା ପାଇଁ କୌଣସି ଆସିଥିବା ମେସେଜ୍ ନାହିଁ।</string>
+    <string name="cat_no_text">ଏଠାରେ କୌଣସି ବର୍ଗରେ ରଖିବା ପାଇଁ ଆସିଥିବା ମେସେଜ୍ ନାହିଁ।</string>
     <string name="backup_delete_file">ଏକ ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ଡିଲିଟ୍ କରନ୍ତୁ</string>
     <string name="backup_delete_title">ଏହି ବ୍ୟାକଅପ୍ ଡିଲିଟ୍ କରିବେ?</string>
     <string name="backup_delete_body">ଆପଣ ଯେଉଁଠି ସେଭ୍ କରିଥିଲେ, ଯେମିତି ଆପଣଙ୍କ Google Drive, ସେଠାରୁ ଏହା ଡିଲିଟ୍ ହେବ। ଏହାକୁ ଆଉ ଫେରାଇ ଆଣିହେବ ନାହିଁ।</string>

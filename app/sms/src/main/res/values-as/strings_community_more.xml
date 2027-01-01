@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ইয়াৰ দ্বাৰা কমিউনিটিক সহায় হয়: কেৱল মেছেজৰ ফৰ্মেটহে শ্বেয়াৰ হয়, মেছেজটো কেতিয়াও নহয়। ছেটিঙত \"মই কি শ্বেয়াৰ কৰিছোঁ\" চাওক।</string>
     <string name="cat_moved">%1$sলৈ নিয়া হ\'ল</string>
     <string name="cat_label_a11y">কেটেগৰী: %1$s। সলনি কৰিবলৈ টিপক।</string>
-    <string name="cat_no_text">এই কথোপকথনত নিবলগীয়া কোনো অহা মেছেজ নাই।</string>
+    <string name="cat_no_text">ইয়াত কোনো শ্ৰেণীত ৰাখিবলগীয়া অহা মেছেজ নাই।</string>
     <string name="backup_delete_file">বেকআপ ফাইল মচক</string>
     <string name="backup_delete_title">এই বেকআপ মচিবনে?</string>
     <string name="backup_delete_body">আপুনি য\'ত ছেভ কৰিছিল, যেনে আপোনাৰ Google Drive, তাৰ পৰা ইয়াক মচা হ\'ব। এইটো ঘূৰাই আনিব নোৱাৰি।</string>

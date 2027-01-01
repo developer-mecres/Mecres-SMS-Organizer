@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Oku kunceda uluntu: kwabelwana kuphela ngefomathi yomyalezo, hayi umyalezo. Jonga iiSetingi, Endabelane ngazo.</string>
     <string name="cat_moved">Kuhanjiswe ku-%1$s</string>
     <string name="cat_label_a11y">Udidi: %1$s. Cofa ukuze utshintshe.</string>
-    <string name="cat_no_text">Le ncoko ayinamyalezo ufunyenweyo onokuwuhambisa.</string>
+    <string name="cat_no_text">Akukho myalezo ufunyenweyo apha onokufakwa kudidi.</string>
     <string name="backup_delete_file">Cima ifayile ye-backup</string>
     <string name="backup_delete_title">Cima le backup?</string>
     <string name="backup_delete_body">Icinywa apho uyigcine khona, njengakwi-Google Drive yakho. Oku akunakubuyiswa.</string>

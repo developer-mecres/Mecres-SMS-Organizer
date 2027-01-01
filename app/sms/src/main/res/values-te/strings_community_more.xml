@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ఇది కమ్యూనిటీకి సహాయపడుతుంది: మెసేజ్ ఫార్మాట్ మాత్రమే షేర్ అవుతుంది, మెసేజ్ ఎప్పుడూ కాదు. సెట్టింగ్‌లలో, నేను ఏం షేర్ చేశాను చూడండి.</string>
     <string name="cat_moved">%1$sకి తరలించబడింది</string>
     <string name="cat_label_a11y">కేటగిరీ: %1$s. మార్చడానికి ట్యాప్ చేయండి.</string>
-    <string name="cat_no_text">ఈ సంభాషణలో తరలించడానికి అందుకున్న మెసేజ్ ఏదీ లేదు.</string>
+    <string name="cat_no_text">ఇక్కడ ఏ కేటగిరీలోనైనా పెట్టడానికి అందుకున్న మెసేజ్ ఏదీ లేదు.</string>
     <string name="backup_delete_file">బ్యాకప్ ఫైల్‌ను తొలగించు</string>
     <string name="backup_delete_title">ఈ బ్యాకప్‌ను తొలగించాలా?</string>
     <string name="backup_delete_body">మీరు సేవ్ చేసిన చోటు నుంచి, ఉదాహరణకు మీ Google Drive నుంచి, ఇది తొలగించబడుతుంది. దీన్ని తిరిగి తీసుకురాలేరు.</string>

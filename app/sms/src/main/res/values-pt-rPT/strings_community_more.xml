@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Isto ajuda a comunidade: só é partilhado o formato da mensagem, nunca a mensagem. Veja em Definições, O que partilhei.</string>
     <string name="cat_moved">Movida para %1$s</string>
     <string name="cat_label_a11y">Categoria: %1$s. Toque para alterar.</string>
-    <string name="cat_no_text">Esta conversa não tem nenhuma mensagem recebida para mover.</string>
+    <string name="cat_no_text">Não há aqui nenhuma mensagem recebida para pôr numa categoria.</string>
     <string name="backup_delete_file">Eliminar um ficheiro de cópia de segurança</string>
     <string name="backup_delete_title">Eliminar esta cópia de segurança?</string>
     <string name="backup_delete_body">É eliminada do sítio onde a guardou, como o seu Google Drive. Não é possível anular.</string>

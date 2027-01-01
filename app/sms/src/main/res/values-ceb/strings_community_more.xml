@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Makatabang ni sa community: ang format ra sa message ang i-share, dili gyud ang message mismo. Tan-awa sa Settings, Unsay akong na-share.</string>
     <string name="cat_moved">Gibalhin sa %1$s</string>
     <string name="cat_label_a11y">Category: %1$s. I-tap aron usbon.</string>
-    <string name="cat_no_text">Walay nadawat nga text ani nga conversation nga mabalhin.</string>
+    <string name="cat_no_text">Walay nadawat nga text dinhi nga ma-sort sa usa ka kategorya.</string>
     <string name="backup_delete_file">I-delete ang backup file</string>
     <string name="backup_delete_title">I-delete kini nga backup?</string>
     <string name="backup_delete_body">Ma-delete kini sa lugar diin nimo gi-save, sama sa imong Google Drive. Dili na kini mabawi.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Das hilft der Community: Geteilt wird nur das Format der Nachricht, nie die Nachricht selbst. Siehe Einstellungen, Was ich geteilt habe.</string>
     <string name="cat_moved">Verschoben nach %1$s</string>
     <string name="cat_label_a11y">Kategorie: %1$s. Zum Ändern tippen.</string>
-    <string name="cat_no_text">In dieser Unterhaltung gibt es keine empfangene Nachricht zum Verschieben.</string>
+    <string name="cat_no_text">Hier gibt es keine empfangene Nachricht, die du einer Kategorie zuordnen kannst.</string>
     <string name="backup_delete_file">Sicherungsdatei löschen</string>
     <string name="backup_delete_title">Diese Sicherung löschen?</string>
     <string name="backup_delete_body">Sie wird dort gelöscht, wo du sie gespeichert hast, zum Beispiel in deinem Google Drive. Das lässt sich nicht rückgängig machen.</string>

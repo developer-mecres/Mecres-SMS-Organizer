@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Bu topluluğa yardımcı olur: yalnızca mesajın biçimi paylaşılır, mesajın kendisi asla. Ayarlar, Paylaştıklarım bölümüne bak.</string>
     <string name="cat_moved">%1$s kategorisine taşındı</string>
     <string name="cat_label_a11y">Kategori: %1$s. Değiştirmek için dokun.</string>
-    <string name="cat_no_text">Bu sohbette taşınacak alınmış bir mesaj yok.</string>
+    <string name="cat_no_text">Burada bir kategoriye ayırabileceğin alınmış mesaj yok.</string>
     <string name="backup_delete_file">Yedek dosyasını sil</string>
     <string name="backup_delete_title">Bu yedek silinsin mi?</string>
     <string name="backup_delete_body">Kaydettiğin yerden, örneğin Google Drive\'ından silinir. Bu işlem geri alınamaz.</string>

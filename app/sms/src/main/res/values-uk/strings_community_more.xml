@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Це допомагає спільноті: передається лише шаблон повідомлення, а не саме повідомлення. Див. Налаштування, «Що я передав».</string>
     <string name="cat_moved">Переміщено: %1$s</string>
     <string name="cat_label_a11y">Категорія: %1$s. Натисніть, щоб змінити.</string>
-    <string name="cat_no_text">У цій розмові немає отриманих повідомлень, які можна перемістити.</string>
+    <string name="cat_no_text">Тут немає отриманих повідомлень, які можна віднести до категорії.</string>
     <string name="backup_delete_file">Видалити файл резервної копії</string>
     <string name="backup_delete_title">Видалити цю резервну копію?</string>
     <string name="backup_delete_body">Її буде видалено з місця, де ви її зберегли, наприклад з Google Диска. Скасувати це не можна.</string>

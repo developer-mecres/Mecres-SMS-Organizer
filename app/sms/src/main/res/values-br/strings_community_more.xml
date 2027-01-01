@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Sikour a ra an dra-se ar gumuniezh: stumm ar gemennadenn hepken a vez rannet, morse ar gemennadenn. Sellit en Arventennoù, Ar pezh am eus rannet.</string>
     <string name="cat_moved">Dilec\'hiet da %1$s</string>
     <string name="cat_label_a11y">Rummad: %1$s. Stokit evit kemmañ.</string>
-    <string name="cat_no_text">N\'eus SMS resevet ebet er gaozeadenn-mañ da zilec\'hiañ.</string>
+    <string name="cat_no_text">N\'eus SMS resevet ebet amañ da lakaat en ur rummad.</string>
     <string name="backup_delete_file">Dilemel ur restr gwarez</string>
     <string name="backup_delete_title">Dilemel ar gwarez-mañ?</string>
     <string name="backup_delete_body">Dilamet e vo eus al lec\'h m\'hoc\'h eus enrollet anezhañ, evel ho Google Drive. Ne c\'haller ket dizober an dra-se.</string>

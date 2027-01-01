@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Èyí ń ran àwùjọ lọ́wọ́: ìrísí àtẹ̀jíṣẹ́ nìkan la máa pín, kì í ṣe àtẹ̀jíṣẹ́ fúnra rẹ̀. Ẹ wo Ètò, Ohun tí mo ti pín.</string>
     <string name="cat_moved">A ti gbé e lọ sí %1$s</string>
     <string name="cat_label_a11y">Ẹ̀ka: %1$s. Tẹ̀ ẹ́ láti yí i padà.</string>
-    <string name="cat_no_text">Ìjíròrò yìí kò ní àtẹ̀jíṣẹ́ tí a gbà tí a lè gbé lọ.</string>
+    <string name="cat_no_text">Kò sí àtẹ̀jíṣẹ́ tí a gbà níbí láti fi sínú ẹ̀ka kan.</string>
     <string name="backup_delete_file">Pa fáìlì ẹ̀dà ìpamọ́ rẹ́</string>
     <string name="backup_delete_title">Ṣé ká pa ẹ̀dà ìpamọ́ yìí rẹ́?</string>
     <string name="backup_delete_body">A máa pa á rẹ́ níbi tí ẹ fi pamọ́ sí, bí Google Drive yín. A kò lè dá èyí padà.</string>

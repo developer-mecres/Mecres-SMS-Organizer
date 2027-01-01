@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ka āwhina tēnei i te hapori: ko te hanga anake o te karere ka tiria, kaua rawa te karere. Tirohia Tautuhinga, Ngā mea kua tiria e au.</string>
     <string name="cat_moved">Kua nekehia ki %1$s</string>
     <string name="cat_label_a11y">Kāwai: %1$s. Pēhia kia huri.</string>
-    <string name="cat_no_text">Kāore he karere kua tae mai i tēnei kōrerorero hei neke.</string>
+    <string name="cat_no_text">Kāore he karere kua tae mai i konei hei whakarōpū ki tētahi kāwai.</string>
     <string name="backup_delete_file">Muku i tētahi kōnae tārua</string>
     <string name="backup_delete_title">Me muku tēnei tārua?</string>
     <string name="backup_delete_body">Ka mukua i te wāhi i tiakina ai e koe, pērā i tō Google Drive. Kāore e taea te whakahoki.</string>

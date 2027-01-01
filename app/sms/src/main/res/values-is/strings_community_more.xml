@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Þetta hjálpar samfélaginu: aðeins sniði skilaboðanna er deilt, aldrei skilaboðunum sjálfum. Sjá Stillingar, Það sem ég hef deilt.</string>
     <string name="cat_moved">Fært í %1$s</string>
     <string name="cat_label_a11y">Flokkur: %1$s. Ýttu til að breyta.</string>
-    <string name="cat_no_text">Í þessu samtali eru engin móttekin skilaboð til að færa.</string>
+    <string name="cat_no_text">Hér eru engin móttekin skilaboð til að flokka.</string>
     <string name="backup_delete_file">Eyða afritsskrá</string>
     <string name="backup_delete_title">Eyða þessu afriti?</string>
     <string name="backup_delete_body">Því er eytt þaðan sem þú vistaðir það, til dæmis af Google Drive. Ekki er hægt að afturkalla þetta.</string>

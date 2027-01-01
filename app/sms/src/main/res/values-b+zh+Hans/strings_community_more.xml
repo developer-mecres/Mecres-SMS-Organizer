@@ -10,7 +10,7 @@
     <string name="cat_note_shared">这会帮到社区：只分享短信的格式，绝不分享短信本身。请在“设置 &gt; 我分享的内容”中查看。</string>
     <string name="cat_moved">已移到%1$s</string>
     <string name="cat_label_a11y">类别：%1$s。点按即可更改。</string>
-    <string name="cat_no_text">此对话中没有可移动的收到的短信。</string>
+    <string name="cat_no_text">这里没有可归入类别的收到的短信。</string>
     <string name="backup_delete_file">删除备份文件</string>
     <string name="backup_delete_title">要删除此备份吗？</string>
     <string name="backup_delete_body">它会从你保存的位置（例如你的 Google 云端硬盘）中删除，无法撤消。</string>

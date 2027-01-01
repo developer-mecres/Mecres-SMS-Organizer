@@ -10,7 +10,7 @@
     <string name="cat_note_shared">यसले कम्युनिटीलाई सघाउँछ: म्यासेजको ढाँचा मात्र सेयर हुन्छ, म्यासेज कहिल्यै होइन। सेटिङमा \"मैले सेयर गरेका कुरा\" हेर्नुहोस्।</string>
     <string name="cat_moved">%1$s मा सारियो</string>
     <string name="cat_label_a11y">क्याटेगरी: %1$s। बदल्न थिच्नुहोस्।</string>
-    <string name="cat_no_text">यो कुराकानीमा सार्न मिल्ने कुनै आएको म्यासेज छैन।</string>
+    <string name="cat_no_text">यहाँ कुनै श्रेणीमा राख्न मिल्ने आएको म्यासेज छैन।</string>
     <string name="backup_delete_file">ब्याकअप फाइल मेटाउनुहोस्</string>
     <string name="backup_delete_title">यो ब्याकअप मेटाउने?</string>
     <string name="backup_delete_body">तपाईंले जहाँ सेभ गर्नुभएको थियो, जस्तै तपाईंको Google Drive, त्यहाँबाट यो मेटिन्छ। यसलाई फिर्ता ल्याउन सकिँदैन।</string>

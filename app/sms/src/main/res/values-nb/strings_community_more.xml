@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Dette hjelper fellesskapet: bare formatet på meldingen deles, aldri selve meldingen. Se Innstillinger, Det jeg har delt.</string>
     <string name="cat_moved">Flyttet til %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Trykk for å endre.</string>
-    <string name="cat_no_text">Denne samtalen har ingen mottatte meldinger å flytte.</string>
+    <string name="cat_no_text">Her er det ingen mottatt melding å sortere i en kategori.</string>
     <string name="backup_delete_file">Slett en sikkerhetskopifil</string>
     <string name="backup_delete_title">Vil du slette denne sikkerhetskopien?</string>
     <string name="backup_delete_body">Den slettes der du lagret den, for eksempel på Google Drive. Dette kan ikke angres.</string>

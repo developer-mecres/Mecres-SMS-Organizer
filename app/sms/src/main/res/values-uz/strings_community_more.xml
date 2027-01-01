@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Bu hamjamiyatga yordam beradi: faqat xabar shabloni ulashiladi, xabarning oʻzi hech qachon. Sozlamalar &gt; «Men ulashganlarim»ni koʻring.</string>
     <string name="cat_moved">%1$s ga koʻchirildi</string>
     <string name="cat_label_a11y">Kategoriya: %1$s. Oʻzgartirish uchun bosing.</string>
-    <string name="cat_no_text">Bu suhbatda koʻchirish uchun kelgan SMS yoʻq.</string>
+    <string name="cat_no_text">Bu yerda toifaga ajratish uchun kelgan SMS yoʻq.</string>
     <string name="backup_delete_file">Zaxira faylini oʻchirish</string>
     <string name="backup_delete_title">Bu zaxira oʻchirilsinmi?</string>
     <string name="backup_delete_body">U siz saqlagan joydan, masalan, Google Drive’dan oʻchiriladi. Buni ortga qaytarib boʻlmaydi.</string>

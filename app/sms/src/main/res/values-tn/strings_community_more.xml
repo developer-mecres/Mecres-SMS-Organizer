@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Se se thusa setšhaba: go abelanwa fela sebopego sa molaetsa, e seng molaetsa ka boone. Bona Dithulaganyo, Se ke se abetseng.</string>
     <string name="cat_moved">E isitswe kwa %1$s</string>
     <string name="cat_label_a11y">Legoro: %1$s. Tobetsa go fetola.</string>
-    <string name="cat_no_text">Puisano e ga e na molaetsa o o amogetsweng o o ka isiwang kwa legorong le lengwe.</string>
+    <string name="cat_no_text">Ga go na molaetsa o o amogetsweng fa o o ka tsenngwang mo legorong.</string>
     <string name="backup_delete_file">Phimola faele ya kopi ya polokelo</string>
     <string name="backup_delete_title">O phimole kopi e ya polokelo?</string>
     <string name="backup_delete_body">E phimolwa kwa o e bolokileng teng, jaaka mo Google Drive ya gago. Se ga se kgone go busediwa morago.</string>

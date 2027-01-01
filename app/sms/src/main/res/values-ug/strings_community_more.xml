@@ -10,7 +10,7 @@
     <string name="cat_note_shared">بۇ جامائەتكە ياردەم بېرىدۇ: پەقەت ئۇچۇرنىڭ شەكلىلا ھەمبەھىرلىنىدۇ، ئۇچۇرنىڭ ئۆزى ھەرگىز ئەمەس. تەڭشەكتىكى «مەن ھەمبەھىرلىگەنلەر» نى كۆرۈڭ.</string>
     <string name="cat_moved">%1$s غا يۆتكەلدى</string>
     <string name="cat_label_a11y">تۈر: %1$s. ئۆزگەرتىش ئۈچۈن بېسىڭ.</string>
-    <string name="cat_no_text">بۇ سۆھبەتتە يۆتكەيدىغان تاپشۇرۇۋېلىنغان ئۇچۇر يوق.</string>
+    <string name="cat_no_text">بۇ يەردە تۈرگە ئايرىغۇدەك تاپشۇرۇۋېلىنغان ئۇچۇر يوق.</string>
     <string name="backup_delete_file">زاپاس ھۆججەتنى ئۆچۈرۈش</string>
     <string name="backup_delete_title">بۇ زاپاسنى ئۆچۈرەمسىز؟</string>
     <string name="backup_delete_body">ئۇ سىز ساقلىغان جايدىن، مەسىلەن Google Drive ىڭىزدىن ئۆچۈرۈلىدۇ. بۇنى ئەسلىگە قايتۇرغىلى بولمايدۇ.</string>

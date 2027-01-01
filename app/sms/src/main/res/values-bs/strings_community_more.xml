@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ovo pomaže zajednici: dijeli se samo format poruke, nikad sama poruka. Pogledaj Postavke, Moji podijeljeni podaci.</string>
     <string name="cat_moved">Premješteno u %1$s</string>
     <string name="cat_label_a11y">Kategorija: %1$s. Dodirni za promjenu.</string>
-    <string name="cat_no_text">U ovom razgovoru nema primljene poruke koja bi se mogla premjestiti.</string>
+    <string name="cat_no_text">Ovdje nema primljene poruke koju biste mogli razvrstati u kategoriju.</string>
     <string name="backup_delete_file">Obriši fajl sigurnosne kopije</string>
     <string name="backup_delete_title">Obrisati ovu sigurnosnu kopiju?</string>
     <string name="backup_delete_body">Briše se sa mjesta gdje je sačuvana, npr. sa tvog Google Drivea. Ovo se ne može poništiti.</string>

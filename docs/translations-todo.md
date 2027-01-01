@@ -15,6 +15,9 @@ reviewers take over: `WEBLATE.md`. Rules for translators: `docs/TRANSLATING.md`.
   translator translates it.
 - New English strings: see "For developers" in `WEBLATE.md`.
 
+**1 Jan 2027:** `cat_no_text` (shown when a chat has no received text to sort into a category) was reworded in
+English and is now translated again in all 119 other languages, in the same files.
+
 ## Native review: where it matters most
 
 Every language needs a native check before launch. Most urgent, because the first draft is least certain or the

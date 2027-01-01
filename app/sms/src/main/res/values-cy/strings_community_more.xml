@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Mae hyn yn helpu\'r gymuned: dim ond fformat y neges sy\'n cael ei rannu, byth y neges ei hun. Gweler Gosodiadau, Beth rydw i wedi\'i rannu.</string>
     <string name="cat_moved">Wedi\'i symud i %1$s</string>
     <string name="cat_label_a11y">Categori: %1$s. Tapiwch i newid.</string>
-    <string name="cat_no_text">Does dim neges destun wedi\'i derbyn yn y sgwrs hon i\'w symud.</string>
+    <string name="cat_no_text">Does dim neges destun wedi\'i derbyn yma i\'w rhoi mewn categori.</string>
     <string name="backup_delete_file">Dileu ffeil copi wrth gefn</string>
     <string name="backup_delete_title">Dileu\'r copi wrth gefn hwn?</string>
     <string name="backup_delete_body">Bydd yn cael ei ddileu o\'r lle y gwnaethoch chi ei gadw, fel eich Google Drive. Does dim modd dadwneud hyn.</string>
