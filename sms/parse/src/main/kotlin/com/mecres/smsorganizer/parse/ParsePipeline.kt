@@ -2,6 +2,9 @@ package com.mecres.smsorganizer.parse
 
 import com.mecres.core.common.ErrorReport
 import com.mecres.smsorganizer.model.Category
+import com.mecres.smsorganizer.model.Lexicon
+import com.mecres.smsorganizer.model.MoneyText
+import com.mecres.smsorganizer.model.WordSignal
 import com.mecres.smsorganizer.otp.OtpDetector
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -202,6 +205,8 @@ class ParsePipeline(
                 else -> Category.SERVICES
             }
             Intent.UNCLEAR -> when {
+                isForeignPayment(msg.body) -> Category.TRANSACTIONS
+                WordSignal.PROMO in Lexicon.signals(msg.body.take(FOREIGN_READ)) -> Category.PROMOTIONS
                 hint == RuleKind.PROMOTION -> Category.PROMOTIONS
                 hint == RuleKind.GOVERNMENT -> if (optOut) Category.PROMOTIONS else Category.GOVERNMENT
                 hint == RuleKind.DELIVERY -> Category.SERVICES
@@ -210,6 +215,15 @@ class ParsePipeline(
                 else -> Category.SERVICES
             }
         }
+    }
+
+    /** A payment told in a language the English rules cannot read: an amount, money moving, and an account. */
+    private fun isForeignPayment(body: String): Boolean {
+        val text = body.take(FOREIGN_READ)
+        val words = Lexicon.signals(text)
+        return (WordSignal.DEBIT in words || WordSignal.CREDIT in words) &&
+            (WordSignal.ACCOUNT in words || WordSignal.BALANCE in words || WordSignal.BANK in words) &&
+            MoneyText.findAll(text).isNotEmpty()
     }
 
     private fun bankOf(msg: IncomingText): String? = Institutions.find(msg.sender, msg.body) ?: Institutions.american(msg.body)
@@ -254,7 +268,8 @@ class ParsePipeline(
     }
 
     companion object {
-        const val PARSER_VERSION = 2
+        const val PARSER_VERSION = 3
+        private const val FOREIGN_READ = 2_000
         const val TEMPLATE_CONFIDENCE = 0.9f
         const val PACK_CONFIDENCE = 0.95f
         const val LLM_CONFIDENCE = 0.9f

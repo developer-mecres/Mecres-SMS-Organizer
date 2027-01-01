@@ -66,7 +66,9 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         if (bank != null && trusted) cardBillPaid(body, bank, country, receivedAt, sentAt)?.let { return it }
         val match = (packs.forCountry(country) ?: packs.forCountry(home))?.firstMatch(body)
         val held = bank?.let { AccountMention.find(body, it, country) }
-        if (match == null) return MessageFacts(account = held)
+        if (match == null) {
+            return ForeignPayment.read(body, sender, bank, country, postedAt(receivedAt, sentAt)) ?: MessageFacts(account = held)
+        }
         val e = match.extraction()
         val facts = MessageFacts(account = held, category = match.rule.category.name)
         val currency = e.currency ?: return facts

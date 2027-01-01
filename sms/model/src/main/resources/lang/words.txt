@@ -1,0 +1,665 @@
+// Words of bank, payment, advert and scam texts, one block per language. English is not here: it has its own rules.
+// "|" separates. A word matches its endings too (a stem); a trailing "=" means the whole word only.
+## zh-Hans
+debit=支出|扣款|消费|支付|转出|扣除|取款
+credit=收入|入账|到账|转入|存入|退款
+account=账户|尾号|银行卡|储蓄卡|信用卡
+balance=余额|可用额度
+failed=失败|未成功|拒绝交易
+promo=优惠|促销|折扣|秒杀|退订回
+urgent=立即|马上|尽快|今日内|24小时内
+threat=冻结|停用|锁定|封停|已过期|异常
+verify=验证身份|实名认证|更新信息|点击链接|银行卡密码
+prize=中奖|恭喜您|奖品|领取奖金
+fee=补缴|手续费|保证金|清关费
+bank=银行
+## zh-Hant
+debit=支出|扣款|消費|支付|轉出|提款
+credit=收入|入帳|入賬|到帳|轉入|存入|退款
+account=帳戶|賬戶|尾號|信用卡|金融卡
+balance=餘額|可用額度
+failed=失敗|未成功|拒絕交易
+promo=優惠|促銷|折扣|特價
+urgent=立即|馬上|盡快|今日內|24小時內
+threat=凍結|停用|鎖定|停權|異常
+verify=驗證身分|更新資料|點擊連結|認證資料
+prize=中獎|恭喜您|獎品|領取獎金
+fee=補繳|手續費|保證金|清關費|罰款
+bank=銀行
+## hi
+debit=डेबिट|कटे|कटा|कट गए|निकाले|निकासी|भुगतान किया|खर्च
+credit=क्रेडिट हुए|जमा|प्राप्त हुए|क्रेडिट किया
+account=खाते|खाता|कार्ड
+balance=शेष|बैलेंस|बाकी राशि
+failed=विफल|असफल|अस्वीकार
+promo=ऑफर|छूट|सेल=|कैशबैक पाएं
+urgent=तुरंत|फौरन|आज ही|24 घंटे
+threat=ब्लॉक|बंद हो जाएगा|निलंबित|काट दिया जाएगा
+verify=केवाईसी|पैन अपडेट|आधार अपडेट|सत्यापित करें|लिंक पर क्लिक
+prize=लॉटरी|इनाम|जीता है|जीते हैं|बधाई हो
+fee=शुल्क जमा करें|प्रोसेसिंग फीस
+bank=बैंक
+## es
+debit=cargo=|compra|retiro|pagaste|debitad|se debitó|transferiste|adeudo
+credit=abono|depósito|deposito|recibiste|acreditad|ingreso=|te han transferido
+account=cuenta|tarjeta
+balance=saldo|disponible
+failed=rechazad|fallid|denegad|no se pudo
+promo=oferta|descuento|rebaja|promoción|gratis
+urgent=urgente|inmediatamente|hoy mismo|en 24 horas
+threat=bloquead|suspendid|cancelad|desactivad
+verify=verifique|verifica tu|actualice|actualiza tus datos|confirme su identidad|haga clic|ingrese a
+prize=ha ganado|has ganado|premio|sorteo|felicidades
+fee=pagar ahora|tasa de aduana|gastos de envío|reembolso pendiente
+bank=banco|bbva|caixa
+## ar
+debit=خصم|سحب|شراء|دفع|تحويل من حسابك
+credit=إيداع|ايداع|إضافة|استلمت|تم تحويل مبلغ إلى حسابك
+account=حسابك|الحساب|بطاقة|بطاقتك
+balance=الرصيد|رصيدك|المتاح
+failed=مرفوضة|فشلت|لم تتم
+promo=عرض خاص|خصومات|تخفيضات|مجانا
+urgent=عاجل|فورا|فوراً|خلال 24 ساعة
+threat=إيقاف|تم حظر|تجميد|تعليق حسابك|سيتم إغلاق
+verify=تحديث بياناتك|تأكيد هويتك|اضغط على الرابط|رقم البطاقة السري
+prize=ربحت|جائزة|مبروك|السحب على
+fee=رسوم الشحن|رسوم جمركية|ادفع الآن|غرامة
+bank=بنك|مصرف
+## bn
+debit=ডেবিট|কাটা হয়েছে|উত্তোলন|ক্যাশ আউট|পেমেন্ট করা
+credit=ক্রেডিট|জমা|ক্যাশ ইন|পেয়েছেন|রিসিভ
+account=অ্যাকাউন্ট|হিসাব|কার্ড
+balance=ব্যালেন্স|স্থিতি
+failed=ব্যর্থ|বাতিল হয়েছে
+promo=অফার|ছাড়|ক্যাশব্যাক পান
+urgent=জরুরি|এখনই|আজই|২৪ ঘণ্টা
+threat=ব্লক|বন্ধ হয়ে যাবে|স্থগিত
+verify=যাচাই করুন|তথ্য আপডেট|লিংকে ক্লিক|পিন নম্বর দিন
+prize=লটারি|পুরস্কার|জিতেছেন|অভিনন্দন
+fee=ফি পাঠান|চার্জ পাঠান
+bank=ব্যাংক|বিকাশ
+## pt
+debit=débito|debitad|compra|saque|pagamento de|você pagou|pagou=|transferência enviada|levantamento
+credit=crédito de|creditad|depósito|recebeu|recebido|transferência recebida
+account=conta=|cartão
+balance=saldo|disponível
+failed=recusad|negad|falhou|não autorizad
+promo=oferta|desconto|promoção|grátis
+urgent=urgente|imediatamente|hoje mesmo|em 24 horas|24h
+threat=bloquead|suspens|cancelad|desativad
+verify=verifique|atualize|confirme sua identidade|clique no link|clique aqui
+prize=você ganhou|ganhou um|prêmio|prémio|sorteio|parabéns
+fee=taxa de entrega|taxa alfandegária|pague agora|reembolso disponível
+bank=banco|caixa=
+## ru
+debit=списание|списано|покупка|оплата|снятие|перевод с карты|выдача наличных
+credit=зачисление|зачислено|поступление|пополнение|вам перевели
+account=счет|счёт|карта|карты|карте
+balance=баланс|доступно|остаток
+failed=отклонен|отклонён|отказ в операции|не выполнен
+promo=скидк|акция|распродажа|бесплатно
+urgent=срочно|немедленно|сегодня же|в течение 24
+threat=заблокирован|блокировк|приостановлен|заморожен
+verify=подтвердите|обновите данные|перейдите по ссылке|код из смс
+prize=вы выиграли|выигрыш|приз|поздравляем
+fee=оплатите комиссию|таможенный сбор|оплатите доставку|штраф
+bank=банк|сбер
+## ja
+debit=引き落とし|引落|ご利用|支払|出金|お支払い
+credit=入金|振込がありました|返金
+account=口座|カード
+balance=残高|利用可能額
+failed=失敗|できませんでした
+promo=キャンペーン|割引|クーポン|セール
+urgent=至急|緊急|直ちに|本日中|24時間以内
+threat=利用停止|凍結|制限されました|不正利用
+verify=本人確認|ご確認ください|再認証|情報を更新|下記のURL
+prize=当選|おめでとう|賞金
+fee=未納料金|不在のため|法的措置
+bank=銀行
+## pa
+debit=ਡੈਬਿਟ|ਕੱਟੇ|ਕਢਵਾਏ|ਭੁਗਤਾਨ ਕੀਤਾ
+credit=ਜਮ੍ਹਾ|ਕ੍ਰੈਡਿਟ|ਪ੍ਰਾਪਤ ਹੋਏ
+account=ਖਾਤੇ|ਖਾਤਾ|ਕਾਰਡ
+balance=ਬਕਾਇਆ|ਬੈਲੇਂਸ
+failed=ਅਸਫਲ|ਨਾਕਾਮ
+promo=ਆਫ਼ਰ|ਛੋਟ
+urgent=ਤੁਰੰਤ|ਅੱਜ ਹੀ
+threat=ਬਲਾਕ|ਬੰਦ ਹੋ ਜਾਵੇਗਾ
+verify=ਕੇਵਾਈਸੀ|ਪੁਸ਼ਟੀ ਕਰੋ|ਲਿੰਕ 'ਤੇ ਕਲਿੱਕ
+prize=ਲਾਟਰੀ|ਇਨਾਮ|ਜਿੱਤਿਆ|ਵਧਾਈ
+fee=ਫੀਸ ਜਮ੍ਹਾ
+bank=ਬੈਂਕ
+## mr
+debit=डेबिट|वजा|काढले|खर्च
+credit=जमा|क्रेडिट|प्राप्त झाले
+account=खात्या|खाते|कार्ड
+balance=शिल्लक
+failed=अयशस्वी|नाकारले
+promo=ऑफर|सवलत
+urgent=त्वरित|ताबडतोब|आजच
+threat=ब्लॉक|बंद होईल|निलंबित
+verify=केवायसी|पडताळणी करा|लिंकवर क्लिक
+prize=लॉटरी|बक्षीस|जिंकले|अभिनंदन
+fee=शुल्क भरा
+bank=बँक
+## te
+debit=డెబిట్|కట్ అయ్యాయి|విత్‌డ్రా|చెల్లించారు|ఖర్చు
+credit=క్రెడిట్|జమ|అందుకున్నారు
+account=ఖాతా|అకౌంట్|కార్డ్
+balance=బ్యాలెన్స్|నిల్వ
+failed=విఫలమైంది|తిరస్కరించ
+promo=ఆఫర్|తగ్గింపు
+urgent=వెంటనే|ఈరోజే|24 గంటల్లో
+threat=బ్లాక్|నిలిపివేయ|సస్పెండ్
+verify=కేవైసీ|ధృవీకరించండి|లింక్‌పై క్లిక్
+prize=లాటరీ|బహుమతి|గెలుచుకున్నారు|అభినందనలు
+fee=రుసుము చెల్లించండి
+bank=బ్యాంక్
+## ms
+debit=didebit|dipotong|bayaran|pengeluaran|pembelian|ditolak daripada
+credit=dikreditkan|diterima|bayaran balik|masuk ke akaun
+account=akaun|kad=
+balance=baki
+failed=gagal|tidak berjaya|ditolak kerana
+promo=tawaran|diskaun|promosi|percuma
+urgent=segera|serta-merta|hari ini juga|dalam 24 jam
+threat=disekat|dibekukan|digantung
+verify=sahkan|kemas kini maklumat|klik pautan
+prize=anda menang|hadiah|tahniah|cabutan bertuah
+fee=bayar yuran|cukai kastam|saman tertunggak
+bank=bank|maybank
+## ko
+debit=출금|결제|승인|이체출금
+credit=입금|환급|환불
+account=계좌|카드
+balance=잔액|이용가능
+failed=실패|승인거절|거래거절
+promo=할인|쿠폰|이벤트|(광고)
+urgent=긴급|즉시|오늘까지|24시간 이내
+threat=정지|차단|동결
+verify=본인인증|본인확인|링크를 클릭|정보 업데이트
+prize=당첨|축하합니다|상금
+fee=미납|수수료 입금|과태료|택배 주소
+bank=은행
+## vi
+debit=ghi nợ|trừ tiền|bị trừ|thanh toán|rút tiền|chuyển đi|số tiền gd: -
+credit=ghi có|cộng tiền|nhận được|nạp tiền|chuyển đến|hoàn tiền
+account=tài khoản|số tk|tk=|thẻ
+balance=số dư|sd=
+failed=thất bại|không thành công|bị từ chối
+promo=khuyến mãi|giảm giá|ưu đãi|miễn phí
+urgent=khẩn cấp|ngay lập tức|ngay hôm nay|trong 24 giờ
+threat=bị khóa|tạm khóa|đóng băng|đình chỉ
+verify=xác minh|xác thực|cập nhật thông tin|bấm vào link|truy cập link
+prize=trúng thưởng|giải thưởng|chúc mừng bạn
+fee=đóng phí|phí hải quan|nộp phạt
+bank=ngân hàng|vietcombank|techcombank
+## de
+debit=abbuchung|abgebucht|belastung|belastet|lastschrift|kartenzahlung|abhebung|bezahlt
+credit=gutschrift|gutgeschrieben|zahlungseingang|eingegangen|erstattung
+account=konto|karte|iban
+balance=kontostand|saldo|verfügbar
+failed=abgelehnt|fehlgeschlagen|nicht ausgeführt
+promo=angebot|rabatt|gratis|gutschein
+urgent=dringend|sofort|noch heute|innerhalb von 24
+threat=gesperrt|sperrung|eingeschränkt|deaktiviert
+verify=verifizier|bestätigen sie|daten aktualisieren|klicken sie|identität
+prize=gewonnen|gewinnspiel|glückwunsch|herzlichen glückwunsch
+fee=zollgebühr|versandgebühr|jetzt bezahlen|rückerstattung wartet
+bank=bank|sparkasse|volksbank
+## fr
+debit=débit|débité|prélèvement|prélevé|achat|retrait|paiement de|virement émis
+credit=crédité|virement reçu|vous avez reçu|remboursement|dépôt
+account=compte=|carte
+balance=solde|disponible
+failed=refusé|échoué|rejeté
+promo=offre|remise|réduction|soldes|gratuit
+urgent=urgent|immédiatement|aujourd'hui même|sous 24
+threat=bloqué|suspendu|désactivé|opposition
+verify=vérifiez|veuillez confirmer|mettre à jour vos|cliquez sur|votre identité
+prize=vous avez gagné|tirage au sort|félicitations|cadeau
+fee=frais de livraison|frais de douane|amende impayée|régler maintenant
+bank=banque|crédit agricole|bnp
+## ta
+debit=டெபிட்|பற்று|எடுக்கப்பட்டது|செலுத்தப்பட்டது|கழிக்கப்பட்டது
+credit=வரவு|கிரெடிட்|பெறப்பட்டது
+account=கணக்கு|கணக்கில்|கார்டு
+balance=இருப்பு|மீதி
+failed=தோல்வி|நிராகரிக்கப்பட்டது
+promo=சலுகை|தள்ளுபடி
+urgent=உடனடியாக|உடனே|இன்றே
+threat=முடக்கப்ப|தடுக்கப்ப|இடைநிறுத்த
+verify=கேஒய்சி|சரிபார்க்க|இணைப்பைக் கிளிக்
+prize=லாட்டரி|பரிசு|வென்றுள்ளீர்|வாழ்த்துக்கள்
+fee=கட்டணம் செலுத்துங்கள்
+bank=வங்கி
+## ur
+debit=کٹوتی|نکالے|ادائیگی|ڈیبٹ|منہا
+credit=جمع ہو|موصول|کریڈٹ
+account=اکاؤنٹ|کھاتے|کارڈ
+balance=بیلنس|بقایا
+failed=ناکام|مسترد
+promo=آفر|رعایت|مفت
+urgent=فوری|فوراً|آج ہی
+threat=بلاک|معطل|بند کر دیا
+verify=تصدیق کریں|شناختی کارڈ نمبر|لنک پر کلک|پن کوڈ بتائیں
+prize=انعام|لاٹری|مبارک ہو|قرعہ اندازی
+fee=فیس جمع کروائیں
+bank=بینک
+## tr
+debit=harcama|ödeme yapıl|çekildi|çekim|tahsil|borçlandır
+credit=yatırıldı|yatırılmıştır|hesabınıza geldi|iade edildi|alacak
+account=hesabınız|hesap|kartınız|kartiniz
+balance=bakiye|kullanılabilir limit
+failed=başarısız|reddedil|gerçekleştirilemedi
+promo=indirim|kampanya|fırsat|bedava
+urgent=acil|hemen|bugün içinde|24 saat
+threat=bloke|askıya|kapatılacak|donduruldu
+verify=doğrulayın|güncelleyin|linke tıklayın|kimlik bilgi
+prize=kazandınız|çekiliş|tebrikler|hediye
+fee=gümrük ücreti|cezanız|hemen ödeyin|icra
+bank=banka
+## it
+debit=addebito|addebitat|pagamento di|acquisto|prelievo|bonifico effettuato
+credit=accredito|accreditat|bonifico ricevuto|hai ricevuto|rimborso
+account=conto=|carta
+balance=saldo|disponibile
+failed=rifiutat|negat|non riuscit
+promo=offerta|sconto|promozione|gratis
+urgent=urgente|immediatamente|entro oggi|entro 24
+threat=bloccat|sospes|disattivat|limitat
+verify=verifica|aggiorna i tuoi dati|conferma la tua identità|clicca
+prize=hai vinto|premio|estrazione|congratulazioni
+fee=spese di consegna|dazi doganali|paga ora|multa non pagata
+bank=banca|intesa|poste
+## th
+debit=หักบัญชี|ถอนเงิน|ชำระ|โอนออก|ใช้จ่าย|เงินออก
+credit=เงินเข้า|ฝากเงิน|โอนเข้า|รับโอน|คืนเงิน
+account=บัญชี|บัตร|บช
+balance=ยอดเงินคงเหลือ|คงเหลือ|ใช้ได้
+failed=ไม่สำเร็จ|ถูกปฏิเสธ
+promo=ส่วนลด|โปรโมชั่น|โปรโมชัน|ฟรี
+urgent=ด่วน|ทันที|ภายใน 24
+threat=ระงับ|อายัด|ถูกล็อก
+verify=ยืนยันตัวตน|คลิกลิงก์|อัปเดตข้อมูล
+prize=ถูกรางวัล|รับรางวัล|ยินดีด้วย
+fee=ค่าธรรมเนียม|ค่าปรับ|ภาษีนำเข้า
+bank=ธนาคาร
+## gu
+debit=ડેબિટ|કપાયા|ઉપાડ|ચૂકવણી કરી
+credit=જમા|ક્રેડિટ|મળ્યા
+account=ખાતા|ખાતું|કાર્ડ
+balance=બેલેન્સ|બાકી રકમ
+failed=નિષ્ફળ|નકારવામાં
+promo=ઑફર|છૂટ
+urgent=તાત્કાલિક|તરત|આજે જ
+threat=બ્લોક|બંધ થઈ જશે|સસ્પેન્ડ
+verify=કેવાયસી|ચકાસણી કરો|લિંક પર ક્લિક
+prize=લોટરી|ઇનામ|જીત્યા|અભિનંદન
+fee=ફી ભરો
+bank=બેંક
+## fa
+debit=برداشت|خرید|پرداخت|کسر شد
+credit=واریز|دریافت|بازگشت وجه
+account=حساب|کارت
+balance=مانده|موجودی
+failed=ناموفق|رد شد
+promo=تخفیف|رایگان|جشنواره
+urgent=فوری|فوراً|همین امروز
+threat=مسدود|تعلیق|قطع می‌شود
+verify=احراز هویت|روی لینک|اطلاعات خود را|رمز دوم
+prize=برنده شد|جایزه|تبریک|قرعه‌کشی
+fee=هزینه ارسال|جریمه|سامانه ثنا|ابلاغیه
+bank=بانک
+## pl
+debit=obciążen|pobrano|płatność|zapłacono|wypłata|transakcja kartą|przelew wychodzący
+credit=uznanie|wpłata|przelew przychodzący|otrzymał|zwrot
+account=konto|konta|rachun|karta|kartą
+balance=saldo|dostępne środki
+failed=odrzucon|nieudan|odmowa
+promo=zniżk|rabat|promocja|gratis|darmow
+urgent=pilne|natychmiast|jeszcze dziś|w ciągu 24
+threat=zablokowan|zawieszon|wyłączon
+verify=zweryfikuj|potwierdź|zaktualizuj dane|kliknij
+prize=wygrałe|nagrod|losowani|gratulacje
+fee=dopłat|opłata celna|zaległość|paczka została wstrzymana
+bank=bank
+## uk
+debit=списання|списано|покупка|оплата|зняття готівки
+credit=зарахування|зараховано|надходження|поповнення
+account=рахунок|рахунку|картка|карти|картці
+balance=баланс|залишок|доступно
+failed=відхилен|не виконано
+promo=знижк|акція|розпродаж|безкоштовно
+urgent=терміново|негайно|сьогодні ж|протягом 24
+threat=заблокован|блокуван|призупинен
+verify=підтвердіть|оновіть дані|перейдіть за посиланням
+prize=ви виграли|виграш|приз|вітаємо
+fee=сплатіть комісію|митний збір|оплатіть доставку|штраф
+bank=банк
+## kn
+debit=ಡೆಬಿಟ್|ಕಡಿತ|ಹಿಂಪಡೆ|ಪಾವತಿಸಲಾಗಿದೆ
+credit=ಜಮಾ|ಕ್ರೆಡಿಟ್|ಸ್ವೀಕರಿಸ
+account=ಖಾತೆ|ಕಾರ್ಡ್
+balance=ಬ್ಯಾಲೆನ್ಸ್|ಶಿಲ್ಕು|ಬಾಕಿ
+failed=ವಿಫಲ|ತಿರಸ್ಕರಿಸ
+promo=ಆಫರ್|ರಿಯಾಯಿತಿ
+urgent=ತಕ್ಷಣ|ಇಂದೇ
+threat=ಬ್ಲಾಕ್|ಸ್ಥಗಿತ
+verify=ಕೆವೈಸಿ|ಪರಿಶೀಲಿಸಿ|ಲಿಂಕ್ ಕ್ಲಿಕ್
+prize=ಲಾಟರಿ|ಬಹುಮಾನ|ಗೆದ್ದಿದ್ದೀರಿ|ಅಭಿನಂದನೆ
+fee=ಶುಲ್ಕ ಪಾವತಿಸಿ
+bank=ಬ್ಯಾಂಕ್
+## ml
+debit=ഡെബിറ്റ്|പിൻവലി|അടച്ചു|ഈടാക്കി
+credit=ക്രെഡിറ്റ്|നിക്ഷേപി|ലഭിച്ചു
+account=അക്കൗണ്ട്|കാർഡ്
+balance=ബാലൻസ്|ബാക്കി
+failed=പരാജയപ്പെട്ടു|നിരസിച്ചു
+promo=ഓഫർ|കിഴിവ്
+urgent=ഉടൻ|ഇന്ന് തന്നെ
+threat=ബ്ലോക്ക്|സസ്പെൻഡ്|റദ്ദാക്ക
+verify=കെവൈസി|സ്ഥിരീകരിക്കുക|ലിങ്കിൽ ക്ലിക്ക്
+prize=ലോട്ടറി|സമ്മാനം|വിജയിച്ചു|അഭിനന്ദനങ്ങൾ
+fee=ഫീസ് അടയ്ക്കുക
+bank=ബാങ്ക്
+## or
+debit=ଡେବିଟ୍|କଟିଛି|ଉଠାଣ
+credit=ଜମା|କ୍ରେଡିଟ୍
+account=ଖାତା|କାର୍ଡ
+balance=ବାଲାନ୍ସ|ବାକି
+failed=ବିଫଳ
+promo=ଅଫର୍|ରିହାତି
+urgent=ତୁରନ୍ତ|ଆଜି ହିଁ
+threat=ବ୍ଲକ୍|ବନ୍ଦ ହୋଇଯିବ
+verify=କେୱାଇସି|ଯାଞ୍ଚ କରନ୍ତୁ|ଲିଙ୍କରେ କ୍ଲିକ୍
+prize=ଲଟେରୀ|ପୁରସ୍କାର|ଜିତିଛନ୍ତି
+fee=ଫି ଦିଅନ୍ତୁ
+bank=ବ୍ୟାଙ୍କ
+## my
+debit=ငွေထုတ်|ပေးချေ|နုတ်ယူ|လွှဲပြောင်းပေးပို့
+credit=ငွေဝင်|ငွေသွင်း|လက်ခံရရှိ
+account=အကောင့်|ကတ်
+balance=လက်ကျန်
+failed=မအောင်မြင်
+promo=ပရိုမိုးရှင်း|လျှော့စျေး|အခမဲ့
+urgent=ချက်ချင်း|အရေးပေါ်
+threat=ပိတ်ဆို့|ရပ်ဆိုင်း
+verify=အတည်ပြုပါ|လင့်ခ်ကိုနှိပ်
+prize=ဆုရရှိ|ကံထူး|ဂုဏ်ယူပါတယ်
+fee=ဝန်ဆောင်ခ ပေးသွင်း
+bank=ဘဏ်
+## id
+debit=pendebetan|didebet|pembayaran|penarikan|pembelian|transfer keluar
+credit=dikredit|dana masuk|transfer masuk|diterima|pengembalian dana|setoran
+account=rekening|rek=|kartu
+balance=saldo
+failed=gagal|ditolak
+promo=diskon|cashback|gratis|promo
+urgent=segera|hari ini juga|dalam 24 jam
+threat=diblokir|dibekukan|dinonaktifkan
+verify=verifikasi|perbarui data|klik link|klik tautan
+prize=anda memenangkan|selamat anda|hadiah|undian|pemenang
+fee=biaya admin|bea cukai|denda tilang
+bank=bank|bca|bri=
+## tl
+debit=ibinawas|nabawas|nagbayad|binayaran|na-withdraw|nagpadala ka
+credit=nakatanggap ka|pumasok sa|idineposito|na-credit
+account=account|kard=
+balance=balanse
+failed=hindi natuloy|nabigo|tinanggihan
+promo=diskwento|libre|promo|tipid
+urgent=agad|ngayon na|sa loob ng 24
+threat=na-block|maba-block|suspendido|isasara
+verify=i-verify|i-update ang|i-click ang link|pindutin ang link
+prize=nanalo ka|premyo|binabati kita
+fee=bayaran ang fee|bayad sa customs
+bank=bangko|gcash|maya=
+## nl
+debit=afgeschreven|afschrijving|betaling van|geldopname|pintransactie
+credit=bijgeschreven|bijschrijving|ontvangen|terugbetaling
+account=rekening|betaalpas|kaart
+balance=saldo|beschikbaar
+failed=geweigerd|mislukt|niet uitgevoerd
+promo=korting|aanbieding|gratis|actie=
+urgent=dringend|direct actie|vandaag nog|binnen 24
+threat=geblokkeerd|opgeschort|gedeactiveerd|verloopt
+verify=verifieer|bevestig uw|gegevens bijwerken|klik op|uw identiteit
+prize=gewonnen|winnaar|gefeliciteerd|prijs=
+fee=douanekosten|verzendkosten|nu betalen|openstaande boete
+bank=bank|ing=|rabobank
+## ro
+debit=debitat|debitare|plată de|retragere|cumpărături
+credit=creditat|încasare|ați primit|ai primit|alimentare
+account=cont=|contul|card
+balance=sold|disponibil
+failed=respins|eșuat|refuzat
+promo=reducere|ofertă|gratuit
+urgent=urgent|imediat|chiar azi|în 24 de ore
+threat=blocat|suspendat|dezactivat
+verify=verificați|confirmați|actualizați datele|accesați linkul
+prize=ați câștigat|ai câștigat|premiu|felicitări
+fee=taxă vamală|taxă de livrare|amendă
+bank=banca|bank
+## el
+debit=χρέωση|χρεώθηκε|αγορά|ανάληψη|πληρωμή
+credit=πίστωση|πιστώθηκε|κατάθεση|λάβατε|επιστροφή χρημάτων
+account=λογαριασμ|κάρτα
+balance=υπόλοιπο|διαθέσιμο
+failed=απορρίφθηκε|απέτυχε
+promo=προσφορά|έκπτωση|δωρεάν
+urgent=επείγον|άμεσα|σήμερα κιόλας|εντός 24
+threat=μπλοκαρ|ανεστάλη|απενεργοποι|δεσμευ|δεσμεύ
+verify=επαληθεύστε|επιβεβαιώστε|ενημερώστε τα στοιχεία|πατήστε
+prize=κερδίσατε|βραβείο|συγχαρητήρια|κλήρωση
+fee=τέλη εκτελωνισμού|έξοδα αποστολής|πρόστιμο
+bank=τράπεζα
+## cs
+debit=odepsán|zaúčtováno|platba|výběr|nákup
+credit=připsán|přijatá platba|vklad|vrácení
+account=účet|účtu|karta|kartou
+balance=zůstatek|disponibilní
+failed=zamítnut|neúspěšn|odmítnut
+promo=sleva|akce=|zdarma|nabídka
+urgent=urgentní|ihned|okamžitě|ještě dnes|do 24
+threat=zablokov|pozastaven|omezen
+verify=ověřte|potvrďte|aktualizujte|klikněte
+prize=vyhráli|výhra|soutěž|gratulujeme
+fee=clo=|poplatek za doručení|uhraďte|pokuta
+bank=banka|spořitelna
+## hu
+debit=terhelés|levontuk|vásárlás|készpénzfelvétel|fizetés
+credit=jóváírás|beérkez|befizetés|visszatérítés
+account=számla|számlá|kártya|kártyá
+balance=egyenleg
+failed=elutasít|sikertelen
+promo=kedvezmény|akció|ingyen|ajánlat
+urgent=sürgős|azonnal|még ma|24 órán
+threat=letilt|zárol|felfüggeszt
+verify=erősítse meg|frissítse|kattintson|azonosít
+prize=nyert|nyeremény|gratulálunk|sorsolás
+fee=vámdíj|szállítási díj|bírság
+bank=bank|otp bank
+## sv
+debit=dragits|debiterats|köp=|uttag|betalning på
+credit=insättning|satts in|krediterats|mottagit|återbetalning
+account=konto|kort
+balance=saldo|tillgängligt
+failed=nekad|misslyckad|avvisad
+promo=rabatt|erbjudande|gratis|rea=
+urgent=brådskande|omedelbart|redan idag|inom 24
+threat=spärrat|spärrad|avstängt|begränsat
+verify=verifiera|bekräfta din|uppdatera dina uppgifter|klicka
+prize=du har vunnit|vinst|grattis|utlottning
+fee=tullavgift|fraktavgift|betala nu|obetald avgift
+bank=bank
+## he
+debit=חויב|חיוב|משיכה|תשלום
+credit=זוכה|זיכוי|הפקדה|התקבל
+account=חשבון|כרטיס
+balance=יתרה|מסגרת פנויה
+failed=נדחתה|נכשל
+promo=מבצע|הנחה|חינם
+urgent=דחוף|מיד|עוד היום|תוך 24
+threat=נחסם|יחסם|הושעה|הוקפא
+verify=אמת את|אימות זהות|עדכן את הפרטים|לחץ על הקישור
+prize=זכית|פרס|מזל טוב|הגרלה
+fee=דמי משלוח|מכס|קנס
+bank=בנק
+## da
+debit=hævet|trukket|køb=|udbetaling|betaling på
+credit=indsat|modtaget|indbetaling|refusion
+account=konto|kort
+balance=saldo|disponibel
+failed=afvist|mislykket
+promo=rabat|tilbud|gratis|udsalg
+urgent=haster|straks|allerede i dag|inden 24
+threat=spærret|suspenderet|begrænset
+verify=bekræft|opdater dine oplysninger|klik
+prize=du har vundet|gevinst|tillykke|lodtrækning
+fee=toldgebyr|fragtgebyr|betal nu|bøde
+bank=bank
+## fi
+debit=veloitus|veloitettu|korttiosto|käteisnosto|maksu
+credit=hyvitys|saapunut|talletus|palautus
+account=tili|kortti|kortil
+balance=saldo|käytettävissä
+failed=hylätty|epäonnistu
+promo=alennus|tarjous|ilmaiseksi|ale=
+urgent=kiireellinen|välittömästi|vielä tänään|24 tunnin
+threat=lukittu|suljettu|jäädytetty|rajoitettu
+verify=vahvista|päivitä tietosi|klikkaa|tunnistaudu
+prize=olet voittanut|voitto|onneksi olkoon|arvonta
+fee=tullimaksu|toimitusmaksu|maksa nyt|sakko
+bank=pankki
+## no
+debit=belastet|trukket|kjøp=|uttak|betaling på
+credit=innskudd|godskrevet|mottatt|refusjon
+account=konto|kort
+balance=saldo|disponibelt
+failed=avvist|mislyktes
+promo=rabatt|tilbud|gratis|salg=
+urgent=haster|umiddelbart|allerede i dag|innen 24
+threat=sperret|suspendert|begrenset
+verify=bekreft|oppdater opplysningene|klikk
+prize=du har vunnet|gevinst|gratulerer|trekning
+fee=tollavgift|fraktavgift|betal nå|bot=
+bank=bank
+## sk
+debit=odpísan|zaúčtované|platba|výber|nákup
+credit=pripísan|prijatá platba|vklad|vrátenie
+account=účet|účtu|karta|kartou
+balance=zostatok|disponibiln
+failed=zamietnut|neúspešn|odmietnut
+promo=zľava|akcia|zadarmo|ponuka
+urgent=urgentné|ihneď|okamžite|ešte dnes|do 24
+threat=zablokov|pozastaven|obmedzen
+verify=overte|potvrďte|aktualizujte|kliknite
+prize=vyhrali|výhra|súťaž|gratulujeme
+fee=poplatok za doručenie|uhraďte|pokuta
+bank=banka|sporiteľňa
+## bg
+debit=изтеглени|платени|покупка|теглене|задължена
+credit=постъпление|получихте|вноска|заверена
+account=сметка|сметката|карта|картата
+balance=наличност|баланс
+failed=отхвърлен|неуспешн|отказан
+promo=отстъпка|промоция|безплатно
+urgent=спешно|незабавно|още днес|до 24
+threat=блокиран|спрян|ограничен
+verify=потвърдете|обновете данните|кликнете|последвайте линка
+prize=спечелихте|награда|честито|томбола
+fee=митническа такса|такса за доставка|глоба
+bank=банка
+## hr
+debit=terećen|plaćanje|isplata|kupnja|podignuto
+credit=uplata|odobrenje|primili ste|povrat
+account=račun|kartic
+balance=stanje|raspoloživo
+failed=odbijen|neuspješn
+promo=popust|akcija|besplatno|ponuda
+urgent=hitno|odmah|još danas|unutar 24
+threat=blokiran|suspendiran|ograničen
+verify=potvrdite|ažurirajte|kliknite|provjerite
+prize=osvojili|nagrada|čestitamo
+fee=carinska pristojba|naknada za dostavu|kazna
+bank=banka
+## sr
+debit=задужен|плаћање|исплата|куповина|zaduženje|plaćanje=
+credit=уплата|примили сте|повраћај|uplata
+account=рачун|картиц|račun
+balance=стање|расположиво|raspoloživo
+failed=одбијен|неуспешн|odbijen
+promo=попуст|акција|бесплатно|popust
+urgent=хитно|одмах|још данас|hitno|odmah
+threat=блокиран|суспендован|blokiran
+verify=потврдите|ажурирајте|кликните|kliknite
+prize=освојили|награда|честитамо|osvojili
+fee=царинска такса|накнада за доставу|казна
+bank=банка|banka
+## sw
+debit=umetoa|umelipa|umetuma|imetolewa|malipo ya
+credit=umepokea|imewekwa|umewekewa
+account=akaunti|kadi|m-pesa
+balance=salio
+failed=imeshindikana|imekataliwa
+promo=punguzo|ofa|bure
+urgent=haraka|mara moja|leo hii
+threat=imefungiwa|itafungwa|imesimamishwa
+verify=thibitisha|bonyeza kiungo|tuma namba yako ya siri
+prize=umeshinda|zawadi|hongera|bahati nasibu
+fee=tuma ada|lipa ada
+bank=benki|mpesa
+## am
+debit=ወጪ ሆኗል|ተቀናሽ|ክፍያ ፈጽመዋል
+credit=ገቢ ሆኗል|ተቀብለዋል
+account=ሂሳብ|ካርድ
+balance=ቀሪ
+failed=አልተሳካም
+promo=ቅናሽ|ነፃ
+urgent=በአስቸኳይ|ዛሬውኑ
+threat=ታግዷል|ይዘጋል
+verify=ያረጋግጡ|ሊንኩን ይጫኑ
+prize=አሸንፈዋል|ሽልማት|እንኳን ደስ
+fee=ክፍያ ይላኩ
+bank=ባንክ
+## ne
+debit=डेबिट|खर्च|निकालिएको|भुक्तानी
+credit=जम्मा|प्राप्त भयो|क्रेडिट
+account=खाता|कार्ड
+balance=मौज्दात|ब्यालेन्स
+failed=असफल|अस्वीकृत
+promo=अफर|छुट
+urgent=तुरुन्त|आजै
+threat=ब्लक|बन्द हुनेछ|निलम्बन
+verify=प्रमाणित गर्नुहोस्|लिंकमा क्लिक
+prize=चिट्ठा|पुरस्कार|जित्नुभएको|बधाई
+fee=शुल्क पठाउनुहोस्
+bank=बैंक
+## si
+debit=හර කර|ගෙවීම|ආපසු ගැනීම
+credit=බැර කර|ලැබී|තැන්පත්
+account=ගිණුම|කාඩ්
+balance=ශේෂය
+failed=අසාර්ථක|ප්‍රතික්ෂේප
+promo=වට්ටම|දීමනා|නොමිලේ
+urgent=වහාම|අදම
+threat=අවහිර|අත්හිටුව
+verify=තහවුරු කරන්න|සබැඳිය ක්ලික්
+prize=දිනාගෙන|තෑග්ග|සුබ පැතුම්
+fee=ගාස්තු ගෙවන්න
+bank=බැංකුව
+## km
+debit=ដកប្រាក់|ទូទាត់|ផ្ទេរចេញ
+credit=ដាក់ប្រាក់|ទទួលបាន|ផ្ទេរចូល
+account=គណនី|កាត
+balance=សមតុល្យ
+failed=បរាជ័យ
+promo=បញ្ចុះតម្លៃ|ឥតគិតថ្លៃ
+urgent=បន្ទាន់|ភ្លាមៗ
+threat=ត្រូវបានផ្អាក|ត្រូវបានបិទ
+verify=ផ្ទៀងផ្ទាត់|ចុចលើតំណ
+prize=ឈ្នះរង្វាន់|អបអរសាទរ
+fee=បង់ថ្លៃសេវា
+bank=ធនាគារ

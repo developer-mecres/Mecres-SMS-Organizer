@@ -1,5 +1,8 @@
 package com.mecres.smsorganizer.scam
 
+import com.mecres.smsorganizer.model.Lexicon
+import com.mecres.smsorganizer.model.WordSignal
+
 enum class ScamSignal(val weight: Float) {
     URGENCY(0.15f), ACCOUNT_THREAT(0.25f), KYC_OR_ID(0.2f), LINK_SHORTENER(0.2f), SUSPICIOUS_DOMAIN(0.2f),
     LOOKALIKE_SENDER(0.35f), PERSONAL_NUMBER_CLAIMS_BANK(0.3f), PRIZE(0.35f), PAY_TO_RELEASE(0.25f), CALL_THIS_NUMBER(0.15f),
@@ -17,6 +20,7 @@ data class ScamResult(val score: Float, val signals: Set<ScamSignal>) {
  */
 object ScamScorer {
     const val THRESHOLD = 0.5f
+    private const val MAX_READ = 2_000
     private val ic = RegexOption.IGNORE_CASE
 
     private val urgency = Regex("""\b(?:urgent(?:ly)?|immediately|today|tonight|within \d+ ?(?:hours?|hrs?|mins?)|last chance|now)\b""", ic)
@@ -35,6 +39,14 @@ object ScamScorer {
     fun score(input: ScamInput, classifierScamScore: Float? = null): ScamResult {
         val b = input.body
         val signals = mutableSetOf<ScamSignal>()
+        // Other languages than English: the same signals, from the word lists.
+        val words = Lexicon.signals(b.take(MAX_READ))
+        if (WordSignal.URGENT in words) signals += ScamSignal.URGENCY
+        if (WordSignal.THREAT in words) signals += ScamSignal.ACCOUNT_THREAT
+        if (WordSignal.VERIFY in words) signals += ScamSignal.KYC_OR_ID
+        if (WordSignal.PRIZE in words) signals += ScamSignal.PRIZE
+        if (WordSignal.FEE in words) signals += ScamSignal.PAY_TO_RELEASE
+        if (input.senderIsPersonalNumber && WordSignal.BANK in words) signals += ScamSignal.PERSONAL_NUMBER_CLAIMS_BANK
         if (urgency.containsMatchIn(b)) signals += ScamSignal.URGENCY
         if (threat.containsMatchIn(b)) signals += ScamSignal.ACCOUNT_THREAT
         if (kyc.containsMatchIn(b)) signals += ScamSignal.KYC_OR_ID
