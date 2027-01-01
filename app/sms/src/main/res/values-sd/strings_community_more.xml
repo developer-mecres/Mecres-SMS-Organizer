@@ -10,7 +10,7 @@
     <string name="cat_note_shared">هي ڪميونٽي جي مدد ڪري ٿو: صرف پيغام جو فارميٽ شيئر ٿئي ٿو، پيغام ڪڏهن به نه. سيٽنگن ۾ «مون ڇا شيئر ڪيو» ڏسو.</string>
     <string name="cat_moved">%1$s ۾ منتقل ٿيو</string>
     <string name="cat_label_a11y">ڪيٽيگري: %1$s. بدلائڻ لاءِ ٽيپ ڪريو.</string>
-    <string name="cat_no_text">هن گفتگو ۾ منتقل ڪرڻ لاءِ ڪو مليل پيغام ناهي.</string>
+    <string name="cat_no_text">هتي ڪنهن درجي ۾ رکڻ لاءِ ڪو مليل پيغام ناهي.</string>
     <string name="backup_delete_file">بيڪ اپ فائل ڊليٽ ڪريو</string>
     <string name="backup_delete_title">هي بيڪ اپ ڊليٽ ڪريو؟</string>
     <string name="backup_delete_body">اهو اتان ڊليٽ ٿيندو جتي توهان محفوظ ڪيو هو، جهڙوڪ توهان جي Google Drive. هي واپس نٿو ٿي سگهي.</string>

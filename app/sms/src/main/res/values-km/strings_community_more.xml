@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ការនេះជួយសហគមន៍៖ មានតែទម្រង់របស់សារប៉ុណ្ណោះដែលត្រូវបានចែករំលែក មិនដែលចែករំលែកខ្លឹមសារសារឡើយ។ មើលក្នុង ការកំណត់ អ្វីដែលខ្ញុំបានចែករំលែក។</string>
     <string name="cat_moved">បានផ្លាស់ទៅ %1$s</string>
     <string name="cat_label_a11y">ប្រភេទ៖ %1$s។ ចុចដើម្បីប្ដូរ។</string>
-    <string name="cat_no_text">ការសន្ទនានេះគ្មានសារដែលបានទទួល ដើម្បីផ្លាស់ទីទេ។</string>
+    <string name="cat_no_text">នៅទីនេះគ្មានសារដែលបានទទួល ដើម្បីដាក់ក្នុងប្រភេទទេ។</string>
     <string name="backup_delete_file">លុបឯកសារបម្រុងទុក</string>
     <string name="backup_delete_title">លុបការបម្រុងទុកនេះ?</string>
     <string name="backup_delete_body">វានឹងត្រូវបានលុបចេញពីកន្លែងដែលអ្នកបានរក្សាទុក ដូចជា Google Drive របស់អ្នក។ មិនអាចត្រឡប់វិញបានទេ។</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Pomáháš tím komunitě: sdílí se jen formát zprávy, nikdy samotná zpráva. Viz Nastavení, Co sdílím.</string>
     <string name="cat_moved">Přesunuto: %1$s</string>
     <string name="cat_label_a11y">Kategorie: %1$s. Klepnutím ji změníš.</string>
-    <string name="cat_no_text">V této konverzaci není žádná přijatá zpráva k přesunutí.</string>
+    <string name="cat_no_text">Není tu žádná přijatá zpráva, kterou by šlo zařadit do kategorie.</string>
     <string name="backup_delete_file">Smazat záložní soubor</string>
     <string name="backup_delete_title">Smazat tuto zálohu?</string>
     <string name="backup_delete_body">Smaže se z místa, kde je uložená, například z tvého Disku Google. Tuto akci nejde vrátit zpět.</string>

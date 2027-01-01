@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Izi zimathandiza ogwiritsa ntchito ena: kalembedwe ka uthenga kokha ndiko kamagawidwa, osati uthenga weniweni. Onani Zokonda, Zomwe ndagawana.</string>
     <string name="cat_moved">Wasunthidwa ku %1$s</string>
     <string name="cat_label_a11y">Mtundu: %1$s. Dinani kuti musinthe.</string>
-    <string name="cat_no_text">Macheza awa alibe uthenga wolandiridwa woti musunthe.</string>
+    <string name="cat_no_text">Palibe uthenga wolandiridwa pano woti muuike m\'gulu.</string>
     <string name="backup_delete_file">Fufutani fayilo ya backup</string>
     <string name="backup_delete_title">Mufufute backup iyi?</string>
     <string name="backup_delete_body">Idzafufutidwa komwe mudaisunga, monga Google Drive yanu. Izi sizingabwezedwe.</string>

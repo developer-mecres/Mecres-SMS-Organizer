@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Honek komunitateari laguntzen dio: mezuaren formatua soilik partekatzen da, inoiz ez mezua. Ikus Ezarpenak &gt; Partekatu dudana.</string>
     <string name="cat_moved">Hona eramana: %1$s</string>
     <string name="cat_label_a11y">Kategoria: %1$s. Sakatu aldatzeko.</string>
-    <string name="cat_no_text">Elkarrizketa honek ez du jasotako testurik eramateko.</string>
+    <string name="cat_no_text">Hemen ez dago jasotako testurik kategoria batean sailkatzeko.</string>
     <string name="backup_delete_file">Ezabatu babeskopia-fitxategi bat</string>
     <string name="backup_delete_title">Babeskopia hau ezabatu nahi duzu?</string>
     <string name="backup_delete_body">Gorde zenuen lekutik ezabatuko da (adibidez, Google Drive-tik). Ezin da desegin.</string>

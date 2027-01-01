@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Սա օգնում է համայնքին՝ փոխանցվում է միայն հաղորդագրության ձևաչափը, երբեք՝ հաղորդագրությունը։ Տե՛ս Կարգավորումներ, «Ինչով եմ կիսվել»։</string>
     <string name="cat_moved">Տեղափոխվեց՝ %1$s</string>
     <string name="cat_label_a11y">Կատեգորիա՝ %1$s։ Սեղմեք՝ փոխելու համար։</string>
-    <string name="cat_no_text">Այս զրույցում տեղափոխելու ստացված հաղորդագրություն չկա։</string>
+    <string name="cat_no_text">Այստեղ կատեգորիայի մեջ դասելու ստացված հաղորդագրություն չկա։</string>
     <string name="backup_delete_file">Ջնջել պահուստային ֆայլը</string>
     <string name="backup_delete_title">Ջնջե՞լ այս պահուստային պատճենը</string>
     <string name="backup_delete_body">Այն կջնջվի այնտեղից, որտեղ պահել եք, օրինակ՝ ձեր Google Drive-ից։ Սա հնարավոր չէ հետարկել։</string>

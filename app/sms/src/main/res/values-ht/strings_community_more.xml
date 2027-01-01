@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Sa ede kominote a: se sèlman fòma mesaj la ki pataje, pa janm mesaj la. Gade Paramèt, Sa mwen pataje.</string>
     <string name="cat_moved">Deplase nan %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Tape pou chanje.</string>
-    <string name="cat_no_text">Konvèsasyon sa a pa gen okenn tèks resevwa pou deplase.</string>
+    <string name="cat_no_text">Pa gen okenn tèks resevwa isit la pou mete nan yon kategori.</string>
     <string name="backup_delete_file">Efase yon fichye sovgad</string>
     <string name="backup_delete_title">Efase sovgad sa a?</string>
     <string name="backup_delete_body">L ap efase kote ou te sove l la, tankou Google Drive ou. Ou p ap ka anile sa.</string>

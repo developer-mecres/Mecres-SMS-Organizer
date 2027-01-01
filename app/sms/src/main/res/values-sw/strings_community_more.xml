@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Hii inasaidia jumuiya: muundo wa ujumbe pekee ndio hushirikiwa, kamwe si ujumbe wenyewe. Angalia Mipangilio, Nilichoshiriki.</string>
     <string name="cat_moved">Umehamishiwa %1$s</string>
     <string name="cat_label_a11y">Kundi: %1$s. Gusa ili kubadilisha.</string>
-    <string name="cat_no_text">Mazungumzo haya hayana ujumbe uliopokelewa wa kuhamisha.</string>
+    <string name="cat_no_text">Hakuna ujumbe uliopokelewa hapa wa kupanga kwenye kundi.</string>
     <string name="backup_delete_file">Futa faili ya nakala rudufu</string>
     <string name="backup_delete_title">Ufute nakala rudufu hii?</string>
     <string name="backup_delete_body">Itafutwa mahali ulipoihifadhi, kama Google Drive yako. Hili haliwezi kutenduliwa.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">આથી સમુદાયને મદદ મળે છે: ફક્ત મેસેજનું ફોર્મેટ શેર થાય છે, મેસેજ ક્યારેય નહીં. સેટિંગ્સમાં, મેં શું શેર કર્યું જુઓ.</string>
     <string name="cat_moved">%1$s માં ખસેડ્યો</string>
     <string name="cat_label_a11y">કેટેગરી: %1$s. બદલવા ટૅપ કરો.</string>
-    <string name="cat_no_text">આ વાતચીતમાં ખસેડવા માટે કોઈ આવેલો મેસેજ નથી.</string>
+    <string name="cat_no_text">અહીં કોઈ કેટેગરીમાં મૂકવા માટે આવેલો મેસેજ નથી.</string>
     <string name="backup_delete_file">બેકઅપ ફાઇલ ડિલીટ કરો</string>
     <string name="backup_delete_title">આ બેકઅપ ડિલીટ કરવો છે?</string>
     <string name="backup_delete_body">તમે જ્યાં સેવ કર્યો હતો, જેમ કે તમારું Google Drive, ત્યાંથી તે ડિલીટ થશે. તેને પાછો લાવી શકાશે નહીં.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Manampy ny fiarahamonina izany: ny endriky ny hafatra ihany no zaraina, fa tsy ny hafatra mihitsy. Jereo ao amin\'ny Paramètres, Izay efa nozaraiko.</string>
     <string name="cat_moved">Nafindra tany amin\'ny %1$s</string>
     <string name="cat_label_a11y">Sokajy: %1$s. Tsindrio raha hanova.</string>
-    <string name="cat_no_text">Tsy misy hafatra voaray azo afindra ato amin\'ity resaka ity.</string>
+    <string name="cat_no_text">Tsy misy hafatra voaray eto azo apetraka ao anaty sokajy.</string>
     <string name="backup_delete_file">Fafao ny rakitra sauvegarde</string>
     <string name="backup_delete_title">Hofafana ve ity sauvegarde ity?</string>
     <string name="backup_delete_body">Voafafa any amin\'ny toerana nitahirizanao azy izy, toy ny Google Drive-nao. Tsy azo averina intsony izany.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Việc này giúp cộng đồng: chỉ định dạng tin nhắn được chia sẻ, không bao giờ là tin nhắn. Xem Cài đặt, Những gì tôi đã chia sẻ.</string>
     <string name="cat_moved">Đã chuyển sang %1$s</string>
     <string name="cat_label_a11y">Danh mục: %1$s. Nhấn để đổi.</string>
-    <string name="cat_no_text">Cuộc trò chuyện này không có tin nhắn đã nhận nào để chuyển.</string>
+    <string name="cat_no_text">Ở đây không có tin nhắn đã nhận nào để xếp vào danh mục.</string>
     <string name="backup_delete_file">Xóa tệp sao lưu</string>
     <string name="backup_delete_title">Xóa bản sao lưu này?</string>
     <string name="backup_delete_body">Tệp sẽ bị xóa khỏi nơi bạn đã lưu, chẳng hạn Google Drive của bạn. Không thể hoàn tác.</string>

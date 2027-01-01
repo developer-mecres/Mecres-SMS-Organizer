@@ -10,7 +10,7 @@
     <string name="cat_note_shared">To pomaga skupnosti: deli se samo format sporočila, nikoli sporočilo. Glejte Nastavitve &gt; Moji deljeni podatki.</string>
     <string name="cat_moved">Premaknjeno v %1$s</string>
     <string name="cat_label_a11y">Kategorija: %1$s. Tapnite za spremembo.</string>
-    <string name="cat_no_text">Ta pogovor nima prejetega sporočila, ki bi ga lahko premaknili.</string>
+    <string name="cat_no_text">Tu ni prejetega sporočila, ki bi ga lahko razvrstili v kategorijo.</string>
     <string name="backup_delete_file">Izbriši datoteko z varnostno kopijo</string>
     <string name="backup_delete_title">Želite izbrisati to varnostno kopijo?</string>
     <string name="backup_delete_body">Izbrisana bo tam, kamor ste jo shranili, na primer v vašem Google Drive. Tega ni mogoče razveljaviti.</string>

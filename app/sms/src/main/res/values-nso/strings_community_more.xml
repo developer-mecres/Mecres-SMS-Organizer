@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Se se thuša setšhaba: go abelanwa fela sebopego sa molaetša, e sego molaetša ka bowona. Bona Dipeakanyo, Seo ke se abetšego.</string>
     <string name="cat_moved">E išitšwe go %1$s</string>
     <string name="cat_label_a11y">Mohuta: %1$s. Kgotla go fetola.</string>
-    <string name="cat_no_text">Poledišano ye ga e na molaetša wo o amogetšwego wo o ka išwago go mohuta o mongwe.</string>
+    <string name="cat_no_text">Ga go na molaetša wo o amogetšwego mo wo o ka bewago mohuteng.</string>
     <string name="backup_delete_file">Phumola faele ya kopi ya polokelo</string>
     <string name="backup_delete_title">O phumole kopi ye ya polokelo?</string>
     <string name="backup_delete_body">E phumolwa moo o e bolokilego gona, go swana le go Google Drive ya gago. Se se ka se bušetšwe morago.</string>

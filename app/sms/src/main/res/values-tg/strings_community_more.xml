@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ин ба ҷомеа кумак мекунад: танҳо қолиби паём мубодила мешавад, на худи паём. Танзимот &gt; «Он чи мубодила кардам»-ро бинед.</string>
     <string name="cat_moved">Ба %1$s гузаронида шуд</string>
     <string name="cat_label_a11y">Категория: %1$s. Барои иваз пахш кунед.</string>
-    <string name="cat_no_text">Дар ин сӯҳбат SMS-и қабулшуда барои гузаронидан нест.</string>
+    <string name="cat_no_text">Дар ин ҷо SMS-и қабулшуда барои ҷудо кардан ба категория нест.</string>
     <string name="backup_delete_file">Нест кардани файли нусха</string>
     <string name="backup_delete_title">Ин нусхаи эҳтиётӣ нест шавад?</string>
     <string name="backup_delete_body">Он аз ҷое, ки захира кардед, масалан Google Drive, нест мешавад. Инро бозгардонидан мумкин нест.</string>

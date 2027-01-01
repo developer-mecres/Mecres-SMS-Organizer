@@ -10,7 +10,7 @@
     <string name="cat_note_shared">See aitab kogukonda: jagatakse ainult sõnumi vormingut, mitte kunagi sõnumit ennast. Vaata Seaded › „Mida olen jaganud”.</string>
     <string name="cat_moved">Teisaldatud: %1$s</string>
     <string name="cat_label_a11y">Kategooria: %1$s. Puuduta muutmiseks.</string>
-    <string name="cat_no_text">Selles vestluses pole saabunud sõnumit, mida teisaldada.</string>
+    <string name="cat_no_text">Siin pole saabunud sõnumit, mida kategooriasse sorteerida.</string>
     <string name="backup_delete_file">Kustuta varundusfail</string>
     <string name="backup_delete_title">Kas kustutada see varukoopia?</string>
     <string name="backup_delete_body">See kustutatakse sealt, kuhu selle salvestasid, näiteks sinu Google Drive\'ist. Seda ei saa tagasi võtta.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Kayqa ayllutam yanapan: mensajeq formatollanmi compartikun, manan hayk\'aqpas mensajeqa. Configuraciónpi qhaway, Compartisqaykuna.</string>
     <string name="cat_moved">%1$s-man kuyuchisqa</string>
     <string name="cat_label_a11y">T\'aqa: %1$s. Tikranapaq ñit\'iy.</string>
-    <string name="cat_no_text">Kay rimanakuypiqa manan chaskisqa mensaje kanchu kuyuchinapaq.</string>
+    <string name="cat_no_text">Kaypiqa manan chaskisqa mensaje kanchu huk rakiyman churanapaq.</string>
     <string name="backup_delete_file">Backup archivota chinkachiy</string>
     <string name="backup_delete_title">¿Kay backupta chinkachinkichu?</string>
     <string name="backup_delete_body">Waqaychasqayki lawmanta chinkachikun, Google Driveniyki hina. Kayqa manan kutichiyta atikunchu.</string>

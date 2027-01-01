@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Izvi zvinobatsira nharaunda: chimiro chemeseji chete ndicho chinogoverwa, kwete meseji pachayo. Onai Masetingi, Zvandakagovera.</string>
     <string name="cat_moved">Yatamisirwa ku %1$s</string>
     <string name="cat_label_a11y">Chikamu: %1$s. Dzvanyai kuti muchinje.</string>
-    <string name="cat_no_text">Hurukuro iyi haina meseji yakagamuchirwa yekutamisa.</string>
+    <string name="cat_no_text">Hapana meseji yakagamuchirwa pano yekuisa muchikamu.</string>
     <string name="backup_delete_file">Dzima faira yebhakapu</string>
     <string name="backup_delete_title">Dzima bhakapu iyi?</string>
     <string name="backup_delete_body">Inodzimwa kwamakaichengeta, sepaGoogle Drive yenyu. Izvi hazvigone kudzoserwa.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">এতে কমিউনিটির উপকার হয়: শুধু মেসেজের ফরম্যাট শেয়ার হয়, মেসেজ কখনো না। সেটিংসে, আমি যা শেয়ার করেছি দেখুন।</string>
     <string name="cat_moved">%1$s-এ সরানো হয়েছে</string>
     <string name="cat_label_a11y">ক্যাটাগরি: %1$s। বদলাতে ট্যাপ করুন।</string>
-    <string name="cat_no_text">এই কথোপকথনে সরানোর মতো কোনো পাওয়া মেসেজ নেই।</string>
+    <string name="cat_no_text">এখানে কোনো ক্যাটাগরিতে রাখার মতো পাওয়া মেসেজ নেই।</string>
     <string name="backup_delete_file">ব্যাকআপ ফাইল মুছুন</string>
     <string name="backup_delete_title">এই ব্যাকআপ মুছবেন?</string>
     <string name="backup_delete_body">আপনি যেখানে সেভ করেছিলেন, যেমন Google Drive, সেখান থেকে এটি মুছে যাবে। এটি ফেরানো যাবে না।</string>

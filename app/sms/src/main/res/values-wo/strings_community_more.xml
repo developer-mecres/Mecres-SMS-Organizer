@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Lii day dimbali mbooloo mi: format message bi rekk lañuy séddoo, mukk message bi. Xoolal Paramètres, Li ma séddoo.</string>
     <string name="cat_moved">Toxal nañu ko ci %1$s</string>
     <string name="cat_label_a11y">Xeet: %1$s. Bësal ngir soppi.</string>
-    <string name="cat_no_text">Waxtaan bii amul SMS bu ñu jot bu ñu mën a toxal.</string>
+    <string name="cat_no_text">Amul SMS bu ñu jot fii bu ñu mën a def ci ab kategori.</string>
     <string name="backup_delete_file">Far benn fichier sauvegarde</string>
     <string name="backup_delete_title">Far sauvegarde bii?</string>
     <string name="backup_delete_body">Dañuy far ko fa nga ko dencoon, ni sa Google Drive. Lii mënul a dellu ginnaaw.</string>

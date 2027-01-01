@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Sena se thusa setjhaba: ho arolelanwa feela sebopeho sa molaetsa, le ka mohla e seng molaetsa. Bona Disetting, Seo ke se arolelaneng.</string>
     <string name="cat_moved">E isitswe ho %1$s</string>
     <string name="cat_label_a11y">Lekala: %1$s. Tobetsa ho fetola.</string>
-    <string name="cat_no_text">Moqoqo ona ha o na SMS e amohetsweng eo ho ka tsamaiswang.</string>
+    <string name="cat_no_text">Ha ho SMS e amohetsweng mona eo ho ka e kenngwa sehlopheng.</string>
     <string name="backup_delete_file">Hlakola faele ya backup</string>
     <string name="backup_delete_title">Hlakola backup ena?</string>
     <string name="backup_delete_body">E hlakolwa moo o e bolokileng teng, jwalo ka Google Drive ya hao. Sena se ke ke sa kgutliswa.</string>

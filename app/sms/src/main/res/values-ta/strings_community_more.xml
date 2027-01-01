@@ -10,7 +10,7 @@
     <string name="cat_note_shared">இது சமூகத்துக்கு உதவும்: மெசேஜின் வடிவம் மட்டுமே பகிரப்படும், மெசேஜ் ஒருபோதும் இல்லை. அமைப்புகளில், நான் பகிர்ந்தவை பாருங்கள்.</string>
     <string name="cat_moved">%1$s-க்கு நகர்த்தப்பட்டது</string>
     <string name="cat_label_a11y">வகை: %1$s. மாற்ற தட்டவும்.</string>
-    <string name="cat_no_text">இந்த உரையாடலில் நகர்த்த எந்தப் பெற்ற மெசேஜும் இல்லை.</string>
+    <string name="cat_no_text">இங்கே எந்த வகையிலும் சேர்க்க பெற்ற மெசேஜ் எதுவும் இல்லை.</string>
     <string name="backup_delete_file">காப்புப் பிரதி கோப்பை நீக்கு</string>
     <string name="backup_delete_title">இந்தக் காப்புப் பிரதியை நீக்கவா?</string>
     <string name="backup_delete_body">நீங்கள் சேமித்த இடத்திலிருந்து, உதாரணமாக உங்கள் Google Drive-இலிருந்து, இது நீக்கப்படும். இதைத் திரும்பப் பெற முடியாது.</string>

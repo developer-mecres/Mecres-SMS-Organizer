@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Kjo ndihmon komunitetin: ndahet vetëm formati i mesazhit, kurrë vetë mesazhi. Shiko Cilësimet, Çfarë kam ndarë.</string>
     <string name="cat_moved">U zhvendos te %1$s</string>
     <string name="cat_label_a11y">Kategoria: %1$s. Prek për ta ndryshuar.</string>
-    <string name="cat_no_text">Kjo bisedë nuk ka asnjë mesazh të marrë për ta zhvendosur.</string>
+    <string name="cat_no_text">Këtu nuk ka asnjë mesazh të marrë për ta vendosur në një kategori.</string>
     <string name="backup_delete_file">Fshi një skedar kopjeje</string>
     <string name="backup_delete_title">Ta fshijmë këtë kopje?</string>
     <string name="backup_delete_body">Fshihet nga vendi ku e ruajte, si Google Drive-i yt. Kjo nuk mund të zhbëhet.</string>

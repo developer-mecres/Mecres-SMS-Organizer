@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ეს საზოგადოებას ეხმარება: ზიარდება მხოლოდ შეტყობინების ფორმატი და არასდროს თავად შეტყობინება. იხილეთ პარამეტრები, „რა გავაზიარე“.</string>
     <string name="cat_moved">გადატანილია: %1$s</string>
     <string name="cat_label_a11y">კატეგორია: %1$s. შეეხეთ შესაცვლელად.</string>
-    <string name="cat_no_text">ამ მიმოწერაში გადასატანი მიღებული შეტყობინება არ არის.</string>
+    <string name="cat_no_text">აქ კატეგორიაში გასანაწილებელი მიღებული შეტყობინება არ არის.</string>
     <string name="backup_delete_file">სარეზერვო ფაილის წაშლა</string>
     <string name="backup_delete_title">წავშალოთ ეს სარეზერვო ასლი?</string>
     <string name="backup_delete_body">ის წაიშლება იქიდან, სადაც შეინახეთ, მაგალითად თქვენი Google Drive-დან. ამის გაუქმება შეუძლებელია.</string>

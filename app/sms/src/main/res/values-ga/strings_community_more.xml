@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Cabhraíonn sé seo leis an bpobal: ní chomhroinntear ach formáid na teachtaireachta, riamh an teachtaireacht féin. Féach Socruithe, An méid atá comhroinnte agam.</string>
     <string name="cat_moved">Bogtha go %1$s</string>
     <string name="cat_label_a11y">Catagóir: %1$s. Tapáil chun í a athrú.</string>
-    <string name="cat_no_text">Níl aon téacs faighte sa chomhrá seo le bogadh.</string>
+    <string name="cat_no_text">Níl aon téacs faighte anseo le cur i gcatagóir.</string>
     <string name="backup_delete_file">Scrios comhad cúltaca</string>
     <string name="backup_delete_title">An cúltaca seo a scriosadh?</string>
     <string name="backup_delete_body">Scriosfar é ón áit ar shábháil tú é, mar shampla do Google Drive. Ní féidir é seo a chealú.</string>

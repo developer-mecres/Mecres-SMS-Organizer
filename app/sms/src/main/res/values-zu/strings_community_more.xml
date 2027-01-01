@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Lokhu kusiza umphakathi: kwabelwana kuphela ngesimo somlayezo, hhayi umlayezo. Bheka kuzilungiselelo, Engikwabelene ngakho.</string>
     <string name="cat_moved">Kuhanjiswe ku-%1$s</string>
     <string name="cat_label_a11y">Isigaba: %1$s. Thepha ukuze ushintshe.</string>
-    <string name="cat_no_text">Le ngxoxo ayinawo umlayezo owamukelwe ongawuhambisa.</string>
+    <string name="cat_no_text">Awukho umlayezo owamukelwe lapha ongafakwa esigabeni.</string>
     <string name="backup_delete_file">Susa ifayela lesipele</string>
     <string name="backup_delete_title">Susa lesi sipele?</string>
     <string name="backup_delete_body">Lisuswa lapho ulilondoloze khona, njengaku-Google Drive yakho. Lokhu akukwazi ukuhlehliswa.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Bu, icmaya kömək edir: mesajın özü yox, yalnız formatı paylaşılır. Ayarlarda \"Paylaşdıqlarım\" bölməsinə baxın.</string>
     <string name="cat_moved">%1$s bölməsinə köçürüldü</string>
     <string name="cat_label_a11y">Kateqoriya: %1$s. Dəyişmək üçün toxunun.</string>
-    <string name="cat_no_text">Bu söhbətdə köçürüləcək gələn mesaj yoxdur.</string>
+    <string name="cat_no_text">Burada kateqoriyaya ayırmaq üçün gələn mesaj yoxdur.</string>
     <string name="backup_delete_file">Ehtiyat faylını sil</string>
     <string name="backup_delete_title">Bu ehtiyat nüsxə silinsin?</string>
     <string name="backup_delete_body">O, saxladığınız yerdən, məsələn Google Drive-dan silinəcək. Bunu geri qaytarmaq olmaz.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Det här hjälper communityn: bara meddelandets format delas, aldrig själva meddelandet. Se Inställningar, Det jag har delat.</string>
     <string name="cat_moved">Flyttat till %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Tryck för att ändra.</string>
-    <string name="cat_no_text">Den här konversationen har inget mottaget sms att flytta.</string>
+    <string name="cat_no_text">Här finns inget mottaget sms att sortera i en kategori.</string>
     <string name="backup_delete_file">Radera en säkerhetskopia</string>
     <string name="backup_delete_title">Vill du radera säkerhetskopian?</string>
     <string name="backup_delete_body">Den raderas där du sparade den, till exempel på din Google Drive. Det går inte att ångra.</string>

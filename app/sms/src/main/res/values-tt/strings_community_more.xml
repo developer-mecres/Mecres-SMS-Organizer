@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Бу җәмгыятькә ярдәм итә: хәбәрнең форматы гына бүлешелә, хәбәрнең үзе беркайчан да юк. Көйләүләр, «Мин нәрсә белән бүлештем» бүлеген карагыз.</string>
     <string name="cat_moved">Күчерелде: %1$s</string>
     <string name="cat_label_a11y">Категория: %1$s. Үзгәртү өчен басыгыз.</string>
-    <string name="cat_no_text">Бу сөйләшүдә күчерерлек кергән хәбәр юк.</string>
+    <string name="cat_no_text">Монда төркемгә бүлә торган кергән хәбәр юк.</string>
     <string name="backup_delete_file">Резерв күчермә файлын бетерү</string>
     <string name="backup_delete_title">Бу резерв күчермәне бетерергәме?</string>
     <string name="backup_delete_body">Ул сез саклаган урыннан, мәсәлән, Google Drive’тан бетереләчәк. Моны кире кайтарып булмый.</string>

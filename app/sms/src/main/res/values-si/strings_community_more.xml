@@ -10,7 +10,7 @@
     <string name="cat_note_shared">මෙය ප්‍රජාවට උදව් වෙනවා: බෙදාගන්නේ පණිවිඩයේ ආකෘතිය පමණයි, පණිවිඩය කවදාවත් නොවේ. සැකසීම් තුළ, මා බෙදාගත් දේ බලන්න.</string>
     <string name="cat_moved">%1$s වෙත මාරු කළා</string>
     <string name="cat_label_a11y">කාණ්ඩය: %1$s. වෙනස් කිරීමට තට්ටු කරන්න.</string>
-    <string name="cat_no_text">මේ සංවාදයේ මාරු කිරීමට ලැබුණු පණිවිඩයක් නැත.</string>
+    <string name="cat_no_text">මෙහි කාණ්ඩයකට දැමීමට ලැබුණු පණිවිඩයක් නැත.</string>
     <string name="backup_delete_file">බැකප් ගොනුවක් මකන්න</string>
     <string name="backup_delete_title">මේ බැකප් එක මකන්නද?</string>
     <string name="backup_delete_body">ඔබ එය සුරැකූ තැනින්, උදාහරණයක් ලෙස ඔබේ Google Drive එකෙන්, එය මැකේ. මෙය ආපසු හැරවිය නොහැක.</string>

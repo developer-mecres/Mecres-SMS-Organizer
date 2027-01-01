@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Così aiuti la community: viene condiviso solo il formato del messaggio, mai il messaggio. Vedi Impostazioni, Cosa ho condiviso.</string>
     <string name="cat_moved">Spostato in %1$s</string>
     <string name="cat_label_a11y">Categoria: %1$s. Tocca per cambiarla.</string>
-    <string name="cat_no_text">In questa conversazione non c\'è nessun messaggio ricevuto da spostare.</string>
+    <string name="cat_no_text">Qui non c\'è nessun messaggio ricevuto da mettere in una categoria.</string>
     <string name="backup_delete_file">Elimina un file di backup</string>
     <string name="backup_delete_title">Eliminare questo backup?</string>
     <string name="backup_delete_body">Viene eliminato dal posto in cui l\'hai salvato, ad esempio il tuo Google Drive. Non si può annullare.</string>

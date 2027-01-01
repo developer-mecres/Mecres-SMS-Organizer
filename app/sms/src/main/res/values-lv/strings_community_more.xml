@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Tas palīdz kopienai: tiek kopīgots tikai ziņas formāts, nekad pati ziņa. Skati Iestatījumi › “Mans kopīgotais”.</string>
     <string name="cat_moved">Pārvietots uz %1$s</string>
     <string name="cat_label_a11y">Kategorija: %1$s. Pieskaries, lai mainītu.</string>
-    <string name="cat_no_text">Šajā sarunā nav saņemtas ziņas, ko pārvietot.</string>
+    <string name="cat_no_text">Šeit nav saņemtas ziņas, ko iedalīt kategorijā.</string>
     <string name="backup_delete_file">Dzēst dublējuma failu</string>
     <string name="backup_delete_title">Vai dzēst šo dublējumu?</string>
     <string name="backup_delete_body">Tas tiks izdzēsts no vietas, kur to saglabāji, piemēram, no tava Google Drive. To nevarēs atsaukt.</string>

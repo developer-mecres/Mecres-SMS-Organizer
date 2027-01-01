@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Энэ нь олон нийтэд тусална: зөвхөн мессежийн хэлбэр хуваалцагдана, мессеж өөрөө хэзээ ч үгүй. Тохиргоо, «Миний хуваалцсан зүйлс»-ийг үзнэ үү.</string>
     <string name="cat_moved">Шилжүүлсэн: %1$s</string>
     <string name="cat_label_a11y">Ангилал: %1$s. Солихын тулд дарна уу.</string>
-    <string name="cat_no_text">Энэ харилцан ярианд шилжүүлэх ирсэн мессеж алга.</string>
+    <string name="cat_no_text">Энд ангилалд оруулах ирсэн мессеж алга.</string>
     <string name="backup_delete_file">Нөөц файл устгах</string>
     <string name="backup_delete_title">Энэ нөөцийг устгах уу?</string>
     <string name="backup_delete_body">Таны хадгалсан газраас, жишээ нь Google Drive-аас устгагдана. Үүнийг буцаах боломжгүй.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">اس سے کمیونٹی کی مدد ہوتی ہے: صرف میسج کا فارمیٹ شیئر ہوتا ہے، میسج کبھی نہیں۔ سیٹنگز میں، میں نے کیا شیئر کیا دیکھیں۔</string>
     <string name="cat_moved">%1$s میں لے جایا گیا</string>
     <string name="cat_label_a11y">زمرہ: %1$s۔ بدلنے کے لیے ٹیپ کریں۔</string>
-    <string name="cat_no_text">اس بات چیت میں لے جانے کے لیے کوئی موصول میسج نہیں ہے۔</string>
+    <string name="cat_no_text">یہاں کسی زمرے میں رکھنے کے لیے کوئی موصول میسج نہیں ہے۔</string>
     <string name="backup_delete_file">بیک اپ فائل حذف کریں</string>
     <string name="backup_delete_title">یہ بیک اپ حذف کریں؟</string>
     <string name="backup_delete_body">یہ وہاں سے حذف ہو گا جہاں آپ نے اسے محفوظ کیا تھا، جیسے آپ کی Google Drive۔ اسے واپس نہیں لایا جا سکتا۔</string>

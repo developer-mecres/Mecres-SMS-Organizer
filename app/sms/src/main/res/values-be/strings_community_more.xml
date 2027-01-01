@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Гэта дапамагае супольнасці: перадаецца толькі фармат паведамлення, ніколі само паведамленне. Гл. Налады → «Што адпраўлена ў супольнасць».</string>
     <string name="cat_moved">Перанесена ў %1$s</string>
     <string name="cat_label_a11y">Катэгорыя: %1$s. Націсніце, каб змяніць.</string>
-    <string name="cat_no_text">У гэтым чаце няма атрыманых паведамленняў, якія можна перанесці.</string>
+    <string name="cat_no_text">Тут няма атрыманых паведамленняў, якія можна аднесці да катэгорыі.</string>
     <string name="backup_delete_file">Выдаліць файл копіі</string>
     <string name="backup_delete_title">Выдаліць гэту копію?</string>
     <string name="backup_delete_body">Яна будзе выдалена адтуль, дзе вы яе захавалі, напрыклад з вашага Google Drive. Адрабіць гэта нельга.</string>

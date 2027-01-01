@@ -10,7 +10,7 @@
     <string name="cat_note_shared">هذا يساعد المجتمع: يُشارَك شكل الرسالة فقط، ولا تُشارَك الرسالة أبدًا. راجع الإعدادات، ما شاركته.</string>
     <string name="cat_moved">نُقلت إلى %1$s</string>
     <string name="cat_label_a11y">الفئة: %1$s. انقر للتغيير.</string>
-    <string name="cat_no_text">لا توجد في هذه المحادثة رسالة مستلمة يمكن نقلها.</string>
+    <string name="cat_no_text">لا توجد هنا رسالة مستلمة يمكن تصنيفها في فئة.</string>
     <string name="backup_delete_file">حذف ملف نسخة احتياطية</string>
     <string name="backup_delete_title">هل تريد حذف هذه النسخة الاحتياطية؟</string>
     <string name="backup_delete_body">ستُحذف من المكان الذي حفظتها فيه، مثل Google Drive. لا يمكن التراجع عن ذلك.</string>

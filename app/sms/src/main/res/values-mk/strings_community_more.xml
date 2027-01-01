@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ова ѝ помага на заедницата: се споделува само форматот на пораката, никогаш самата порака. Види Поставки, Мои споделувања.</string>
     <string name="cat_moved">Преместено во %1$s</string>
     <string name="cat_label_a11y">Категорија: %1$s. Допри за да смениш.</string>
-    <string name="cat_no_text">Овој разговор нема примена порака за преместување.</string>
+    <string name="cat_no_text">Тука нема примена порака што може да се стави во категорија.</string>
     <string name="backup_delete_file">Избриши датотека со копија</string>
     <string name="backup_delete_title">Да се избрише оваа копија?</string>
     <string name="backup_delete_body">Се брише од местото каде што ја зачува, на пример од твојот Google Drive. Ова не може да се врати.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Бұл қауымдастыққа көмектеседі: хабардың өзі емес, тек форматы бөлісіледі. Параметрлер, «Мен бөліскендер» бөлімін қараңыз.</string>
     <string name="cat_moved">%1$s санатына ауыстырылды</string>
     <string name="cat_label_a11y">Санат: %1$s. Өзгерту үшін түртіңіз.</string>
-    <string name="cat_no_text">Бұл чатта ауыстыратын келген SMS жоқ.</string>
+    <string name="cat_no_text">Мұнда санатқа бөлетін келген SMS жоқ.</string>
     <string name="backup_delete_file">Сақтық көшірме файлын жою</string>
     <string name="backup_delete_title">Бұл көшірме жойылсын ба?</string>
     <string name="backup_delete_body">Ол сіз сақтаған жерден, мысалы Google Drive-тан жойылады. Мұны қайтару мүмкін емес.</string>

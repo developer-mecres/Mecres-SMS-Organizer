@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Nke a na-enyere obodo aka: naanị ndokwa ozi ahụ ka a na-ekesa, ọ bụghị ozi ahụ n\'onwe ya. Lee Ntọala, Ihe m kesara.</string>
     <string name="cat_moved">E bugara ya na %1$s</string>
     <string name="cat_label_a11y">Ụdị: %1$s. Pịa ka ị gbanwee.</string>
-    <string name="cat_no_text">Mkparịta ụka a enweghị ozi a natara a ga-ebuga.</string>
+    <string name="cat_no_text">Enweghị ozi a natara ebe a a ga-etinye n\'otu ụdị.</string>
     <string name="backup_delete_file">Hichapụ faịlụ backup</string>
     <string name="backup_delete_title">Hichapụ backup a?</string>
     <string name="backup_delete_body">A ga-ehichapụ ya n\'ebe i chekwara ya, dị ka Google Drive gị. A pụghị ịgbanwe nke a azụ.</string>

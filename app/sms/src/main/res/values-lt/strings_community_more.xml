@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Tai padeda bendruomenei: bendrinamas tik žinutės formatas, niekada pati žinutė. Žr. Nustatymai &gt; „Ką bendrinau“.</string>
     <string name="cat_moved">Perkelta į %1$s</string>
     <string name="cat_label_a11y">Kategorija: %1$s. Palieskite, kad pakeistumėte.</string>
-    <string name="cat_no_text">Šiame pokalbyje nėra gautų žinučių, kurias būtų galima perkelti.</string>
+    <string name="cat_no_text">Čia nėra gautų žinučių, kurias būtų galima priskirti kategorijai.</string>
     <string name="backup_delete_file">Ištrinti atsarginės kopijos failą</string>
     <string name="backup_delete_title">Ištrinti šią atsarginę kopiją?</string>
     <string name="backup_delete_body">Ji bus ištrinta iš ten, kur ją išsaugojote, pavyzdžiui, iš jūsų Google Drive. Šio veiksmo anuliuoti negalima.</string>

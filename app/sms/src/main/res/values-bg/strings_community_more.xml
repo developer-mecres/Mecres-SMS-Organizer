@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Това помага на общността: споделя се само форматът на съобщението, никога самото съобщение. Вижте Настройки → „Какво е споделено“.</string>
     <string name="cat_moved">Преместено в %1$s</string>
     <string name="cat_label_a11y">Категория: %1$s. Докоснете, за да промените.</string>
-    <string name="cat_no_text">В този разговор няма получено съобщение за преместване.</string>
+    <string name="cat_no_text">Тук няма получено съобщение, което да се сложи в категория.</string>
     <string name="backup_delete_file">Изтриване на файл с копие</string>
     <string name="backup_delete_title">Да се изтрие ли това копие?</string>
     <string name="backup_delete_body">То ще бъде изтрито оттам, където сте го запазили, например от вашия Google Drive. Това не може да бъде отменено.</string>

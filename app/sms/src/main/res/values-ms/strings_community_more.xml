@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ini membantu komuniti: hanya format mesej yang dikongsi, bukan mesej itu sendiri. Lihat Tetapan, Yang saya kongsi.</string>
     <string name="cat_moved">Dialihkan ke %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Ketik untuk menukar.</string>
-    <string name="cat_no_text">Perbualan ini tiada mesej diterima untuk dialihkan.</string>
+    <string name="cat_no_text">Tiada mesej diterima di sini untuk dimasukkan ke dalam kategori.</string>
     <string name="backup_delete_file">Padam fail sandaran</string>
     <string name="backup_delete_title">Padam sandaran ini?</string>
     <string name="backup_delete_body">Ia dipadam dari tempat anda menyimpannya, seperti Google Drive anda. Ini tidak boleh dibuat asal.</string>

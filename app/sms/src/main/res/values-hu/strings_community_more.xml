@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ez segít a közösségnek: csak az üzenet formátuma kerül megosztásra, maga az üzenet soha. Lásd: Beállítások, Amit megosztottam.</string>
     <string name="cat_moved">Áthelyezve ide: %1$s</string>
     <string name="cat_label_a11y">Kategória: %1$s. Koppints a módosításhoz.</string>
-    <string name="cat_no_text">Ebben a beszélgetésben nincs áthelyezhető beérkezett SMS.</string>
+    <string name="cat_no_text">Itt nincs olyan beérkezett SMS, amelyet kategóriába lehetne sorolni.</string>
     <string name="backup_delete_file">Mentésfájl törlése</string>
     <string name="backup_delete_title">Törlöd ezt a mentést?</string>
     <string name="backup_delete_body">Onnan törlődik, ahová mentetted, például a Google Drive-odról. Ez nem vonható vissza.</string>

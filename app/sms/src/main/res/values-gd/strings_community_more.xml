@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Cuidichidh seo a\' choimhearsnachd: cha tèid ach cruth na teachdaireachd a cho-roinneadh, chan e an teachdaireachd fhèin idir. Faic Roghainnean, Na cho-roinn mi.</string>
     <string name="cat_moved">Air a ghluasad gu %1$s</string>
     <string name="cat_label_a11y">Roinn-seòrsa: %1$s. Thoir gnogag gus atharrachadh.</string>
-    <string name="cat_no_text">Chan eil teacsa a fhuaras sa chòmhradh seo ri ghluasad.</string>
+    <string name="cat_no_text">Chan eil teacsa a fhuaras an seo ri chur ann an roinn-seòrsa.</string>
     <string name="backup_delete_file">Sguab às faidhle-glèidhidh</string>
     <string name="backup_delete_title">A bheil thu airson an lethbhreac-glèidhidh seo a sguabadh às?</string>
     <string name="backup_delete_body">Thèid a sguabadh às on àite far an do shàbhail thu e, mar an Google Drive agad. Cha ghabh seo a neo-dhèanamh.</string>

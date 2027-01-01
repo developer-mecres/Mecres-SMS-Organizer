@@ -10,7 +10,7 @@
     <string name="cat_note_shared">እዚ ንማሕበረሰብ ይሕግዝ፦ ዝካፈል ቅርጺ ናይቲ መልእኽቲ ጥራይ እዩ፣ እቲ መልእኽቲ ባዕሉ ፈጺሙ ኣይካፈልን። ኣብ ቅጥዕታት «ዘካፈልክዎ» ርኣዩ።</string>
     <string name="cat_moved">ናብ %1$s ተግዒዙ</string>
     <string name="cat_label_a11y">ምድብ፦ %1$s። ንምቕያር ጠውቑ።</string>
-    <string name="cat_no_text">እዚ ዕላል ዝግዕዝ ዝተቐበልኩምዎ መልእኽቲ የብሉን።</string>
+    <string name="cat_no_text">ኣብዚ ናብ ምድብ ዝኣቱ ዝተቐበልኩምዎ መልእኽቲ የለን።</string>
     <string name="backup_delete_file">ፋይል ባክኣፕ ደምስስ</string>
     <string name="backup_delete_title">እዚ ባክኣፕ ይደምሰስ?</string>
     <string name="backup_delete_body">ካብቲ ዝዓቀብኩምሉ ቦታ፣ ንኣብነት ካብ Google Drive፣ ክድምሰስ እዩ። እዚ ክምለስ ኣይክእልን።</string>

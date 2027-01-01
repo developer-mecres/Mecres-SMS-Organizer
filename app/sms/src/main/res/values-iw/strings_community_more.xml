@@ -10,7 +10,7 @@
     <string name="cat_note_shared">זה עוזר לקהילה: רק מבנה ההודעה משותף, אף פעם לא ההודעה עצמה. אפשר לראות בהגדרות, מה ששיתפתי.</string>
     <string name="cat_moved">הועבר אל %1$s</string>
     <string name="cat_label_a11y">קטגוריה: %1$s. יש להקיש כדי לשנות.</string>
-    <string name="cat_no_text">אין בשיחה הזו הודעה שהתקבלה שאפשר להעביר.</string>
+    <string name="cat_no_text">אין כאן הודעה שהתקבלה שאפשר למיין לקטגוריה.</string>
     <string name="backup_delete_file">מחיקת קובץ גיבוי</string>
     <string name="backup_delete_title">למחוק את הגיבוי הזה?</string>
     <string name="backup_delete_body">הוא יימחק מהמקום שבו שמרת אותו, למשל Google Drive. אי אפשר לבטל את הפעולה.</string>

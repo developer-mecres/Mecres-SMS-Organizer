@@ -10,7 +10,7 @@
     <string name="cat_note_shared">यामुळे समुदायाला मदत होते: फक्त मेसेजचा फॉरमॅट शेअर होतो, मेसेज कधीच नाही. सेटिंग्जमध्ये, मी काय शेअर केले पाहा.</string>
     <string name="cat_moved">%1$s मध्ये हलवले</string>
     <string name="cat_label_a11y">श्रेणी: %1$s. बदलण्यासाठी टॅप करा.</string>
-    <string name="cat_no_text">या संभाषणात हलवण्यासाठी कोणताही आलेला मेसेज नाही.</string>
+    <string name="cat_no_text">इथे कोणत्याही श्रेणीत टाकण्यासाठी आलेला मेसेज नाही.</string>
     <string name="backup_delete_file">बॅकअप फाइल हटवा</string>
     <string name="backup_delete_title">हा बॅकअप हटवायचा?</string>
     <string name="backup_delete_body">तुम्ही जिथे सेव्ह केला होता, उदा. तुमचे Google Drive, तिथून तो हटवला जाईल. हे परत आणता येणार नाही.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">एहि सँ कम्युनिटीक मदति होइत अछि: मात्र मैसेजक फॉर्मेट शेयर होइत अछि, मैसेज कहियो नहि। सेटिंग्स मे \"हम की शेयर कएलहुँ\" देखू।</string>
     <string name="cat_moved">%1$s मे पठाओल गेल</string>
     <string name="cat_label_a11y">कैटेगरी: %1$s। बदलबाक लेल दबाउ।</string>
-    <string name="cat_no_text">एहि बातचीत मे पठेबाक लेल कोनो आएल मैसेज नहि अछि।</string>
+    <string name="cat_no_text">एतय कोनो श्रेणी मे राखबाक लेल कोनो आएल मैसेज नहि अछि।</string>
     <string name="backup_delete_file">बैकअप फाइल मेटाउ</string>
     <string name="backup_delete_title">ई बैकअप मेटायब?</string>
     <string name="backup_delete_body">ई ओतय सँ मेटा देल जायत जतय अहाँ सेव कएने छी, जेना अहाँक Google Drive। ई वापस नहि भ\' सकैत अछि।</string>

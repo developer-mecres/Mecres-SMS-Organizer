@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Wannan yana taimaka wa al\'umma: tsarin saƙon kawai ake rabawa, ba saƙon kansa ba. Duba Saituna, Abin da na raba.</string>
     <string name="cat_moved">An mayar zuwa %1$s</string>
     <string name="cat_label_a11y">Rukuni: %1$s. Taɓa don canzawa.</string>
-    <string name="cat_no_text">Wannan tattaunawa ba ta da saƙon da aka karɓa da za a mayar.</string>
+    <string name="cat_no_text">Babu saƙon da aka karɓa a nan da za a saka a wani rukuni.</string>
     <string name="backup_delete_file">Goge fayil ɗin ajiya</string>
     <string name="backup_delete_title">A goge wannan ajiyar?</string>
     <string name="backup_delete_body">Za a goge shi daga inda kuka ajiye shi, kamar Google Drive ɗinku. Ba za a iya mayar da wannan ba.</string>

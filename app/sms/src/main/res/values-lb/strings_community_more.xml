@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Dat hëlleft der Communautéit: nëmmen de Format vun der Message gëtt gedeelt, ni d\'Message selwer. Kuck an den Astellungen ënner Wat ech gedeelt hunn.</string>
     <string name="cat_moved">Verréckelt op %1$s</string>
     <string name="cat_label_a11y">Kategorie: %1$s. Tipp fir ze änneren.</string>
-    <string name="cat_no_text">An dëser Konversatioun gëtt et keng empfaangen SMS fir ze verréckelen.</string>
+    <string name="cat_no_text">Hei gëtt et keng empfaangen SMS fir an eng Kategorie ze sortéieren.</string>
     <string name="backup_delete_file">E Backup-Fichier läschen</string>
     <string name="backup_delete_title">Dëse Backup läschen?</string>
     <string name="backup_delete_body">E gëtt do geläscht, wou s du e gespäichert hues, z. B. op dengem Google Drive. Dat kann net réckgängeg gemaach ginn.</string>

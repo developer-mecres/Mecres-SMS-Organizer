@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Zo help je de community: alleen het format van het bericht wordt gedeeld, nooit het bericht zelf. Zie Instellingen, Wat ik heb gedeeld.</string>
     <string name="cat_moved">Verplaatst naar %1$s</string>
     <string name="cat_label_a11y">Categorie: %1$s. Tik om te wijzigen.</string>
-    <string name="cat_no_text">Dit gesprek heeft geen ontvangen bericht om te verplaatsen.</string>
+    <string name="cat_no_text">Hier staat geen ontvangen bericht om in een categorie te zetten.</string>
     <string name="backup_delete_file">Een back-upbestand verwijderen</string>
     <string name="backup_delete_title">Deze back-up verwijderen?</string>
     <string name="backup_delete_body">Hij wordt verwijderd waar je hem hebt opgeslagen, zoals je Google Drive. Dit kan niet ongedaan worden gemaakt.</string>

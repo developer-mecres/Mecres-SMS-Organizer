@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Kun hawaasa gargaara: bifa ergaa qofatu qoodama, ergaan gonkumaa hin qoodamu. Qindaa\'ina keessatti Waan ani qoode ilaali.</string>
     <string name="cat_moved">Gara %1$s tti dabarfameera</string>
     <string name="cat_label_a11y">Ramaddii: %1$s. Jijjiiruuf tuqi.</string>
-    <string name="cat_no_text">Haasawni kun ergaa fudhatame kan dabarfamu hin qabu.</string>
+    <string name="cat_no_text">Asitti ergaan fudhatame gosa tokko keessa galchamu hin jiru.</string>
     <string name="backup_delete_file">Faayilii kuusaa haqi</string>
     <string name="backup_delete_title">Kuusaa kana haqxaa?</string>
     <string name="backup_delete_body">Bakka ati itti olkaa\'atte, kan akka Google Drive keetii, irraa haqama. Kun deebi\'uu hin danda\'u.</string>

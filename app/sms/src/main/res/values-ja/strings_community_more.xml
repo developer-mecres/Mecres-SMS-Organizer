@@ -10,7 +10,7 @@
     <string name="cat_note_shared">コミュニティの役に立ちます。共有されるのはメッセージの形式だけで、メッセージ自体は共有されません。[設定] の [共有した内容] で確認できます。</string>
     <string name="cat_moved">%1$s に移動しました</string>
     <string name="cat_label_a11y">カテゴリ: %1$s。タップして変更</string>
-    <string name="cat_no_text">この会話には移動できる受信メッセージがありません。</string>
+    <string name="cat_no_text">ここにはカテゴリに分けられる受信メッセージがありません。</string>
     <string name="backup_delete_file">バックアップ ファイルを削除</string>
     <string name="backup_delete_title">このバックアップを削除しますか？</string>
     <string name="backup_delete_body">保存した場所（Google ドライブなど）から削除されます。元に戻すことはできません。</string>

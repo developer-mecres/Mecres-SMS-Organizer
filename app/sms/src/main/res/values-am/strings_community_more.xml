@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ይህ ማኅበረሰቡን ይረዳል፦ የሚጋራው የመልእክቱ ቅርጽ ብቻ ነው፤ መልእክቱ ራሱ በፍጹም አይጋራም። በቅንብሮች ውስጥ «ያጋራሁት» የሚለውን ይመልከቱ።</string>
     <string name="cat_moved">ወደ %1$s ተዛውሯል</string>
     <string name="cat_label_a11y">ምድብ፦ %1$s። ለመቀየር ይጫኑ።</string>
-    <string name="cat_no_text">ይህ ውይይት የሚዛወር የተቀበሉት መልእክት የለውም።</string>
+    <string name="cat_no_text">እዚህ ወደ ምድብ የሚመደብ የተቀበሉት መልእክት የለም።</string>
     <string name="backup_delete_file">የምትኬ ፋይል ሰርዝ</string>
     <string name="backup_delete_title">ይህ ምትኬ ይሰረዝ?</string>
     <string name="backup_delete_body">ካስቀመጡበት ቦታ፣ ለምሳሌ ከGoogle Drive ይሰረዛል። ይህን መቀልበስ አይቻልም።</string>

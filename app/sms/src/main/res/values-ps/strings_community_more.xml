@@ -10,7 +10,7 @@
     <string name="cat_note_shared">دا له ټولنې سره مرسته کوي: یوازې د پیغام بڼه شریکېږي، هېڅکله پیغام نه. په تنظیماتو کې «ما څه شریک کړي» وګورئ.</string>
     <string name="cat_moved">%1$s ته ولېږدول شو</string>
     <string name="cat_label_a11y">کټګوري: %1$s. د بدلولو لپاره ټک وکړئ.</string>
-    <string name="cat_no_text">په دې خبرو اترو کې د لېږدولو لپاره هېڅ ترلاسه شوی پیغام نشته.</string>
+    <string name="cat_no_text">دلته هېڅ ترلاسه شوی پیغام نشته چې په کومه ډله کې واچول شي.</string>
     <string name="backup_delete_file">د بیک اپ فایل ړنګ کړئ</string>
     <string name="backup_delete_title">دا بیک اپ ړنګ کړئ؟</string>
     <string name="backup_delete_body">له هغه ځای څخه ړنګېږي چې تاسو خوندي کړی و، لکه ستاسو Google Drive. دا بېرته نه راګرځي.</string>

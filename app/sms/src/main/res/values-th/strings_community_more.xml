@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ช่วยชุมชนได้: แชร์เฉพาะรูปแบบของข้อความ ไม่เคยแชร์ตัวข้อความ ดูได้ที่การตั้งค่า &gt; สิ่งที่ฉันแชร์</string>
     <string name="cat_moved">ย้ายไปที่ %1$s แล้ว</string>
     <string name="cat_label_a11y">หมวดหมู่: %1$s แตะเพื่อเปลี่ยน</string>
-    <string name="cat_no_text">การสนทนานี้ไม่มีข้อความที่ได้รับให้ย้าย</string>
+    <string name="cat_no_text">ที่นี่ไม่มีข้อความที่ได้รับให้จัดเข้าหมวดหมู่</string>
     <string name="backup_delete_file">ลบไฟล์สำรองข้อมูล</string>
     <string name="backup_delete_title">ลบข้อมูลสำรองนี้ไหม</string>
     <string name="backup_delete_body">ไฟล์จะถูกลบจากที่ที่คุณบันทึกไว้ เช่น Google Drive ของคุณ และย้อนกลับไม่ได้</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ئەمە یارمەتیی کۆمەڵگە دەدات: تەنها شێوەی نامەکە هاوبەش دەکرێت، هەرگیز خودی نامەکە نا. بڕوانە ڕێکخستنەکان، «ئەوەی هاوبەشم کردووە».</string>
     <string name="cat_moved">گوازرایەوە بۆ %1$s</string>
     <string name="cat_label_a11y">پۆل: %1$s. بدە بۆ گۆڕین.</string>
-    <string name="cat_no_text">ئەم گفتوگۆیە هیچ نامەیەکی وەرگیراوی نییە بۆ گواستنەوە.</string>
+    <string name="cat_no_text">لێرە هیچ نامەیەکی وەرگیراو نییە بۆ دانان لە پۆلێکدا.</string>
     <string name="backup_delete_file">سڕینەوەی فایلی باکئەپ</string>
     <string name="backup_delete_title">ئەم باکئەپە بسڕدرێتەوە؟</string>
     <string name="backup_delete_body">لەو شوێنەی پاشەکەوتت کردووە دەسڕدرێتەوە، وەک Google Driveـەکەت. ناتوانرێت بگەڕێندرێتەوە.</string>

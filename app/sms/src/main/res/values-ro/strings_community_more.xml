@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ajuți comunitatea: se trimite doar formatul mesajului, niciodată mesajul. Vezi Setări, Ce am trimis.</string>
     <string name="cat_moved">Mutat în %1$s</string>
     <string name="cat_label_a11y">Categorie: %1$s. Atinge pentru a schimba.</string>
-    <string name="cat_no_text">Conversația asta nu are niciun mesaj primit de mutat.</string>
+    <string name="cat_no_text">Aici nu există niciun mesaj primit de pus într-o categorie.</string>
     <string name="backup_delete_file">Șterge un fișier de backup</string>
     <string name="backup_delete_title">Ștergi acest backup?</string>
     <string name="backup_delete_body">Se șterge din locul în care l-ai salvat, de exemplu din Google Drive. Acțiunea nu poate fi anulată.</string>

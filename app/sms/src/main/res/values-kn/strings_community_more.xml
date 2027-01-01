@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ಇದು ಸಮುದಾಯಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ: ಮೆಸೇಜ್‌ನ ಫಾರ್ಮ್ಯಾಟ್ ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ, ಮೆಸೇಜ್ ಎಂದಿಗೂ ಇಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ, ನಾನು ಹಂಚಿಕೊಂಡದ್ದು ನೋಡಿ.</string>
     <string name="cat_moved">%1$s ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
     <string name="cat_label_a11y">ವರ್ಗ: %1$s. ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
-    <string name="cat_no_text">ಈ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಸರಿಸಲು ಯಾವುದೇ ಬಂದ ಮೆಸೇಜ್ ಇಲ್ಲ.</string>
+    <string name="cat_no_text">ಇಲ್ಲಿ ಯಾವುದೇ ವರ್ಗಕ್ಕೆ ಸೇರಿಸಲು ಬಂದ ಮೆಸೇಜ್ ಇಲ್ಲ.</string>
     <string name="backup_delete_file">ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅಳಿಸಿ</string>
     <string name="backup_delete_title">ಈ ಬ್ಯಾಕಪ್ ಅಳಿಸಬೇಕೇ?</string>
     <string name="backup_delete_body">ನೀವು ಉಳಿಸಿದ ಸ್ಥಳದಿಂದ, ಉದಾಹರಣೆಗೆ ನಿಮ್ಮ Google Drive ನಿಂದ, ಇದನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ವಾಪಸ್ ತರಲು ಆಗುವುದಿಲ್ಲ.</string>

@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Nakakatulong ito sa komunidad: format lang ng mensahe ang ibinabahagi, hindi kailanman ang mensahe. Tingnan ang Settings, Ang mga naibahagi ko.</string>
     <string name="cat_moved">Inilipat sa %1$s</string>
     <string name="cat_label_a11y">Kategorya: %1$s. I-tap para palitan.</string>
-    <string name="cat_no_text">Walang natanggap na mensahe sa usapang ito na pwedeng ilipat.</string>
+    <string name="cat_no_text">Walang natanggap na mensahe rito na pwedeng ilagay sa isang kategorya.</string>
     <string name="backup_delete_file">Mag-delete ng backup file</string>
     <string name="backup_delete_title">I-delete ang backup na ito?</string>
     <string name="backup_delete_body">Made-delete ito kung saan mo ito sinave, gaya ng iyong Google Drive. Hindi na ito maibabalik.</string>

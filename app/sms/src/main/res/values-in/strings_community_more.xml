@@ -10,7 +10,7 @@
     <string name="cat_note_shared">Ini membantu komunitas: hanya format pesan yang dibagikan, bukan isi pesannya. Lihat Setelan, Yang saya bagikan.</string>
     <string name="cat_moved">Dipindahkan ke %1$s</string>
     <string name="cat_label_a11y">Kategori: %1$s. Ketuk untuk mengubah.</string>
-    <string name="cat_no_text">Percakapan ini tidak punya pesan masuk untuk dipindahkan.</string>
+    <string name="cat_no_text">Tidak ada pesan masuk di sini untuk dimasukkan ke kategori.</string>
     <string name="backup_delete_file">Hapus file cadangan</string>
     <string name="backup_delete_title">Hapus cadangan ini?</string>
     <string name="backup_delete_body">File ini dihapus dari tempat Anda menyimpannya, misalnya Google Drive Anda. Ini tidak bisa diurungkan.</string>

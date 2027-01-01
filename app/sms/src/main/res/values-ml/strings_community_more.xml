@@ -10,7 +10,7 @@
     <string name="cat_note_shared">ഇത് കമ്മ്യൂണിറ്റിയെ സഹായിക്കും: മെസേജിന്റെ ഫോർമാറ്റ് മാത്രമേ ഷെയർ ചെയ്യൂ, മെസേജ് ഒരിക്കലും ഇല്ല. സെറ്റിംഗ്സിൽ \'ഞാൻ ഷെയർ ചെയ്തത്\' കാണുക.</string>
     <string name="cat_moved">%1$s-ലേക്ക് മാറ്റി</string>
     <string name="cat_label_a11y">കാറ്റഗറി: %1$s. മാറ്റാൻ ടാപ്പ് ചെയ്യുക.</string>
-    <string name="cat_no_text">ഈ ചാറ്റിൽ മാറ്റാൻ ലഭിച്ച മെസേജുകളൊന്നുമില്ല.</string>
+    <string name="cat_no_text">ഇവിടെ ഒരു വിഭാഗത്തിലേക്ക് മാറ്റാൻ ലഭിച്ച മെസേജുകളൊന്നുമില്ല.</string>
     <string name="backup_delete_file">ഒരു ബാക്കപ്പ് ഫയൽ ഡിലീറ്റ് ചെയ്യുക</string>
     <string name="backup_delete_title">ഈ ബാക്കപ്പ് ഡിലീറ്റ് ചെയ്യണോ?</string>
     <string name="backup_delete_body">നിങ്ങൾ സേവ് ചെയ്ത സ്ഥലത്തുനിന്ന്, ഉദാഹരണത്തിന് നിങ്ങളുടെ Google Drive-ൽ നിന്ന്, ഇത് ഡിലീറ്റ് ആകും. ഇത് തിരികെ കൊണ്ടുവരാനാവില്ല.</string>
