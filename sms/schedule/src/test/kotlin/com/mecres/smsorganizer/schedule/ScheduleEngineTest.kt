@@ -67,7 +67,7 @@ class ScheduleEngineTest {
         assertThat(e.schedule(NewSchedule(listOf("+1"), "hi", t0 + hour, null, null, null, true))).isEqualTo(ScheduleResult.TooMany)
     }
 
-    @Test fun `nothing happens before the time; at the time it is claimed once and removed when handed over`() = runTest {
+    @Test fun `nothing happens before the time, at the time it is claimed once and removed when handed over`() = runTest {
         val e = engine()
         val item = ok(e).items.single()
         now = t0 + hour - 1
@@ -113,7 +113,7 @@ class ScheduleEngineTest {
         assertThat(e.items.value.single().state).isEqualTo(ScheduleState.SENDING)
     }
 
-    @Test fun `phone was off: under an hour late it sends, over an hour it asks first`() = runTest {
+    @Test fun `phone was off - under an hour late it sends, over an hour it asks first`() = runTest {
         val e = engine()
         val a = ok(e, at = t0 + hour).items.single()
         val b = ok(e, to = listOf("+919800000009"), at = t0 + 2 * hour).items.single()
@@ -127,7 +127,7 @@ class ScheduleEngineTest {
         assertThat(e2.due(up).single()).isInstanceOf(Step.Send::class.java)
     }
 
-    @Test fun `a late item waits for an answer: no wake, no send, Don't send removes it`() = runTest {
+    @Test fun `a late item waits for an answer - no wake, no send, Don't send removes it`() = runTest {
         val e = engine()
         val a = ok(e).items.single()
         now = t0 + 4 * hour
@@ -138,7 +138,7 @@ class ScheduleEngineTest {
         assertThat(e.items.value).isEmpty()
     }
 
-    @Test fun `always ask asks even twenty minutes late; always send never asks`() = runTest {
+    @Test fun `always ask asks even twenty minutes late, always send never asks`() = runTest {
         val e = engine()
         ok(e)
         now = t0 + hour + 20 * minute
@@ -238,7 +238,7 @@ class ScheduleEngineTest {
         assertThat(e.sendNow(listOf(a.id))).isEmpty()
     }
 
-    @Test fun `after a crash mid-send: a text already in the Sent box is dropped, else it goes back`() = runTest {
+    @Test fun `after a crash mid-send - a text already in the Sent box is dropped, else it goes back`() = runTest {
         val e = engine()
         val r = ok(e, to = listOf("+1", "+2"))
         now = t0 + hour

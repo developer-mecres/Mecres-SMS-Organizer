@@ -82,13 +82,13 @@ class ScheduleRulesTest {
         assertThat(Instant.ofEpochMilli(tomorrow.at).atZone(ny).toLocalTime()).isEqualTo(LocalTime.of(9, 0))
     }
 
-    @Test fun `late rule: under an hour sends, over an hour asks`() {
+    @Test fun `late rule - under an hour sends, over an hour asks`() {
         assertThat(ScheduleRules.late(lateByMillis = 59 * 60_000, LateRule.SEND_IF_UNDER_HOUR)).isEqualTo(LateAction.SEND)
         assertThat(ScheduleRules.late(lateByMillis = 60 * 60_000, LateRule.SEND_IF_UNDER_HOUR)).isEqualTo(LateAction.SEND)
         assertThat(ScheduleRules.late(lateByMillis = 60 * 60_000 + 1, LateRule.SEND_IF_UNDER_HOUR)).isEqualTo(LateAction.ASK)
     }
 
-    @Test fun `late rule: always send never asks, always ask allows the normal few minutes of an inexact alarm`() {
+    @Test fun `late rule - always send never asks, always ask allows the normal few minutes of an inexact alarm`() {
         assertThat(ScheduleRules.late(30L * 24 * 3600_000, LateRule.ALWAYS_SEND)).isEqualTo(LateAction.SEND)
         assertThat(ScheduleRules.late(ScheduleRules.ON_TIME_GRACE_MILLIS, LateRule.ALWAYS_ASK)).isEqualTo(LateAction.SEND)
         assertThat(ScheduleRules.late(ScheduleRules.ON_TIME_GRACE_MILLIS + 1, LateRule.ALWAYS_ASK)).isEqualTo(LateAction.ASK)
