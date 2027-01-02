@@ -143,7 +143,7 @@ class Ingest @Inject constructor(
 
     companion object {
         /** Raise when rules or extraction change, so stored messages are read again. */
-        const val VERSION = 5 // 2: more bank texts, several payments in one; 3: accounts without a payment, long account numbers; 4: credit cards by name; 5: languages other than English
+        const val VERSION = 6 // 2: more bank texts, several payments in one; 3: accounts without a payment, long account numbers; 4: credit cards by name; 5: languages other than English
         private const val HISTORY_DAYS = 550L
     }
 }

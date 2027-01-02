@@ -663,3 +663,770 @@ verify=ផ្ទៀងផ្ទាត់|ចុចលើតំណ
 prize=ឈ្នះរង្វាន់|អបអរសាទរ
 fee=បង់ថ្លៃសេវា
 bank=ធនាគារ
+// One-time codes, bills still to pay, order/appointment events and government bodies.
+## zh-Hans
+otp=验证码|校验码|动态码|动态密码
+due=应还款|还款日|缴费截止|到期应缴|请于
+service=已发货|派送中|已签收|快递|预约成功|取件码
+gov=税务局|社保局|公安局|人民政府|交管局
+## zh-Hant
+otp=驗證碼|動態密碼|認證碼
+due=應繳|繳費期限|繳款截止|到期日
+service=已出貨|配送中|已簽收|包裹|預約成功|取貨
+gov=國稅局|健保署|勞保局|監理所|市政府
+## hi
+otp=ओटीपी|सत्यापन कोड|वन टाइम पासवर्ड
+due=देय तिथि|भुगतान करें|बकाया बिल|अंतिम तिथि
+service=डिलीवर|डिलीवरी के लिए|अपॉइंटमेंट|आवेदन स्वीकृत|ऑर्डर भेज
+gov=आयकर विभाग|भारत सरकार|नगर निगम|मंत्रालय|आधार प्राधिकरण
+## es
+otp=código de verificación|codigo de verificacion|código de seguridad|clave dinámica|código de un solo uso|tu código es|su código es
+due=fecha de vencimiento|fecha límite de pago|vence el|pague antes|pago pendiente|se cargará
+service=entregado|en reparto|su pedido ha sido|tu pedido ha sido|tu paquete|su paquete|cita confirmada|solicitud aprobada
+gov=agencia tributaria|seguridad social|ayuntamiento|hacienda=|dirección general de tráfico|ministerio de
+## ar
+otp=رمز التحقق|رمز التأكيد|كلمة المرور المؤقتة|رمز الأمان
+due=تاريخ الاستحقاق|يرجى السداد|فاتورة مستحقة|آخر موعد للسداد
+service=تم التوصيل|تم تسليم|قيد التوصيل|تم تأكيد موعدك|تم شحن طلبك
+gov=وزارة|هيئة الزكاة|الأحوال المدنية|المرور السعودي|بلدية
+## bn
+otp=ওটিপি|যাচাইকরণ কোড|ভেরিফিকেশন কোড
+due=পরিশোধের শেষ তারিখ|বিল পরিশোধ করুন|বকেয়া বিল
+service=ডেলিভারি|পার্সেল|অ্যাপয়েন্টমেন্ট|অর্ডার পাঠানো
+gov=মন্ত্রণালয়|সিটি কর্পোরেশন|নির্বাচন কমিশন|রাজস্ব বোর্ড
+## pt
+otp=código de verificação|codigo de verificacao|código de segurança|código de confirmação|seu código é
+due=data de vencimento|vence em|vencimento da fatura|pague até|pagamento pendente
+service=entregue|saiu para entrega|seu pedido foi|sua encomenda|consulta confirmada|pedido aprovado
+gov=receita federal|segurança social|prefeitura|ministério da|finanças=
+## ru
+otp=код подтверждения|одноразовый пароль|код безопасности|ваш код|никому не сообщайте код
+due=срок оплаты|оплатите до|задолженность по счету|дата платежа
+service=доставлен|курьер|ваш заказ|запись подтверждена|заявка одобрена|посылка
+gov=госуслуги|налоговая|пенсионный фонд|министерство|мвд=
+## ja
+otp=認証コード|確認コード|ワンタイムパスワード|認証番号
+due=お支払期限|支払期日|お支払い日|引き落とし予定
+service=お届け|配達|発送しました|ご予約を承り|受け付けました
+gov=国税庁|市役所|区役所|年金機構|厚生労働省
+## pa
+otp=ਓਟੀਪੀ|ਤਸਦੀਕ ਕੋਡ
+due=ਆਖਰੀ ਤਾਰੀਖ|ਬਿੱਲ ਭਰੋ|ਬਕਾਇਆ ਬਿੱਲ
+service=ਡਿਲੀਵਰੀ|ਪਾਰਸਲ|ਅਪੌਇੰਟਮੈਂਟ|ਆਰਡਰ ਭੇਜ
+gov=ਪੰਜਾਬ ਸਰਕਾਰ|ਨਗਰ ਨਿਗਮ|ਆਮਦਨ ਕਰ ਵਿਭਾਗ|ਮੰਤਰਾਲੇ
+## mr
+otp=ओटीपी|पडताळणी कोड
+due=अंतिम तारीख|बिल भरा|थकीत बिल
+service=वितरित|पार्सल|अपॉइंटमेंट|ऑर्डर पाठव
+gov=महाराष्ट्र शासन|महानगरपालिका|आयकर विभाग|मंत्रालय
+## te
+otp=ఓటీపీ|ధృవీకరణ కోడ్
+due=చివరి తేదీ|బిల్లు చెల్లించండి
+service=డెలివరీ|పార్శిల్|అపాయింట్‌మెంట్|ఆర్డర్ పంపబడింది
+gov=ప్రభుత్వ శాఖ|మున్సిపల్|ఆదాయపు పన్ను శాఖ
+## ms
+otp=kod pengesahan|kod keselamatan|kod tac|nombor tac
+due=tarikh akhir|sila bayar sebelum|bil tertunggak|jatuh tempo
+service=telah dihantar|sedang dihantar|bungkusan anda|pesanan anda telah|temujanji
+gov=lembaga hasil|jabatan pengangkutan|kementerian|majlis perbandaran|kwsp=
+## ko
+otp=인증번호|인증 번호|인증코드|일회용 비밀번호
+due=납부기한|납부 기한|결제예정|납부하세요
+service=배송|택배|예약이 확정|접수되었습니다
+gov=국세청|국민연금|건강보험공단|구청|시청
+## vi
+otp=mã xác thực|mã xác minh|mã otp|ma xac thuc
+due=hạn thanh toán|vui lòng thanh toán trước|đến hạn|han thanh toan
+service=đã giao|đang giao|đơn hàng của bạn|lịch hẹn
+gov=tổng cục thuế|bảo hiểm xã hội|ủy ban nhân dân|bộ công an|chính phủ việt nam
+## de
+otp=bestätigungscode|sicherheitscode|einmalpasswort|verifizierungscode|ihr code|dein code
+due=fällig am|zahlbar bis|zahlungsfrist|offene rechnung|wird abgebucht
+service=zugestellt|in zustellung|ihre sendung|ihr paket|termin bestätigt|ihre bestellung
+gov=finanzamt|bürgeramt|rentenversicherung|bundesministerium|stadtverwaltung
+## fr
+otp=code de vérification|code de sécurité|code de confirmation|mot de passe à usage unique|votre code
+due=date d'échéance|à payer avant|échéance le|facture impayée|sera prélevé
+service=a été livré|en cours de livraison|votre colis|votre commande a|rendez-vous confirmé|votre demande a été approuvée
+gov=impôts|ameli=|assurance maladie|préfecture|mairie|ministère
+## ta
+otp=ஓடிபி|சரிபார்ப்புக் குறியீடு|சரிபார்ப்பு குறியீடு
+due=கடைசி தேதி|கட்டணம் செலுத்தவும்
+service=டெலிவரி|பார்சல்|சந்திப்பு உறுதி|ஆர்டர் அனுப்பப்பட்டது
+gov=தமிழ்நாடு அரசு|மாநகராட்சி|வருமான வரித்துறை
+## ur
+otp=تصدیقی کوڈ|او ٹی پی|ون ٹائم پاس ورڈ
+due=آخری تاریخ|ادائیگی کی تاریخ|بل ادا کریں
+service=ڈیلیور|پارسل|اپائنٹمنٹ|آرڈر روانہ
+gov=نادرا|حکومت پاکستان|ایف بی آر|وزارت
+## tr
+otp=doğrulama kodu|onay kodu|güvenlik kodu|tek kullanımlık şifre
+due=son ödeme tarihi|ödemeniz gereken|faturanız|vadesi
+service=teslim edildi|dağıtıma çıkmıştır|kargonuz|siparişiniz|randevunuz
+gov=gelir idaresi|sosyal güvenlik kurumu|belediye|bakanlığı|e-devlet
+## it
+otp=codice di verifica|codice di sicurezza|codice di conferma|password monouso|il tuo codice
+due=scadenza pagamento|in scadenza il|da pagare entro|bolletta in scadenza|sarà addebitato
+service=consegnato|in consegna|il tuo pacco|il tuo ordine|appuntamento confermato
+gov=agenzia delle entrate|comune di|ministero|inps=
+## th
+otp=รหัสยืนยัน|รหัส otp|รหัสผ่านครั้งเดียว
+due=กำหนดชำระ|ครบกำหนด|กรุณาชำระ
+service=จัดส่ง|พัสดุ|นัดหมาย
+gov=กรมสรรพากร|ประกันสังคม|กระทรวง|เทศบาล
+## gu
+otp=ઓટીપી|ચકાસણી કોડ
+due=છેલ્લી તારીખ|બિલ ભરો
+service=ડિલિવરી|પાર્સલ|એપોઇન્ટમેન્ટ|ઓર્ડર મોકલ
+gov=ગુજરાત સરકાર|મહાનગરપાલિકા|આવકવેરા વિભાગ
+## fa
+otp=کد تایید|کد تأیید|رمز یکبار|رمز پویا
+due=مهلت پرداخت|سررسید|قبض
+service=تحویل داده|مرسوله|نوبت شما|سفارش شما
+gov=وزارت|سازمان امور مالیاتی|تأمین اجتماعی|شهرداری
+## pl
+otp=kod weryfikacyjny|kod potwierdzający|kod bezpieczeństwa|hasło jednorazowe|twój kod
+due=termin płatności|zapłać do|należność|zaległa faktura
+service=dostarczon|w doręczeniu|twoja paczka|twoje zamówienie|wizyta potwierdzona
+gov=urząd skarbowy|urzędu miasta|ministerstwo|zakład ubezpieczeń społecznych
+## uk
+otp=код підтвердження|одноразовий пароль|код безпеки|ваш код
+due=термін оплати|сплатіть до|заборгованість
+service=доставлен|кур'єр|ваше замовлення|запис підтверджено|посилка
+gov=податкова служба|пенсійний фонд|міністерство|дія=
+## kn
+otp=ಒಟಿಪಿ|ಪರಿಶೀಲನಾ ಕೋಡ್
+due=ಕೊನೆಯ ದಿನಾಂಕ|ಬಿಲ್ ಪಾವತಿಸಿ
+service=ಡೆಲಿವರಿ|ಪಾರ್ಸೆಲ್|ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್|ಆರ್ಡರ್ ಕಳುಹಿಸ
+gov=ಕರ್ನಾಟಕ ಸರ್ಕಾರ|ಮಹಾನಗರ ಪಾಲಿಕೆ|ಆದಾಯ ತೆರಿಗೆ ಇಲಾಖೆ
+## ml
+otp=ഒടിപി|സ്ഥിരീകരണ കോഡ്
+due=അവസാന തീയതി|ബിൽ അടയ്ക്കുക
+service=ഡെലിവറി|പാഴ്സൽ|അപ്പോയിന്റ്മെന്റ്|ഓർഡർ അയച്ചു
+gov=കേരള സർക്കാർ|നഗരസഭ|ആദായ നികുതി വകുപ്പ്
+## or
+otp=ଓଟିପି|ଯାଞ୍ଚ କୋଡ୍
+due=ଶେଷ ତାରିଖ|ବିଲ୍ ପୈଠ
+service=ଡେଲିଭରୀ|ପାର୍ସଲ|ଆପଏଣ୍ଟମେଣ୍ଟ
+gov=ଓଡ଼ିଶା ସରକାର|ମହାନଗର ନିଗମ|ଆୟକର ବିଭାଗ
+## my
+otp=အတည်ပြုကုဒ်|လုံခြုံရေးကုဒ်
+due=ပေးချေရန် နောက်ဆုံးရက်|ဘေလ်ပေးချေရန်
+service=ပို့ဆောင်|ပါဆယ်|ရက်ချိန်း
+gov=ဝန်ကြီးဌာန|စည်ပင်သာယာ
+## id
+otp=kode verifikasi|kode otp|kode keamanan|kode rahasia
+due=jatuh tempo|bayar sebelum|tagihan anda
+service=telah dikirim|sedang diantar|paket anda|pesanan anda|janji temu
+gov=direktorat jenderal pajak|bpjs|kementerian|pemerintah kota
+## tl
+otp=verification code mo|iyong code|iyong otp|huwag ibahagi ang code
+due=takdang petsa|bayaran bago|bayarin mo
+service=naihatid|ihahatid|iyong parcel|iyong order
+gov=kagawaran|pag-ibig fund|philhealth|pamahalaang
+## nl
+otp=verificatiecode|beveiligingscode|bevestigingscode|eenmalig wachtwoord|je code|uw code
+due=vervaldatum|betaal voor|openstaande rekening|wordt afgeschreven
+service=bezorgd|onderweg naar|uw pakket|je pakket|je bestelling|afspraak bevestigd
+gov=belastingdienst|gemeente|ministerie|rijksoverheid
+## ro
+otp=cod de verificare|codul de securitate|codul tău|parolă unică
+due=data scadentă|scadența|achitați până|factură restantă
+service=livrat|în curs de livrare|coletul dumneavoastră|coletul tău|comanda ta|programare confirmată
+gov=anaf=|primăria|ministerul|casa de pensii
+## el
+otp=κωδικός επαλήθευσης|κωδικός ασφαλείας|κωδικός μιας χρήσης|ο κωδικός σας
+due=ημερομηνία λήξης|πληρωτέο έως|ληξιπρόθεσμ
+service=παραδόθηκε|προς παράδοση|το δέμα σας|η παραγγελία σας|ραντεβού
+gov=εφορία|δήμος=|υπουργείο|εφκα
+## cs
+otp=ověřovací kód|bezpečnostní kód|potvrzovací kód|jednorázové heslo|váš kód
+due=datum splatnosti|splatnost|uhraďte do|nezaplacená faktura
+service=doručen|na cestě k vám|vaše zásilka|vaše objednávka|termín potvrzen
+gov=finanční úřad|městský úřad|ministerstvo|správa sociálního zabezpečení
+## hu
+otp=ellenőrző kód|biztonsági kód|megerősítő kód|egyszer használatos jelszó
+due=fizetési határidő|befizetendő|esedékes
+service=kézbesít|kiszállítás|csomagja|rendelése|időpontja
+gov=adóhivatal|önkormányzat|minisztérium|kormányhivatal
+## sv
+otp=verifieringskod|säkerhetskod|engångskod|bekräftelsekod|din kod
+due=förfallodatum|betala senast|förfaller
+service=levererat|på väg till|ditt paket|din order|tid bokad
+gov=skatteverket|försäkringskassan|kommunen|myndigheten
+## he
+otp=קוד אימות|קוד האימות|סיסמה חד פעמית|קוד חד פעמי
+due=לתשלום עד|מועד אחרון לתשלום|חשבונית לתשלום
+service=נמסר|בדרך אליך|החבילה שלך|ההזמנה שלך|התור שלך
+gov=רשות המסים|ביטוח לאומי|עיריית|משרד ה
+## da
+otp=bekræftelseskode|sikkerhedskode|engangskode|din kode
+due=forfaldsdato|betal senest|forfalder
+service=leveret|på vej til|din pakke|din ordre|tid bekræftet
+gov=skattestyrelsen|kommune|ministeriet|udbetaling danmark
+## fi
+otp=vahvistuskoodi|turvakoodi|kertakäyttösalasana|koodisi
+due=eräpäivä|maksa viimeistään|erääntyy
+service=toimitettu|matkalla sinulle|pakettisi|tilauksesi|aikasi on vahvistettu
+gov=verohallinto|kela=|kaupunki|ministeriö
+## no
+otp=bekreftelseskode|sikkerhetskode|engangskode|koden din
+due=forfallsdato|betal innen|forfaller
+service=levert=|på vei til|pakken din|bestillingen din|time bekreftet
+gov=skatteetaten|kommune|departementet|nav.no
+## sk
+otp=overovací kód|bezpečnostný kód|potvrdzovací kód|jednorazové heslo|váš kód
+due=dátum splatnosti|splatnosť|uhraďte do|neuhradená faktúra
+service=doručen|na ceste k vám|vaša zásielka|vaša objednávka|termín potvrdený
+gov=daňový úrad|mestský úrad|ministerstvo|sociálna poisťovňa
+## bg
+otp=код за потвърждение|еднократна парола|код за сигурност|вашият код
+due=краен срок|платете до|дължима сума|падеж
+service=доставен|куриер|вашата пратка|вашата поръчка|вашият час
+gov=нап=|община|министерство|нои=
+## hr
+otp=verifikacijski kod|sigurnosni kod|jednokratna lozinka|vaš kod
+due=datum dospijeća|platite do|dospijeva|neplaćen račun
+service=isporučen|dostava u tijeku|vaša pošiljka|vaša narudžba|termin potvrđen
+gov=porezna uprava|grad zagreb|ministarstvo|mirovinsko osiguranje
+## sr
+otp=верификациони код|verifikacioni kod|једнократна лозинка|vaš kod|ваш код
+due=рок за уплату|rok za uplatu|датум доспећа|datum dospeća
+service=испоручен|isporučen|ваша пошиљка|vaša pošiljka|ваша поруџбина|vaša porudžbina
+gov=пореска управа|poreska uprava|министарство|ministarstvo
+## sw
+otp=nambari ya uthibitisho|msimbo wa uthibitisho|nambari yako ya siri ya mara moja
+due=tarehe ya mwisho|lipa kabla|deni lako
+service=imewasilishwa|kifurushi chako|agizo lako|miadi yako
+gov=serikali ya|wizara ya|mamlaka ya mapato
+## am
+otp=የማረጋገጫ ኮድ|ሚስጥር ቁጥር
+due=የክፍያ ቀን|ይክፈሉ
+service=ደርሷል|ትዕዛዝዎ|ቀጠሮዎ
+gov=ሚኒስቴር|ገቢዎች ባለስልጣን
+## ne
+otp=ओटीपी|प्रमाणीकरण कोड
+due=अन्तिम मिति|बिल तिर्नुहोस्|भुक्तानी म्याद
+service=डेलिभरी|पार्सल|अपोइन्टमेन्ट
+gov=नेपाल सरकार|महानगरपालिका|मन्त्रालय
+## si
+otp=සත්‍යාපන කේතය|තහවුරු කිරීමේ කේතය
+due=ගෙවිය යුතු දිනය|බිල්පත ගෙවන්න
+service=බෙදා හැරීම|පාර්සලය|හමුවීම
+gov=ශ්‍රී ලංකා රජය|අමාත්‍යාංශය|නගර සභාව
+## km
+otp=លេខកូដផ្ទៀងផ្ទាត់|លេខកូដសម្ងាត់
+due=ថ្ងៃកំណត់បង់|សូមបង់
+service=ដឹកជញ្ជូន|កញ្ចប់|ណាត់ជួប
+gov=ក្រសួង|សាលារាជធានី
+// Languages added for the remaining countries.
+## lt
+debit=nurašyta|nuskaičiuota|mokėjimas kortele|pirkimas|išgryninta
+credit=įskaityta|gauta įmoka|papildyta
+account=sąskait|kortel
+balance=likutis
+failed=atmesta|nepavyko
+promo=nuolaid|akcija=|išpardavimas|nemokamai
+urgent=skubiai|nedelsiant|per 24 val
+threat=užblokuot|sustabdyt
+verify=patvirtinkite savo tapatybę|atnaujinkite duomenis|paspauskite nuorodą
+prize=laimėjote|prizas|loterija
+fee=muito mokestis|sumokėkite dabar
+bank=bankas|banko=
+otp=patvirtinimo kodas|vienkartinis slaptažodis|jūsų kodas
+due=apmokėti iki|mokėjimo terminas
+service=pristatyta|jūsų siunta|jūsų užsakymas
+gov=mokesčių inspekcija|savivaldybė|ministerija|sodra=
+## lv
+debit=norakstīt|pirkums|izmaksāts|debetēts
+credit=ieskaitīts|saņemts maksājums
+account=kont|kartē=|karte=|kartes=
+balance=atlikums
+failed=noraidīts|neizdevās
+promo=atlaide|akcija=|izpārdošana|bez maksas
+urgent=steidzami|nekavējoties|24 stundu laikā
+threat=bloķēt|apturēt
+verify=apstipriniet savu identitāti|atjauniniet datus|spiediet uz saites
+prize=jūs esat laimējis|balva=|loterija
+fee=muitas nodeva|samaksājiet tagad
+bank=banka=|bankas=
+otp=apstiprinājuma kods|vienreizēja parole|jūsu kods
+due=apmaksas termiņš|samaksāt līdz
+service=piegādāts|jūsu sūtījums|jūsu pasūtījums
+gov=ieņēmumu dienests|pašvaldība|ministrija
+## et
+debit=debiteeritud|kaardimakse|väljamakse|ost summas
+credit=laekus|laekumine|krediteeritud
+account=kontol|konto=|kaart|kaardi
+balance=jääk=|saldo
+failed=tagasi lükatud|ebaõnnestus
+promo=allahindlus|sooduspakkumine|tasuta
+urgent=kiiresti|viivitamatult|24 tunni jooksul
+threat=blokeeritud|peatatud
+verify=kinnitage oma isik|uuendage andmeid|klõpsake lingil
+prize=olete võitnud|auhind|loterii
+fee=tollimaks|makske kohe
+bank=pank=|panga
+otp=kinnituskood|ühekordne parool|teie kood
+due=maksetähtaeg|tasuda hiljemalt
+service=kohale toimetatud|teie saadetis|teie tellimus
+gov=maksu- ja tolliamet|linnavalitsus|ministeerium
+## sl
+debit=bremenitev|nakup|dvig gotovine|plačilo s kartico
+credit=priliv|nakazilo na vaš račun|dobroimetje
+account=račun|kartic
+balance=stanje=|razpoložljivo
+failed=zavrnjen|neuspešn
+promo=popust|akcija=|razprodaja|brezplačno
+urgent=nujno|takoj=|v 24 urah
+threat=blokiran|onemogočen
+verify=potrdite svojo identiteto|posodobite podatke|kliknite povezavo
+prize=zadeli ste|nagrada|žrebanje
+fee=carinska pristojbina|plačajte zdaj
+bank=banka=|banke=
+otp=potrditvena koda|varnostna koda|enkratno geslo|vaša koda
+due=rok plačila|plačajte do|zapade
+service=dostavljen|vaša pošiljka|vaše naročilo
+gov=finančna uprava|mestna občina|ministrstvo|zzzs=
+## sq
+debit=debitim|tërheqje|blerje|keni paguar
+credit=kreditim|depozit|keni marrë
+account=llogari|kartë|karta=|kartës
+balance=gjendja|balanca
+failed=refuzuar|dështoi
+promo=zbritje|ofertë|falas=
+urgent=urgjent|menjëherë|brenda 24 orëve
+threat=bllokuar|pezulluar
+verify=verifikoni identitetin|përditësoni të dhënat|klikoni linkun
+prize=keni fituar|çmim=|llotari
+fee=taksë doganore|paguani tani
+bank=banka=|bankës
+otp=kodi i verifikimit|kodi juaj|fjalëkalim një përdorimësh
+due=afati i pagesës|paguani deri
+service=u dorëzua|pako juaj|porosia juaj|takimi juaj
+gov=tatimeve|bashkia|ministria
+## kk
+debit=есептен шығарылды|шегерілді|сатып алу|төлем жасалды
+credit=есепке түсті|аударым түсті|толықтырылды
+account=шот|карта
+balance=қалдық|қолжетімді
+failed=қабылданбады|сәтсіз
+promo=жеңілдік|акция|тегін=
+urgent=шұғыл|дереу|24 сағат ішінде
+threat=бұғатталды|тоқтатылды
+verify=жеке басыңызды растаңыз|деректерді жаңартыңыз|сілтемеге өтіңіз
+prize=ұтып алдыңыз|жүлде|лотерея
+fee=кедендік алым|қазір төлеңіз
+bank=банк=|банкі
+otp=растау коды|бір реттік құпиясөз|сіздің кодыңыз
+due=төлеу мерзімі|дейін төлеңіз
+service=жеткізілді|тапсырысыңыз|сәлемдемеңіз
+gov=мемлекеттік кірістер|әкімдік|министрлігі|egov=
+## uz
+debit=yechildi|xarid|to'lov amalga|yechib olindi|ечилди|харид
+credit=tushum|kirim=|hisobingizga tushdi|тушум
+account=hisobingiz|karta|ҳисоб|карта
+balance=qoldiq|balans|қолдиқ
+failed=rad etildi|amalga oshmadi
+promo=chegirma|aksiya|bepul=
+urgent=shoshilinch|zudlik bilan|24 soat ichida
+threat=bloklandi|to'xtatildi
+verify=shaxsingizni tasdiqlang|ma'lumotlarni yangilang|havolaga o'ting
+prize=yutib oldingiz|sovrin|lotereya
+fee=bojxona to'lovi|hozir to'lang
+bank=bank=|банк=
+otp=tasdiqlash kodi|bir martalik parol|sizning kodingiz|тасдиқлаш коди
+due=to'lov muddati|gacha to'lang
+service=yetkazildi|buyurtmangiz|jo'natmangiz
+gov=soliq qo'mitasi|hokimligi|vazirligi
+## az
+debit=məxaric|alış-veriş|ödəniş edildi|çıxarıldı
+credit=mədaxil|hesabınıza daxil oldu
+account=hesab|kart
+balance=balans|qalıq
+failed=rədd edildi|uğursuz
+promo=endirim|kampaniya|pulsuz
+urgent=təcili|dərhal|24 saat ərzində
+threat=bloklandı|dayandırıldı
+verify=şəxsiyyətinizi təsdiqləyin|məlumatlarınızı yeniləyin|linkə keçid edin
+prize=qazandınız|mükafat|lotereya
+fee=gömrük rüsumu|indi ödəyin
+bank=bank=|bankı
+otp=təsdiq kodu|birdəfəlik şifrə|sizin kodunuz
+due=son ödəniş tarixi|qədər ödəyin
+service=çatdırıldı|sifarişiniz|bağlamanız|qəbul vaxtınız
+gov=vergilər|icra hakimiyyəti|nazirliyi|asan xidmət
+## ka
+debit=ჩამოიჭრა|გადახდა|განაღდება|შესყიდვა
+credit=ჩაირიცხა|ჩარიცხვა
+account=ანგარიშ|ბარათ
+balance=ნაშთი|ბალანსი
+failed=უარყოფილია|ვერ შესრულდა
+promo=ფასდაკლება|აქცია|უფასო
+urgent=სასწრაფოდ|დაუყოვნებლივ
+threat=დაიბლოკა|შეჩერდა
+verify=დაადასტურეთ ვინაობა|განაახლეთ მონაცემები|გადადით ბმულზე
+prize=თქვენ მოიგეთ|პრიზი|ლატარია
+fee=საბაჟო გადასახადი
+bank=ბანკ
+otp=დადასტურების კოდი|ერთჯერადი პაროლი|თქვენი კოდი
+due=გადახდის ვადა|გადაიხადეთ
+service=მიწოდებულია|თქვენი შეკვეთა|თქვენი გზავნილი
+gov=შემოსავლების სამსახური|სამინისტრო|მერია
+## hy
+debit=ելքագրում|գնում|կանխիկացում|գանձվել է
+credit=մուտքագրում|ստացվել է
+account=հաշիվ|հաշվից|հաշվին|քարտ
+balance=մնացորդ
+failed=մերժվել|ձախողվ
+promo=զեղչ|ակցիա|անվճար
+urgent=շտապ=|անհապաղ
+threat=արգելափակվ|կասեցվ
+verify=հաստատեք ձեր ինքնությունը|թարմացրեք տվյալները|սեղմեք հղումը
+prize=դուք շահել եք|մրցանակ|վիճակախաղ
+fee=մաքսատուրք
+bank=բանկ
+otp=հաստատման կոդ|մեկանգամյա գաղտնաբառ|ձեր կոդը
+due=վճարման ժամկետ|վճարեք մինչև
+service=առաքվել է|ձեր պատվերը|ձեր ծանրոցը
+gov=պետական եկամուտների|նախարարություն|քաղաքապետարան
+## mn
+debit=зарлага|худалдан авалт|бэлэн мөнгө авсан
+credit=орлого|данс руу орсон
+account=данс|карт
+balance=үлдэгдэл
+failed=амжилтгүй|татгалзсан
+promo=хямдрал|урамшуулал|үнэгүй
+urgent=яаралтай|нэн даруй
+threat=блоклогдсон|түдгэлзүүл
+verify=хувийн мэдээллээ баталгаажуул|холбоос дээр дар
+prize=та хожлоо|шагнал|сугалаа
+fee=гаалийн хураамж
+bank=банк
+otp=баталгаажуулах код|нэг удаагийн нууц үг|таны код
+due=төлөх хугацаа|дотор төлнө үү
+service=хүргэгдсэн|таны захиалга|таны илгээмж
+gov=татварын ерөнхий газар|яам=|засаг даргын
+## lo
+debit=ຖອນເງິນ|ຊຳລະ|ຫັກເງິນ|ໂອນອອກ
+credit=ເງິນເຂົ້າ|ຝາກເງິນ|ໂອນເຂົ້າ
+account=ບັນຊີ|ບັດ
+balance=ຍອດເງິນ|ຄົງເຫຼືອ
+failed=ບໍ່ສຳເລັດ
+promo=ສ່ວນຫຼຸດ|ໂປຣໂມຊັນ
+urgent=ດ່ວນ|ທັນທີ
+threat=ຖືກລະງັບ|ຖືກບລັອກ
+verify=ຢືນຢັນຕົວຕົນ|ກົດລິ້ງ
+prize=ທ່ານໄດ້ຮັບລາງວັນ|ລາງວັນ
+fee=ຄ່າທຳນຽມພາສີ
+bank=ທະນາຄານ
+otp=ລະຫັດຢືນຢັນ|ລະຫັດ otp
+due=ກຳນົດຊຳລະ|ກະລຸນາຊຳລະ
+service=ຈັດສົ່ງ|ພັດສະດຸ|ນັດໝາຍ
+gov=ກະຊວງ|ນະຄອນຫຼວງ
+## af
+debit=gedebiteer|aankoop|onttrek|afgetrek|betaling van u rekening
+credit=gekrediteer|inbetaling|ontvang in u rekening
+account=rekening|kaart
+balance=saldo|beskikbaar
+failed=afgekeur|misluk
+promo=afslag|spesiale aanbod|uitverkoping|gratis
+urgent=dringend|onmiddellik|binne 24 uur
+threat=geblokkeer|opgeskort
+verify=bevestig u identiteit|dateer u besonderhede op|klik op die skakel
+prize=u het gewen|prys gewen|lotery
+fee=doeanefooi|betaal nou
+bank=bank=
+otp=verifikasiekode|bevestigingskode|eenmalige wagwoord|u kode
+due=betaaldatum|betaal voor|verskuldig op
+service=afgelewer|u pakkie|u bestelling|afspraak bevestig
+gov=suid-afrikaanse inkomstediens|munisipaliteit|departement van
+## so
+debit=waxaa laga jaray|waxaad u wareejisay|waxaad ka iibsatay|lacag bixin
+credit=waxaad ka heshay|ayaa kuu soo dhacday|lagu shubay
+account=akoonkaaga|xisaabtaada|kaarka
+balance=haraagaagu|hadhaagaagu|haraaga
+failed=wuu fashilmay|lama aqbalin
+promo=qiimo dhimis|dalacsiin|bilaash
+urgent=degdeg|isla markiiba
+threat=waa la xannibay|waa la joojiyay
+verify=xaqiiji aqoonsigaaga|cusboonaysii xogtaada|guji linkiga
+prize=waad guulaysatay|abaalmarin
+fee=khidmadda kastamka|hadda bixi
+bank=bangiga|bangi=
+otp=lambarka xaqiijinta|koodhka xaqiijinta
+due=taariikhda bixinta|bixi ka hor
+service=waa la keenay|dalabkaaga|xirmadaada|ballantaada
+gov=wasaaradda|dowladda hoose
+## zu
+debit=kudonswe|uthenge|ukhiphe imali|ukuthengwa
+credit=kufakwe imali|uthole imali
+account=i-akhawunti|ikhadi
+balance=ibhalansi
+failed=yenqatshiwe|yehlulekile
+promo=isaphulelo|mahhala
+urgent=ngokuphuthumayo|manje manje
+threat=ivinjiwe|imisiwe
+verify=qinisekisa ubuwena|buyekeza imininingwane|chofoza isixhumanisi
+prize=uwinile|umklomelo
+fee=imali yentela|khokha manje
+bank=ibhange
+otp=ikhodi yokuqinisekisa|iphinikhodi yesikhathi esisodwa
+due=usuku lokukhokha|khokha ngaphambi
+service=ilethiwe|iphasela lakho|i-oda lakho
+gov=umnyango wezi|umasipala
+## ha
+debit=an cire|kun biya|kun aika|sayayya
+credit=an saka|kun karɓi|kun karbi
+account=asusunka|asusun ku|katin
+balance=ragowar|ma'auni
+failed=bai yi nasara ba|an ƙi
+promo=rangwame|kyauta=
+urgent=gaggawa|nan take
+threat=an toshe|an dakatar
+verify=tabbatar da kanka|sabunta bayananka|danna hanyar
+prize=kun lashe|kyautar caca
+fee=kuɗin kwastam|biya yanzu
+bank=banki
+otp=lambar tantancewa|lambar tabbatarwa
+due=ranar biya|ku biya kafin
+service=an isar|odarku|kunshin ku
+gov=ma'aikatar|gwamnatin
+## yo
+debit=a ti yọ|o san owo|o ra ọja|a ti yo
+credit=owo wọle|o gba owo|owo wole
+account=akanti|àkáǹtì|kaadi rẹ
+balance=iyokù owo|iyoku owo
+failed=kò yọrí sí rere|ko yori
+promo=ẹ̀dínwó|edinwo|ọ̀fẹ́
+urgent=kíákíá|kiakia
+threat=ti di pa|ti da duro
+verify=jẹrisi idanimọ|tẹ ọna asopọ
+prize=o ti jẹ ẹbun|ẹbun rẹ
+fee=owo aṣọbode|sanwo bayi
+bank=banki|ilé ifowopamọ
+otp=koodu ijẹrisi|kóòdù ìmúdájú|koodu ijerisi
+due=ọjọ isanwo|sanwo ṣaaju
+service=ti fi jiṣẹ|ọja rẹ|ibere rẹ
+gov=ijoba ipinle|ìjọba
+## ig
+debit=ewepụtara|ị kwụrụ ụgwọ|ị zụrụ
+credit=etinyere ego|ị natara ego
+account=akaụntụ|kaadị gị
+balance=ego fọdụrụ
+failed=ọ gaghị|adaghị
+promo=mbelata ọnụahịa|n'efu
+urgent=ngwa ngwa|ozugbo
+threat=egbochiri|akwụsịtụrụ
+verify=kwado njirimara gị|pịa njikọ
+prize=ị meriri|onyinye gị
+fee=ụgwọ kọstọm|kwụọ ugbu a
+bank=ụlọ akụ
+otp=koodu nkwenye|koodu nyocha
+due=ụbọchị ịkwụ ụgwọ|kwụọ tupu
+service=ebutere|ngwugwu gị|iwu gị
+gov=gọọmentị|ụlọ ọrụ ministri
+## mk
+debit=задолжена|повлекување|купување|плаќање со картичка
+credit=уплата на вашата сметка|приливи|одобрена сума
+account=сметка|картичка
+balance=состојба|расположливо
+failed=одбиена|неуспешн
+promo=попуст|акција|бесплатно
+urgent=итно=|веднаш|во рок од 24 часа
+threat=блокиран|суспендиран
+verify=потврдете го вашиот идентитет|ажурирајте ги податоците|кликнете на линкот
+prize=добивте награда|награда|лотарија
+fee=царинска давачка|платете сега
+bank=банка=|банката
+otp=код за верификација|еднократна лозинка|вашиот код
+due=рок за плаќање|платете до
+service=доставен|вашата пратка|вашата нарачка
+gov=управа за јавни приходи|општина|министерство
+## be
+debit=спісанне|спісана|пакупка|аплата карткай
+credit=залічэнне|залічана|паступленне
+account=рахунак|картк
+balance=астатак|даступна
+failed=адхілен|няўдала
+promo=зніжк|акцыя|бясплатна
+urgent=тэрмінова|неадкладна
+threat=заблакаван|прыпынен
+verify=пацвердзіце асобу|абнавіце даныя|перайдзіце па спасылцы
+prize=вы выйгралі|прыз=|латарэя
+fee=мытны збор|аплаціце зараз
+bank=банк=|банка=
+otp=код пацверджання|аднаразовы пароль|ваш код
+due=тэрмін аплаты|аплаціце да
+service=дастаўлен|ваш заказ|ваша пасылка
+gov=падатковая інспекцыя|міністэрства|выканкам
+## is
+debit=skuldfært|úttekt|kortafærsla|greiðsla af reikningi
+credit=lagt inn|innborgun
+account=reikning|korti|kortið
+balance=staða=|innstæða
+failed=hafnað|mistókst
+promo=afsláttur|tilboð|ókeypis
+urgent=áríðandi|tafarlaust|strax=
+threat=lokað á|læst=
+verify=staðfestu auðkenni|uppfærðu upplýsingar|smelltu á hlekkinn
+prize=þú hefur unnið|vinning|happdrætti
+fee=tollgjald|greiddu núna
+bank=banki|bankinn
+otp=staðfestingarkóði|öryggiskóði|einnota lykilorð|kóðinn þinn
+due=eindagi|gjalddagi
+service=afhent=|sendingin þín|pöntunin þín
+gov=skatturinn|ríkisskattstjóri|ráðuneyti|sveitarfélag
+## ky
+debit=эсептен алынды|сатып алуу|төлөм жасалды
+credit=эсебиңизге түштү|толукталды
+account=эсеп|карта
+balance=калдык
+failed=четке кагылды|ишке ашкан жок
+promo=арзандатуу|акция|акысыз
+urgent=шашылыш|тезинен
+threat=бөгөттөлдү|токтотулду
+verify=инсандыгыңызды ырастаңыз|шилтемеге өтүңүз
+prize=сиз уттуңуз|байге|лотерея
+fee=бажы алымы
+bank=банк
+otp=ырастоо коду|бир жолку сырсөз|сиздин кодуңуз
+due=төлөө мөөнөтү|чейин төлөңүз
+service=жеткирилди|буйрутмаңыз
+gov=салык кызматы|министрлиги|мэрия
+## tg
+debit=аз ҳисоби шумо|хароҷот|харид=
+credit=ба ҳисоби шумо|воридот
+account=ҳисоб|корт
+balance=бақия|тавозун
+failed=рад карда шуд|иҷро нашуд
+promo=тахфиф|аксия|ройгон
+urgent=фавран|таъҷилӣ
+threat=баста шуд|боздошта шуд
+verify=шахсияти худро тасдиқ кунед|ба пайванд гузаред
+prize=шумо бурд кардед|мукофот|лотерея
+fee=боҷи гумрукӣ
+bank=бонк
+otp=рамзи тасдиқ|пароли якдафъаина|рамзи шумо
+due=мӯҳлати пардохт|то санаи
+service=расонида шуд|фармоиши шумо
+gov=кумитаи андоз|вазорати|мақомоти иҷроия
+## tk
+debit=hasabyňyzdan|satyn alyş|töleg edildi
+credit=hasabyňyza geçirildi|girdeji
+account=hasab|kart
+balance=galyndy
+failed=ret edildi|şowsuz
+promo=arzanladyş|mugt=
+urgent=gyssagly|derrew
+threat=petiklendi|togtadyldy
+verify=şahsyýetiňizi tassyklaň|salgylanma geçiň
+prize=siz utduňyz|baýrak
+fee=gümrük tölegi
+bank=bank
+otp=tassyklaýyş kody|bir gezeklik parol
+due=töleg möhleti
+service=eltip berildi|sargydyňyz
+gov=ministrligi|häkimligi|salgyt gullugy
+## bs
+debit=terećenje|kupovina|podizanje gotovine|plaćanje karticom
+credit=uplata na vaš račun|priliv
+account=račun|kartic
+balance=stanje=|raspoloživo
+failed=odbijen|neuspješn
+promo=popust|akcija=|besplatno
+urgent=hitno|odmah=|u roku od 24 sata
+threat=blokiran|suspendovan
+verify=potvrdite svoj identitet|ažurirajte podatke|kliknite na link
+prize=osvojili ste|nagrada|lutrija
+fee=carinska naknada|platite sada
+bank=banka=|banke=
+otp=verifikacijski kod|jednokratna lozinka|vaš kod
+due=rok za plaćanje|platite do|dospijeva
+service=isporučen|vaša pošiljka|vaša narudžba
+gov=porezna uprava|općina|ministarstvo
+## ca
+debit=càrrec|compra amb targeta|reintegrament|has pagat
+credit=abonament|has rebut|ingrés=
+account=compte|targeta
+balance=saldo|disponible
+failed=rebutjat|denegat
+promo=oferta|descompte|rebaixes|gratuït
+urgent=urgent=|immediatament
+threat=bloquejat|suspès
+verify=verifiqueu la vostra identitat|actualitzeu les dades|feu clic
+prize=heu guanyat|has guanyat|sorteig
+fee=taxa duanera|pagueu ara
+bank=banc=|caixabank
+otp=codi de verificació|codi de seguretat|el teu codi|el seu codi
+due=data de venciment|venç el|pagueu abans
+service=lliurat|el teu paquet|la teva comanda|cita confirmada
+gov=agència tributària|ajuntament|seguretat social|generalitat
+## eu
+debit=kargua|erosketa|diru-ateratzea|ordaindu duzu
+credit=abonua|jaso duzu|sarrera egin
+account=kontu|txartel
+balance=saldoa
+failed=ukatu|huts egin
+promo=eskaintza|deskontu|doan=
+urgent=premiazkoa|berehala
+threat=blokeatu|eten egin
+verify=egiaztatu zure nortasuna|eguneratu datuak|egin klik
+prize=irabazi duzu|saria=|zozketa
+fee=aduana-tasa|ordaindu orain
+bank=bankua|kutxabank
+otp=egiaztapen-kodea|egiaztatze kodea|zure kodea
+due=epemuga|baino lehen ordaindu
+service=entregatu|zure paketea|zure eskaera|hitzordua baieztatu
+gov=ogasuna|udala=|eusko jaurlaritza
+## gl
+debit=cargo=|compra|reintegro|pagaches
+credit=aboamento|recibiches|ingreso=
+account=conta|tarxeta
+balance=saldo
+failed=rexeitad|denegad
+promo=oferta|desconto|de balde
+urgent=urxente|inmediatamente
+threat=bloquead|suspendid
+verify=verifique a súa identidade|actualice os datos|prema na ligazón
+prize=gañou|gañaches|sorteo
+fee=taxa de alfándega|pague agora
+bank=banco|abanca
+otp=código de verificación|o teu código|o seu código
+due=data de vencemento|vence o|pague antes
+service=entregado|o teu paquete|o teu pedido|cita confirmada
+gov=axencia tributaria|concello|xunta de galicia
+## mt
+debit=iddebitat|xiri=|ġbid ta' flus
+credit=ikkreditat|depożitu
+account=kont|karta
+balance=bilanċ
+failed=miċħud|falla=
+promo=skont|offerta|b'xejn
+urgent=urġenti|immedjatament
+threat=imblukkat|sospiż
+verify=ivverifika l-identità|aġġorna d-dettalji|ikklikkja
+prize=rbaħt|premju|lotterija
+fee=miżata doganali|ħallas issa
+bank=bank=
+otp=kodiċi ta' verifika|il-kodiċi tiegħek
+due=data tal-ħlas|ħallas sa
+service=ġie kkunsinnat|il-pakkett tiegħek|l-ordni tiegħek
+gov=kunsill lokali|ministeru|dipartiment tat-taxxa
+## lb
+debit=ofgebucht|akaf|bezuelt mat der kaart
+credit=gutgeschriwwen|iwwerwisung kritt
+account=kont=|kaart
+balance=kontostand
+failed=refuséiert|net gelongen
+promo=rabatt|gratis|aktioun
+urgent=dréngend|direkt=
+threat=gespaart=|blockéiert
+verify=bestätegt är identitéit|klickt op de link
+prize=dir hutt gewonnen|präis gewonnen
+fee=zolltax|elo bezuelen
+bank=bank=|spuerkeess
+otp=bestätegungscode|äre code
+due=bezuelt w.e.g. bis|fälleg den
+service=geliwwert|äre pak|är bestellung
+gov=steierverwaltung|gemeng|ministère

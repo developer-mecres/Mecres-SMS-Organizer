@@ -3,7 +3,12 @@ package com.mecres.smsorganizer.model
 import com.mecres.core.common.reporting
 
 /** What a word or phrase in a text message stands for. The name in lower case is the key in `lang/words.txt`. */
-enum class WordSignal { DEBIT, CREDIT, ACCOUNT, BALANCE, FAILED, PROMO, URGENT, THREAT, VERIFY, PRIZE, FEE, BANK }
+enum class WordSignal { DEBIT, CREDIT, ACCOUNT, BALANCE, FAILED, PROMO, URGENT, THREAT, VERIFY, PRIZE, FEE, BANK,
+    /** A one-time code. */ OTP,
+    /** A bill or payment that is still to be made. */ DUE,
+    /** An order, delivery, appointment or application event. */ SERVICE,
+    /** A named government body. */ GOV,
+}
 
 /** [start] and [end] are positions in the searched text. */
 data class WordHit(val signal: WordSignal, val start: Int, val end: Int)
@@ -52,7 +57,10 @@ object Lexicon {
     fun signals(text: String): Set<WordSignal> = find(text).mapTo(HashSet()) { it.signal }
 
     /** Lower case one character at a time, so positions stay those of [text]. */
-    private fun lowered(text: String) = String(CharArray(text.length) { text[it].lowercaseChar() })
+    private fun lowered(text: String) = String(CharArray(text.length) { fold(text[it].lowercaseChar()) })
+
+    /** Turkish and Azeri write a dotless i that an upper-case I does not lower to. */
+    private fun fold(c: Char) = if (c == 'ı') 'i' else c
 
     private fun partOfWord(c: Char) = c.isLetter() || c.category == CharCategory.NON_SPACING_MARK || c.category == CharCategory.COMBINING_SPACING_MARK
 
@@ -61,7 +69,7 @@ object Lexicon {
         Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA,
         Character.UnicodeScript.HANGUL, Character.UnicodeScript.THAI, Character.UnicodeScript.KHMER,
         Character.UnicodeScript.MYANMAR, Character.UnicodeScript.ARABIC, Character.UnicodeScript.HEBREW,
-        Character.UnicodeScript.ETHIOPIC -> true
+        Character.UnicodeScript.ETHIOPIC, Character.UnicodeScript.LAO -> true
         else -> false
     }
 
@@ -73,7 +81,9 @@ object Lexicon {
             if (line.isEmpty() || line.startsWith("//")) continue
             if (line.startsWith("##")) { lang = line.removePrefix("##").trim(); continue }
             val signal = WordSignal.valueOf(line.substringBefore('=').uppercase())
-            out.getOrPut(lang) { LinkedHashMap() }[signal] = line.substringAfter('=').split('|').filter { it.isNotBlank() }
+            // A language may have several lines, or blocks, for one signal.
+            val words = out.getOrPut(lang) { LinkedHashMap() }
+            words[signal] = words[signal].orEmpty() + line.substringAfter('=').split('|').filter { it.isNotBlank() }
         }
         return out
     }
@@ -88,7 +98,10 @@ object Lexicon {
             var node = top
             for (c in term) node = node.next.getOrPut(c) { Node() }
             val free = joined(term.first())
-            if (node.out.none { it.signal == signal }) node.out += Term(signal, term.length, !free, whole && !free)
+            // Two languages may share a term: the looser one (a stem) wins, whichever comes first.
+            val old = node.out.indexOfFirst { it.signal == signal }
+            val added = Term(signal, term.length, !free, whole && !free)
+            if (old < 0) node.out += added else if (node.out[old].rightBound && !added.rightBound) node.out[old] = added
         }
         val queue = ArrayDeque<Node>()
         for (child in top.next.values) { child.fail = top; queue.add(child) }

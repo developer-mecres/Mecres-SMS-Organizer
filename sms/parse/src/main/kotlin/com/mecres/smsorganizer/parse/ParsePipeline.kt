@@ -196,6 +196,10 @@ class ParsePipeline(
                 return if (score.intent == Intent.PROMOTIONAL && score.promotional >= CLEARLY_PROMOTIONAL) Category.PROMOTIONS else Category.PERSONAL
             }
         }
+        // Other languages first: English word rules misfire on foreign words ("eta", "sale").
+        if (!ForeignIntent.looksEnglish(msg.body)) {
+            ForeignIntent.categoryOf(msg.body, sender.kind == SenderKind.PHONE, optOut, homeCountry)?.let { return it }
+        }
         return when (score.intent) {
             Intent.PROMOTIONAL -> Category.PROMOTIONS
             Intent.TRANSACTIONAL -> when {
@@ -268,7 +272,7 @@ class ParsePipeline(
     }
 
     companion object {
-        const val PARSER_VERSION = 3
+        const val PARSER_VERSION = 4
         private const val FOREIGN_READ = 2_000
         const val TEMPLATE_CONFIDENCE = 0.9f
         const val PACK_CONFIDENCE = 0.95f
@@ -279,7 +283,7 @@ class ParsePipeline(
         const val EXTRACT_TIMEOUT_MS = 4_000L
         private val EXTRACT_CATEGORIES = setOf(Category.TRANSACTIONS, Category.SERVICES)
         private val DATE_FIELDS = setOf("due_date", "travel_date")
-        private val WEAK_KINDS = setOf(RuleKind.PROMOTION, RuleKind.GOVERNMENT, RuleKind.DELIVERY)
+        val WEAK_KINDS = setOf(RuleKind.PROMOTION, RuleKind.GOVERNMENT, RuleKind.DELIVERY)
         private const val WEAK_CONFIDENCE = 0.6f
         /** Two kinds of advert phrases: enough even when nothing else shows that a program wrote it. */
         private const val CLEARLY_PROMOTIONAL = 6

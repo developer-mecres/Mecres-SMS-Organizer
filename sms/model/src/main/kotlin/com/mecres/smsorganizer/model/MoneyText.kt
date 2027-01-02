@@ -22,17 +22,24 @@ object MoneyText {
         "kč" to "CZK", "ft" to "HUF", "дин" to "RSD", "din" to "RSD", "ден" to "MKD", "chf" to "CHF", "fr." to "CHF",
         "ريال" to "SAR", "ر.س" to "SAR", "درهم" to "AED", "د.إ" to "AED", "جنيه" to "EGP", "ج.م" to "EGP",
         "دينار" to "KWD", "تومان" to "IRR", "ریال" to "IRR", "روپے" to "PKR", "ብር" to "ETB", "៛" to "KHR", "ကျပ်" to "MMK",
+        "₾" to "GEL", "ლარი" to "GEL", "֏" to "AMD", "դրամ" to "AMD", "₼" to "AZN", "manat" to "AZN", "₮" to "MNT", "төг" to "MNT",
+        "₭" to "LAK", "ກີບ" to "LAK", "₸" to "KZT", "тг" to "KZT", "теңге" to "KZT", "so'm" to "UZS", "сўм" to "UZS", "сом" to "KGS",
+        "сомонӣ" to "TJS", "ман." to "TMT", "lekë" to "ALL",
     )
     private val CODES = listOf(
         "INR", "USD", "GBP", "EUR", "AED", "SAR", "QAR", "KWD", "BHD", "OMR", "JOD", "IQD", "CAD", "AUD", "NZD", "SGD",
         "HKD", "TWD", "JPY", "CNY", "KRW", "CHF", "SEK", "NOK", "DKK", "ISK", "PLN", "CZK", "HUF", "RON", "BGN", "RSD",
         "TRY", "IDR", "MYR", "PHP", "THB", "VND", "NGN", "KES", "TZS", "UGX", "GHS", "ETB", "ZAR", "EGP", "MAD", "DZD",
         "TND", "PKR", "BDT", "LKR", "NPR", "BRL", "MXN", "ARS", "CLP", "COP", "PEN", "RUB", "UAH", "KZT", "ILS", "IRR",
+        "ALL", "GEL", "AMD", "AZN", "MNT", "LAK", "UZS", "KGS", "TJS", "TMT", "BYN", "MKD", "BAM", "MZN", "SOS",
     )
     private val DOLLARS = setOf("USD", "CAD", "AUD", "NZD", "SGD", "HKD", "MXN", "ARS", "CLP", "COP", "TWD")
     private val KRONE = setOf("SEK", "NOK", "DKK", "ISK")
+    /** Codes that are also ordinary words ("all 5", "gel 2"): money only in capitals. */
+    private val WORDLIKE = setOf("ALL", "GEL", "SOS", "BAM")
+    private val MASKED = Regex("""(?:[*•●xX＊]{1,8}|\.{3}|…|尾号|尾號|末尾)[\s-]{0,2}(\d{3,4})(?!\d)""")
 
-    private val mark = (CODES + MARKS.keys + listOf("$", "¥", "kr")).sortedByDescending { it.length }
+    private val mark = (CODES + MARKS.keys + listOf("$", "¥", "kr", "r", "km")).sortedByDescending { it.length }
         .joinToString("|") { Regex.escape(it) }
     private const val NUMBER = """\d(?:[\d]|[.,'’](?=\d)|[   ](?=\d{3}(?!\d)))*"""
     // Bounded repeats only: anyone can send this phone any text. A mark followed by a number belongs to that number
@@ -47,6 +54,9 @@ object MoneyText {
         val c = text[i]
         if (c > '9' && c.isDigit()) '0' + Character.digit(c, 10) else if (c == '٫') '.' else if (c == '٬') ',' else c
     })
+
+    /** The last digits of a masked account or card number ("**1234"), or null. */
+    fun maskedAccount(text: String): String? = MASKED.find(text)?.groupValues?.get(1)
 
     /** [homeCurrency] decides what a bare "$", "¥" or "kr" means. */
     fun findAll(text: String, homeCurrency: String = "USD"): List<MoneyHit> = pattern.findAll(asciiDigits(text)).mapNotNull { m ->
@@ -64,7 +74,10 @@ object MoneyText {
             "$" -> if (home in DOLLARS) home else "USD"
             "¥" -> if (home == "CNY") "CNY" else "JPY"
             "kr" -> if (home in KRONE) home else "SEK"
-            else -> MARKS[s] ?: symbol.uppercase().takeIf { it in CODES }
+            // A rand and a Bosnian mark are too short to trust elsewhere.
+            "r" -> "ZAR".takeIf { home == "ZAR" && symbol == "R" }
+            "km" -> "BAM".takeIf { home == "BAM" && symbol == "KM" }
+            else -> MARKS[s] ?: symbol.uppercase().takeIf { it in CODES && (it !in WORDLIKE || symbol == it) }
         }
     }
 

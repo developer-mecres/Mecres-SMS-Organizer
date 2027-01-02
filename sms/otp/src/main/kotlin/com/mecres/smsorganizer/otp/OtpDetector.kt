@@ -1,5 +1,9 @@
 package com.mecres.smsorganizer.otp
 
+import com.mecres.smsorganizer.model.Lexicon
+import com.mecres.smsorganizer.model.MoneyText
+import com.mecres.smsorganizer.model.WordSignal
+
 data class OtpMatch(val code: String, val start: Int, val end: Int)
 
 /**
@@ -33,7 +37,39 @@ object OtpDetector {
     private val strongBefore = Regex("(?:is|:|code|otp|pin)\\s*$", RegexOption.IGNORE_CASE)
     private const val MAX_DISTANCE = 60
 
-    fun detect(text: String): OtpMatch? {
+    private val foreignToken = Regex("(?<![\\p{L}\\p{N}.,*•#])(?:\\d{3}-\\d{3}|\\d{4,8})(?![\\p{N}]|[.,]\\d|-\\d)")
+    private const val FOREIGN_DISTANCE = 40
+    private const val FOREIGN_READ = 1_000
+
+    fun detect(text: String): OtpMatch? = detectKnown(text) ?: detectForeign(text)
+
+    /**
+     * A code announced in another language (`lang/words.txt`). Stricter than the English path, because a detected code
+     * may be deleted automatically: digits only, close to the words, and never part of money or a card number.
+     */
+    private fun detectForeign(full: String): OtpMatch? {
+        val text = MoneyText.asciiDigits(full.take(FOREIGN_READ))
+        val tokens = foreignToken.findAll(text).toList()
+        if (tokens.isEmpty()) return null // no table is built for most texts
+        val hits = Lexicon.find(text)
+        val keywords = hits.filter { it.signal == WordSignal.OTP }
+        if (keywords.isEmpty()) return null
+        val money = MoneyText.findAll(text)
+        val payment = hits.any { it.signal == WordSignal.DEBIT || it.signal == WordSignal.CREDIT } &&
+            money.isNotEmpty() && MoneyText.maskedAccount(text) != null
+        if (payment && keywords.none { ' ' in text.substring(it.start, it.end) }) return null
+        val dates = date.findAll(text).map { it.range }.toList()
+        val phones = digitChain.findAll(text).filter { c -> c.value.count(Char::isDigit) >= 8 }.map { it.range }.toList()
+        return tokens.mapNotNull { m ->
+            val start = m.range.first; val end = m.range.last + 1
+            if (money.any { start < it.end && end > it.start } || dates.any { start in it } || phones.any { start in it }) return@mapNotNull null
+            if (m.value.length == 4 && m.value.toInt() in 1900..2099 && text.substring(maxOf(0, start - 3), start).none { it == ':' || it == '：' }) return@mapNotNull null
+            val distance = keywords.minOf { if (start >= it.end) start - it.end else maxOf(0, it.start - end) }
+            if (distance > FOREIGN_DISTANCE) null else distance to OtpMatch(m.value.replace("-", ""), start, end)
+        }.minByOrNull { it.first }?.second
+    }
+
+    private fun detectKnown(text: String): OtpMatch? {
         val keywordSpans = buildList {
             latinRegex.findAll(text).forEach { add(it.range) }
             for (k in otherKeywords) {
@@ -71,6 +107,10 @@ object OtpDetector {
             val distance = distanceTo(start, end)
             if (distance <= MAX_DISTANCE && distance < bestDistance) { best = OtpMatch(code, start, end); bestDistance = distance }
         }
-        return best
+        // Found by a word of another script alone: an amount or a card number beside it is not a code.
+        val found = best ?: return null
+        if (latinRegex.containsMatchIn(text)) return found
+        val masked = found.start > 0 && text[found.start - 1] in "*•#"
+        return found.takeUnless { masked || MoneyText.findAll(text).any { found.start < it.end && found.end > it.start } }
     }
 }

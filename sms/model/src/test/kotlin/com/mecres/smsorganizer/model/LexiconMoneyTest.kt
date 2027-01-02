@@ -32,6 +32,33 @@ class LexiconMoneyTest {
     }
 
     @Test
+    fun newCurrenciesAndWordlikeCodes() {
+        assertThat(one("ALL 500")).isEqualTo("ALL" to 50000L)
+        assertThat(one("12,50 ₾")).isEqualTo("GEL" to 1250L)
+        assertThat(one("R 500.00", "ZAR")).isEqualTo("ZAR" to 50000L)
+        assertThat(one("50,00 KM", "BAM")).isEqualTo("BAM" to 5000L)
+        assertThat(MoneyText.findAll("all 5 of us ran 10 km and had 2 gel", "USD")).isEmpty()
+        assertThat(MoneyText.maskedAccount("card **4821")).isEqualTo("4821")
+        assertThat(MoneyText.maskedAccount("code 4821")).isNull()
+    }
+
+    @Test
+    fun noShortWordCanMatchInsideAnotherWord() {
+        val added = setOf(WordSignal.OTP, WordSignal.DUE, WordSignal.SERVICE, WordSignal.GOV)
+        val short = Lexicon.languages.flatMap { (lang, words) ->
+            words.filterKeys { it in added }.values.flatten()
+                .filter { !it.endsWith("=") && it.length < 4 && it.first() < '\u0590' }.map { "$lang $it" }
+        }
+        assertThat(short).isEmpty()
+    }
+
+    @Test
+    fun turkishCapitalsAreFound() {
+        assertThat(Lexicon.signals("DOĞRULAMA KODU")).contains(WordSignal.OTP)
+        assertThat(Lexicon.signals("SON ÖDEME TARİHİ")).contains(WordSignal.DUE)
+    }
+
+    @Test
     fun wholeWordsAndEndings() {
         // "sold" (balance) must not be found inside "soldier"; stems still take endings.
         assertThat(Lexicon.signals("The soldier came home")).doesNotContain(WordSignal.THREAT)

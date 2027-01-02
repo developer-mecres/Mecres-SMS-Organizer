@@ -49,3 +49,33 @@ am	ET	125000	ከሂሳብ **1234 ብር 1,250.00 ወጪ ሆኗል። ቀሪ ብ�
 ne	NP	125000	तपाईंको खाता XX1234 बाट रू 1,250.00 डेबिट भयो। मौज्दात रू 8,000.00	तपाईंको खाता बन्द हुनेछ, तुरुन्त लिंकमा क्लिक गर्नुहोस्
 si	LK	125000	ඔබගේ ගිණුම **1234 වෙතින් රු 1,250.00 හර කර ඇත. ශේෂය රු 8,000.00	ඔබගේ ගිණුම අවහිර කර ඇත. වහාම තහවුරු කරන්න
 km	KH	125000	គណនី **1234 ដកប្រាក់ USD 1,250.00 សមតុល្យ USD 8,000.00	គណនីរបស់អ្នកត្រូវបានផ្អាក។ បន្ទាន់ ផ្ទៀងផ្ទាត់
+lt	LT	125000	Nurašyta EUR 1,250.00 iš sąskaitos **1234. Likutis: EUR 8,000.00	Jūsų sąskaita užblokuota. Skubiai: patvirtinkite savo tapatybę http://a.top
+lv	LV	125000	Pirkums EUR 1,250.00, karte **1234. Atlikums: EUR 8,000.00	Jūsu konts bloķēts. Steidzami: apstipriniet savu identitāti http://a.top
+et	EE	125000	Kaardimakse EUR 1,250.00, kaart **1234. Jääk: EUR 8,000.00	Teie konto on blokeeritud. Kiiresti: kinnitage oma isik http://a.top
+sl	SI	125000	Bremenitev računa **1234: EUR 1,250.00. Stanje: EUR 8,000.00	Vaš račun je blokiran. Nujno: posodobite podatke http://a.top
+sq	AL	125000	Debitim ALL 1,250.00 nga llogaria **1234. Gjendja: ALL 8,000.00	Llogaria juaj u bllokua. Urgjent: verifikoni identitetin http://a.top
+kk	KZ	125000	**1234 картасынан сатып алу KZT 1,250.00. Қалдық: KZT 8,000.00	Сіздің картаңыз бұғатталды. Шұғыл: сілтемеге өтіңіз http://a.top
+uz	UZ	125000	Xarid UZS 1,250.00, karta **1234. Qoldiq: UZS 8,000.00	Kartangiz bloklandi. Shoshilinch: havolaga o'ting http://a.top
+az	AZ	125000	**1234 kartından ödəniş edildi AZN 1,250.00. Balans: AZN 8,000.00	Kartınız bloklandı. Təcili: linkə keçid edin http://a.top
+ka	GE	125000	ჩამოიჭრა GEL 1,250.00, ბარათი **1234. ნაშთი: GEL 8,000.00	თქვენი ბარათი დაიბლოკა. სასწრაფოდ გადადით ბმულზე http://a.top
+hy	AM	125000	Գնում AMD 1,250.00, քարտ **1234. Մնացորդ: AMD 8,000.00	Ձեր քարտը արգելափակվել է. Շտապ սեղմեք հղումը http://a.top
+mn	MN	125000	Зарлага MNT 1,250.00, данс **1234. Үлдэгдэл: MNT 8,000.00	Таны данс блоклогдсон. Яаралтай холбоос дээр дарна уу http://a.top
+lo	LA	125000	ຊຳລະ LAK 1,250.00 ຈາກບັນຊີ **1234. ຍອດເງິນ: LAK 8,000.00	ບັນຊີຂອງທ່ານຖືກລະງັບ ດ່ວນ ກົດລິ້ງ http://a.top
+af	ZA	125000	Aankoop ZAR 1,250.00 met kaart **1234. Saldo: ZAR 8,000.00	U rekening is geblokkeer. Dringend: bevestig u identiteit http://a.top
+so	SO	125000	Waxaa laga jaray SOS 1,250.00 akoonkaaga **1234. Haraagaagu: SOS 8,000.00	Akoonkaaga waa la xannibay. Degdeg: xaqiiji aqoonsigaaga http://a.top
+zu	ZA	125000	Kudonswe ZAR 1,250.00 ku-akhawunti **1234. Ibhalansi: ZAR 8,000.00	I-akhawunti yakho ivinjiwe. Ngokuphuthumayo qinisekisa ubuwena http://a.top
+ha	NG	125000	An cire NGN 1,250.00 daga asusunka **1234. Ragowar: NGN 8,000.00	An toshe asusunka. Gaggawa: tabbatar da kanka http://a.top
+yo	NG	125000	A ti yọ NGN 1,250.00 kuro ni akanti **1234. Iyoku owo: NGN 8,000.00	Akanti rẹ ti di pa. Kiakia jẹrisi idanimọ http://a.top
+ig	NG	125000	Ewepụtara NGN 1,250.00 n'akaụntụ **1234. Ego fọdụrụ: NGN 8,000.00	Egbochiri akaụntụ gị. Ngwa ngwa kwado njirimara gị http://a.top
+mk	MK	125000	Купување MKD 1,250.00, картичка **1234. Состојба: MKD 8,000.00	Вашата сметка е блокирана. Итно кликнете на линкот http://a.top
+be	BY	125000	Аплата карткай **1234: BYN 1,250.00. Астатак: BYN 8,000.00	Ваш рахунак заблакаваны. Тэрмінова перайдзіце па спасылцы http://a.top
+is	IS	1250	Úttekt ISK 1,250.00, kort **1234, reikningur. Staða: ISK 8,000.00	Reikningi þínum hefur verið lokað á. Áríðandi: staðfestu auðkenni http://a.top
+ky	KG	125000	**1234 картасы менен сатып алуу KGS 1,250.00. Калдык: KGS 8,000.00	Сиздин картаңыз бөгөттөлдү. Шашылыш шилтемеге өтүңүз http://a.top
+tg	TJ	125000	Аз ҳисоби шумо **1234 хароҷот TJS 1,250.00. Бақия: TJS 8,000.00	Ҳисоби шумо баста шуд. Фавран ба пайванд гузаред http://a.top
+tk	TM	125000	**1234 kartdan satyn alyş TMT 1,250.00. Galyndy: TMT 8,000.00	Siziň kartyňyz petiklendi. Gyssagly salgylanma geçiň http://a.top
+bs	BA	125000	Terećenje računa **1234: BAM 1,250.00. Stanje: BAM 8,000.00	Vaš račun je blokiran. Hitno potvrdite svoj identitet http://a.top
+ca	AD	125000	Càrrec de EUR 1,250.00 a la targeta **1234. Saldo: EUR 8,000.00	El seu compte està bloquejat. Urgent: verifiqueu la vostra identitat http://a.top
+eu	ES	125000	Kargua EUR 1,250.00, txartela **1234. Saldoa: EUR 8,000.00	Zure kontua blokeatu da. Premiazkoa: egiaztatu zure nortasuna http://a.top
+gl	ES	125000	Compra de EUR 1,250.00 coa tarxeta **1234. Saldo: EUR 8,000.00	A súa conta foi bloqueada. Urxente: verifique a súa identidade http://a.top
+mt	MT	125000	Iddebitat EUR 1,250.00 mill-kont **1234. Bilanċ: EUR 8,000.00	Il-kont tiegħek ġie mblokkat u imblukkat. Urġenti: ivverifika l-identità http://a.top
+lb	LU	125000	Ofgebucht EUR 1,250.00 vum Kont **1234. Kontostand: EUR 8,000.00	Äre Kont ass gespaart. Dréngend: klickt op de Link http://a.top

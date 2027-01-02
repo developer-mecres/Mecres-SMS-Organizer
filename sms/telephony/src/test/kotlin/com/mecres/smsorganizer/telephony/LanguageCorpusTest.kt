@@ -5,6 +5,7 @@ import com.mecres.smsorganizer.finance.Direction
 import com.mecres.smsorganizer.model.Category
 import com.mecres.smsorganizer.model.Lexicon
 import com.mecres.smsorganizer.model.WordSignal
+import com.mecres.smsorganizer.otp.OtpDetector
 import com.mecres.smsorganizer.parse.IncomingText
 import com.mecres.smsorganizer.parse.InMemoryAskedSenderStore
 import com.mecres.smsorganizer.parse.InMemoryTemplateRuleStore
@@ -84,6 +85,46 @@ class LanguageCorpusTest {
             assertWithMessage(t).that(facts.txn).isNull()
             assertWithMessage(t).that(ScamScorer.score(ScamInput("+15550100", true, true, t)).isScam).isFalse()
         }
+    }
+
+    @Test
+    fun codesBillsOrdersAndGovernmentAreSortedInEveryLanguage() {
+        val rows = javaClass.getResourceAsStream("/lang/categories.tsv")!!.bufferedReader().readLines().filter { it.isNotBlank() }.map { it.split('\t') }
+        assertWithMessage("rows").that(rows.map { it[0] }).containsExactlyElementsIn(Lexicon.languages.keys)
+        val wanted = listOf(Category.OTP, Category.SERVICES, Category.SERVICES, Category.GOVERNMENT)
+        val wrong = rows.flatMap { row ->
+            val pipeline = ParsePipeline(packs, InMemoryTemplateRuleStore(), InMemoryUserRuleStore(), null, null, InMemoryAskedSenderStore(), "US")
+            row.drop(1).mapIndexedNotNull { i, text ->
+                val result = runBlocking { pipeline.parse(IncomingText(SenderNormalizer.normalize("NOTICE", "US"), text, null)) }
+                val facts = FactExtractor(packs, "US").extract("NOTICE", text, NOW, NOW, NOW, ZoneOffset.UTC, false)
+                val ok = result.category == wanted[i] && (i != 0 || result.otpCode == "482913") && facts.txn == null
+                if (ok) null else "${row[0]}: want ${wanted[i]} got ${result.category} code=${result.otpCode} paid=${facts.txn != null} words=${Lexicon.find(text).map { it.signal.name + ":" + text.substring(it.start, it.end) }} | $text"
+            }
+        }
+        assertWithMessage(wrong.joinToString("\n")).that(wrong).isEmpty()
+    }
+
+    @Test
+    fun chatWithTheNewWordsStaysPersonalAndHasNoCode() {
+        val texts = listOf(
+            "Ya llegó tu paquete a mi casa, pásate cuando puedas", "你的快递我帮你拿了", "Votre colis est chez moi, passe ce soir",
+            "Gaur eta bihar etxean nago, etorri nahi duzunean", "Domani vado in comune di mattina, ci vediamo dopo",
+        )
+        val pipeline = ParsePipeline(packs, InMemoryTemplateRuleStore(), InMemoryUserRuleStore(), null, null, InMemoryAskedSenderStore(), "US")
+        for (t in texts) {
+            val result = runBlocking { pipeline.parse(IncomingText(SenderNormalizer.normalize("+15550100", "US"), t, null)) }
+            assertWithMessage(t).that(result.category).isEqualTo(Category.PERSONAL)
+        }
+        for (t in listOf("Список: код 4829 руб", "رمز الخصم 1234 SAR", "Карта *4829, пароль не нужен", "我的验证码问题解决了，2026年见")) {
+            assertWithMessage(t).that(OtpDetector.detect(t)).isNull()
+        }
+    }
+
+    @Test
+    fun aBalanceTextWithoutAPaymentUpdatesTheBalanceOnly() {
+        val facts = FactExtractor(packs, "ES").extract("MYBANK", "Saldo de su cuenta **1234: 8.000,00 EUR", NOW, NOW, NOW, ZoneOffset.UTC, false)
+        assertWithMessage("balance").that(facts.balance?.available?.amountMinor).isEqualTo(800000L)
+        assertWithMessage("no payment").that(facts.txn).isNull()
     }
 
     private companion object { const val NOW = 1_798_800_000_000L }

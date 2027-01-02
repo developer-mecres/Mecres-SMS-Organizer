@@ -9,7 +9,9 @@ import com.mecres.smsorganizer.parse.BankReference
 import com.mecres.smsorganizer.parse.DltType
 import com.mecres.smsorganizer.parse.Extraction
 import com.mecres.smsorganizer.parse.ExtractionType
+import com.mecres.smsorganizer.parse.ForeignIntent
 import com.mecres.smsorganizer.parse.Institutions
+import com.mecres.smsorganizer.parse.ParsePipeline
 import com.mecres.smsorganizer.parse.RulePackSet
 import com.mecres.smsorganizer.parse.SenderKind
 import com.mecres.smsorganizer.parse.SenderNormalizer
@@ -68,6 +70,10 @@ class FactExtractor(private val packs: RulePackSet, private val home: String) {
         val held = bank?.let { AccountMention.find(body, it, country) }
         if (match == null) {
             return ForeignPayment.read(body, sender, bank, country, postedAt(receivedAt, sentAt)) ?: MessageFacts(account = held)
+        }
+        // A one-word English rule ("sale") can match a foreign word: read such a text as foreign first.
+        if (match.rule.kind in ParsePipeline.WEAK_KINDS && !ForeignIntent.looksEnglish(body)) {
+            ForeignPayment.read(body, sender, bank, country, postedAt(receivedAt, sentAt))?.let { return it }
         }
         val e = match.extraction()
         val facts = MessageFacts(account = held, category = match.rule.category.name)
